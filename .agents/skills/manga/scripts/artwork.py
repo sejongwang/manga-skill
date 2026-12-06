@@ -86,7 +86,7 @@ def prepare(args):
         metadata = reference.with_suffix(".json")
         prompt_path = reference.with_suffix(".prompt.txt")
         write_json(metadata, sheet)
-        prompt_path.write_text(prompt + "\n", encoding="utf-8")
+        prompt_path.write_text(prompt + "\n", encoding="utf-8", newline="\n")
         for item in sheet["cells"]:
             if item["picture"]:
                 pictures[item["picture"]] = {"node": item["node"], "area": item["area"], "sheet": stem}

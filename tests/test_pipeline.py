@@ -19,7 +19,7 @@ def read(path):
 
 
 def write(path, doc):
-    path.write_text(json.dumps(doc), encoding="utf-8")
+    path.write_text(json.dumps(doc), encoding="utf-8", newline="\n")
 
 
 def caption(text, *facts):
@@ -231,7 +231,7 @@ class PipelineTest(unittest.TestCase):
 
         result = self.run_tool("build_reader.py", "--edition", self.out, "--root", root)
         self.assertIn("5 pictures use script text while artwork is missing: partial-file/beat0, partial-file/beat1, safe-write/beat0, safe-write/beat1, safe-write/face", result)
-        html = (self.out / "reader" / "index.html").read_text()
+        html = (self.out / "reader" / "index.html").read_text(encoding="utf-8")
         payload = re.search(r"window.COMIC_DATA = (.+);</script>", html).group(1)
         data = json.loads(payload)
         first, second = data["root"]["bands"][0]

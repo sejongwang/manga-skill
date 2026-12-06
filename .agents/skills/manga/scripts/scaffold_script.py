@@ -326,7 +326,7 @@ def write_briefs(plan, metro, strings, lang, folder):
     folder = Path(folder)
     folder.mkdir(parents=True, exist_ok=True)
     for rid in writers:
-        (folder / f"{slug(rid)}.md").write_text(brief.render(rid, routes), encoding="utf-8")
+        (folder / f"{slug(rid)}.md").write_text(brief.render(rid, routes), encoding="utf-8", newline="\n")
 
 
 def main():

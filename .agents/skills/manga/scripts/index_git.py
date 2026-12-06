@@ -46,7 +46,7 @@ def main():
                         "author": author, "subject": subject, "body": body})
     index = {"head": head, "baseExclusive": base, "shallow": shallow, "firstParent": primary, "records": records}
     args.out.parent.mkdir(parents=True, exist_ok=True)
-    with tempfile.NamedTemporaryFile("w", dir=args.out.parent, encoding="utf-8", delete=False) as handle:
+    with tempfile.NamedTemporaryFile("w", dir=args.out.parent, encoding="utf-8", newline="\n", delete=False) as handle:
         json.dump(index, handle, ensure_ascii=False, indent=2)
         handle.write("\n")
     os.replace(handle.name, args.out)
