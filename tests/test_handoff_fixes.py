@@ -128,6 +128,31 @@ class RegistrationToleranceTest(unittest.TestCase):
                 self.assertIn("red guide does not align with the fixed frame", error)
                 self.assertIn("px from its place", error)
 
+    def test_refuses_part_of_an_edge_drawn_far_off_in_tolerated_red(self):
+        pixels = np.array(self.returned)
+        x, y, w, h = self.sheet["cells"][0]["guide"]
+        part = slice(y + h // 4, y + h // 4 + h * 2 // 5)
+        pixels[part, x:x + 5] = 255
+        pixels[part, x + 4:x + 9] = (200, 40, 40)
+        result, error = self.cut(Image.fromarray(pixels))
+        self.assertIsNone(result)
+        self.assertIn("lines across its left edge put it more than 2px from its place", error)
+
+    def test_refuses_a_missing_edge_with_its_own_message(self):
+        pixels = np.array(self.returned)
+        x, y, w, h = self.sheet["cells"][0]["guide"]
+        pixels[y:y + 5, x + 20:x + w - 20] = 255
+        result, error = self.cut(Image.fromarray(pixels))
+        self.assertIsNone(result)
+        self.assertIn("lines across its top edge find no red guide", error)
+
+    def test_records_the_largest_edge_offset(self):
+        result, error = self.cut(shifted(self.returned, 1))
+        self.assertIsNone(error)
+        self.assertEqual({row["guideOffsetPx"] for _, row in result.values()}, {1.0})
+        result, error = self.cut(self.returned)
+        self.assertEqual({row["guideOffsetPx"] for _, row in result.values()}, {0.0})
+
     def test_keeps_deep_red_drawing_inside_a_picture(self):
         drawn = self.returned.copy()
         x, y, w, h = self.sheet["cells"][0]["area"]
