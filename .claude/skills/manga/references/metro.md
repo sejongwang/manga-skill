@@ -1,0 +1,42 @@
+# Evidence and metro drafting
+
+## Collect
+
+- **Local Git checkout.** Pin the full head commit and an exclusive base when there is a requested range. For an unspecified large history, use a recent, coherent first-parent window and record the boundary and selection. `index_git.py` lists all reachable commits inside the chosen range, including side-branch commits, plus the first-parent order. Inspect relevant patches, paths and tests at the pinned commits before describing effects. Record shallow histories and the difference between available records and the subset read in depth.
+- **Hosted repository.** Use the available read-only repository client. Pin the revision, then inspect relevant pull requests, issues, reviews, checks, and releases where accessible. Match a check to the SHA it exercised. Match a tag or published release to its included tree. Record which record types were accessible and where queries were bounded. If useful, fetch the selected repository into an isolated temporary checkout to index its Git history.
+- **Source snapshot.** Read the relevant implementation, tests and documents. Cite files and line ranges. Describe the state or execution flow visible in the snapshot. Leave chronology, authorship and outcomes open when the snapshot lacks that evidence.
+
+```sh
+python3 "$skill/scripts/index_git.py" "$repository" --head "$head" --base "$base" --out "$edition/git-index.json"
+```
+
+Omit `--base` to index all available ancestry of the selected head. Set `skill` to the path that contains `SKILL.md`. A clean edition can contain only a few stops. Favor a coherent change with a traceable outcome over a commit-by-commit inventory.
+
+## Draft contract
+
+Use `examples/metro-draft.json` in the distribution as a worked example. The top-level object has these fields:
+
+| Field | Shape |
+| --- | --- |
+| `repository` | Readable repository or snapshot name |
+| `events` | ID-keyed station objects with `title`, `summary` and `evidence`. Optional fields include `label`, `detail`, ISO 8601 `time` with a UTC offset, `unknown`, `primaryRoute` and `claims`. |
+| `routes` | Ordered array of `{id, title, question, stops, legs}`. Each stop appears once per route. The route has one leg per adjacent pair, in order. |
+| `sources` | ID-keyed records with `kind`, `label`, `locator`, and a short `excerpt`. Use an optional `url` where the record has a useful permalink. |
+| `claims` | Optional ID-keyed records with `level` (`observed` or `narrated`), `text`, `evidence`, and optional supporting `claims`. Attach them to their stations. |
+| `entry` | Optional start station ID. Defaults to the first stop of the first route. |
+| `window`, `coverage` | Optional objects recording the selected time or revision range, observations examined, known gaps, and why material was omitted. Include them for editions with known scope limits. |
+| `revision` | Optional object identifying the observed revision. A supplied Git index provides `head`, `baseExclusive`, and `shallow`. |
+
+Use stable ASCII slug IDs for routes and stations. A leg is `{from, to, kind, evidence}` and may have a `question` for the next stop. A `git` source locator starts with a full commit ID and may append `:path`. When given a Git index, the compiler checks each Git locator against its range. Keep source excerpts as recorded, with English editorial prose around them when the source uses another language.
+
+## Edit routes
+
+- Give each route a reader question with an answer that can be traced through the stops. Merge records of the same consequential event into one station. Keep their separate locators in the evidence list.
+- Use the same station ID for a shared event. The compiler derives route membership and transfer records. Use `primaryRoute` only when the story has a clear home for a shared event.
+- Classify each leg with evidence for the relationship. Use `fixes`, `reverts`, `reapplies`, `tested_by`, `published_in`, or another specific kind only when a record supports it. Use `chronology` for strictly increasing known times with no stronger established link. A snapshot can use a leg such as `calls` with code evidence.
+- Quote an observation or say who reported it. Reserve ship, release, and outcome language for the corresponding records. Use `unknown` for a specific unresolved fact. Give every event and every edge their own traceable support.
+- Put distinct changes on distinct stations. Use a short label and summary, with longer context or evidence at the deeper cut. Keep all selected sources reachable through an event, a leg, or a claim. Preserve important omissions as coverage notes.
+
+The placement plan assigns a home to each fact and uses links for other appearances. In `nodes`, `children` gives reading order, `role` gives the narrative purpose, `grade` gives priority, and `budget` gives text limits. `positions` maps each fact ID to the cut and slot that owns it. Evidence cards and unknowns appear under their parent event. A route with a tight depth budget may put several stations in a scene's rows. Check `report.collapsedAtCap` and `report.unplaced` before describing coverage.
+
+An optional placement editorial file can group routes into chapters or tune supported judgments. See [the editorial schema](../assets/metro-placement-editorial.schema.json). Pass it to `prepare --editorial` and retain it with the edition. Specify chapters when they convey an actual story; the planner can group routes without them.

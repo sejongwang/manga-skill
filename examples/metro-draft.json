@@ -1,0 +1,82 @@
+{
+  "repository": "Example Notes",
+  "coverage": {
+    "sourceTypes": ["patch note", "test report"],
+    "gap": "No release record was supplied."
+  },
+  "events": {
+    "partial-file": {
+      "title": "Exports cut short",
+      "label": "Partial file",
+      "summary": "Closing the editor mid-export could leave a partial file.",
+      "time": "2026-06-01T12:00:00Z",
+      "evidence": ["partial-report"]
+    },
+    "safe-write": {
+      "title": "Safe export",
+      "label": "Safe write",
+      "summary": "The exporter replaces the file only after writing it.",
+      "time": "2026-06-02T12:00:00Z",
+      "primaryRoute": "export",
+      "evidence": ["atomic-change"]
+    },
+    "verify-save": {
+      "title": "Interrupt test",
+      "label": "Test",
+      "summary": "The interrupt test kept the previous file intact.",
+      "time": "2026-06-03T12:00:00Z",
+      "evidence": ["interrupt-test"],
+      "unknown": "The available records do not show whether this change shipped."
+    }
+  },
+  "routes": [
+    {
+      "id": "export",
+      "title": "Protecting exports",
+      "question": "How did exports stop replacing good files with partial ones?",
+      "stops": ["partial-file", "safe-write"],
+      "legs": [
+        {
+          "from": "partial-file",
+          "to": "safe-write",
+          "kind": "fixes",
+          "evidence": ["atomic-change"]
+        }
+      ]
+    },
+    {
+      "id": "verification",
+      "title": "Testing exports",
+      "question": "What did the interrupted export test show?",
+      "stops": ["safe-write", "verify-save"],
+      "legs": [
+        {
+          "from": "safe-write",
+          "to": "verify-save",
+          "kind": "tested_by",
+          "evidence": ["interrupt-test"]
+        }
+      ]
+    }
+  ],
+  "sources": {
+    "partial-report": {
+      "kind": "issue",
+      "label": "Interrupted export report",
+      "locator": "issues/1",
+      "excerpt": "Closing the editor during an export leaves part of the new file at the destination."
+    },
+    "atomic-change": {
+      "kind": "patch",
+      "label": "Temporary export write",
+      "locator": "patches/2",
+      "excerpt": "Fixes issue 1. Write the temporary file first, then replace the export destination."
+    },
+    "interrupt-test": {
+      "kind": "test",
+      "label": "Aborted export test",
+      "locator": "checks/3",
+      "excerpt": "Aborted the updated exporter before replacement. The destination matched the previous file."
+    }
+  }
+}

@@ -1,0 +1,26 @@
+{
+  "en": {
+    "gap": {
+      "sameDay": "{n} hours later:",
+      "nextDay": "The next day:",
+      "days": "{n} days later:",
+      "weeks": "{n} weeks later:"
+    },
+    "connector": {
+      "reverts": "But",
+      "reapplies": "Again",
+      "fixes": "Then",
+      "proposes_to_fix": "Then",
+      "audits": "Then",
+      "tested_by": "Then",
+      "published_in": "And",
+      "tested_change_published": "And",
+      "alternative": "Meanwhile",
+      "same_surface": "In the same place",
+      "ported_to": "Then",
+      "followup": "Then",
+      "chronology": "Later",
+      "default": "Then"
+    }
+  }
+}

@@ -1,0 +1,72 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "manga/metro-placement-editorial.schema.json",
+  "title": "Manga placement editorial: only the judgments a script cannot compute",
+  "description": "Optional input of plan_placement.py. Every sentence and every override cites the fact ids it rests on (claim:<id>, event:<id>, leg:<from>><kind>><to>, transfer:<id>, unknown:<id>, source:<id>). An entry whose cited facts are not housed below the node it addresses is rejected and reported.",
+  "type": "object",
+  "required": ["schema"],
+  "additionalProperties": false,
+  "properties": {
+    "schema": {"const": "manga/metro-placement-editorial/v1"},
+    "chapters": {
+      "description": "The first split under the root, in reading order. Every route appears in exactly one chapter. Structure needs no citation.",
+      "type": "array",
+      "minItems": 2,
+      "items": {
+        "type": "object",
+        "required": ["id", "routes"],
+        "additionalProperties": false,
+        "properties": {
+          "id": {"type": "string", "pattern": "^[A-Za-z0-9._-]+$"},
+          "routes": {"type": "array", "minItems": 1, "uniqueItems": true, "items": {"type": "string"}}
+        }
+      }
+    },
+    "texts": {
+      "description": "Written strings, keyed by '<node id>#<slot>'. Slots are head and body. Use it for the title and one sentence of the root, a chapter, a group or a scene, and for a shortened sentence of any upper cut.",
+      "type": "object",
+      "additionalProperties": {
+        "type": "object",
+        "required": ["text", "claims"],
+        "additionalProperties": false,
+        "properties": {
+          "text": {"type": "string", "minLength": 1},
+          "claims": {"type": "array", "minItems": 1, "uniqueItems": true, "items": {"type": "string"}}
+        }
+      }
+    },
+    "overrides": {
+      "description": "A person's correction of a computed value, keyed by node id.",
+      "type": "object",
+      "additionalProperties": {
+        "type": "object",
+        "required": ["claims"],
+        "additionalProperties": false,
+        "minProperties": 2,
+        "properties": {
+          "weight": {"type": "number"},
+          "role": {"enum": ["intro", "development", "turn", "ending", "aside"]},
+          "claims": {"type": "array", "minItems": 1, "uniqueItems": true, "items": {"type": "string"}}
+        }
+      }
+    },
+    "homes": {
+      "description": "A person's choice of the route that owns a shared event, keyed by event id.",
+      "type": "object",
+      "additionalProperties": {
+        "type": "object",
+        "required": ["route", "claims"],
+        "additionalProperties": false,
+        "properties": {
+          "route": {"type": "string"},
+          "claims": {"type": "array", "minItems": 1, "uniqueItems": true, "items": {"type": "string"}}
+        }
+      }
+    },
+    "assets": {
+      "description": "Original captures for an evidence card, keyed by source id. Paths are relative to the metro file's folder, or URLs.",
+      "type": "object",
+      "additionalProperties": {"type": "array", "minItems": 1, "uniqueItems": true, "items": {"type": "string"}}
+    }
+  }
+}

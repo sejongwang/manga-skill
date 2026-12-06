@@ -1,0 +1,416 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "manga/metro-placement-plan.schema.json",
+  "title": "Manga placement plan: which fact sits in which cut, at what weight and length",
+  "type": "object",
+  "required": ["schema", "input", "settings", "root", "nodes", "positions", "homes", "report"],
+  "additionalProperties": false,
+  "properties": {
+    "schema": {"const": "manga/metro-placement-plan/v1"},
+    "input": {
+      "type": "object",
+      "required": ["metro", "editorial"],
+      "additionalProperties": false,
+      "properties": {
+        "metro": {
+          "type": "object",
+          "required": ["sha256", "repository"],
+          "additionalProperties": false,
+          "properties": {
+            "sha256": {"$ref": "#/definitions/sha256"},
+            "repository": {"type": ["string", "null"]}
+          }
+        },
+        "editorial": {
+          "oneOf": [
+            {"type": "null"},
+            {
+              "type": "object",
+              "required": ["sha256"],
+              "additionalProperties": false,
+              "properties": {"sha256": {"$ref": "#/definitions/sha256"}}
+            }
+          ]
+        }
+      }
+    },
+    "settings": {
+      "type": "object",
+      "required": ["maxDepth", "minChildren", "maxChildren", "sceneMax", "budgets", "legKinds", "weight", "grade"],
+      "additionalProperties": false,
+      "properties": {
+        "maxDepth": {"type": "integer", "minimum": 1},
+        "minChildren": {"const": 2},
+        "maxChildren": {"const": 4},
+        "sceneMax": {"type": "integer", "minimum": 1},
+        "budgets": {
+          "type": "object",
+          "required": ["large", "medium", "small"],
+          "additionalProperties": false,
+          "properties": {
+            "large": {"$ref": "#/definitions/budget"},
+            "medium": {"$ref": "#/definitions/budget"},
+            "small": {"$ref": "#/definitions/budget"}
+          }
+        },
+        "legKinds": {
+          "description": "The vocabulary table. Each leg kind maps to the role it gives the arriving stop and to whether it orders stops in time (sequence) or ties them to one surface (surface).",
+          "type": "object",
+          "additionalProperties": {
+            "type": "object",
+            "required": ["role", "link"],
+            "additionalProperties": false,
+            "properties": {
+              "role": {"enum": ["turn", "ending", "aside", "development"]},
+              "link": {"enum": ["sequence", "surface"]}
+            }
+          }
+        },
+        "weight": {
+          "type": "object",
+          "required": ["formula", "aggregate"],
+          "additionalProperties": false,
+          "properties": {
+            "formula": {"type": "string"},
+            "aggregate": {"const": "mean"}
+          }
+        },
+        "grade": {
+          "type": "object",
+          "required": ["largeLead", "smallGap"],
+          "additionalProperties": false,
+          "properties": {
+            "largeLead": {"type": "number"},
+            "smallGap": {"type": "number"}
+          }
+        }
+      }
+    },
+    "root": {"type": "string"},
+    "nodes": {
+      "type": "object",
+      "minProperties": 1,
+      "additionalProperties": {"$ref": "#/definitions/node"}
+    },
+    "positions": {
+      "description": "Fact id to its one representative place.",
+      "type": "object",
+      "additionalProperties": {
+        "type": "object",
+        "required": ["node", "slot"],
+        "additionalProperties": false,
+        "properties": {
+          "node": {"type": "string"},
+          "slot": {"type": "string"}
+        }
+      }
+    },
+    "homes": {
+      "description": "Event id to the one route that owns its cut.",
+      "type": "object",
+      "additionalProperties": {
+        "type": "object",
+        "required": ["route", "basis"],
+        "additionalProperties": false,
+        "properties": {
+          "route": {"type": "string"},
+          "basis": {"enum": ["only-route", "primaryRoute", "computed", "editorial"]},
+          "key": {
+            "type": "object",
+            "additionalProperties": {"type": "integer"}
+          },
+          "claims": {"$ref": "#/definitions/factIds"}
+        }
+      }
+    },
+    "report": {
+      "type": "object",
+      "required": ["counts", "depth", "unplaced", "needsText", "missing", "needsJudgment", "needsRole", "unmappedKinds", "ties", "overBudget", "collapsedAtCap", "brokenGroups", "editorialRejected"],
+      "additionalProperties": false,
+      "properties": {
+        "counts": {
+          "type": "object",
+          "required": ["nodes", "byKind", "facts", "links", "cards"],
+          "additionalProperties": false,
+          "properties": {
+            "nodes": {"type": "integer"},
+            "byKind": {"type": "object", "additionalProperties": {"type": "integer"}},
+            "facts": {"type": "object", "additionalProperties": {"type": "integer"}},
+            "links": {"type": "integer"},
+            "cards": {"type": "integer"}
+          }
+        },
+        "depth": {
+          "type": "object",
+          "required": ["max", "nodesByDepth", "leavesByDepth", "eventsByDepth", "overDepth", "routes"],
+          "additionalProperties": false,
+          "properties": {
+            "max": {"type": "integer"},
+            "nodesByDepth": {"type": "object", "additionalProperties": {"type": "integer"}},
+            "leavesByDepth": {"type": "object", "additionalProperties": {"type": "integer"}},
+            "eventsByDepth": {"type": "object", "additionalProperties": {"type": "integer"}},
+            "overDepth": {"type": "array", "items": {"type": "string"}},
+            "routes": {
+              "description": "Per route: number of stops, depth of the route node, deepest leaf under it, number of group levels below it.",
+              "type": "object",
+              "additionalProperties": {
+                "type": "object",
+                "required": ["stops", "depth", "deepestLeaf", "groupLevels"],
+                "additionalProperties": false,
+                "properties": {
+                  "stops": {"type": "integer"},
+                  "depth": {"type": "integer"},
+                  "deepestLeaf": {"type": "integer"},
+                  "groupLevels": {"type": "integer"}
+                }
+              }
+            }
+          }
+        },
+        "unplaced": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["fact", "reason"],
+            "additionalProperties": false,
+            "properties": {"fact": {"type": "string"}, "reason": {"type": "string"}}
+          }
+        },
+        "needsText": {"type": "array", "items": {"$ref": "#/definitions/slotRef"}},
+        "missing": {
+          "description": "Per absent input field or table: how many places lack it.",
+          "type": "object",
+          "additionalProperties": {"type": "integer"}
+        },
+        "needsJudgment": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["node", "what"],
+            "additionalProperties": false,
+            "properties": {"node": {"type": "string"}, "what": {"type": "string"}}
+          }
+        },
+        "needsRole": {"type": "array", "items": {"type": "string"}},
+        "unmappedKinds": {"type": "object", "additionalProperties": {"type": "integer"}},
+        "ties": {"type": "array", "items": {"type": "string"}},
+        "overBudget": {"type": "array", "items": {"$ref": "#/definitions/slotRef"}},
+        "collapsedAtCap": {"type": "array", "items": {"type": "string"}},
+        "brokenGroups": {"description": "Group nodes whose grouping.breaks is not empty.", "type": "array", "items": {"type": "string"}},
+        "editorialRejected": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["key", "reason"],
+            "additionalProperties": false,
+            "properties": {"key": {"type": "string"}, "reason": {"type": "string"}}
+          }
+        }
+      }
+    }
+  },
+  "definitions": {
+    "sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"},
+    "factIds": {"type": "array", "items": {"type": "string"}, "uniqueItems": true},
+    "budget": {
+      "type": "object",
+      "required": ["head", "body"],
+      "additionalProperties": false,
+      "properties": {
+        "head": {"type": "integer", "minimum": 0},
+        "body": {"type": "integer", "minimum": 0}
+      }
+    },
+    "slotRef": {
+      "type": "object",
+      "required": ["node", "slot"],
+      "additionalProperties": false,
+      "properties": {"node": {"type": "string"}, "slot": {"type": "string"}}
+    },
+    "source": {
+      "oneOf": [
+        {
+          "description": "The string is copied character for character from the metro file.",
+          "type": "object",
+          "required": ["kind", "path"],
+          "additionalProperties": false,
+          "properties": {
+            "kind": {"const": "field"},
+            "path": {"description": "JSON Pointer (RFC 6901) into the metro file.", "type": "string", "pattern": "^/"}
+          }
+        },
+        {
+          "description": "A sentence newly written from the cited facts. It only enters through the editorial file.",
+          "type": "object",
+          "required": ["kind", "claims", "key"],
+          "additionalProperties": false,
+          "properties": {
+            "kind": {"const": "narrated"},
+            "claims": {"allOf": [{"$ref": "#/definitions/factIds"}, {"minItems": 1}]},
+            "key": {"description": "The editorial entry it came from.", "type": "string"}
+          }
+        }
+      ]
+    },
+    "text": {
+      "description": "One visible string, or one empty place. Exactly one of text, needsText, missing is present.",
+      "type": "object",
+      "required": ["slot", "medium", "facts"],
+      "additionalProperties": false,
+      "properties": {
+        "slot": {"type": "string"},
+        "medium": {"description": "image: lettered inside the drawing. caption: page text next to it.", "enum": ["image", "caption"]},
+        "facts": {"description": "Facts this string states. A fact whose position names this slot is listed here.", "$ref": "#/definitions/factIds"},
+        "text": {"type": "string", "minLength": 1},
+        "source": {"$ref": "#/definitions/source"},
+        "needsText": {"description": "A place a person or model must write. The value says why it could not be computed.", "type": "string", "minLength": 1},
+        "missing": {"description": "The input has no such field. The value names the field.", "type": "string", "minLength": 1}
+      },
+      "oneOf": [
+        {"required": ["text", "source"], "not": {"anyOf": [{"required": ["needsText"]}, {"required": ["missing"]}]}},
+        {"required": ["needsText"], "not": {"anyOf": [{"required": ["text"]}, {"required": ["source"]}, {"required": ["missing"]}]}},
+        {"required": ["missing"], "not": {"anyOf": [{"required": ["text"]}, {"required": ["source"]}, {"required": ["needsText"]}]}}
+      ]
+    },
+    "element": {
+      "description": "A drawn element that is not a sentence: an arrow for a leg, a fork for a transfer, a reference chip, a row of a scene.",
+      "type": "object",
+      "required": ["id", "kind", "facts"],
+      "additionalProperties": false,
+      "properties": {
+        "id": {"type": "string"},
+        "kind": {"enum": ["leg", "fork", "ref", "row"]},
+        "facts": {"$ref": "#/definitions/factIds"},
+        "goto": {"description": "Nodes this element jumps to. It is not a child and is not expanded here.", "type": "array", "items": {"type": "string"}},
+        "event": {"type": "string"},
+        "legKind": {"type": "string"},
+        "text": {"$ref": "#/definitions/text"}
+      }
+    },
+    "card": {
+      "description": "A real excerpt or capture, shown as is. Never a generated drawing.",
+      "type": "object",
+      "required": ["id", "source", "facts", "excerpt", "url", "locator", "assets"],
+      "additionalProperties": false,
+      "properties": {
+        "id": {"type": "string"},
+        "source": {"description": "Key in metro.sources.", "type": "string"},
+        "facts": {"$ref": "#/definitions/factIds"},
+        "excerpt": {"description": "JSON Pointer to the excerpt string in the metro file, or null.", "type": ["string", "null"]},
+        "url": {"type": ["string", "null"]},
+        "locator": {"type": ["string", "null"]},
+        "assets": {"description": "Paths of original captures supplied by the editorial file. Empty when none is known.", "type": "array", "items": {"type": "string"}}
+      }
+    },
+    "weight": {
+      "type": "object",
+      "required": ["value", "components", "missing", "aggregate", "rank", "tie", "override"],
+      "additionalProperties": false,
+      "properties": {
+        "value": {"type": "number"},
+        "components": {"description": "Named terms that sum to the computed value. For an aggregate node: the child values.", "type": "object", "additionalProperties": {"type": "number"}},
+        "computed": {"description": "The computed value, kept when an editorial override replaced value.", "type": "number"},
+        "missing": {"description": "Terms the input could not supply.", "type": "array", "items": {"type": "string"}},
+        "aggregate": {"enum": [null, "mean"]},
+        "rank": {"description": "1 is the heaviest among siblings.", "type": "integer", "minimum": 1},
+        "tie": {"description": "True when another sibling has the same value.", "type": "boolean"},
+        "override": {
+          "oneOf": [
+            {"type": "null"},
+            {
+              "type": "object",
+              "required": ["key", "claims"],
+              "additionalProperties": false,
+              "properties": {"key": {"type": "string"}, "claims": {"$ref": "#/definitions/factIds"}}
+            }
+          ]
+        }
+      }
+    },
+    "role": {
+      "type": "object",
+      "required": ["value", "basis", "legKinds", "override"],
+      "additionalProperties": false,
+      "properties": {
+        "value": {"enum": ["intro", "development", "turn", "ending", "aside"]},
+        "basis": {"enum": ["only", "first", "in-leg", "last", "contains-turn", "has-aside-leg", "default", "editorial"]},
+        "legKinds": {"type": "array", "items": {"type": "string"}},
+        "override": {
+          "oneOf": [
+            {"type": "null"},
+            {
+              "type": "object",
+              "required": ["key", "claims"],
+              "additionalProperties": false,
+              "properties": {"key": {"type": "string"}, "claims": {"$ref": "#/definitions/factIds"}}
+            }
+          ]
+        }
+      }
+    },
+    "node": {
+      "description": "One cut. Closed, it shows texts and elements. Opened, it splits into its children.",
+      "type": "object",
+      "required": ["id", "kind", "parent", "depth", "children", "open", "weight", "role", "grade", "budget", "texts", "elements", "deferred", "evidenceCard", "cards"],
+      "additionalProperties": false,
+      "properties": {
+        "id": {"type": "string"},
+        "kind": {"enum": ["root", "chapter", "group", "route", "event", "scene", "part", "link"]},
+        "parent": {"type": ["string", "null"]},
+        "depth": {"type": "integer", "minimum": 0},
+        "children": {
+          "description": "Story order. Empty, or 2 to 4 ids.",
+          "type": "array",
+          "items": {"type": "string"},
+          "uniqueItems": true,
+          "maxItems": 4
+        },
+        "open": {"description": "True exactly when the node has children.", "type": "boolean"},
+        "weight": {"$ref": "#/definitions/weight"},
+        "role": {"$ref": "#/definitions/role"},
+        "grade": {"enum": ["large", "medium", "small"]},
+        "budget": {"$ref": "#/definitions/budget"},
+        "texts": {"type": "array", "items": {"$ref": "#/definitions/text"}},
+        "elements": {"type": "array", "items": {"$ref": "#/definitions/element"}},
+        "deferred": {
+          "description": "Facts this cut does not show, and the descendant that does.",
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["fact", "to", "reason"],
+            "additionalProperties": false,
+            "properties": {
+              "fact": {"type": "string"},
+              "to": {"type": "string"},
+              "reason": {"enum": ["below", "over-head", "over-body"]}
+            }
+          }
+        },
+        "evidenceCard": {"description": "True when this cut carries real excerpts or captures instead of a generated drawing.", "type": "boolean"},
+        "cards": {"type": "array", "items": {"$ref": "#/definitions/card"}},
+        "route": {"description": "The route this node belongs to, when it has one.", "type": "string"},
+        "event": {"description": "The event of an event, part or link node.", "type": "string"},
+        "part": {"enum": ["story", "unknown", "evidence"]},
+        "goto": {"description": "link only: the node that holds the event.", "type": "string"},
+        "members": {"description": "group and scene: the route or event ids gathered here, in order.", "type": "array", "items": {"type": "string"}},
+        "grouping": {
+          "type": "object",
+          "required": ["basis"],
+          "additionalProperties": false,
+          "properties": {
+            "basis": {"enum": ["editorial", "shared-event", "same-surface", "time", "balance"]},
+            "keys": {"description": "The shared events or leg ids that held the members together.", "type": "array", "items": {"type": "string"}},
+            "breaks": {"description": "Shared events or leg ids whose members this cut had to separate to keep depth or the 2 to 4 rule. Empty when no meaning group was broken.", "type": "array", "items": {"type": "string"}},
+            "computedWithoutEditorial": {"type": "boolean"}
+          }
+        },
+        "span": {
+          "type": "object",
+          "required": ["start", "end"],
+          "additionalProperties": false,
+          "properties": {"start": {"type": ["string", "null"]}, "end": {"type": ["string", "null"]}}
+        }
+      }
+    }
+  }
+}
