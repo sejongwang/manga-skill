@@ -8,7 +8,7 @@ python3 "$skill/scripts/artwork.py" prepare --edition "$edition" --out "$edition
 
 Use `--route ROUTE_ID` for one route or `--parent CUT_ID` for that parent's exact sheet. The cut dictionary chooses the rectangles. Its `innerOptions`, `dist`, and `nbPen` stay the same throughout illustration and when the reader opens a panel.
 
-Edit each job's PNG from `image-jobs.json` in place with Codex's built-in `image_gen` and its matching prompt. Every job uses a 1024 × 1536 portrait template. The overview uses the complete route page, and opening scenes get their own template with the chosen child rectangles. The pure red `#FF0000` edges are removable registration guides. Ask the model to preserve their geometry and draw inside the numbered areas. With integrated lettering the model also draws the script's panel lettering. A separate style reference can guide the drawing.
+Edit each job's PNG from `image-jobs.json` in place with Codex's built-in `image_gen` and its matching prompt. Every job uses a 1024 × 1536 portrait template. The overview uses the complete route page, and opening scenes get their own template with the chosen child rectangles. Ask the model to preserve every opaque `#FF0000` guide pixel at its original coordinate and draw inside the numbered areas. With integrated lettering the model also draws the script's panel lettering. A separate style reference can guide the drawing.
 
 Pass `--lettering overlay` to prepare a code-lettered edition. The red guides enclose the actual art regions so the reserved lettering strips stay outside them. The model draws the figures, objects, and quoted words attached to the drawing, such as part names or a diagram's dates. The reader draws the title, borders, text-only panels, date tags, captions, dialogue and speech leaders from the script. The embedded Gaegu font is distributed under its [SIL Open Font License](../assets/reader/gaegu-OFL.txt).
 
@@ -19,8 +19,14 @@ python3 "$skill/scripts/artwork.py" ingest --out "$edition/illustration" \
   --job "$job_id" --image "$generated_image"
 ```
 
-Ingest retains the original return. It checks page size, red guide coverage near the expected edges, and stray ink. Accepted returns are cut at the original template coordinates. The importer erases the red guides and the reader draws the final borders at the fixed frame coordinates. A rejected return stays out of the artwork manifest. Keep the return with its diagnostic and report any genuinely missing art in the reader. Deliver the composed page or reader. The edit template and raw return are process files.
+Ingest retains the original return. It checks page size, exact guide pixels, and stray ink. A missing, recolored, shifted, or extra pure red pixel fails registration. Accepted returns are cut at the original template coordinates. The importer erases the red guides and the reader draws the final borders at the fixed frame coordinates. A rejected return stays out of the artwork manifest. Keep the return and diagnostic and identify any missing art in the reader.
 
 Use `--full-frame-guides` with code-set lettering when the model needs the complete page grid as a stencil. The guide includes the text reservation, and the fixed art area still has its own coordinates. If an illustration spills into its text reservation, ingest logs the spill and fits the whole drawing proportionally inside the art area. The frame coordinates stay fixed.
 
-For a one-call draft, keep the first return. Read its text and inspect the geometry before delivery. Report any substantive change introduced by the model and link the raw return alongside the assembled page.
+## Review the composed reader
+
+Use the intended viewport at the default page-fit zoom and open a representative split at its normal reading zoom. Check that the main subject and its state are easy to see, the lettering can be read, and the white space separates elements without pushing the action into a small strip. Check code-set lettering and speech leaders in the final reader. Judge each composition by its own rectangle. A tall cell can stack a sequence or show a close-up. A shallow cell can place the same objects side by side.
+
+Before replacing a generated sheet, keep the first return and compare it beside the candidate reader. Match the displayed width of the panel grid and keep both images proportional. Use the first raw sheet as the reference if registration failed. Compare the overview and each changed split page. Look for smaller subjects, newly empty bands, and smaller or weaker lettering. Keep the comparison and record which panels pass or need work. Lay out the subject and lettering for each native art rectangle before drawing a correction.
+
+If a correction makes a scene harder to read, revise its composition before using it in the illustrated edition. Report registration and composition as separate results. If no registered, readable version is available, deliver the readable script draft and identify the missing or provisional art. For a one-call draft, review the first return, report any substantive issues, and link it alongside the assembled page.

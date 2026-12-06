@@ -1,15 +1,8 @@
-"""Cut what the image model returned for one sheet into one clean picture per picture cell.
-
-Finds the cells in the returned picture itself (the model picks its own output size and draws each cell a little
-off the sheet's proportions), refuses a cell count that differs from the sheet, matches each found cell to the
-sheet cell at the same place, takes each picture cell's picture area (the same share of the found cell that `area`
-is of `rect` on the sheet), turns the paper pure white, erases border remnants along the edges, finds the figures'
-heads in dialogue cells. The area is kept
-whole, not trimmed to its ink, so each picture keeps the aspect of the area it was drawn for."""
+"""Crop registered sheets at their original coordinates and support older unregistered layouts."""
 import math
 
 import numpy as np
-from PIL import Image
+from PIL import Image, ImageDraw
 from scipy import ndimage
 
 from art_sheets import BORDER, REGISTRATION
@@ -199,51 +192,37 @@ def heads(picture):
 
 
 def registered_cut(sheet, image):
-    """Check the red guides against the input coordinates, then cut at those coordinates."""
+    """Require exact guide pixels before cropping at the original coordinates."""
     if image.size != tuple(sheet["size"]):
         return None, f"page size mismatch: {image.size}; expected {tuple(sheet['size'])}"
     pixels = np.array(image)
-    r, g, b = pixels.astype(np.int16).transpose(2, 0, 1)
-    red = (r > 155) & (r - g > 65) & (r - b > 65) & (np.abs(g - b) < 29) & (g < 95)
-    guides = np.zeros_like(red)
+    red = (pixels == (255, 0, 0)).all(axis=2)
+    stencil = Image.new("1", image.size)
+    draw = ImageDraw.Draw(stencil)
     art = np.zeros_like(red)
-    out = {}
-    offsets = {}
     for cell in sheet["cells"]:
         x0, y0, x1, y1 = outer(cell)
-        dx = min(20, max(5, round((x1 - x0) * .045)))
-        dy = min(20, max(5, round((y1 - y0) * .045)))
-        mx, my = (x1 - x0) // 5, (y1 - y0) // 5
-        sides = [
-            (np.s_[y0-dy:y0+dy+BORDER, x0+mx:x1-mx], 0, dy),
-            (np.s_[y1-dy-BORDER:y1+dy, x0+mx:x1-mx], 0, dy),
-            (np.s_[y0+my:y1-my, x0-dx:x0+dx+BORDER], 1, dx),
-            (np.s_[y0+my:y1-my, x1-dx-BORDER:x1+dx], 1, dx),
-        ]
-        side_offsets = []
-        for slices, axis, tolerance in sides:
-            mask = red[slices]
-            straight = mask.mean(axis=1-axis) >= .75
-            edges = runs(straight, 1)
-            if not edges:
-                return None, f"red guide does not align with the fixed frame for {cell['node']}"
-            center = tolerance + (BORDER - 1) / 2
-            side_offsets.append(min(abs((start + end - 1) / 2 - center) for start, end in edges))
-        offsets[cell["node"]] = max(side_offsets)
-        guides[y0-dy:y0+dy+BORDER, x0-dx:x1+dx] = True
-        guides[y1-dy-BORDER:y1+dy, x0-dx:x1+dx] = True
-        guides[y0-dy:y1+dy, x0-dx:x0+dx+BORDER] = True
-        guides[y0-dy:y1+dy, x1-dx-BORDER:x1+dx] = True
+        draw.rectangle((x0, y0, x1 - 1, y1 - 1), outline=1, width=BORDER)
         if cell["picture"]:
             art[y0:y1, x0:x1] = True
-    if np.count_nonzero(red & ~guides) > 16:
-        return None, "red pixels appeared away from the registration guides"
-    fringe = guides & (r - g > 12) & (r - b > 12) & (np.abs(g - b) < 26)
-    dark = (r + g + b < 570) & ~red & ~fringe
+    guides = np.asarray(stencil)
+    missing = guides & ~red
+    if missing.any():
+        for cell in sheet["cells"]:
+            x0, y0, x1, y1 = outer(cell)
+            count = np.count_nonzero(missing[y0:y1, x0:x1])
+            if count:
+                return None, (f"red guide does not align with the fixed frame for {cell['node']}: "
+                              f"{count} expected #FF0000 pixels are missing or recolored")
+    extra = np.count_nonzero(red & ~guides)
+    if extra:
+        return None, f"{extra} unexpected #FF0000 pixels outside the registration guides"
+    dark = (pixels.sum(axis=2) < 570) & ~guides
     if np.count_nonzero(dark & ~art) > 64:
         return None, "visible ink crossed a fixed art region or filled a blank panel"
-    pixels[red | fringe] = 255
+    pixels[guides] = 255
     pixels[(pixels >= WHITE_SNAP).all(axis=2)] = 255
+    out = {}
     for index, cell in enumerate(sheet["cells"]):
         if not cell["picture"]:
             continue
@@ -260,7 +239,7 @@ def registered_cut(sheet, image):
         else:
             picture = Image.fromarray(cut_pixels)
         row = {"w": w, "h": h, "sheet": sheet["sheet"], "index": index,
-               "registration": REGISTRATION, "crop": cell["output"], "guideOffsetPx": offsets[cell["node"]],
+               "registration": REGISTRATION, "crop": cell["output"], "guideOffsetPx": 0,
                "cleanPaper": True, "drift": 0}
         if overlap:
             row["codeBandOverflowPixels"] = int(overlap)
@@ -272,8 +251,15 @@ def registered_cut(sheet, image):
 
 def cut(sheet, picture_path):
     """Return ({picture id: (image, entry)}, None) or (None, refusal message). Writes nothing."""
-    im = Image.open(picture_path).convert("RGB")
-    if sheet.get("registration") == REGISTRATION:
+    registered = sheet.get("registration") == REGISTRATION
+    with Image.open(picture_path) as source:
+        if registered and ("A" in source.getbands() or "transparency" in source.info):
+            layer = source.convert("RGBA")
+            im = Image.new("RGB", source.size, "white")
+            im.paste(layer, mask=layer.getchannel("A"))
+        else:
+            im = source.convert("RGB")
+    if registered:
         return registered_cut(sheet, im)
     boxes = detect(im)
     cells = sheet["cells"]

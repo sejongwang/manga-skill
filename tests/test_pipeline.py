@@ -173,10 +173,23 @@ class PipelineTest(unittest.TestCase):
         wrong_page = self.run_tool("artwork.py", "ingest", "--out", art, "--job", job["id"], "--image", raw, status=2)
         self.assertIn("page size mismatch", wrong_page)
         shifted = Image.new("RGB", returned.size, "white")
-        shifted.paste(returned, (35, 0))
+        shifted.paste(returned, (1, 0))
         shifted.save(raw)
         wrong_frames = self.run_tool("artwork.py", "ingest", "--out", art, "--job", job["id"], "--image", raw, status=2)
         self.assertIn("red guide does not align", wrong_frames)
+        guide_corner = tuple(layout["cells"][0]["guide"][:2])
+        for mode, point, color, diagnostic in (
+            ("RGB", guide_corner, (254, 0, 0), "1 expected #FF0000 pixels are missing or recolored"),
+            ("RGBA", guide_corner, (255, 0, 0, 254), "1 expected #FF0000 pixels are missing or recolored"),
+            ("RGB", tuple(layout["cells"][0]["area"][:2]), (255, 0, 0), "1 unexpected #FF0000 pixels"),
+        ):
+            with self.subTest(mode=mode, point=point, color=color):
+                changed = returned.convert(mode)
+                changed.putpixel(point, color)
+                changed.save(raw)
+                failure = self.run_tool("artwork.py", "ingest", "--out", art, "--job", job["id"],
+                                        "--image", raw, status=2)
+                self.assertIn(diagnostic, failure)
         draw.rectangle((2, 2, 17, 17), fill="black")
         returned.save(raw)
         overflow = self.run_tool("artwork.py", "ingest", "--out", art, "--job", job["id"], "--image", raw, status=2)

@@ -15,7 +15,8 @@ STYLE = """[Drawing style]
 - Orange is the only accent. Apply it to the single named point of attention in each illustrated cell. Keep all other objects black and white, using shapes or positions to show their states.
 - Draw recognizable objects with a few lines. Omit cute mascot styling, emoji-like icons, check marks, X stamps and sparkle lines.
 - Preserve each named prop's shape, relative proportions and usual position across the route. Show the difference through the named visible change.
-- Leave generous white space inside each picture area."""
+- Compose for each supplied rectangle. Stack related elements in tall areas and arrange them side by side in shallow ones.
+- Make the figures, props and labels large enough to read on the whole page. Use white space to separate elements and keep the main action prominent."""
 
 DIALOGUE = """[Dialogue cells]
 - Leave all speech and speech leaders for the compositor. Only explicitly requested object labels belong in the drawing.
@@ -55,14 +56,14 @@ def artwork_prompt(size, layout, directions, routes, stages, boundaries, integra
         (
             "Use case: precise-object-edit. Edit the supplied reference PNG in place. "
             f"Return the same portrait canvas at exactly {size[0]} by {size[1]} px. "
-            "Keep every pure red #FF0000 guide rectangle in its original location, with four thin straight red edges. "
+            "Preserve every opaque #FF0000 guide pixel exactly as supplied, including all four edges and corners. "
             "Keep all page margins, panel gaps, the white safety margin just inside each red guide, and blank panels white. "
             "Use red exclusively for those existing rectangle guides. Do not draw any black frames, extra red marks, "
             "additional boxes around panels, or a newly arranged page. Paint only inside the listed paint regions. "
             + ("Each numbered cell receives the whole finished panel, art and lettering together. "
                "Compose freely inside it. Use the white paper and proportions of the reference, and replace "
                "its gray numbers with the finished content. Keep blank cells and gutters white."
-               if integrated else "Each numbered area receives a drawing. Erase the guides and numbers. "
+               if integrated else "Each numbered area receives a drawing. Replace the gray numbers with art. "
                "Keep reserved areas, blank cells and gutters white.")
         ),
         "[Fixed layout] Coordinates are x, y, width, height in reference pixels.\n" + "\n".join(layout),
