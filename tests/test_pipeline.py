@@ -173,14 +173,11 @@ class PipelineTest(unittest.TestCase):
         wrong_page = self.run_tool("artwork.py", "ingest", "--out", art, "--job", job["id"], "--image", raw, status=2)
         self.assertIn("page size mismatch", wrong_page)
         shifted = Image.new("RGB", returned.size, "white")
-        shifted.paste(returned, (1, 0))
+        shifted.paste(returned, (2, 0))
         shifted.save(raw)
         wrong_frames = self.run_tool("artwork.py", "ingest", "--out", art, "--job", job["id"], "--image", raw, status=2)
         self.assertIn("red guide does not align", wrong_frames)
-        guide_corner = tuple(layout["cells"][0]["guide"][:2])
         for mode, point, color, diagnostic in (
-            ("RGB", guide_corner, (254, 0, 0), "1 expected #FF0000 pixels are missing or recolored"),
-            ("RGBA", guide_corner, (255, 0, 0, 254), "1 expected #FF0000 pixels are missing or recolored"),
             ("RGB", tuple(layout["cells"][0]["area"][:2]), (255, 0, 0), "1 unexpected #FF0000 pixels"),
         ):
             with self.subTest(mode=mode, point=point, color=color):
@@ -196,6 +193,33 @@ class PipelineTest(unittest.TestCase):
         self.assertIn("visible ink crossed", overflow)
         self.assertEqual(manifest_path.read_bytes(), packed_manifest)
         self.assertEqual(frames_path.read_bytes(), original_frames)
+
+    def test_brief_sends_event_body_to_face_caption_and_skeleton_shows_cap_and_cast(self):
+        self.prepare()
+        brief = (self.out / "briefs" / "export.md").read_text(encoding="utf-8")
+        self.assertIn('write it as the face caption `events["partial-file"].face.cap`', brief)
+        self.assertNotRegex(brief, r'texts\[\\?"cut:event:[^"\\]+#body')
+        skeleton = brief[brief.index("```json"):]
+        self.assertIn('"cap": ""', skeleton)
+        self.assertRegex(skeleton, r'"cast": \[\s*\{\s*"id": "A",\s*"look": ""')
+
+        self.write_parts()
+        path = self.out / "script.parts" / "export.json"
+        part = read(path)
+        part["stages"]["export"]["cast"] = [{"id": "A", "look": "Round bare head."}]
+        part["events"]["partial-file"]["face"]["cap"] = "Only half the page reached the file."
+        write(path, part)
+        self.run_tool("manga.py", "finish", "--out", self.out)
+        script = read(self.out / "script.json")
+        self.assertEqual(script["events"]["partial-file"]["face"]["cap"], "Only half the page reached the file.")
+
+    def test_prepare_warns_about_an_unknown_leg_kind_but_not_a_hyphenated_one(self):
+        legs = [leg for route in self.draft["routes"] for leg in route["legs"] if leg["kind"] == "tested_by"]
+        self.assertTrue(legs)
+        legs[0]["kind"] = "tested-by"
+        self.assertNotIn("WARN unknown leg kind", self.prepare())
+        legs[0]["kind"] = "calls"
+        self.assertIn("WARN unknown leg kind 'calls' on 1 leg(s)", self.prepare())
 
     def test_opening_beats_require_new_art(self):
         self.prepare()

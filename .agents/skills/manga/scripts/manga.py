@@ -55,6 +55,9 @@ def prepare(args):
     for key in ("unplaced", "collapsedAtCap", "editorialRejected"):
         if plan["report"][key]:
             print(f"WARN {key}: {len(plan['report'][key])} (see placement-plan.json)")
+    for kind, count in plan["report"]["unmappedKinds"].items():
+        print(f"WARN unknown leg kind {kind!r} on {count} leg(s): placed as development in time order. "
+              "Use a kind from the leg kind table in references/metro.md.")
     return 0
 
 

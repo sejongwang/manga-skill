@@ -20,14 +20,14 @@ LARGE_LEAD, SMALL_GAP = 1.0, 2.0
 # An override past this size would overflow the means above it and leave no JSON number to write.
 MAX_OVERRIDE = 1e6
 ROLE_KINDS = {
-    "turn": ("reverts", "reapplies", "fixes", "proposes_to_fix", "review-dismissed", "addressed-by"),
-    "ending": ("published_in", "tested_change_published", "merge-commit", "included-in-merged-pr"),
-    "aside": ("alternative", "cross-reference"),
-    "development": ("chronology", "followup", "same_surface", "ported_to", "audits", "tested_by", "git-parent",
-                    "pr-commit", "reviewed-revision", "ref-beforeCommit", "ref-afterCommit", "thread-event"),
+    "turn": ("reverts", "reapplies", "fixes", "proposes_to_fix", "review_dismissed", "addressed_by"),
+    "ending": ("published_in", "tested_change_published", "merge_commit", "included_in_merged_pr"),
+    "aside": ("alternative", "cross_reference"),
+    "development": ("chronology", "followup", "same_surface", "ported_to", "audits", "tested_by", "git_parent",
+                    "pr_commit", "reviewed_revision", "ref_beforeCommit", "ref_afterCommit", "thread_event"),
 }
-SEQUENCE_KINDS = ("chronology", "followup", "published_in", "tested_change_published", "git-parent",
-                  "cross-reference", "ref-beforeCommit", "ref-afterCommit", "thread-event")
+SEQUENCE_KINDS = ("chronology", "followup", "published_in", "tested_change_published", "git_parent",
+                  "cross_reference", "ref_beforeCommit", "ref_afterCommit", "thread_event")
 LEG_KINDS = {kind: {"role": role, "link": "sequence" if kind in SEQUENCE_KINDS else "surface"}
              for role, kinds in ROLE_KINDS.items() for kind in kinds}
 UNMAPPED = {"role": "development", "link": "sequence"}
@@ -41,8 +41,13 @@ FORMULA = ("sum of the terms the input can supply: observed = log2(1 + observed 
            "local = log2((1 + touching legs) / routes through the event)")
 
 
+def canonical_kind(kind):
+    """Leg kinds are spelled with underscores; a hyphenated spelling names the same kind."""
+    return kind.replace("-", "_")
+
+
 def leg_kind(kind):
-    return LEG_KINDS.get(kind, UNMAPPED)
+    return LEG_KINDS.get(canonical_kind(kind), UNMAPPED)
 
 
 def pointer(*parts):
@@ -1466,7 +1471,7 @@ def make_report(ix, base, composed, nodes, facts, max_depth, rejected):
     over_budget = [{"node": node["id"], "slot": text["slot"]} for node in ordered if not node["children"]
                    for text in node["texts"]
                    if text["medium"] == "caption" and "text" in text and len(text["text"]) > node["budget"]["body"]]
-    kinds_seen = Counter(triple[1] for triple in ix.legs if triple[1] not in LEG_KINDS)
+    kinds_seen = Counter(triple[1] for triple in ix.legs if canonical_kind(triple[1]) not in LEG_KINDS)
     return {
         "counts": {"nodes": len(nodes), "byKind": dict(sorted(Counter(n["kind"] for n in nodes.values()).items())),
                    "facts": {kind: sum(1 for k in facts.values() if k == kind)
