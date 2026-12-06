@@ -4,7 +4,7 @@ Open the generated brief for each route. It supplies the cuts, facts, and text b
 
 ## Make the stage first
 
-Give the route three to six concrete props. For each prop, write an `id`, a plain `name`, an invariant `look`, and a `states` map. Use nouns that only suggest one picture. Define how the reader can see each relevant state. A round toggle has its handle on the right when on and on the left when off. A barrier arm lifts for passage and runs horizontally when blocked. Keep silhouettes, positions, and object counts consistent across cuts. List anonymous dialogue figures in fixed left-to-right order.
+Give the route three to six concrete props. For each prop, write an `id`, a plain `name`, an invariant `look`, and a `states` map. Use nouns that only suggest one picture. Define how the reader can see each relevant state. A round toggle has its handle on the right when on and on the left when off. A barrier arm lifts for passage and runs horizontally when blocked. Keep silhouettes, positions, and object counts consistent across cuts. List anonymous dialogue figures in fixed left-to-right order in `cast`: at most two objects of the form `{"id": "A", "look": "Round bare head."}`, or an empty list when no figure appears.
 
 ## Turn each event into a visible change
 

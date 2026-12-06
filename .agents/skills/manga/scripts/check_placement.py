@@ -12,15 +12,15 @@ from pathlib import Path
 SCHEMA = Path(__file__).resolve().parents[1] / "assets" / "metro-placement-plan.schema.json"
 BUDGETS = {"large": {"head": 20, "body": 64}, "medium": {"head": 15, "body": 40}, "small": {"head": 10, "body": 0}}
 LARGE_LEAD, SMALL_GAP = 1.0, 2.0
-ROLE = {**dict.fromkeys(["reverts", "reapplies", "fixes", "proposes_to_fix", "review-dismissed", "addressed-by"], "turn"),
-        **dict.fromkeys(["published_in", "tested_change_published", "merge-commit", "included-in-merged-pr"], "ending"),
-        **dict.fromkeys(["alternative", "cross-reference"], "aside"),
-        **dict.fromkeys(["chronology", "followup", "same_surface", "ported_to", "audits", "tested_by", "git-parent",
-                         "pr-commit", "reviewed-revision", "ref-beforeCommit", "ref-afterCommit", "thread-event"],
+ROLE = {**dict.fromkeys(["reverts", "reapplies", "fixes", "proposes_to_fix", "review_dismissed", "addressed_by"], "turn"),
+        **dict.fromkeys(["published_in", "tested_change_published", "merge_commit", "included_in_merged_pr"], "ending"),
+        **dict.fromkeys(["alternative", "cross_reference"], "aside"),
+        **dict.fromkeys(["chronology", "followup", "same_surface", "ported_to", "audits", "tested_by", "git_parent",
+                         "pr_commit", "reviewed_revision", "ref_beforeCommit", "ref_afterCommit", "thread_event"],
                         "development")}
 # Kinds that order stops in time. Every other kind in the table ties stops to one surface; unknown kinds order.
-SEQUENCE = {"chronology", "followup", "published_in", "tested_change_published", "git-parent", "cross-reference",
-            "ref-beforeCommit", "ref-afterCommit", "thread-event"}
+SEQUENCE = {"chronology", "followup", "published_in", "tested_change_published", "git_parent", "cross_reference",
+            "ref_beforeCommit", "ref_afterCommit", "thread_event"}
 PRIORITY = ["aside", "turn", "ending", "development"]
 PARTS = ["story", "unknown", "evidence"]
 SCENE_MAX = 4
@@ -69,12 +69,17 @@ def text_object(item):
     return item if "slot" in item else item.get("text") if isinstance(item.get("text"), dict) else {}
 
 
+def spelled(kind):
+    """Leg kinds are spelled with underscores; a hyphenated spelling names the same kind."""
+    return kind.replace("-", "_")
+
+
 def role_of(kind):
-    return ROLE.get(kind, "development")
+    return ROLE.get(spelled(kind), "development")
 
 
 def is_surface(kind):
-    return kind in ROLE and kind not in SEQUENCE
+    return spelled(kind) in ROLE and spelled(kind) not in SEQUENCE
 
 
 def filled(value):
@@ -201,8 +206,9 @@ class Metro:
         else:
             comps["primary"] = math.log2(1 + sum(f.get("role") == "primary" for f in by_event.get(e, [])))
         touching = [l for l in self.legs.values() if e in (l["from"], l["to"])]
-        comps["turn"] = 2 if any(ROLE.get(l["kind"]) == "turn" for l in touching) else 0
-        comps["published"] = 1 if any(l["from"] == e and ROLE.get(l["kind"]) == "ending" for l in touching) else 0
+        comps["turn"] = 2 if any(ROLE.get(spelled(l["kind"])) == "turn" for l in touching) else 0
+        comps["published"] = 1 if any(l["from"] == e and ROLE.get(spelled(l["kind"])) == "ending"
+                                      for l in touching) else 0
         comps["local"] = math.log2((1 + len(touching)) / len(self.on[e]))
         return comps, missing
 

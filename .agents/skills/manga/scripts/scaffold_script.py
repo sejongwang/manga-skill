@@ -11,6 +11,7 @@ from comic_lib import (SCRIPT_SCHEMA, STRINGS, avoid, event_nodes, facts_by_node
 EXCERPT = 300
 KIND_ORDER = {kind: i for i, kind in enumerate(["event", "claim", "unknown", "transfer", "leg", "source", "observed"])}
 WRITING_MODE = "visual-first"
+VISUAL_CAP = 48  # a face or beat caption in visual-first mode; check_script enforces it
 COVER_KINDS = {"chapter", "route"}
 
 LIMITS = """\
@@ -26,6 +27,9 @@ Use the optional `visual` fields when they help direct the illustration:
   cue that lets a reader recover the idea with the caption covered. Describe the cue, not the caption.
 - `pic`: draw concrete objects and their arrangement. `labels` names the parts. Optional `marks`
   carry exact label text. Their coordinates are useful when editing or reusing the panel.
+- `face.cap`: the caption shown with the closed face. An event's body text goes here, not in `texts`.
+- `cast`: at most two anonymous figures, each `{"id": "A", "look": "<fixed appearance>"}`. Use an
+  empty list when no figure appears. Delete any optional field you leave empty.
 
 `covers` can add a new drawing to a chapter or route. Give `route`, `pic`, `visual`, and `facts`.
 Use a dated timeline or a representative scene that has its own composition.
@@ -103,12 +107,16 @@ def excerpt(value):
     return value if len(value) <= EXCERPT else value[:EXCERPT] + "…"
 
 
-def slot_line(node, name):
+def slot_line(node, name, event=None):
     t = text_slot(node, name)
     if t is None:
         return f"{name}: no slot"
     if "needsText" in t and not node["budget"][name]:
         return f"{name}: none wanted (budget 0; plan says {t['needsText']})"
+    if "needsText" in t and event is not None and name == "body" and WRITING_MODE == "visual-first":
+        # writer_slots drops an event body in this mode: a texts entry for it would never reach the page.
+        return (f"{name}: needsText ({t['needsText']}), write it as the face caption "
+                f"`events[\"{event}\"].face.cap`, at most {min(node['budget'][name], VISUAL_CAP)} code points")
     if "needsText" in t:
         return f"{name}: needsText ({t['needsText']}), write `texts[\"{node['id']}#{name}\"]`"
     if "missing" in t:
@@ -197,7 +205,7 @@ class Brief:
         out += [f"- node `{nid}`, time {quote(ev.get('time'))}, grade {node['grade']}, role {node['role']['value']} "
                 f"({node['role']['basis']}), budget head {node['budget']['head']} / body {node['budget']['body']}",
                 f"- planned face {slot_line(node, 'head')}",
-                f"- planned face {slot_line(node, 'body')}"]
+                f"- planned face {slot_line(node, 'body', e)}"]
         for part in node["children"]:
             child = self.node(part)
             shows = [t["slot"] for t in child["texts"]] + ([f"{len(child['cards'])} cards"] if child["cards"] else [])
@@ -300,8 +308,9 @@ class Brief:
 
     def skeleton(self, rid, mine, owned, covers):
         texts = {key: {"text": "", "facts": []} for key in owned}
-        stage = {"props": [{"id": "", "name": "", "look": "", "states": {"": ""}}], "cast": []}
-        face = {"pic": "", "labels": [], "facts": [],
+        stage = {"props": [{"id": "", "name": "", "look": "", "states": {"": ""}}],
+                 "cast": [{"id": "A", "look": ""}]}
+        face = {"pic": "", "cap": "", "labels": [], "facts": [],
                 "visual": {"kind": "", "props": [], "accent": "", "readWithoutCaption": ""}}
         fragment = {
             "stages": {rid: stage} if mine or covers else {},

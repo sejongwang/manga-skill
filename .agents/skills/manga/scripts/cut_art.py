@@ -14,6 +14,17 @@ REMNANT = 0.35       # a row or column along the edge with this share of grey pi
 # Grey enough to be a border's anti-aliased fringe. On the stored model returns 3 to 4% of light pixels fall below
 # this after normalising, so a row that is 35% below it is a border remnant, not paper noise.
 REMNANT_GREY = 245
+# A returned guide pixel counts as #FF0000 when red is within this of 255 and green and blue within this of 0.
+# JPEG quality 95 leaves 0.01% of guide pixels outside it; 0.3px blur and resampling leave none.
+GUIDE_TOLERANCE = 96
+# Codex ImageGen returns redraw each guide edge up to 1px from its place (4 of 4 returns, 2026-12-07), so an edge
+# may sit this far from the guide. A 2px offset is a misregistration.
+GUIDE_SHIFT = 1.0
+# Share of the sample lines across one guide edge that may show no red before the edge counts as missing.
+GUIDE_SLACK = 0.02
+GUIDE_HALO = 2       # pixels around a guide where blur, compression and the allowed shift leave red
+REDDISH = 64         # red above both green and blue by this much is a recoloured guide rather than paper or ink
+STRAY_RED = 24       # red this close to #FF0000 away from every guide is a stray guide mark, not drawn red
 
 
 def runs(mask, min_len):
@@ -191,12 +202,45 @@ def heads(picture):
     return sorted(found)
 
 
+def guide_edges(cell, red, reddish, guides):
+    """Yield (edge, lines, lines with red, lines with reddish, median offset in px) for each side of a cell's
+    guide. Each line crosses the edge within GUIDE_HALO of the guide stroke; the offset compares the centre of
+    the returned red with the centre of the expected guide on the same line, so a touching neighbour's guide
+    weighs on both alike."""
+    x0, y0, x1, y1 = outer(cell)
+    height, width = guides.shape
+    w = GUIDE_HALO
+    sides = (("top", y0, x0, x1, False), ("bottom", y1 - BORDER, x0, x1, False),
+             ("left", x0, y0, y1, True), ("right", x1 - BORDER, y0, y1, True))
+    for edge, at, start, end, vertical in sides:
+        across = np.arange(max(at - w, 0), min(at + BORDER + w, width if vertical else height))
+        along = np.arange(start + BORDER + w, end - BORDER - w)
+        if not len(along) or not len(across):
+            continue
+        pick = np.ix_(along, across) if vertical else np.ix_(across, along)
+        got, want, hue = (mask[pick] for mask in (red, guides, reddish))
+        if vertical:
+            got, want, hue = got.T, want.T, hue.T
+        counts = got.sum(axis=0)
+        seen = counts > 0
+        place = 0.0
+        if seen.any():
+            centre = (got * across[:, None]).sum(axis=0)[seen] / counts[seen]
+            expected = (want * across[:, None]).sum(axis=0)[seen] / np.maximum(want.sum(axis=0)[seen], 1)
+            place = float(np.median(centre - expected))
+        yield edge, len(along), int(np.count_nonzero(seen)), int(np.count_nonzero(hue.any(axis=0))), place
+
+
 def registered_cut(sheet, image):
-    """Require exact guide pixels before cropping at the original coordinates."""
+    """Require the guide pixels at their exact positions, with a colour tolerance, before cropping at the
+    original coordinates. Position errors and colour errors get different messages."""
     if image.size != tuple(sheet["size"]):
         return None, f"page size mismatch: {image.size}; expected {tuple(sheet['size'])}"
     pixels = np.array(image)
-    red = (pixels == (255, 0, 0)).all(axis=2)
+    channels = pixels.astype(int)
+    r, g, b = channels[..., 0], channels[..., 1], channels[..., 2]
+    red = (r >= 255 - GUIDE_TOLERANCE) & (g <= GUIDE_TOLERANCE) & (b <= GUIDE_TOLERANCE)
+    reddish = r - np.maximum(g, b) >= REDDISH
     stencil = Image.new("1", image.size)
     draw = ImageDraw.Draw(stencil)
     art = np.zeros_like(red)
@@ -206,21 +250,29 @@ def registered_cut(sheet, image):
         if cell["picture"]:
             art[y0:y1, x0:x1] = True
     guides = np.asarray(stencil)
-    missing = guides & ~red
-    if missing.any():
-        for cell in sheet["cells"]:
-            x0, y0, x1, y1 = outer(cell)
-            count = np.count_nonzero(missing[y0:y1, x0:x1])
-            if count:
+    halo = ndimage.binary_dilation(guides, iterations=GUIDE_HALO)
+    for cell in sheet["cells"]:
+        for edge, lines, found, hue, place in guide_edges(cell, red, reddish, guides):
+            if found < lines * (1 - GUIDE_SLACK):
+                if hue >= lines * (1 - GUIDE_SLACK):
+                    return None, (f"red guide for {cell['node']} is in place but off colour along its {edge} edge: "
+                                  f"{lines - found} of {lines} lines across it are reddish but further than "
+                                  f"{GUIDE_TOLERANCE} per channel from #FF0000")
                 return None, (f"red guide does not align with the fixed frame for {cell['node']}: "
-                              f"{count} expected #FF0000 pixels are missing or recolored")
-    extra = np.count_nonzero(red & ~guides)
+                              f"{lines - found} of {lines} lines across its {edge} edge find no red guide")
+            if abs(place) > GUIDE_SHIFT:
+                return None, (f"red guide does not align with the fixed frame for {cell['node']}: its {edge} edge "
+                              f"is {place:+.1f}px from its place, more than the {GUIDE_SHIFT:g}px allowed")
+    stray = (r >= 255 - STRAY_RED) & (g <= STRAY_RED) & (b <= STRAY_RED)
+    extra = np.count_nonzero(stray & ~halo)
     if extra:
         return None, f"{extra} unexpected #FF0000 pixels outside the registration guides"
-    dark = (pixels.sum(axis=2) < 570) & ~guides
+    dark = (pixels.sum(axis=2) < 570) & ~halo
     if np.count_nonzero(dark & ~art) > 64:
         return None, "visible ink crossed a fixed art region or filled a blank panel"
-    pixels[guides] = 255
+    # Red and pink fringe only: orange and skin tones (green well above blue) beside a frame are art.
+    fringe = halo & (r - np.maximum(g, b) >= REDDISH // 2) & (np.abs(g - b) <= REDDISH // 2)
+    pixels[guides | fringe] = 255
     pixels[(pixels >= WHITE_SNAP).all(axis=2)] = 255
     out = {}
     for index, cell in enumerate(sheet["cells"]):

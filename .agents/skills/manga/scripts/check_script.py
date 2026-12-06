@@ -6,7 +6,7 @@ from pathlib import Path
 
 from comic_lib import (SKILL, STRINGS, event_nodes, event_scope_problem, linked_events, load_json, load_strings,
                        needs_text, sha256_file, text_scope_problem)
-from scaffold_script import WRITING_MODE, cover_owners, scaffold, writer_slots
+from scaffold_script import VISUAL_CAP, WRITING_MODE, cover_owners, scaffold, writer_slots
 
 SCHEMA = SKILL / "assets" / "script.schema.json"
 NAMES = ["shape", "code-owned", "citations", "scope", "length", "dramatized", "texts", "stages", "beats",
@@ -14,7 +14,6 @@ NAMES = ["shape", "code-owned", "citations", "scope", "length", "dramatized", "t
 CODE_FIELDS = ("route", "lead", "avoid")
 TEXT_BEAT, TEXT_BEAT_LINES, CAP, SAY, SAY_LINES, SPEAKERS, LABELS, LABEL, PIC = 70, 4, 64, 30, 3, 2, 4, 14, 400
 TAG = 12
-VISUAL_CAP = 48
 VISUAL_SAY = 26
 DIRECTION = 650
 EXCEPTION_TEXT = 160

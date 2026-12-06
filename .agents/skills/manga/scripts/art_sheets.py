@@ -187,7 +187,7 @@ def draw_sheet(name, parent, frames, by_id, selected, stages, reference, *, inte
         if visual.get("readWithoutCaption"):
             notes.append(f"Visible cue to preserve: {visual['readWithoutCaption']}")
         if visual.get("accent"):
-            notes.append(f"The single orange accent goes on {visual['accent']}.")
+            notes.append(f"The single orange accent goes on {props.get(visual['accent'], visual['accent'])}.")
         notes.extend(letter_copy(node, art, integrated))
         if speakers:
             notes.append(f"Show only figure{'s' if len(speakers) > 1 else ''} {', '.join(speakers)}"

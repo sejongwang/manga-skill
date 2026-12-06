@@ -35,9 +35,41 @@ Use stable ASCII slug IDs for routes and stations. A leg is `{from, to, kind, ev
 
 - Give each route a reader question with an answer that can be traced through the stops. Merge records of the same consequential event into one station. Keep their separate locators in the evidence list.
 - Use the same station ID for a shared event. The compiler derives route membership and transfer records. Use `primaryRoute` only when the story has a clear home for a shared event.
-- Classify each leg with evidence for the relationship. Use `fixes`, `reverts`, `reapplies`, `tested_by`, `published_in`, or another specific kind only when a record supports it. Use `chronology` for strictly increasing known times with no stronger established link. A snapshot can use a leg such as `calls` with code evidence.
+- Classify each leg with evidence for the relationship. Use `fixes`, `reverts`, `reapplies`, `tested_by`, `published_in`, or another specific kind only when a record supports it. Use `chronology` for strictly increasing known times with no stronger established link. A snapshot can use a kind outside the table, such as `calls`, with code evidence; `prepare` then warns and places it as `development` in time order.
+- Spell leg kinds with underscores. A hyphenated spelling such as `git-parent` names the same kind. `prepare` warns about a kind outside the table below and places it as `development` in time order.
 - Quote an observation or say who reported it. Reserve ship, release, and outcome language for the corresponding records. Use `unknown` for a specific unresolved fact. Give every event and every edge their own traceable support.
 - Put distinct changes on distinct stations. Use a short label and summary, with longer context or evidence at the deeper cut. Keep all selected sources reachable through an event, a leg, or a claim. Preserve important omissions as coverage notes.
+
+### Leg kinds
+
+The role decides the narrative purpose of the cut a leg leads into and its weight. A turn kind adds 2 to the weight of each event it touches, and an ending kind adds 1 to the event it leaves. A time-order link places the two stops in time order. A same-surface link ties them to one surface.
+
+| Kind | Role | Link |
+|---|---|---|
+| `reverts` | turn | same surface |
+| `reapplies` | turn | same surface |
+| `fixes` | turn | same surface |
+| `proposes_to_fix` | turn | same surface |
+| `review_dismissed` | turn | same surface |
+| `addressed_by` | turn | same surface |
+| `published_in` | ending | time order |
+| `tested_change_published` | ending | time order |
+| `merge_commit` | ending | same surface |
+| `included_in_merged_pr` | ending | same surface |
+| `alternative` | aside | same surface |
+| `cross_reference` | aside | time order |
+| `chronology` | development | time order |
+| `followup` | development | time order |
+| `same_surface` | development | same surface |
+| `ported_to` | development | same surface |
+| `audits` | development | same surface |
+| `tested_by` | development | same surface |
+| `git_parent` | development | time order |
+| `pr_commit` | development | same surface |
+| `reviewed_revision` | development | same surface |
+| `ref_beforeCommit` | development | time order |
+| `ref_afterCommit` | development | time order |
+| `thread_event` | development | time order |
 
 The placement plan assigns a home to each fact and uses links for other appearances. In `nodes`, `children` gives reading order, `role` gives the narrative purpose, `grade` gives priority, and `budget` gives text limits. `positions` maps each fact ID to the cut and slot that owns it. Evidence cards and unknowns appear under their parent event. A route with a tight depth budget may put several stations in a scene's rows. Check `report.collapsedAtCap` and `report.unplaced` before describing coverage.
 

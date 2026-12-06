@@ -220,7 +220,7 @@ def gap_tag(strings, start, end):
 
 def connector(strings, kind):
     table = strings["connector"]
-    return table.get(kind, table["default"]) if kind is not None else table["default"]
+    return table.get(kind.replace("-", "_"), table["default"]) if kind is not None else table["default"]
 
 
 def lead(plan, metro, strings, e):
