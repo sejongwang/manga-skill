@@ -203,10 +203,10 @@ def heads(picture):
 
 
 def guide_edges(cell, red, reddish, guides):
-    """Yield (edge, lines, lines with red, lines with reddish, median offset in px) for each side of a cell's
-    guide. Each line crosses the edge within GUIDE_HALO of the guide stroke; the offset compares the centre of
-    the returned red with the centre of the expected guide on the same line, so a touching neighbour's guide
-    weighs on both alike."""
+    """Yield (edge, lines, lines with red, lines with reddish, median offset in px, lines far off) for each side
+    of a cell's guide. Each line crosses the edge within GUIDE_HALO of the guide stroke; its offset compares the
+    centre of the returned red with the centre of the expected guide on the same line. A touching neighbour's
+    guide enters both centres, which dilutes a shift measured there. A side too short to sample yields 0 lines."""
     x0, y0, x1, y1 = outer(cell)
     height, width = guides.shape
     w = GUIDE_HALO
@@ -216,6 +216,7 @@ def guide_edges(cell, red, reddish, guides):
         across = np.arange(max(at - w, 0), min(at + BORDER + w, width if vertical else height))
         along = np.arange(start + BORDER + w, end - BORDER - w)
         if not len(along) or not len(across):
+            yield edge, 0, 0, 0, 0.0, 0
             continue
         pick = np.ix_(along, across) if vertical else np.ix_(across, along)
         got, want, hue = (mask[pick] for mask in (red, guides, reddish))
@@ -223,17 +224,18 @@ def guide_edges(cell, red, reddish, guides):
             got, want, hue = got.T, want.T, hue.T
         counts = got.sum(axis=0)
         seen = counts > 0
-        place = 0.0
+        place, far = 0.0, 0
         if seen.any():
             centre = (got * across[:, None]).sum(axis=0)[seen] / counts[seen]
             expected = (want * across[:, None]).sum(axis=0)[seen] / np.maximum(want.sum(axis=0)[seen], 1)
             place = float(np.median(centre - expected))
-        yield edge, len(along), int(np.count_nonzero(seen)), int(np.count_nonzero(hue.any(axis=0))), place
+            far = int(np.count_nonzero(np.abs(centre - expected) > GUIDE_SHIFT + 1))
+        yield edge, len(along), int(np.count_nonzero(seen)), int(np.count_nonzero(hue.any(axis=0))), place, far
 
 
 def registered_cut(sheet, image):
-    """Require the guide pixels at their exact positions, with a colour tolerance, before cropping at the
-    original coordinates. Position errors and colour errors get different messages."""
+    """Require each guide edge within GUIDE_SHIFT of its place, in red within GUIDE_TOLERANCE of #FF0000, before
+    cropping at the original coordinates. Position errors and colour errors get different messages."""
     if image.size != tuple(sheet["size"]):
         return None, f"page size mismatch: {image.size}; expected {tuple(sheet['size'])}"
     pixels = np.array(image)
@@ -251,18 +253,26 @@ def registered_cut(sheet, image):
             art[y0:y1, x0:x1] = True
     guides = np.asarray(stencil)
     halo = ndimage.binary_dilation(guides, iterations=GUIDE_HALO)
+    offsets = {}
     for cell in sheet["cells"]:
-        for edge, lines, found, hue, place in guide_edges(cell, red, reddish, guides):
+        offsets[cell["node"]] = 0.0
+        for edge, lines, found, hue, place, far in guide_edges(cell, red, reddish, guides):
+            if not lines:
+                return None, f"the {edge} edge of {cell['node']} is too short to check its red guide"
             if found < lines * (1 - GUIDE_SLACK):
                 if hue >= lines * (1 - GUIDE_SLACK):
                     return None, (f"red guide for {cell['node']} is in place but off colour along its {edge} edge: "
-                                  f"{lines - found} of {lines} lines across it are reddish but further than "
-                                  f"{GUIDE_TOLERANCE} per channel from #FF0000")
+                                  f"every line across it is reddish, but {lines - found} of {lines} have no red "
+                                  f"within {GUIDE_TOLERANCE} per channel of #FF0000")
                 return None, (f"red guide does not align with the fixed frame for {cell['node']}: "
                               f"{lines - found} of {lines} lines across its {edge} edge find no red guide")
             if abs(place) > GUIDE_SHIFT:
                 return None, (f"red guide does not align with the fixed frame for {cell['node']}: its {edge} edge "
                               f"is {place:+.1f}px from its place, more than the {GUIDE_SHIFT:g}px allowed")
+            if far > lines * GUIDE_SLACK:
+                return None, (f"red guide does not align with the fixed frame for {cell['node']}: {far} of {lines} "
+                              f"lines across its {edge} edge put it more than {GUIDE_SHIFT + 1:g}px from its place")
+            offsets[cell["node"]] = max(offsets[cell["node"]], round(abs(place), 1))
     stray = (r >= 255 - STRAY_RED) & (g <= STRAY_RED) & (b <= STRAY_RED)
     extra = np.count_nonzero(stray & ~halo)
     if extra:
@@ -291,7 +301,7 @@ def registered_cut(sheet, image):
         else:
             picture = Image.fromarray(cut_pixels)
         row = {"w": w, "h": h, "sheet": sheet["sheet"], "index": index,
-               "registration": REGISTRATION, "crop": cell["output"], "guideOffsetPx": 0,
+               "registration": REGISTRATION, "crop": cell["output"], "guideOffsetPx": offsets[cell["node"]],
                "cleanPaper": True, "drift": 0}
         if overlap:
             row["codeBandOverflowPixels"] = int(overlap)
