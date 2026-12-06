@@ -367,7 +367,7 @@ class Plan:
 
 def check_schema(plan, metro, p):
     from jsonschema import Draft7Validator
-    validator = Draft7Validator(json.loads(SCHEMA.read_text()))
+    validator = Draft7Validator(json.loads(SCHEMA.read_text(encoding="utf-8")))
     return [f"{'/'.join(map(str, e.absolute_path))}: {e.message[:160]}"
             for e in sorted(validator.iter_errors(plan), key=lambda e: list(map(str, e.absolute_path)))]
 
@@ -1400,9 +1400,9 @@ def main():
     parser.add_argument("--editorial", type=Path, help="The editorial file the plan was made with, if any")
     parser.add_argument("--json", action="store_true")
     args = parser.parse_args()
-    plan = json.loads(args.plan.read_text())
+    plan = json.loads(args.plan.read_text(encoding="utf-8"))
     metro_bytes = args.metro.read_bytes()
-    chosen = json.loads(args.chosen.read_text()) if args.chosen else None
+    chosen = json.loads(args.chosen.read_text(encoding="utf-8")) if args.chosen else None
     editorial = None
     if args.editorial:
         editorial_bytes = args.editorial.read_bytes()

@@ -1548,7 +1548,7 @@ def main():
     plan = plan_placement(metro, editorial, args.max_depth, hashlib.sha256(metro_bytes).hexdigest(), editorial_sha)
     args.out.parent.mkdir(parents=True, exist_ok=True)
     args.out.write_text(json.dumps(plan, ensure_ascii=False, indent=2, sort_keys=True, allow_nan=False) + "\n",
-                        encoding="utf-8")
+                        encoding="utf-8", newline="\n")
 
 
 if __name__ == "__main__":

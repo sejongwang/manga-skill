@@ -312,7 +312,7 @@ def build_reader(edition, out, art=None, root=None):
     }
     template = (ASSETS / "reader.html").read_text(encoding="utf-8")
     out.parent.mkdir(parents=True, exist_ok=True)
-    out.write_text(TEMPLATE_FIELD.sub(lambda match: values[match[1]], template), encoding="utf-8")
+    out.write_text(TEMPLATE_FIELD.sub(lambda match: values[match[1]], template), encoding="utf-8", newline="\n")
     return missing, frames["warnings"]
 
 
