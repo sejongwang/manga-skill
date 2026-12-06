@@ -1,0 +1,4 @@
+interface:
+  display_name: "Manga"
+  short_description: "Plan and illustrate a repository manga"
+  default_prompt: "Use $manga to turn this codebase into an illustrated development story."

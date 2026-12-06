@@ -1,46 +1,50 @@
 # Manga
 
-`/manga` is a Claude Code skill that turns a codebase and its available history into an evidence-backed manga plan. It organizes changes into thematic routes, writes what each panel should show, and assigns each fact a place in the panel hierarchy.
+Manga is a Codex skill that turns a codebase and its available history into an evidence-backed manga. It organizes changes into thematic routes, writes what each panel should show, and assigns each fact a place in the panel hierarchy. For illustrated editions, Codex's built-in ImageGen fills reference sheets made from the fixed cuts.
 
 ## Install
 
-Requires Claude Code, Python 3.10 or later, and Git for history-backed editions.
+Requires Codex, Python 3.10 or later, and Git for history-backed editions. Illustration also uses Node.js and a Codex session with built-in ImageGen.
 
 ```sh
 git clone https://github.com/sejongwang/manga-skill.git
 cd manga-skill
-mkdir -p ~/.claude/skills
-ln -s "$PWD/.claude/skills/manga" ~/.claude/skills/manga
+mkdir -p ~/.agents/skills
+ln -s "$PWD/.agents/skills/manga" ~/.agents/skills/manga
 ```
 
-Start Claude Code in the repository you want to analyze and type:
+Open Codex in the codebase you want to analyze. Mention the skill using any of these prompts:
 
 ```text
-/manga
-/manga trace the changes to the export feature since v1.2
-/manga /path/to/another/checkout
+$manga Plan the development story of this repository.
+$manga Trace the export feature since v1.2 and illustrate that route.
+$manga Create an illustrated account of /path/to/another/checkout.
 ```
 
-Claude writes the metro draft and scene fragments. The bundled Python tools index Git, compile the graph, assign facts to cuts, and check the finished script. The skill can create a virtual environment for its [Python dependency](.claude/skills/manga/requirements.txt) when needed. A source snapshot can also be planned using file and line evidence.
+The same planning skill can be loaded in Claude Code by linking the repository's `.claude/skills/manga` into `~/.claude/skills/manga` and running `/manga`. The built-in illustration workflow runs in Codex.
 
 ## Output
 
 | File | Contents |
 | --- | --- |
 | `development-metro.json` | Ordered routes, shared stations, typed legs, evidence, and known gaps |
-| `placement-plan.json` | Cut hierarchy and reading order, emphasis grades, lettering budgets, fact positions, and evidence cards |
-| `script.json` | Drawing directions, captions, optional dramatized dialogue, and fact references for each scene |
+| `placement-plan.json` | Cut hierarchy, reading order, emphasis grades, lettering budgets, and fact positions |
+| `script.json` | Drawing directions, captions, optional dramatized dialogue, and fact references |
+| `illustration/frames.json` | Fixed cut rectangles and reserved picture areas |
+| `illustration/art/manifest.json` | Imported panel PNGs, raw ImageGen sheets, and artwork warnings |
 
-An edition also retains the draft, route briefs, and writer fragments for revision. The skill ends at the planning files. Any map visual, artwork, or reader can consume the files in a later workflow.
+The edition retains the editorial draft, route briefs, and writer fragments for revision. The metro is a data graph. Frames, script, and artwork are separate inputs for a comic reader.
 
 ## Example and verification
 
-See the [sample metro draft](examples/metro-draft.json), [metro contract](.claude/skills/manga/references/metro.md), and [writing guide](.claude/skills/manga/references/script.md).
+See the [sample metro draft](examples/metro-draft.json), [metro contract](.agents/skills/manga/references/metro.md), and [illustration workflow](.agents/skills/manga/references/illustration.md).
 
 ```sh
 python3 -m venv .venv
-.venv/bin/python -m pip install -r .claude/skills/manga/requirements.txt
+.venv/bin/python -m pip install -r .agents/skills/manga/requirements-art.txt
 .venv/bin/python -m unittest discover -s tests -v
 ```
+
+Planning alone uses `requirements.txt` in the same folder.
 
 [Manga is MIT-licensed](LICENSE).

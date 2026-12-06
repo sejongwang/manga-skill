@@ -5,26 +5,14 @@ import hashlib
 import json
 import sys
 from pathlib import Path
-from tempfile import NamedTemporaryFile
 
 import check_placement
 import check_script
-from comic_lib import STRINGS, dumps, load_json, load_strings, sha256_file, write_json
+from comic_lib import STRINGS, dumps, load_json, load_strings, sha256_file, write_json, write_json_atomically
 from compile_metro import compile_metro
 from merge_script import merge
 from plan_placement import chapter_errors, editorial_errors, plan_placement
 from scaffold_script import scaffold, write_briefs
-
-
-def write_checked_script(path, script):
-    with NamedTemporaryFile("w", encoding="utf-8", dir=path.parent, delete=False) as handle:
-        pending = Path(handle.name)
-        try:
-            handle.write(dumps(script))
-            handle.close()
-            pending.replace(path)
-        finally:
-            pending.unlink(missing_ok=True)
 
 
 def show_checks(result):
@@ -86,7 +74,7 @@ def finish(args):
     if not show_checks(check_script.check(script, plan, metro, sha, strict=True)):
         return 1
     path = out / "script.json"
-    write_checked_script(path, script)
+    write_json_atomically(path, script)
     print(f"Checked script: {path}")
     return 0
 

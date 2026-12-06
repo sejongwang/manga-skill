@@ -9,7 +9,7 @@ import unittest
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-SKILL = ROOT / ".claude" / "skills" / "manga"
+SKILL = ROOT / ".agents" / "skills" / "manga"
 EXAMPLE = ROOT / "examples" / "metro-draft.json"
 
 
@@ -99,6 +99,55 @@ class PipelineTest(unittest.TestCase):
         script = read(self.out / "script.json")
         self.assertEqual(script["events"]["verify-save"]["avoid"], [metro["events"]["verify-save"]["unknown"]])
         self.assertEqual(script["events"]["safe-write"]["beats"][0]["facts"], ["event:safe-write"])
+
+    def test_illustration_keeps_the_frame_and_imports_only_picture_areas(self):
+        from PIL import Image, ImageDraw
+
+        self.prepare()
+        self.write_parts()
+        self.run_tool("manga.py", "finish", "--out", self.out)
+        art = self.out / "illustration"
+        self.run_tool("artwork.py", "prepare", "--edition", self.out, "--out", art, "--route", "export")
+
+        frames_path = art / "frames.json"
+        original_frames = frames_path.read_bytes()
+        frames = read(frames_path)
+        index = read(art / "image-jobs.json")
+        self.assertEqual(len(index["jobs"]), 1)
+        job = index["jobs"][0]
+        layout = read(art / job["layout"])
+        expected = ["cut:event:partial-file", "cut:event:safe-write"]
+        self.assertEqual([cell["node"] for cell in layout["cells"]], expected)
+        self.assertEqual(frames["nodes"][layout["node"]]["kids"], expected)
+
+        raw = self.root / "example-return.png"
+        with Image.open(art / job["reference"]) as ref:
+            returned = ref.convert("RGB")
+        returned.save(raw)
+        blank = self.run_tool("artwork.py", "ingest", "--out", art, "--job", job["id"],
+                              "--image", raw, status=2)
+        self.assertIn("has no visible ink", blank)
+        self.assertEqual(len(list((art / "returns").glob("*.png"))), 1)
+        manifest_path = art / "art" / "manifest.json"
+        self.assertFalse(manifest_path.exists())
+
+        draw = ImageDraw.Draw(returned)
+        for item in layout["cells"]:
+            x, y, width, height = item["area"]
+            draw.rectangle((x, y, x + width - 1, y + height - 1), fill="white")
+            draw.line((x + width * 0.4, y + height * 0.4,
+                       x + width * 0.6, y + height * 0.6), fill="black", width=5)
+        returned.save(raw)
+        self.run_tool("artwork.py", "ingest", "--out", art, "--job", job["id"], "--image", raw)
+        manifest = read(manifest_path)
+        self.assertEqual(set(manifest["pictures"]), {"partial-file/face", "safe-write/face"})
+        self.assertEqual(frames_path.read_bytes(), original_frames)
+        for item in layout["cells"]:
+            picture = manifest["pictures"][item["picture"]]
+            self.assertEqual((picture["w"], picture["h"]), tuple(item["area"][2:]))
+            self.assertFalse(picture["warnings"])
+            with Image.open(art / picture["file"]) as crop:
+                self.assertEqual(crop.getpixel((0, 0)), (255, 255, 255))
 
     def test_bad_citation_cannot_publish_a_script(self):
         self.prepare()

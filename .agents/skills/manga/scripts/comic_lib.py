@@ -4,6 +4,7 @@ import json
 import re
 from datetime import datetime, timezone
 from pathlib import Path
+from tempfile import NamedTemporaryFile
 
 SKILL = Path(__file__).resolve().parents[1]
 STRINGS = SKILL / "assets" / "strings.json"
@@ -30,6 +31,17 @@ def write_json(path, doc):
     path = Path(path)
     path.parent.mkdir(parents=True, exist_ok=True)
     path.write_text(dumps(doc), encoding="utf-8")
+
+
+def write_json_atomically(path, script):
+    with NamedTemporaryFile("w", encoding="utf-8", dir=path.parent, delete=False) as handle:
+        pending = Path(handle.name)
+        try:
+            handle.write(dumps(script))
+            handle.close()
+            pending.replace(path)
+        finally:
+            pending.unlink(missing_ok=True)
 
 
 def sha256_file(path):
