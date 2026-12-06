@@ -1,0 +1,341 @@
+"""Publish one offline, zoomable comic from a finished edition."""
+
+import argparse
+import base64
+import html
+import io
+import json
+import re
+import sys
+from pathlib import Path
+from urllib.parse import urlsplit
+
+from artwork import FRAME_SCHEMA, INDEX, choose_frames, inputs
+from comic_lib import SKILL, load_json
+from frame_tree import frame_tree, panel_entries, text_of, walk
+
+ASSETS = SKILL / "assets" / "reader"
+TEMPLATE_FIELD = re.compile(r"\{\{(lang|title|css|data|js)\}\}")
+
+
+def edition_frames(plan, script, script_sha, art):
+    if art and (art / "frames.json").is_file():
+        index = load_json(art / INDEX)
+        if index["scriptSha256"] != script_sha:
+            raise ValueError("The illustration frames belong to a different script.")
+        frames = load_json(art / "frames.json")
+        obsolete_cut = any(panel.get("kind") == "details" for panel in frames["panels"].values())
+        one_beat = any(record.get("kids") == [f"{node_id}/beat0"] for node_id, record in frames["nodes"].items())
+        if obsolete_cut or one_beat:
+            frames = None
+    else:
+        frames = None
+    if frames is None:
+        tree = frame_tree(plan, script)
+        frames = choose_frames(tree)
+        frames["panels"] = panel_entries({node["id"]: node for node in walk(tree)}, frames["nodes"])
+    if frames["schema"] != FRAME_SCHEMA:
+        raise ValueError("The reader needs an edition's fixed frame file.")
+    return frames
+
+
+def source_card(source_id, source):
+    url = source.get("url")
+    if url:
+        try:
+            parsed = urlsplit(url)
+            if parsed.scheme not in ("http", "https") or not parsed.hostname or parsed.username is not None:
+                url = None
+        except ValueError:
+            url = None
+    excerpt = source.get("excerpt")
+    if excerpt and excerpt.lstrip().startswith("{"):
+        try:
+            record = json.loads(excerpt)
+            excerpt = record.get("body") or record.get("summary")
+        except (ValueError, AttributeError):
+            excerpt = None
+    return {
+        "title": source.get("label") or source_id,
+        "excerpt": excerpt,
+        "locator": source.get("locator"),
+        "kind": source.get("kind"),
+        "time": source.get("time"),
+        "url": url,
+    }
+
+
+def get_details(panel, event, metro):
+    fields = panel.get("details") or {}
+    unknown = fields.get("unknown") or event.get("unknown")
+    direct = [fact.removeprefix("source:") for fact in panel.get("facts", []) if fact.startswith("source:")]
+    ids = dict.fromkeys(direct + [card["source"] for card in fields.get("cards", [])] + event.get("evidence", []))
+    cards = [source_card(key, metro["sources"][key]) for key in ids if key in metro["sources"]]
+    unique = {}
+    for card in cards:
+        key = card["url"] or card["locator"] or card["title"]
+        if key not in unique or (not unique[key]["excerpt"] and card["excerpt"]):
+            unique[key] = card
+    cards = list(unique.values())
+    return {"unknown": unknown, "cards": cards} if unknown or cards else None
+
+
+def load_art(art, manifest, key, integrated):
+    entry = manifest["pictures"].get(key)
+    if not entry:
+        return None
+    file = (art / entry["file"]).resolve()
+    if not file.is_relative_to(art.resolve()):
+        raise ValueError(f"Artwork path for {key} escapes its edition.")
+    if not file.is_file():
+        return None
+    from PIL import Image
+
+    with Image.open(file) as picture:
+        if picture.format != "PNG":
+            raise ValueError(f"Artwork for {key} is not a PNG.")
+        picture = picture.convert("RGB")
+    if integrated and not entry.get("cleanPaper"):
+        from cut_art import clean
+
+        picture = Image.fromarray(clean(picture, (0, 0, *picture.size)))
+    return picture, entry
+
+
+def plot_art(source, width, height):
+    from cut_art import panel_canvas
+
+    picture, entry = source
+    ratio = width / height
+    close_to_slot = abs(picture.width - picture.height * ratio) <= 1 + ratio
+    if close_to_slot:
+        canvas, anchors = picture, entry.get("heads", [])
+    else:
+        scale = max(picture.size) / max(width, height)
+        size = max(1, round(width * scale)), max(1, round(height * scale))
+        canvas, anchors = panel_canvas(picture, size, entry.get("heads", []))
+    buffer = io.BytesIO()
+    canvas.save(buffer, format="PNG")
+    result = {"src": "data:image/png;base64," + base64.b64encode(buffer.getvalue()).decode("ascii"),
+              "w": canvas.width, "h": canvas.height}
+    speakers = entry.get("speakers", [])
+    if len(speakers) == len(anchors):
+        result["headAnchors"] = dict(zip(speakers, anchors))
+    return result
+
+
+def frame_scope(records, panels, root):
+    if root not in records:
+        raise ValueError(f"No fixed frame for {root!r}.")
+    if root not in panels:
+        raise ValueError("Prepare the illustration again to export reader panels.")
+    queue, visible = [root], set()
+    while queue:
+        node_id = queue.pop()
+        if node_id in visible:
+            raise ValueError(f"The frame tree contains a repeated node: {node_id}")
+        visible.add(node_id)
+        queue.extend(records[node_id].get("kids", []))
+    return visible
+
+
+def asset_row(key, script):
+    event_id, _, scene = key.rpartition("/")
+    event = script["events"].get(event_id, {})
+    row = (event.get("face") or {}) if scene == "face" else {}
+    if scene.startswith("beat") and scene[4:].isdigit():
+        beats = event.get("beats", [])
+        index = int(scene[4:])
+        row = beats[index] if index < len(beats) else {}
+    if scene == "cover":
+        row = script.get("covers", {}).get(event_id, {})
+    return row
+
+
+def describe_asset(row, integrated):
+    cue = (row.get("visual") or {}).get("readWithoutCaption") or row.get("pic")
+    words = [row.get("tag"), row.get("cap"), *(line["say"] for line in row.get("lines", []))] if integrated else []
+    words += [mark["text"] for mark in row.get("marks", [])] or row.get("labels", [])
+    return " ".join(part for part in [cue, *words] if part)
+
+
+def reader_data(plan, metro, script, frames, manifest, art, root):
+    records, panels = frames["nodes"], frames["panels"]
+    scope = frame_scope(records, panels, root)
+    left, top, width, height = records[root]["box"]
+    routes = {route["id"]: route for route in metro["routes"]}
+    images, sources, variants, missing = {}, {}, {}, set()
+    integrated = manifest.get("lettering", frames.get("lettering", "integrated")) == "integrated"
+
+    def build(node_id, inherited=None, head_inherited=None):
+        panel = panels[node_id]
+        record = records[node_id]
+        x, y, w, h = record["box"]
+        plan_node = plan["nodes"].get(node_id, {})
+        event = metro["events"].get(plan_node.get("event"), {})
+        route = routes.get(plan_node.get("route"), {})
+        head = panel.get("head") or event.get("title") or route.get("title") or head_inherited or metro["repository"]
+        body = panel.get("caption") or event.get("summary")
+        if not body and plan_node:
+            body = text_of(plan_node, "body", script)
+        details = get_details(panel, event, metro) or inherited
+        if details and inherited and not details["unknown"]:
+            details = dict(details, unknown=inherited["unknown"])
+        entry = {
+            "head": head, "body": body, "tag": panel.get("tag"), "cap": panel.get("caption"),
+            "text": panel.get("text"), "details": details,
+        }
+        kind = panel.get("kind", "event")
+        if kind in ("pic", "talk"):
+            if node_id in plan["nodes"]:
+                entry["beat"] = kind
+                kind = "event" if integrated else "beat" if kind == "talk" else "event"
+            else:
+                entry["beat"] = kind
+                kind = "beat"
+        elif kind == "text":
+            entry["beat"] = kind
+            kind = "beat"
+        elif kind == "route":
+            entry["stops"] = [
+                {"time": metro["events"][station_id].get("time"),
+                 "label": metro["events"][station_id].get("label") or metro["events"][station_id].get("title")}
+                for station_id in route.get("stops", []) if station_id in metro["events"]
+            ]
+        elif kind == "chapter":
+            entry["routes"] = [
+                {"title": routes[route_id].get("title"), "question": routes[route_id].get("question")}
+                for route_id in plan_node.get("routes", []) if route_id in routes
+            ]
+        elif kind == "scene":
+            entry["rows"] = []
+            for element in plan_node.get("elements", []):
+                if element.get("kind") != "row":
+                    continue
+                station = metro["events"].get(element.get("event"), {})
+                text = station.get("title") or (element.get("text") or {}).get("text")
+                if text:
+                    goto = element.get("goto")
+                    entry["rows"].append({"text": text, "goto": goto if goto in scope else None})
+        show_art = not panel.get("reuse") and (node_id != root or not record.get("kids"))
+        asset = panel.get("asset") if show_art else None
+        dialogue = panel.get("dialogue", [])
+        if asset:
+            if asset not in sources:
+                sources[asset] = load_art(art, manifest, asset, integrated)
+            source = sources[asset]
+            if source:
+                row = asset_row(asset, script)
+                aw, ah = w, h
+                if not integrated:
+                    from art_sheets import lettering_band
+
+                    side, share = lettering_band(w, h, panel.get("letters", []), bool(dialogue))
+                    entry.update(side=side, letter=share)
+                    if side == "left":
+                        aw *= 1 - share
+                    else:
+                        ah *= 1 - share
+                variant = (asset, aw, ah)
+                if variant not in variants:
+                    image_key = f"image-{len(images)}"
+                    images[image_key] = plot_art(source, aw, ah)
+                    variants[variant] = image_key
+                entry.update(pic=variants[variant], baked=integrated, alt=describe_asset(row, integrated) or head)
+            else:
+                missing.add(asset)
+        if dialogue:
+            cast = script["stages"].get(plan_node.get("route"), {}).get("cast", [])
+            order = {actor["id"]: index for index, actor in enumerate(cast)}
+            entry["lines"] = [{"id": line["who"], "who": order.get(line["who"], position), "say": line["say"]}
+                              for position, line in enumerate(dialogue)]
+            entry["beat"] = "talk"
+        if kind == "beat" and not entry.get("cap") and not entry.get("pic"):
+            entry["cap"] = body or head
+        node = {"id": node_id, "kind": kind, "box": [round(x - left, 4), round(y - top, 4), w, h], "cell": entry}
+        children = [build(child, details, head) for child in record.get("kids", [])]
+        if children:
+            node["bands"] = [children]
+        target = panel.get("goto")
+        if target in scope:
+            node["goto"] = target
+        return node
+
+    tree = build(root)
+    root_plan = plan["nodes"].get(root, {})
+    route = routes.get(root_plan.get("route"), {})
+    title = route.get("title") if root_plan.get("kind") == "route" else None
+    revision = metro.get("revision") or {}
+    head = revision.get("head")
+    base = revision.get("baseExclusive")
+    suffix = f"  ·  {base[:12]} → {head[:12]}" if base and head else f"  ·  {head[:12]}" if head else ""
+    window = metro.get("window") or {}
+    if window.get("from") and window.get("through"):
+        dates = f"{window['from']} – {window['through']}"
+        subtitle = "  ·  ".join((metro["repository"], f"{dates} {window.get('zone', '')}".rstrip()))
+    else:
+        subtitle = metro["repository"] + suffix
+    return {
+        "lang": script.get("lang", "en"),
+        "title": title or tree["cell"]["head"],
+        "subtitle": subtitle,
+        "reader": {"page": {"w": width, "h": height},
+                   "maxDepth": max(1, max(records[key]["depth"] - records[root]["depth"] for key in scope))},
+        "root": tree,
+        "images": images,
+        "lettering": "integrated" if integrated else "overlay",
+        "strings": load_json(ASSETS / ("strings.ko.json" if script.get("lang") == "ko" else "strings.json")),
+    }, sorted(missing)
+
+
+def build_reader(edition, out, art=None, root=None):
+    script, plan, script_sha = inputs(edition)
+    metro = load_json(edition / "development-metro.json")
+    art = art if art is not None else edition / "illustration"
+    frames = edition_frames(plan, script, script_sha, art)
+    manifest_path = art / "art" / "manifest.json"
+    manifest = load_json(manifest_path) if manifest_path.is_file() else {"pictures": {}}
+    if manifest.get("scriptSha256", script_sha) != script_sha:
+        raise ValueError("The artwork was generated for a different script.")
+    data, missing = reader_data(plan, metro, script, frames, manifest, art, root or plan["root"])
+    css = (ASSETS / "reader.css").read_text(encoding="utf-8")
+    if data["lettering"] == "overlay":
+        font = base64.b64encode((ASSETS / "gaegu-bold.woff2").read_bytes()).decode("ascii")
+        css += ("\n@font-face{font-family:Gaegu;font-weight:700;"
+                f'src:url("data:font/woff2;base64,{font}") format("woff2");font-display:swap}}')
+    values = {
+        "lang": html.escape(data["lang"], quote=True),
+        "title": html.escape(data["title"]),
+        "css": css,
+        "js": (ASSETS / "reader.js").read_text(encoding="utf-8"),
+        "data": json.dumps(data, ensure_ascii=False, allow_nan=False).replace("<", "\\u003c"),
+    }
+    template = (ASSETS / "reader.html").read_text(encoding="utf-8")
+    out.parent.mkdir(parents=True, exist_ok=True)
+    out.write_text(TEMPLATE_FIELD.sub(lambda match: values[match[1]], template), encoding="utf-8")
+    return missing, frames["warnings"]
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--edition", required=True, type=Path)
+    parser.add_argument("--art", type=Path, help="Illustration folder holding the fixed frames and artwork")
+    parser.add_argument("--out", type=Path, help="Offline HTML file (default: EDITION/reader/index.html)")
+    parser.add_argument("--root", help="Start at a route or chapter while keeping its fixed frame")
+    args = parser.parse_args()
+    out = args.out or args.edition / "reader" / "index.html"
+    try:
+        missing, warnings = build_reader(args.edition, out, args.art, args.root)
+    except (OSError, ValueError, KeyError) as error:
+        print(f"reader: {error}", file=sys.stderr)
+        return 2
+    print(f"Reader: {out}")
+    for warning in warnings:
+        print(f"Frame warning: {warning['id']}: {warning['note']}")
+    if missing:
+        print(f"{len(missing)} pictures use script text while artwork is missing: {', '.join(missing)}")
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

@@ -92,6 +92,18 @@
                 "look": {
                   "type": "string",
                   "minLength": 1
+                },
+                "states": {
+                  "type": "object",
+                  "minProperties": 1,
+                  "propertyNames": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "additionalProperties": {
+                    "type": "string",
+                    "minLength": 1
+                  }
                 }
               }
             }
@@ -210,6 +222,26 @@
                   },
                   "facts": {
                     "$ref": "#/definitions/facts"
+                  },
+                  "visual": {
+                    "$ref": "#/definitions/visual"
+                  },
+                  "marks": {
+                    "$ref": "#/definitions/marks"
+                  },
+                  "cap": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "tag": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "lines": {
+                    "$ref": "#/definitions/lines"
+                  },
+                  "dramatized": {
+                    "type": "boolean"
                   }
                 }
               }
@@ -220,8 +252,28 @@
             "items": {
               "$ref": "#/definitions/beat"
             }
+          },
+          "featuredBeat": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 3
+          },
+          "change": {
+            "type": [
+              "string",
+              "null"
+            ]
           }
         }
+      }
+    },
+    "writing": {
+      "const": "visual-first"
+    },
+    "covers": {
+      "type": "object",
+      "additionalProperties": {
+        "$ref": "#/definitions/cover"
       }
     }
   },
@@ -272,6 +324,16 @@
             },
             "facts": {
               "$ref": "#/definitions/facts"
+            },
+            "reason": {
+              "enum": [
+                "unknown",
+                "verbatim"
+              ]
+            },
+            "why": {
+              "type": "string",
+              "minLength": 1
             }
           }
         },
@@ -296,30 +358,7 @@
               "type": "boolean"
             },
             "lines": {
-              "type": "array",
-              "minItems": 1,
-              "items": {
-                "type": "object",
-                "required": [
-                  "who",
-                  "say",
-                  "facts"
-                ],
-                "additionalProperties": false,
-                "properties": {
-                  "who": {
-                    "type": "string",
-                    "minLength": 1
-                  },
-                  "say": {
-                    "type": "string",
-                    "minLength": 1
-                  },
-                  "facts": {
-                    "$ref": "#/definitions/facts"
-                  }
-                }
-              }
+              "$ref": "#/definitions/lines"
             },
             "cap": {
               "type": "string",
@@ -331,6 +370,9 @@
             },
             "facts": {
               "$ref": "#/definitions/facts"
+            },
+            "visual": {
+              "$ref": "#/definitions/visual"
             }
           },
           "dependencies": {
@@ -347,7 +389,6 @@
           "required": [
             "kind",
             "use",
-            "cap",
             "facts"
           ],
           "additionalProperties": false,
@@ -376,7 +417,6 @@
           "required": [
             "kind",
             "pic",
-            "cap",
             "facts"
           ],
           "additionalProperties": false,
@@ -401,10 +441,154 @@
             "tag": {
               "type": "string",
               "minLength": 1
+            },
+            "visual": {
+              "$ref": "#/definitions/visual"
+            },
+            "marks": {
+              "$ref": "#/definitions/marks"
             }
           }
         }
       ]
+    },
+    "visual": {
+      "type": "object",
+      "required": [
+        "kind",
+        "props",
+        "accent",
+        "readWithoutCaption"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "kind": {
+          "enum": [
+            "structure",
+            "comparison",
+            "before-after",
+            "timeline",
+            "dialogue"
+          ]
+        },
+        "props": {
+          "type": "array",
+          "minItems": 1,
+          "uniqueItems": true,
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "accent": {
+          "type": "string",
+          "minLength": 1
+        },
+        "readWithoutCaption": {
+          "type": "string",
+          "minLength": 1
+        }
+      }
+    },
+    "marks": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "text",
+          "x",
+          "y"
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "text": {
+            "type": "string",
+            "minLength": 1
+          },
+          "x": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 1
+          },
+          "y": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 1
+          }
+        }
+      }
+    },
+    "cover": {
+      "type": "object",
+      "required": [
+        "route",
+        "facts"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "route": {
+          "type": "string",
+          "minLength": 1
+        },
+        "use": {
+          "type": "string",
+          "pattern": "^.+/face$"
+        },
+        "pic": {
+          "type": "string",
+          "minLength": 1
+        },
+        "visual": {
+          "$ref": "#/definitions/visual"
+        },
+        "labels": {
+          "$ref": "#/definitions/labels"
+        },
+        "marks": {
+          "$ref": "#/definitions/marks"
+        },
+        "facts": {
+          "$ref": "#/definitions/facts"
+        }
+      },
+      "oneOf": [
+        {
+          "required": [
+            "use"
+          ]
+        },
+        {
+          "required": [
+            "pic"
+          ]
+        }
+      ]
+    },
+    "lines": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": [
+          "who",
+          "say",
+          "facts"
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "who": {
+            "type": "string",
+            "minLength": 1
+          },
+          "say": {
+            "type": "string",
+            "minLength": 1
+          },
+          "facts": {
+            "$ref": "#/definitions/facts"
+          }
+        }
+      }
     }
   }
 }

@@ -1,15 +1,31 @@
-# Writing the script
+# Writing a visual-first script
 
-The placement plan gives each fact a home and each cut a role. The script gives the cut something visible to show. For each brief, write its JSON fragment at the path given in the brief. Use the facts and code-point limits supplied there. Titles and captions should make sense to a reader who has never opened the repository.
+Open the generated brief for each route. It supplies the cuts, facts, and text budgets. The fragment owns `stages`, `events`, `covers`, and `texts`. The scaffold supplies home routes, evidence boundaries, and chronology.
 
-## Scene sequence
+## Make the stage first
 
-- Give the route a recurring object that visibly changes. Write the `face.pic` as a drawing instruction with a stable object, an action or state, and the detail to notice. A change in a setting, a missing button, or two different results offer something the reader can compare. Ground the depiction in the recorded result. Use anonymous stick figures when a gesture or conversation helps.
-- Write one to three ordered beats for each event with its own cut in the brief. Grouped stations keep their captions and references in the placement plan's scene rows. A picture beat (`pic`) gives a visual result and a short caption. Reuse the face with `"use": "face"` when it already shows that result. Add initial context as the caption or a short tag. The scaffold provides any supported time tag.
-- A dialogue beat (`talk`) places two distinguishable figures. Keep lines short, attach fact IDs to each line, and set `"dramatized": true`. Specify unobtrusive leader lines from plain lettering to the speakers in any later art direction. Leave real names and attributed quotations with the evidence.
-- Use a text-only beat (`text`) for a turn that needs its own beat or for exact wording a picture cannot convey. The checker warns when text-only beats exceed a quarter of a route's story beats.
-- Write the requested `texts` slots and keep the cut's role and grade in view. A large turn should show what changed. Smaller cuts can provide context or a comparison. Use the plan's positions to find supporting evidence and unknowns.
+Give the route three to six concrete props. For each prop, write an `id`, a plain `name`, an invariant `look`, and a `states` map. Use nouns that only suggest one picture. Define how the reader can see each relevant state. A round toggle has its handle on the right when on and on the left when off. A barrier arm lifts for passage and runs horizontally when blocked. Keep silhouettes, positions, and object counts consistent across cuts. List anonymous dialogue figures in fixed left-to-right order.
 
-Attach the relevant `facts` beside each line, caption, face and text slot. A valid ID establishes a trace to a record. Read the record to check that it supports the actual wording and the visible action. Keep uncertainty open in both the text and the drawing instruction. Follow through to the last recorded state of the route.
+## Turn each event into a visible change
 
-The finished script preserves the scaffold's input hashes, home routes, lead metadata and unknowns. Write only `stages`, `events` (the `face` and `beats` fields), and `texts` in each fragment. The merged file and the placement plan are meant to be read together.
+1. Write one line in `change` naming the object and its before and after states. Ground it in the event's facts. Separate what happened next from what caused it.
+2. Write the closed `face` and two or three opening `beats`. Sketch the object states and arrangement first. The face shows the station's decisive change. The sequence opens with what the reader needs to enter that moment, shows an observed action or contrast, and ends at the face's outcome. Reuse stage props across scenes and give each beat its own composition and evidence. Leave `beats` empty when the record supports only one scene.
+3. Select a visual format. A structure shows how things connect. A comparison isolates a difference between two cases. A before-and-after resets the viewpoint on the same object. A timeline shows state changes along dated points. A dialogue uses two silhouettes, gesture, and a carried prop. Vary the format as the question changes and bring back the same physical props.
+4. If it helps direct the illustration, add a `visual` object with a `kind`, `props` matching the stage IDs, one `accent` target, and a `readWithoutCaption` line naming the visible cue. For example, “Both wires meet at one key safe and the toggle handle is on the right.”
+5. Read the captions and dialogue in order. Give the reader the setup, each turn, and what was shipped or left open. Use the picture for the physical cue and the caption for the specific action, situation, or result the cue leaves ambiguous. Write a complete thought after a connector. A caption can hold up to two lines and 48 characters. Dialogue has one or two short utterances with `dramatized: true` and a citation for each. When revising an edition, preserve useful lines from the existing storyboard and correct any claim that goes beyond the records.
+
+## Keep the opened cut balanced
+
+Read the preceding face, these scenes in order, and the following face. Check that the new sequence makes sense in place of the closed face. Write a short handoff in the first or last caption when the adjoining panels need it. Set `featuredBeat` to the one-based position of the scene that needs the most space. The cut dictionary chooses its placement and proportion while preserving reading order.
+
+When a chapter or route needs an illustrated overview, add it in `covers`. Give the overview its own dated timeline or representative drawing with `route`, `pic`, and `facts`. Use `texts` for the title and other requested slots. The illustration supplies the body of a covered cut.
+
+Start with zero text-only beats. An exception carries an `unknown` or a `verbatim` reason and a one-line `why` explaining why the content needs its own cell. Cite the recorded unknown or the exact source wording. A scene change or situation description belongs in an illustrated scene's caption, dialogue, or date tag. The panel layout holds story beats. A small source link on the panel opens supporting records and unresolved questions in a dialog.
+
+Use short labels to identify props. `marks` lets code place an exact label at normalized `x` and `y` within the image. Keep captions, dates, dialogue, and evidence in the script, with citations beside each claim or depiction.
+
+## Read it with the captions covered
+
+Before ordering a panel, check whether its object and state carry the idea. Use the caption or dialogue for what the picture leaves ambiguous. The checker validates citations, rejects literal caption repetition, and verifies the source and reason of any text-only exception. When lettering is part of the returned image, inspect it together with the drawing.
+
+Treat every fact ID as a route back to evidence. Check what it supports, including what stays unresolved, before assigning meaning to a change of state.

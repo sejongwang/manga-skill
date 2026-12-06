@@ -9,7 +9,7 @@ import sys
 from pathlib import Path
 
 from comic_lib import load_json, sha256_file, slug, write_json, write_json_atomically
-from frame_tree import frame_tree, walk
+from frame_tree import frame_tree, panel_entries, walk
 
 CHOOSER = Path(__file__).with_name("choose_frames.cjs")
 INDEX = "image-jobs.json"
@@ -40,7 +40,7 @@ def inputs(edition):
 
 
 def prepare(args):
-    from art_sheets import draw_sheet
+    from art_sheets import REGISTRATION, draw_sheet
 
     script, plan, script_sha = inputs(args.edition)
     tree = frame_tree(plan, script)
@@ -50,6 +50,9 @@ def prepare(args):
     known_routes = {home["route"] for home in plan["homes"].values()}
     if routes - known_routes:
         raise ValueError(f"Unknown routes: {', '.join(sorted(routes - known_routes))}")
+    parents = set(args.parent)
+    if parents - frames["nodes"].keys():
+        raise ValueError(f"Unknown frame parents: {', '.join(sorted(parents - frames['nodes'].keys()))}")
     groups, unframed = {}, []
     for node_id, node in by_id.items():
         pic = node["picture"]
@@ -58,14 +61,17 @@ def prepare(args):
         frame = frames["nodes"].get(node_id)
         if frame is None:
             unframed.append(pic["id"])
-        else:
+        elif not parents or frame["parent"] in parents:
             groups.setdefault(frame["parent"], set()).add(node_id)
 
     out = args.out
     index_path = out / INDEX
     if index_path.exists():
         existing = load_json(index_path)
-        if (existing["scriptSha256"], existing["routes"]) == (script_sha, sorted(routes)):
+        if (existing["scriptSha256"], existing["routes"], existing.get("parents", []),
+                existing.get("lettering", "overlay"), existing.get("registration"),
+                existing.get("fullFrameGuides", False)) == (
+                    script_sha, sorted(routes), sorted(parents), args.lettering, REGISTRATION, args.full_frame_guides):
             print(f"Using existing image jobs: {index_path}")
             return 0
         raise ValueError("This output folder already holds a different illustration run. Choose a new folder.")
@@ -75,7 +81,8 @@ def prepare(args):
         stem = f"{slug(parent)}-{hashlib.sha256(parent.encode()).hexdigest()[:8]}"
         reference = out / "sheets" / f"{stem}.png"
         reference.parent.mkdir(parents=True, exist_ok=True)
-        sheet, prompt = draw_sheet(stem, parent, frames, by_id, selected, script["stages"], reference)
+        sheet, prompt = draw_sheet(stem, parent, frames, by_id, selected, script["stages"], reference,
+                                   integrated=args.lettering == "integrated", full_frame_guides=args.full_frame_guides)
         metadata = reference.with_suffix(".json")
         prompt_path = reference.with_suffix(".prompt.txt")
         write_json(metadata, sheet)
@@ -88,15 +95,43 @@ def prepare(args):
             "prompt": str(prompt_path.relative_to(out)), "layout": str(metadata.relative_to(out)),
         })
 
+    frames["lettering"] = args.lettering
     frames["pictures"] = pictures
+    frames["panels"] = panel_entries(by_id, frames["nodes"])
     write_json(out / "frames.json", frames)
-    write_json(index_path, {"scriptSha256": script_sha, "routes": sorted(routes), "jobs": jobs, "unframed": unframed})
+    write_json(index_path, {"scriptSha256": script_sha, "routes": sorted(routes), "parents": sorted(parents),
+                                 "registration": REGISTRATION, "fullFrameGuides": args.full_frame_guides,
+                                 "jobs": jobs, "unframed": unframed, "lettering": args.lettering})
     print(f"Prepared {len(jobs)} ImageGen jobs for {len(pictures)} pictures: {index_path}")
     for warning in frames["warnings"]:
         print(f"Warning: {warning['id']}: {warning['note']}")
     if unframed:
         print(f"Pictures without a frame: {', '.join(unframed)}")
     return 0
+
+
+def compose_sheet(sheet, result, path):
+    """Fit finished panels into the layout dictionary's fixed rectangles."""
+    from PIL import Image, ImageDraw
+    from art_sheets import BORDER, REGISTRATION
+    from cut_art import outer, panel_canvas
+
+    page = Image.new("RGB", tuple(sheet["size"]), "white")
+    draw = ImageDraw.Draw(page)
+    registered = sheet.get("registration") == REGISTRATION
+    for cell in sheet["cells"]:
+        x, y, w, h = cell["rect"]
+        if cell["picture"] in result:
+            art, _ = result[cell["picture"]]
+            if registered:
+                page.paste(art, tuple(cell["output"][:2]))
+            else:
+                canvas, _ = panel_canvas(art, (w, h))
+                page.paste(canvas, (x, y))
+        left, top, right, bottom = outer(cell)
+        draw.rectangle((left, top, right - 1, bottom - 1), outline="#111111", width=BORDER if registered else x - left)
+    path.parent.mkdir(parents=True, exist_ok=True)
+    page.save(path)
 
 
 def ingest(args):
@@ -111,7 +146,8 @@ def ingest(args):
     image_sha = sha256_file(args.image)
     raw = out / "returns" / f"{args.job}-{image_sha[:12]}{args.image.suffix.lower()}"
     raw.parent.mkdir(parents=True, exist_ok=True)
-    raw.write_bytes(args.image.read_bytes())
+    if raw.resolve() != args.image.resolve():
+        raw.write_bytes(args.image.read_bytes())
     result, error = cut(sheet, raw)
     if error:
         raise ValueError(f"{error}. Raw sheet saved at {raw}")
@@ -129,11 +165,16 @@ def ingest(args):
         picture_key = hashlib.sha256(picture_id.encode()).hexdigest()[:8]
         file = manifest_path.parent / f"{slug(picture_id)}-{picture_key}-{image_sha[:12]}.png"
         picture.save(file)
-        expected_aspect = cell["area"][2] / cell["area"][3]
+        area = cell.get("output", cell["area"])
+        expected_aspect = area[2] / area[3]
         actual_aspect = picture.width / picture.height
         warnings = []
+        if entry.get("codeBandOverflowPixels"):
+            warnings.append("Drawing overlapped the code lettering area; retained it proportionally inside the fixed art region")
+        if entry.get("keptLetteringOverflow"):
+            warnings.append("Artwork crossed the reserved lettering band; the crop keeps those strokes")
         if abs(math.log(actual_aspect / expected_aspect)) > DRIFT_LIMIT:
-            warnings.append("Artwork aspect differs from the reference")
+            warnings.append("Model crop aspect differs from the reference; the published canvas uses the fixed frame")
         if "heads" in entry and len(entry["heads"]) != len(cell["speakers"]):
             warnings.append("Speaker anchors need visual inspection")
         entry.update(file=str(file.relative_to(out)), original=str(raw.relative_to(out)),
@@ -141,9 +182,14 @@ def ingest(args):
         pictures[picture_id] = entry
         for warning in warnings:
             print(f"Warning: {picture_id}: {warning}")
+    manifest["lettering"] = sheet.get("lettering", "overlay")
     manifest["pictures"] = pictures
     write_json_atomically(manifest_path, manifest)
-    print(f"Imported {len(result)} pictures without resizing: {manifest_path}")
+    print(f"Imported {len(result)} pictures: {manifest_path}")
+    if manifest["lettering"] == "integrated":
+        page_path = out / "pages" / f"{args.job}.png"
+        compose_sheet(sheet, result, page_path)
+        print(f"Fixed-frame page: {page_path}")
     return 0
 
 
@@ -154,6 +200,10 @@ def main():
     first.add_argument("--edition", required=True, type=Path)
     first.add_argument("--out", required=True, type=Path)
     first.add_argument("--route", action="append", default=[], help="Illustrate a selected home route")
+    first.add_argument("--parent", action="append", default=[], help="Keep the selected existing parent frame as one sheet")
+    first.add_argument("--lettering", choices=("integrated", "overlay"), default="integrated")
+    first.add_argument("--full-frame-guides", action="store_true",
+                       help="Mark the whole panel, including its code-lettering strip")
     final = commands.add_parser("ingest", help="Import and crop an ImageGen return")
     final.add_argument("--out", required=True, type=Path)
     final.add_argument("--job", required=True)

@@ -6,8 +6,8 @@ from pathlib import Path
 
 from comic_lib import load_json, write_json
 
-WRITER_EVENT_FIELDS = ("face", "beats")
-SECTIONS = ("stages", "events", "texts")
+WRITER_EVENT_FIELDS = ("change", "face", "beats", "featuredBeat")
+SECTIONS = ("stages", "events", "texts", "covers")
 
 
 def merge(scaffold, fragments):
@@ -48,9 +48,10 @@ def merge(scaffold, fragments):
                     continue
                 if claim(name, f"events.{e}.{field}"):
                     script["events"][e][field] = value
-        for key, entry in sections["texts"].items():
-            if claim(name, f"texts.{key}"):
-                script["texts"][key] = entry
+        for section in ("texts", "covers"):
+            for key, entry in sections[section].items():
+                if claim(name, f"{section}.{key}"):
+                    script.setdefault(section, {})[key] = entry
     return script, errors
 
 

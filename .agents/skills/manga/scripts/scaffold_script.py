@@ -10,38 +10,68 @@ from comic_lib import (SCRIPT_SCHEMA, STRINGS, avoid, event_nodes, facts_by_node
 
 EXCERPT = 300
 KIND_ORDER = {kind: i for i, kind in enumerate(["event", "claim", "unknown", "transfer", "leg", "source", "observed"])}
+WRITING_MODE = "visual-first"
+COVER_KINDS = {"chapter", "route"}
+
 LIMITS = """\
-Shapes. `face` is the closed cut: `pic` tells the image model what to draw, `labels` are the only words allowed
-inside the picture. `beats` are one to three cells shown in reading order when the event opens. Tell the story in
-picture cells; the situation goes into a picture cell's `cap` (or a short `tag`), never into a cell of its own:
+Use the route and fact order below. Keep a small stage of reusable props and let their visible
+states carry the story. Carry forward event faces and beats from an existing route script. A new
+event can use `change` for one working line about its before and after.
 
-```json
-{"kind": "talk", "pic": "<two stick figures and where they are>", "dramatized": true,
- "cap": "<optional caption: the situation>", "facts": ["<fact id, needed with cap or tag>"],
- "lines": [{"who": "A", "say": "<line>", "facts": ["<fact id>"]}, {"who": "B", "say": "<line>", "facts": ["<fact id>"]}]}
-{"kind": "pic", "use": "face", "cap": "<caption>", "facts": ["<fact id>"]}
-{"kind": "pic", "pic": "<its own picture>", "labels": [], "cap": "<caption>", "facts": ["<fact id>"]}
-{"kind": "text", "text": "<lettered cell, no picture>", "facts": ["<fact id>"]}
-```
+Use the optional `visual` fields when they help direct the illustration:
 
-A `text` beat is the exception: use one only where the story turns, or for words no picture can carry. The checker
-warns when more than a quarter of this route's beats are `text` beats.
+- `kind`: `structure`, `comparison`, `before-after`, `timeline`, or `dialogue`. Vary formats as the
+  route moves between revealing a structure, comparing outcomes, and showing state changes.
+- `props`: IDs from this stage. `accent`: one target for orange. `readWithoutCaption`: the visible
+  cue that lets a reader recover the idea with the caption covered. Describe the cue, not the caption.
+- `pic`: draw concrete objects and their arrangement. `labels` names the parts. Optional `marks`
+  carry exact label text. Their coordinates are useful when editing or reusing the panel.
 
-A `texts` entry is `{"text": "<sentence>", "facts": ["<fact id>"]}`.
+`covers` can add a new drawing to a chapter or route. Give `route`, `pic`, `visual`, and `facts`.
+Use a dated timeline or a representative scene that has its own composition.
 
-Limits (code points; `check_script.py` enforces them):
+Use two or three ordered `beats` for an expansion. Use an empty list when the records do not
+support a sequence. Read the preceding face, the entire expansion in place of this face, and
+the following face as one story. Start where the preceding cut leaves the reader, show the
+key observed action, and end with the outcome needed for the next cut. When one beat carries
+the main change, set `featuredBeat` to its one-based position so the cut dictionary can give it weight.
 
-- `texts` head and body: the node's budget, given with each slot below.
-- `text` beat: 70 and at most 4 lines (a line ends at `\n`). `cap`: 64. `say`: 30 each, at most 3 `lines` entries
-  and 2 speakers per `talk` beat. `tag` (optional, on a `talk` or `pic` beat): 12; not on an event's first beat when
-  its lead has a tag, because code letters the time tag there.
-- `labels`: at most 4 per picture, 14 each. `pic`: 400.
-- Every `talk` beat has `"dramatized": true`. Every event has a `face` and one to three `beats`.
-- Every sentence (`texts` entry, `face`, `text` beat, `cap`, each `lines` entry) carries `facts`: fact ids from this
-  brief (shown in brackets beside each fact) go into the `facts` array, not into the sentence. Inside an event cite only that event's facts, a `leg:` fact that
-  touches it, or `event:<x>` for another stop of this route. A `texts` entry cites facts listed under its node.
-- `stages.<route>` needs at least one prop; every `who` in a `talk` beat is a `cast` id (at most two figures).
-- Never state as known what an event's do-not-assert line leaves open."""
+`beats` accepts:
+
+- `{"kind":"pic","pic":"<new close-up or action>","facts":["source:<id>"]}` for a fresh scene
+  that reveals a specific observation, action, or consequence from the route's records.
+  Keep the recurring props. Give each opened cut its own drawing directions. Add optional
+  `cap` and `tag` if either performs a distinct job.
+- `{"kind":"talk","pic":"<stage action>","visual":{...},"dramatized":true,"facts":[...],"lines":[...]}`.
+  A line is `{"who":"A","say":"<short line>","facts":[...]}`. A dialogue face uses the same `lines`
+  and `dramatized` fields plus `visual.kind:"dialogue"`.
+- `{"kind":"text","text":"<exact wording>","reason":"verbatim","why":"<one-line reason>","facts":[...]}`.
+  Default to zero text beats. Use `reason:"unknown"` for the unavoidable wording of an unknown.
+  Put scene transitions and setup in the illustrated scene's caption, dialogue, or date tag.
+  Sources open from the source link on the panel.
+
+Read the captions and dialogue in order to check that the setup, change, and outcome are clear.
+Connectors such as "But" introduce concrete actions or observations. Existing storyboard captions
+and lines can carry forward when the records support them.
+Caption: at most 48 code points in two lines. Dialogue: up to two lines of 26 each. A short `tag`
+is at most 12 code points. The first beat inherits a time tag from its lead when available.
+Each authored claim or depiction must carry fact IDs. Cite only the brief's scoped facts. Keep
+the do-not-assert boundaries intact even if leaving the outcome unresolved makes the story less tidy.
+A `texts` entry is `{"text":"<text>","facts":["<fact id>"]}` and obeys the budget in the brief.
+"""
+
+def cover_owners(plan, metro):
+    """The writer responsible for each chapter and route illustration."""
+    routes = {route["id"] for route in metro["routes"]}
+    return {nid: text_owner(plan, nid, routes) for nid, node in plan["nodes"].items()
+            if node["kind"] in COVER_KINDS}
+
+
+def writer_slots(plan):
+    """A closed illustration supplies the event or cover body."""
+    for nid, slot, reason in needs_text(plan):
+        if slot != "body" or plan["nodes"][nid]["kind"] not in COVER_KINDS | {"event"}:
+            yield nid, slot, reason
 
 
 def scaffold(plan, metro, plan_sha, metro_sha, strings, lang):
@@ -49,12 +79,14 @@ def scaffold(plan, metro, plan_sha, metro_sha, strings, lang):
     events = {}
     for e in event_nodes(plan):
         events[e] = {"route": home_route(plan, e), "lead": lead(plan, metro, strings, e), "avoid": avoid(metro, e),
-                     "face": None, "beats": []}
+                     "change": None, "face": None, "beats": []}
     return {
         "schema": SCRIPT_SCHEMA,
         "input": {"plan": {"sha256": plan_sha}, "metro": {"sha256": metro_sha}},
         "lang": lang,
+        "writing": WRITING_MODE,
         "texts": {},
+        "covers": {},
         "stages": {rid: {"props": [], "cast": []} for rid in sorted({entry["route"] for entry in events.values()})},
         "events": events,
     }
@@ -231,15 +263,16 @@ class Brief:
             path.append(at)
             at = self.node(at)["parent"]
         owned, slots = [], {}
-        for nid, slot, reason in needs_text(self.plan):
+        for nid, slot, reason in writer_slots(self.plan):
             if text_owner(self.plan, nid, homes) == rid:
                 owned.append(f"{nid}#{slot}")
                 if self.node(nid)["kind"] != "event":
                     slots.setdefault(nid, []).append((slot, reason))
+        covers = [nid for nid, owner in cover_owners(self.plan, self.metro).items() if owner == rid]
         out = [f"# Script brief: route `{rid}`", "",
                f"Write `script.parts/{slug(rid)}.json`. Every sentence is in language `{self.lang}`. "
-               "Code owns route, lead and avoid; you write the stage, each event's face and beats, and the texts "
-               "listed here. Fill in this skeleton:", "", "```json", self.skeleton(rid, mine, owned), "```", "",
+               "Write the stage, each event's change, face and beats, the assigned covers, and the text slots. "
+               "Fill in this skeleton:", "", "```json", self.skeleton(rid, mine, owned, covers), "```", "",
                LIMITS, "", "## Route", "",
                f"- id `{rid}`, number {quote(route.get('number'))}, color {quote(route.get('color'))}",
                f"- title: {quote(route.get('title'))}",
@@ -249,11 +282,13 @@ class Brief:
         for e in route["stops"]:
             where = "home here" if e in mine else f"home on `{home_route(self.plan, e)}`, drawn elsewhere"
             out.append(f"  - `event:{e}` {quote(self.metro['events'][e].get('time'))}, {where}: {self.event_title(e)}")
-        out += ["", "## Stage", "",
-                f"`stages.{rid}`: `props` are the things that come back in this route's pictures, each with an `id`, "
-                "a `name` that may be lettered in a picture and a `look` that says how to draw it in words with one "
-                "meaning. `cast` holds at most two anonymous stick figures, ids `A` and `B`, each with a `look`.", "",
-                f"## Events in story order ({len(mine)})", ""]
+        out += ["", "## Stage and covers", "",
+                f"`stages.{rid}`: define the objects that come back in later cuts. "
+                "`cast` lists anonymous figures in fixed left-to-right order.", ""]
+        for nid in covers:
+            out += [f"- `covers[{one_line(nid)}]`: illustrate this {self.node(nid)['kind']} with a "
+                    "timeline or a newly composed representative scene that belongs to it."]
+        out += ["", f"## Events in story order ({len(mine)})", ""]
         for number, e in enumerate(mine, 1):
             out += self.event_section(number, e)
         out += [f"## Texts for upper cells ({sum(len(v) for v in slots.values())})", ""]
@@ -263,17 +298,18 @@ class Brief:
             out += self.text_section(nid, entries)
         return "\n".join(out).rstrip() + "\n"
 
-    def skeleton(self, rid, mine, owned):
+    def skeleton(self, rid, mine, owned, covers):
         texts = {key: {"text": "", "facts": []} for key in owned}
-        stage = {rid: {"props": [{"id": "", "name": "", "look": ""}], "cast": [{"id": "A", "look": ""}]}} if mine else {}
-        event = {"face": {"pic": "", "labels": [], "facts": []}, "beats": []}
-        lines = ['{"stages": ' + one_line(stage) + ",", ' "events": {']
-        lines += [f"  {one_line(e)}: {one_line(event)}," for e in mine]
-        lines[-1] = lines[-1].rstrip(",")
-        lines += [" },", ' "texts": {']
-        lines += [f"  {one_line(k)}: {one_line(v)}," for k, v in texts.items()]
-        lines[-1] = lines[-1].rstrip(",")
-        return "\n".join(lines + [" }}"])
+        stage = {"props": [{"id": "", "name": "", "look": "", "states": {"": ""}}], "cast": []}
+        face = {"pic": "", "labels": [], "facts": [],
+                "visual": {"kind": "", "props": [], "accent": "", "readWithoutCaption": ""}}
+        fragment = {
+            "stages": {rid: stage} if mine or covers else {},
+            "events": {e: {"change": "", "face": face, "beats": []} for e in mine},
+            "covers": {nid: {"route": rid, "pic": "<new route overview>", "facts": []} for nid in covers},
+            "texts": texts,
+        }
+        return json.dumps(fragment, ensure_ascii=False, indent=2)
 
 
 def one_line(value):
@@ -284,7 +320,8 @@ def write_briefs(plan, metro, strings, lang, folder):
     brief = Brief(plan, metro, strings, lang)
     routes = {route["id"] for route in metro["routes"]}
     homes = {home_route(plan, e) for e in brief.nodes}
-    owners = {text_owner(plan, nid, routes) for nid, _, _ in needs_text(plan)}
+    owners = {text_owner(plan, nid, routes) for nid, _, _ in writer_slots(plan)}
+    owners.update(cover_owners(plan, metro).values())
     writers = sorted(homes | (owners - {None}))
     folder = Path(folder)
     folder.mkdir(parents=True, exist_ok=True)

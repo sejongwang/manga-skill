@@ -1,18 +1,18 @@
 ---
 name: manga
-description: Turn a codebase and its history into an evidence-backed development metro, manga script, and fixed panel plan. Use Codex ImageGen to illustrate the panels when requested.
+description: Create an illustrated, zoomable comic from a codebase, a bounded Git history, or a collection of records. Preserve source links and use fixed panels as readers zoom and open details.
 license: MIT
 ---
 
 # Manga
 
-Produce a logical development metro, an ordered panel hierarchy, and a manga script. Requests for an illustrated manga also produce panel artwork through Codex's built-in ImageGen. A request for a plan, script, or data ends at the JSON files.
+Deliver an offline, zoomable comic. Its outer cuts carry the story. Opening a cut reveals its next scenes inside the same rectangle. The number in the lower-right corner shows how many more levels the reader can open from that cut. At the deepest available cut, the corner source link opens records and unknowns in a dialog at the current zoom. A request for a plan, script, or data ends at the corresponding JSON output.
 
 ## Build the story
 
-1. Resolve the repository and scope from the request. With no repository argument, use the current project and its committed HEAD. Write to a new edition directory outside the analyzed checkout unless the user supplies a destination. Follow [Evidence and metro drafting](references/metro.md) for a local checkout, hosted repository, or source snapshot.
+1. Resolve the repository and scope from the request. With no repository argument, use the current project and its committed HEAD. Write to a new edition directory outside the analyzed checkout unless the user supplies a destination. Follow [Evidence and metro drafting](references/metro.md) for a local or hosted repository, source snapshot, or collection of records. Pin the requested boundaries before selecting the story.
 2. Write an English metro draft with a question for each route and evidence for every station and leg. Reuse a station ID when routes share an event. An existing logical metro can serve as the draft. Run `prepare` and check the placement warnings.
-3. Write the route fragments under `script.parts/` using the generated briefs and [Writing the script](references/script.md). Run `finish` to validate and merge them. Check the wording and drawn actions against the cited material.
+3. Reuse existing route fragments, scene directions, captions, and dialogue where the records support them. Define recurring props for new scenes. Write the route fragments under `script.parts/` using the generated briefs and [Writing the script](references/script.md). Run `finish` to validate and merge them. Read the page with each expanded sequence in place of its closed face. The preceding and following panels should still connect. Give each split two or three consecutive scenes.
 
 Set `skill` to the absolute directory containing the loaded `SKILL.md` and `edition` to the output directory.
 
@@ -21,10 +21,18 @@ python3 "$skill/scripts/manga.py" prepare --draft "$edition/metro-draft.json" --
 python3 "$skill/scripts/manga.py" finish --out "$edition"
 ```
 
-Pass `--git-index "$edition/git-index.json"` to `prepare` for Git-backed editions. Install the [planning requirements](requirements.txt) into a virtual environment when needed.
+Pass `--git-index "$edition/git-index.json"` to `prepare` for Git-backed editions and `--lang ko` for a Korean reader. Install the [planning requirements](requirements.txt) into a virtual environment when needed.
 
 ## Illustrate the panels
 
-Follow [Illustrating fixed cuts](references/illustration.md) when the user asks for pictures. Choose the frames before making an ImageGen call. Order from the fixed reference sheets, then import the returned images. Captions, labels, dialogue and evidence stay in the script for code-set lettering.
+For a complete comic, follow [Illustrating fixed cuts](references/illustration.md). Choose the frames, then edit the fixed portrait template with ImageGen. Preserve the red registration edges and keep the artwork inside the requested areas. Import only successful registrations. Give opened cuts new scenes from the route's sources and compose them in their own fixed rectangles. By default ImageGen draws lettering and art together. For code-set lettering use `--lettering overlay`. Send only the scripted in-drawing labels to ImageGen. The reader draws the remaining lettering and final borders.
 
-Deliver paths to `development-metro.json`, `placement-plan.json`, and `script.json`. For an illustrated edition include `frames.json` and `art/manifest.json`. State the evidence scope and material warnings, including any missing pictures.
+## Publish the reader
+
+After importing the art, build the reader. For an existing illustrated edition, reuse its frames and panel images. When ImageGen is unavailable or images are pending, publish a readable draft from the available script and sources and identify the missing art.
+
+```sh
+python3 "$skill/scripts/build_reader.py" --edition "$edition"
+```
+
+The default file is `reader/index.html` inside the edition. Use `--art PATH` for a separately stored illustration directory and `--root CUT_ID` to start with one chapter or route. Open the result and verify zoom, one in-place split, and its source links. Compare the SVG image bounds to their intended frame or reserved art area. They must coincide at every zoom. Inspect the inner edges for residual model borders or seams. For code-set lettering, verify that the lines reach their intended figures and the prose fits the reserved area. Deliver the reader, the covered range, and any material gaps. Keep the metro, script, placement plan, frames, and generated artwork with the edition.

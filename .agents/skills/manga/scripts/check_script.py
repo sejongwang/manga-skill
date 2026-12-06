@@ -6,14 +6,24 @@ from pathlib import Path
 
 from comic_lib import (SKILL, STRINGS, event_nodes, event_scope_problem, linked_events, load_json, load_strings,
                        needs_text, sha256_file, text_scope_problem)
-from scaffold_script import scaffold
+from scaffold_script import WRITING_MODE, cover_owners, scaffold, writer_slots
 
 SCHEMA = SKILL / "assets" / "script.schema.json"
 NAMES = ["shape", "code-owned", "citations", "scope", "length", "dramatized", "texts", "stages", "beats",
-         "text-share"]
+         "text-share", "visual-first"]
 CODE_FIELDS = ("route", "lead", "avoid")
 TEXT_BEAT, TEXT_BEAT_LINES, CAP, SAY, SAY_LINES, SPEAKERS, LABELS, LABEL, PIC = 70, 4, 64, 30, 3, 2, 4, 14, 400
 TAG = 12
+VISUAL_CAP = 48
+VISUAL_SAY = 26
+DIRECTION = 650
+EXCEPTION_TEXT = 160
+ANNOTATION = 160
+TRANSITION_REASONS = (
+    "scene change", "scene transition", "changes scene", "change of scene", "set the scene",
+    "situation explanation", "set up the scene", "scene opens",
+    "\uc7a5\uba74\uc774 \ubc14\ub00c", "\uc7a5\uba74 \uc804\ud658", "\uc0c1\ud669 \uc124\uba85",
+)
 TEXT_SHARE = 0.25  # of a route's beats; more lettered cells than this and the route reads as a document
 SHOWN = 30
 
@@ -33,14 +43,19 @@ def sentences(script):
     """(event id or None, key, facts, text node id or None) for every sentence that must cite facts."""
     for key, entry in items(script, "texts"):
         yield None, f"texts.{key}", entry.get("facts"), key.rpartition("#")[0]
+    for nid, entry in items(script, "covers"):
+        yield None, f"covers.{nid}", entry.get("facts"), nid
     for e, event in items(script, "events"):
         if event.get("face") is not None:
-            yield e, f"events.{e}.face", event["face"].get("facts"), None
+            face = event["face"]
+            yield e, f"events.{e}.face", face.get("facts"), None
+            for j, line in enumerate(face.get("lines", [])):
+                yield e, f"events.{e}.face.lines[{j}]", line.get("facts"), None
     for e, at, beat in beats_of(script):
         if beat.get("kind") == "talk":
             for j, line in enumerate(beat.get("lines") or []):
                 yield e, f"{at}.lines[{j}]", line.get("facts"), None
-            if "cap" in beat or "tag" in beat:  # the writer's own words on a dialogue cell
+            if any(key in beat for key in ("cap", "tag", "facts", "visual")):
                 yield e, at, beat.get("facts"), None
         else:
             yield e, at, beat.get("facts"), None
@@ -113,9 +128,9 @@ def over(key, value, limit):
     return [f"{key}: {n} code points, over {limit}"] if n > limit else []
 
 
-def picture(key, pic):
+def picture(key, pic, limit=PIC):
     labels = pic.get("labels") or []
-    bad = over(f"{key}.pic", pic.get("pic"), PIC)
+    bad = over(f"{key}.pic", pic.get("pic"), limit)
     bad += [f"{key}.labels: {len(labels)} labels, over {LABELS}"] if len(labels) > LABELS else []
     for i, label in enumerate(labels):
         bad += over(f"{key}.labels[{i}]", label, LABEL)
@@ -129,9 +144,12 @@ def check_length(script, ctx):
         node = ctx.plan["nodes"].get(nid)
         if node and slot in node.get("budget", {}):
             bad += over(f"texts.{key}", entry.get("text"), node["budget"][slot])
+    direction_limit = DIRECTION if ctx.visual_first else PIC
+    for nid, cover in items(script, "covers"):
+        bad += picture(f"covers.{nid}", cover, direction_limit)
     for e, event in items(script, "events"):
         if event.get("face") is not None:
-            bad += picture(f"events.{e}.face", event["face"])
+            bad += picture(f"events.{e}.face", event["face"], direction_limit)
     for _, at, beat in beats_of(script):
         kind = beat.get("kind")
         if kind == "text":
@@ -146,23 +164,27 @@ def check_length(script, ctx):
             bad += [f"{at}.lines: {len(speakers)} speakers, over {SPEAKERS}"] if len(speakers) > SPEAKERS else []
             for j, line in enumerate(lines):
                 bad += over(f"{at}.lines[{j}].say", line.get("say"), SAY)
-            bad += over(f"{at}.pic", beat.get("pic"), PIC)
+            bad += over(f"{at}.pic", beat.get("pic"), direction_limit)
             bad += over(f"{at}.cap", beat.get("cap"), CAP)
         elif kind == "pic":
             bad += over(f"{at}.cap", beat.get("cap"), CAP)
-            bad += picture(at, beat) if "pic" in beat else []
+            bad += picture(at, beat, direction_limit) if "pic" in beat else []
         bad += over(f"{at}.tag", beat.get("tag"), TAG)
     return bad
 
 
 def check_dramatized(script, ctx):
-    return [f"{at}.dramatized: a talk beat must say true" for _, at, beat in beats_of(script)
-            if beat.get("kind") == "talk" and beat.get("dramatized") is not True]
+    talking_faces = [(f"events.{e}.face", event["face"]) for e, event in items(script, "events")
+                     if (event.get("face") or {}).get("lines")]
+    talking_beats = [(at, beat) for _, at, beat in beats_of(script) if beat.get("kind") == "talk"]
+    return [f"{at}.dramatized: dialogue must say true" for at, row in talking_faces + talking_beats
+            if row.get("dramatized") is not True]
 
 
 def check_texts(script, ctx):
     written = dict(items(script, "texts"))
-    return [f"texts.{nid}#{slot}: not written ({reason})" for nid, slot, reason in ctx.needs
+    required = writer_slots(ctx.plan) if ctx.visual_first else ctx.needs
+    return [f"texts.{nid}#{slot}: not written ({reason})" for nid, slot, reason in required
             if f"{nid}#{slot}" not in written]
 
 
@@ -172,9 +194,10 @@ def check_stages(script, ctx):
     for rid in sorted({ctx.plan["homes"][e]["route"] for e in ctx.event_nodes}):
         if not (stages.get(rid) or {}).get("props"):
             bad.append(f"stages.{rid}: a home route needs a stage with at least one prop")
-    for e, at, beat in beats_of(script):
-        if beat.get("kind") != "talk":
-            continue
+    talking = [(e, f"events.{e}.face", event["face"]) for e, event in items(script, "events")
+               if (event.get("face") or {}).get("lines")]
+    talking += [(e, at, beat) for e, at, beat in beats_of(script) if beat.get("kind") == "talk"]
+    for e, at, beat in talking:
         rid = ctx.plan["homes"].get(e, {}).get("route")
         cast = {member.get("id") for member in (stages.get(rid) or {}).get("cast") or []}
         bad += [f"{at}.lines[{j}].who: {line.get('who')!r} is not in stages.{rid}.cast"
@@ -187,12 +210,12 @@ def check_beats(script, ctx):
     for e, event in items(script, "events"):
         if event.get("face") is None:
             bad.append(f"events.{e}.face: missing")
-        n = len(event.get("beats") or [])
-        if not 1 <= n <= 3:
-            bad.append(f"events.{e}.beats: {n} beats, need one to three")
-        first = (event.get("beats") or [{}])[0]
-        if isinstance(first, dict) and "tag" in first and (event.get("lead") or {}).get("tag"):
-            bad.append(f"events.{e}.beats[0].tag: the lead's time tag sits on the first beat; say it in cap")
+        beats = event.get("beats") or []
+        if len(beats) not in (0, 2, 3):
+            bad.append(f"events.{e}.beats: use two or three ordered scenes for a split, or no expansion")
+        featured = event.get("featuredBeat")
+        if featured is not None and (featured > len(beats) or beats[featured - 1]["kind"] == "text"):
+            bad.append(f"events.{e}.featuredBeat: choose an illustrated beat in the split")
     return bad
 
 
@@ -207,8 +230,153 @@ def check_text_share(script, ctx):
             if kinds.count("text") > TEXT_SHARE * len(kinds) and (not ctx.routes or rid in ctx.routes)]
 
 
+def is_line(text, limit=ANNOTATION):
+    return isinstance(text, str) and text.splitlines() == [text] and 0 < len(text.strip()) <= limit
+
+
+def normalized(text):
+    return "".join(ch.casefold() for ch in text if ch.isalnum())
+
+
+def caption_problems(row, visual, change, at):
+    caption = row.get("cap") or ""
+    failures = over(f"{at}.cap", caption, VISUAL_CAP)
+    if len(caption.splitlines()) > 2:
+        failures.append(f"{at}.cap: use at most two lines")
+    prose = normalized(caption)
+    if prose in {"and", "but", "later", "meanwhile", "so", "then", "그래서", "그런데", "하지만", "일단", "이어서"}:
+        failures.append(f"{at}.cap: use the connector to lead into a concrete action or observation")
+    labels = row.get("labels", []) + [mark["text"] for mark in row.get("marks", [])]
+    repeated = {normalized(text) for text in (*labels, change, visual.get("readWithoutCaption"), row.get("pic"))
+                if isinstance(text, str)}
+    if prose and prose in repeated:
+        failures.append(f"{at}.cap: repeats the picture; use a connector, another fact, or no caption")
+    return failures
+
+
+def visual_problems(row, at, stage, change, *, talking=False):
+    visual = row.get("visual") or {}
+    if not visual:
+        return caption_problems(row, {}, change, at)
+    names = {prop["id"] for prop in stage.get("props", [])}
+    failures = [f"{at}.visual.props: no prop {name!r} on this stage"
+                for name in visual.get("props", []) if name not in names]
+    for field in ("accent", "readWithoutCaption"):
+        if field in visual and not is_line(visual[field]):
+            failures.append(f"{at}.visual.{field}: write one line describing a visible target or cue")
+    if talking != (visual.get("kind") == "dialogue"):
+        failures.append(f"{at}.visual.kind: use dialogue only for a cut with dialogue")
+    cue = normalized(visual.get("readWithoutCaption") or "")
+    if cue and cue == normalized(change or ""):
+        failures.append(f"{at}.visual.readWithoutCaption: name what is physically visible instead of repeating the change")
+    if talking:
+        failures += dialogue_problems(row, at)
+        if row.get("marks") or row.get("labels"):
+            failures.append(f"{at}: dialogue pictures do not carry part labels")
+    failures += caption_problems(row, visual, change, at)
+    return failures
+
+
+def dialogue_problems(row, at):
+    lines = row.get("lines") or []
+    failures = [] if len(lines) <= 2 else [f"{at}.lines: use one or two brief utterances"]
+    for j, line in enumerate(lines):
+        failures += over(f"{at}.lines[{j}].say", line.get("say"), VISUAL_SAY)
+    return failures
+
+
+def cited_texts(ctx, facts):
+    for fact in facts:
+        kind, _, key = fact.partition(":")
+        if kind == "source":
+            record = ctx.metro.get("sources", {}).get(key, {})
+            yield record.get("excerpt") or ""
+        if kind == "claim":
+            record = ctx.metro.get("claims", {}).get(key, {})
+            if record.get("level") == "observed":
+                yield record.get("text") or ""
+
+
+def text_exception(beat, at, ctx):
+    reason, why = beat.get("reason"), beat.get("why") or ""
+    if reason not in {"unknown", "verbatim"} or not is_line(why, EXCEPTION_TEXT):
+        return [f"{at}: text requires an unknown or verbatim exception and a one-line reason"]
+    if reason == "unknown" and not any(fact.startswith("unknown:") for fact in beat["facts"]):
+        return [f"{at}: an unknown exception must cite the recorded unknown"]
+    if reason == "verbatim":
+        exact = " ".join(beat["text"].split())
+        if not exact or not any(exact in " ".join(value.split()) for value in cited_texts(ctx, beat["facts"])):
+            return [f"{at}: a verbatim exception must reproduce wording from a cited source or observed claim"]
+    if any(normalized(term) in normalized(why) for term in TRANSITION_REASONS):
+        return [f"{at}.why: route setup or scene changes belong in a picture, date tag, or connector"]
+    return []
+
+
+def visual_event(script, event_id, event, ctx):
+    at = f"events.{event_id}"
+    failures = []
+    change = event.get("change")
+    if change is not None and not is_line(change):
+        failures.append(f"{at}.change: state what changed from before to after in one line")
+    face = event.get("face") or {}
+    stage = script["stages"].get(event["route"], {})
+    if face:
+        failures += visual_problems(face, f"{at}.face", stage, change, talking=bool(face.get("lines")))
+    beats = event.get("beats") or []
+    pictures = sum(beat["kind"] != "text" for beat in beats)
+    if beats and pictures < 2:
+        failures.append(f"{at}.beats: a split needs at least two illustrated scenes")
+    previous = {normalized(face["pic"])} if face else set()
+    for index, beat in enumerate(beats):
+        key = f"{at}.beats[{index}]"
+        if beat["kind"] == "text":
+            failures += text_exception(beat, key, ctx)
+        elif beat.get("use") == "face":
+            failures.append(f"{key}: write a new evidence-backed detail scene instead of reusing the closed face")
+        else:
+            picture = normalized(beat.get("pic", ""))
+            if picture in previous:
+                failures.append(f"{key}.pic: the detail scene repeats another drawing")
+            previous.add(picture)
+            failures += visual_problems(beat, key, stage, change, talking=beat["kind"] == "talk")
+    return failures
+
+
+def visual_covers(script, ctx, owners):
+    covers = script.get("covers") or {}
+    failures = []
+    for nid, cover in covers.items():
+        if nid not in owners:
+            failures.append(f"covers.{nid}: expected a chapter or route node")
+            continue
+        if ctx.routes and cover["route"] not in ctx.routes:
+            continue
+        if cover["route"] != owners[nid]:
+            failures.append(f"covers.{nid}.route: use the stage assigned to this chapter or route")
+        if "use" in cover:
+            failures.append(f"covers.{nid}.use: write a distinct route or chapter overview")
+        else:
+            stage = script["stages"].get(cover["route"], {})
+            failures += visual_problems(cover, f"covers.{nid}", stage, None)
+    return failures
+
+
+def check_visual_first(script, ctx):
+    if not ctx.visual_first:
+        return []
+    covers = cover_owners(ctx.plan, ctx.metro)
+    homes = {ctx.plan["homes"][e]["route"] for e in ctx.event_nodes}
+    routes = (homes | (set(covers.values()) - {None}))
+    active = routes & ctx.routes if ctx.routes else routes
+    failures = visual_covers(script, ctx, covers)
+    for event_id, event in items(script, "events"):
+        if event.get("route") in active:
+            failures += visual_event(script, event_id, event, ctx)
+    return failures
+
+
 CHECKS = [check_shape, check_code_owned, check_citations, check_scope, check_length, check_dramatized, check_texts,
-          check_stages, check_beats, check_text_share]
+          check_stages, check_beats, check_text_share, check_visual_first]
 ADVISORY = {"texts"}  # listed always, failing only with strict
 WARNINGS = {"text-share"}  # listed always, never failing
 
@@ -230,7 +398,8 @@ def check(script, plan, metro, sha, strings=STRINGS, strict=False, routes=None):
 
     `routes` limits rules 8 and 9 to those home routes, so one route can be checked while others are unwritten.
     """
-    ctx = Context(plan, metro, sha, strings, routes)
+    visual_first = isinstance(script, dict) and script.get("writing") == WRITING_MODE
+    ctx = Context(plan, metro, sha, strings, routes, visual_first)
     results = []
     for number, (name, fn) in enumerate(zip(NAMES, CHECKS), 1):
         try:
@@ -249,9 +418,10 @@ def check(script, plan, metro, sha, strings=STRINGS, strict=False, routes=None):
 
 
 class Context:
-    def __init__(self, plan, metro, sha, strings, routes=None):
+    def __init__(self, plan, metro, sha, strings, routes=None, visual_first=False):
         self.plan, self.metro, self.sha, self.strings, self.routes = plan, metro, sha, strings, routes
         self.needs = needs_text(plan)
+        self.visual_first = visual_first
         self.event_nodes = event_nodes(plan)
 
 

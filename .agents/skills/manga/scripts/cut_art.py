@@ -12,7 +12,7 @@ import numpy as np
 from PIL import Image
 from scipy import ndimage
 
-from art_sheets import BORDER
+from art_sheets import BORDER, REGISTRATION
 from comic_lib import slug
 CELL_DARK = 110      # border lines are darker than this; the grey numbers and the reserved marks are lighter
 INK_DARK = 150       # line art for erasing remnants and finding figures
@@ -60,6 +60,9 @@ def detect(im):
 
 def outer(cell):
     """A sheet cell's outer border box (x0, y0, x1, y1), which is what the detector finds."""
+    if "guide" in cell:
+        x, y, w, h = cell["guide"]
+        return x, y, x + w, y + h
     x, y, w, h = cell["rect"]
     return x - BORDER, y - BORDER, x + w + BORDER, y + h + BORDER
 
@@ -77,12 +80,12 @@ def match(cells, boxes):
     return [boxes[j] for j in picks] if len(set(picks)) == len(picks) else None
 
 
-def area_box(cell, box):
-    """The picture area in the returned picture: the same share of the found cell that `area` is of its outer box."""
+def area_box(cell, box, region):
+    """The picture area in the returned picture: the same share of the found cell as the named region."""
     ox0, oy0, ox1, oy1 = outer(cell)
     x0, y0, x1, y1 = box
     sx, sy = (x1 - x0) / (ox1 - ox0), (y1 - y0) / (oy1 - oy0)
-    ax, ay, aw, ah = cell["area"]
+    ax, ay, aw, ah = cell[region]
     return (round(x0 + (ax - ox0) * sx), round(y0 + (ay - oy0) * sy),
             round(x0 + (ax + aw - ox0) * sx), round(y0 + (ay + ah - oy0) * sy))
 
@@ -116,6 +119,59 @@ def clean(im, box):
     return a.astype(np.uint8)
 
 
+def panel_canvas(picture, size, anchors=()):
+    """Compose a target-sized sheet of white paper, scaling the ink uniformly."""
+    width, height = size
+    pw, ph = picture.size
+    ink = picture.convert("L").point(lambda value: 255 if value < WHITE_SNAP else 0).getbbox()
+    left = top = 0
+    right, bottom = pw, ph
+    if ink:
+        ix, iy, ir, ib = ink
+        margin = max(1, round(min(picture.size) * .025))
+        # Use any safely trimmable paper on the axis that would otherwise limit the drawing.
+        if pw * height > ph * width:
+            left, right = trim_paper(pw, round(ph * width / height), ix - margin, ir + margin)
+        else:
+            top, bottom = trim_paper(ph, round(pw * height / width), iy - margin, ib + margin)
+    drawing = picture.crop((left, top, right, bottom))
+    scale = min(width / drawing.width, height / drawing.height)
+    draw_size = (max(1, round(drawing.width * scale)), max(1, round(drawing.height * scale)))
+    art = drawing.resize(draw_size, Image.Resampling.LANCZOS)
+    x, y = (width - art.width) // 2, (height - art.height) // 2
+    page = Image.new("RGB", size, "white")
+    page.paste(art, (x, y))
+    points = [[(x + (hx * pw - left) * art.width / (right - left)) / width,
+               (y + (hy * ph - top) * art.height / (bottom - top)) / height] for hx, hy in anchors]
+    return page, points
+
+
+def trim_paper(length, target, ink_start, ink_end):
+    near, far = max(0, ink_start), max(0, length - ink_end)
+    trim = min(max(0, length - target), near + far)
+    first = min(near, max(trim - far, trim // 2))
+    return first, length - (trim - first)
+
+
+def picture_pixels(im, cell, box):
+    """Keep drawing strokes that crossed into a reserved band without moving the cut."""
+    left, top, right, bottom = area_box(cell, box, "rect")
+    x0, y0, x1, y1 = area_box(cell, box, "area")
+    full = clean(im, (left, top, right, bottom))
+    x_offset, y_offset = x0 - left, y0 - top
+    planned = full[y_offset:y1 - top, x_offset:x1 - left]
+    if (x_offset, y_offset) == (0, 0):
+        return planned, False
+    ink = (full < INK_DARK).any(axis=2)
+    ink[y_offset:, x_offset:] = False
+    seen_y, seen_x = np.nonzero(ink)
+    if len(seen_y) < 30:
+        return planned, False
+    kept_y = max(0, min(y_offset, int(seen_y.min()) - 3))
+    kept_x = max(0, min(x_offset, int(seen_x.min()) - 3))
+    return full[kept_y:, kept_x:], True
+
+
 def heads(picture):
     """Top of each standing figure's head, left to right, as pixel (x, y). A figure is a connected blob of ink at
     least half as tall as all the ink whose top is near the top of all the ink (the order asks for heads to be the
@@ -142,9 +198,83 @@ def heads(picture):
     return sorted(found)
 
 
+def registered_cut(sheet, image):
+    """Check the red guides against the input coordinates, then cut at those coordinates."""
+    if image.size != tuple(sheet["size"]):
+        return None, f"page size mismatch: {image.size}; expected {tuple(sheet['size'])}"
+    pixels = np.array(image)
+    r, g, b = pixels.astype(np.int16).transpose(2, 0, 1)
+    red = (r > 155) & (r - g > 65) & (r - b > 65) & (np.abs(g - b) < 29) & (g < 95)
+    guides = np.zeros_like(red)
+    art = np.zeros_like(red)
+    out = {}
+    offsets = {}
+    for cell in sheet["cells"]:
+        x0, y0, x1, y1 = outer(cell)
+        dx = min(20, max(5, round((x1 - x0) * .045)))
+        dy = min(20, max(5, round((y1 - y0) * .045)))
+        mx, my = (x1 - x0) // 5, (y1 - y0) // 5
+        sides = [
+            (np.s_[y0-dy:y0+dy+BORDER, x0+mx:x1-mx], 0, dy),
+            (np.s_[y1-dy-BORDER:y1+dy, x0+mx:x1-mx], 0, dy),
+            (np.s_[y0+my:y1-my, x0-dx:x0+dx+BORDER], 1, dx),
+            (np.s_[y0+my:y1-my, x1-dx-BORDER:x1+dx], 1, dx),
+        ]
+        side_offsets = []
+        for slices, axis, tolerance in sides:
+            mask = red[slices]
+            straight = mask.mean(axis=1-axis) >= .75
+            edges = runs(straight, 1)
+            if not edges:
+                return None, f"red guide does not align with the fixed frame for {cell['node']}"
+            center = tolerance + (BORDER - 1) / 2
+            side_offsets.append(min(abs((start + end - 1) / 2 - center) for start, end in edges))
+        offsets[cell["node"]] = max(side_offsets)
+        guides[y0-dy:y0+dy+BORDER, x0-dx:x1+dx] = True
+        guides[y1-dy-BORDER:y1+dy, x0-dx:x1+dx] = True
+        guides[y0-dy:y1+dy, x0-dx:x0+dx+BORDER] = True
+        guides[y0-dy:y1+dy, x1-dx-BORDER:x1+dx] = True
+        if cell["picture"]:
+            art[y0:y1, x0:x1] = True
+    if np.count_nonzero(red & ~guides) > 16:
+        return None, "red pixels appeared away from the registration guides"
+    fringe = guides & (r - g > 12) & (r - b > 12) & (np.abs(g - b) < 26)
+    dark = (r + g + b < 570) & ~red & ~fringe
+    if np.count_nonzero(dark & ~art) > 64:
+        return None, "visible ink crossed a fixed art region or filled a blank panel"
+    pixels[red | fringe] = 255
+    pixels[(pixels >= WHITE_SNAP).all(axis=2)] = 255
+    for index, cell in enumerate(sheet["cells"]):
+        if not cell["picture"]:
+            continue
+        x, y, w, h = cell["output"]
+        cut_pixels = pixels[y:y+h, x:x+w]
+        x0, y0, x1, y1 = outer(cell)
+        entire = pixels[y0:y1, x0:x1]
+        ink_count = np.count_nonzero((entire < INK_DARK).any(axis=2))
+        if ink_count < 30:
+            return None, f"{cell['picture']} has no visible ink"
+        overlap = ink_count - np.count_nonzero((cut_pixels < INK_DARK).any(axis=2))
+        if overlap:
+            picture, _ = panel_canvas(Image.fromarray(entire), (w, h))
+        else:
+            picture = Image.fromarray(cut_pixels)
+        row = {"w": w, "h": h, "sheet": sheet["sheet"], "index": index,
+               "registration": REGISTRATION, "crop": cell["output"], "guideOffsetPx": offsets[cell["node"]],
+               "cleanPaper": True, "drift": 0}
+        if overlap:
+            row["codeBandOverflowPixels"] = int(overlap)
+        if cell["kind"] == "talk" and sheet.get("lettering") != "integrated":
+            row["heads"] = [[round(hx / w, 3), round(hy / h, 3)] for hx, hy in heads(picture)]
+        out[cell["picture"]] = (picture, row)
+    return out, None
+
+
 def cut(sheet, picture_path):
     """Return ({picture id: (image, entry)}, None) or (None, refusal message). Writes nothing."""
     im = Image.open(picture_path).convert("RGB")
+    if sheet.get("registration") == REGISTRATION:
+        return registered_cut(sheet, im)
     boxes = detect(im)
     cells = sheet["cells"]
     if len(boxes) != len(cells):
@@ -158,14 +288,22 @@ def cut(sheet, picture_path):
             continue
         ox0, oy0, ox1, oy1 = outer(cell)
         model_aspect = (box[2] - box[0]) / (box[3] - box[1])
-        pixels = clean(im, area_box(cell, box))
+        integrated = sheet.get("lettering") == "integrated"
+        if integrated:
+            pixels, overflow = clean(im, area_box(cell, box, "rect")), False
+        else:
+            pixels, overflow = picture_pixels(im, cell, box)
         if np.count_nonzero((pixels < INK_DARK).any(axis=2)) < 30:
             return None, f"{cell['picture']} has no visible ink"
         picture = Image.fromarray(pixels)
         entry = {"file": f"art/{slug(cell['picture'])}.png", "w": picture.width, "h": picture.height,
                  "sheet": sheet["sheet"], "index": index,
                  "drift": round(abs(math.log(model_aspect / ((ox1 - ox0) / (oy1 - oy0)))), 3)}
-        if cell["kind"] == "talk":
+        if integrated:
+            entry["cleanPaper"] = True
+        if overflow:
+            entry["keptLetteringOverflow"] = True
+        if cell["kind"] == "talk" and not integrated:
             entry["heads"] = [[round(hx / picture.width, 3), round(hy / picture.height, 3)] for hx, hy in heads(picture)]
         out[cell["picture"]] = (picture, entry)
     return out, None

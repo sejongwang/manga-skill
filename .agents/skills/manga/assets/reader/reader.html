@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="{{lang}}">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>{{title}}</title>
+<style>{{css}}</style>
+</head>
+<body>
+<svg id="stage" role="group" data-ui-label="stage"></svg>
+<div id="txt"></div>
+<div id="panel-corners"></div>
+<div class="title" id="title"></div>
+<div class="msg" id="msg" role="status"></div>
+<nav class="hud" id="hud" data-ui-label="toolbar">
+  <div class="depth" id="depth" data-ui-label="depth"></div>
+  <span class="sep"></span>
+  <button id="up"><span data-ui="collapse"></span><kbd>Esc</kbd></button>
+  <span class="sep"></span>
+  <div class="seg" role="group" data-ui-label="zoom">
+    <button id="zoom-out" data-ui-label="zoomOut">−</button>
+    <button id="z0" aria-pressed="false"><span data-ui="zoomAll"></span><kbd>1</kbd></button>
+    <button id="z1" aria-pressed="true"><span data-ui="zoomPage"></span><kbd>2</kbd></button>
+    <button id="z2" aria-pressed="false"><span data-ui="zoomClose"></span><kbd>3</kbd></button>
+    <button id="zoom-in" data-ui-label="zoomIn">+</button>
+  </div>
+  <span class="sep"></span>
+  <button id="path" aria-pressed="false"><span data-ui="path"></span><kbd>P</kbd></button>
+  <button id="fs"><span data-ui="fullscreen"></span><kbd>F</kbd></button>
+  <button id="reset"><span data-ui="reset"></span></button>
+</nav>
+<svg id="mini" class="mini" tabindex="-1" data-ui-label="minimap"></svg>
+<dialog id="source-dialog" aria-labelledby="source-title">
+  <form method="dialog"><button data-ui="closeDetails"></button></form>
+  <h2 id="source-title"></h2>
+  <div id="source-body"></div>
+</dialog>
+<script>window.COMIC_DATA = {{data}};</script>
+<script>{{js}}</script>
+</body>
+</html>

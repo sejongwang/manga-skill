@@ -7,6 +7,7 @@ import sys
 import tempfile
 import unittest
 from pathlib import Path
+import re
 
 ROOT = Path(__file__).resolve().parents[1]
 SKILL = ROOT / ".agents" / "skills" / "manga"
@@ -25,10 +26,18 @@ def caption(text, *facts):
     return {"text": text, "facts": list(facts)}
 
 
-def picture(description, text, fact):
+def picture(description, change, cue, fact, kind):
     return {
-        "face": {"pic": description, "labels": [], "facts": [fact]},
-        "beats": [{"kind": "pic", "use": "face", "cap": text, "facts": [fact]}],
+        "change": change,
+        "face": {
+            "pic": description, "labels": [], "facts": [fact],
+            "visual": {"kind": kind, "props": ["page"], "accent": "The folded corner.", "readWithoutCaption": cue},
+        },
+        "beats": [
+            {"kind": "pic", "pic": "Close-up of the fold between the two visible edges.", "facts": [fact]},
+            {"kind": "pic", "pic": "An overhead view shows where the sheet comes to rest.", "facts": [fact]},
+        ],
+        "featuredBeat": 2,
     }
 
 
@@ -53,30 +62,37 @@ class PipelineTest(unittest.TestCase):
                              "--out", self.out, *args, status=status)
 
     def write_parts(self):
-        stages = {"props": [{"id": "page", "name": "Page", "look": "One page with a folded corner."}], "cast": []}
+        stage = {"props": [
+            {"id": "page", "name": "Page", "look": "One sheet with a folded corner.",
+             "states": {"interrupted": "A torn lower edge.", "complete": "Four intact edges."}},
+            {"id": "tray", "name": "Tray", "look": "A rectangular desktop tray.",
+             "states": {"empty": "Bare bottom.", "full": "The page rests between its sides."}},
+            {"id": "window", "name": "Editor", "look": "A plain window with a thick title bar.",
+             "states": {"closed": "No content area.", "open": "The working page is visible."}},
+        ], "cast": []}
         files = {
-            "stages": {"export": stages},
+            "stages": {"export": stage},
+            "covers": {"cut:route:export": {"route": "export", "pic": "Two filing states on a dated rail.",
+                                             "facts": ["event:safe-write"]}},
             "events": {
-                "partial-file": picture("A page trails out of a closed editor window.", "The export stopped midway.",
-                                        "event:partial-file"),
-                "safe-write": picture("A complete page slips into the export tray.", "The file is replaced at the end.",
-                                      "event:safe-write"),
+                "partial-file": picture("A page trails out of a closed editor window.", "Writing file to partial file.",
+                                        "Only one half of the sheet remains.", "event:partial-file", "structure"),
+                "safe-write": picture("A complete page slips into the export tray.", "Early replace to late replace.",
+                                      "A full sheet arrives in the tray.", "event:safe-write", "before-after"),
             },
             "texts": {
                 "cut:root#head": caption("Saving the export", "event:safe-write"),
                 "cut:root#body": caption("One change protected the existing file during export.", "event:safe-write"),
-                "cut:event:partial-file#body": caption("Closing could leave a partial file.", "event:partial-file"),
-                "cut:event:safe-write#body": caption("Replace after writing.", "event:safe-write"),
             },
         }
         checks = {
-            "stages": {"verification": stages},
+            "stages": {"verification": stage},
+            "covers": {"cut:route:verification": {"route": "verification", "pic": "The intact file next to a trace.",
+                                                   "facts": ["event:verify-save"]}},
             "events": {
                 "verify-save": picture("An interrupted write leaves the old page in the tray.",
-                                       "In the test, the old file survived.", "event:verify-save"),
-            },
-            "texts": {
-                "cut:route:verification#body": caption("What did the interrupt test show?", "event:verify-save"),
+                                       "Attempted overwrite to preservation.", "The old folded sheet stays put.",
+                                       "event:verify-save", "comparison"),
             },
         }
         write(self.out / "script.parts" / "export.json", files)
@@ -107,7 +123,8 @@ class PipelineTest(unittest.TestCase):
         self.write_parts()
         self.run_tool("manga.py", "finish", "--out", self.out)
         art = self.out / "illustration"
-        self.run_tool("artwork.py", "prepare", "--edition", self.out, "--out", art, "--route", "export")
+        self.run_tool("artwork.py", "prepare", "--edition", self.out, "--out", art,
+                      "--parent", "cut:route:export", "--lettering", "overlay")
 
         frames_path = art / "frames.json"
         original_frames = frames_path.read_bytes()
@@ -144,10 +161,94 @@ class PipelineTest(unittest.TestCase):
         self.assertEqual(frames_path.read_bytes(), original_frames)
         for item in layout["cells"]:
             picture = manifest["pictures"][item["picture"]]
-            self.assertEqual((picture["w"], picture["h"]), tuple(item["area"][2:]))
+            self.assertEqual((picture["w"], picture["h"]), tuple(item["output"][2:]))
+            self.assertEqual(picture["crop"], item["output"])
+            self.assertEqual(picture["guideOffsetPx"], 0)
             self.assertFalse(picture["warnings"])
             with Image.open(art / picture["file"]) as crop:
                 self.assertEqual(crop.getpixel((0, 0)), (255, 255, 255))
+
+        packed_manifest = manifest_path.read_bytes()
+        returned.resize((1000, 1536)).save(raw)
+        wrong_page = self.run_tool("artwork.py", "ingest", "--out", art, "--job", job["id"], "--image", raw, status=2)
+        self.assertIn("page size mismatch", wrong_page)
+        shifted = Image.new("RGB", returned.size, "white")
+        shifted.paste(returned, (35, 0))
+        shifted.save(raw)
+        wrong_frames = self.run_tool("artwork.py", "ingest", "--out", art, "--job", job["id"], "--image", raw, status=2)
+        self.assertIn("red guide does not align", wrong_frames)
+        draw.rectangle((2, 2, 17, 17), fill="black")
+        returned.save(raw)
+        overflow = self.run_tool("artwork.py", "ingest", "--out", art, "--job", job["id"], "--image", raw, status=2)
+        self.assertIn("visible ink crossed", overflow)
+        self.assertEqual(manifest_path.read_bytes(), packed_manifest)
+        self.assertEqual(frames_path.read_bytes(), original_frames)
+
+    def test_opening_beats_require_new_art(self):
+        self.prepare()
+        self.write_parts()
+        path = self.out / "script.parts" / "export.json"
+        part = read(path)
+        part["events"]["safe-write"]["beats"] = [{"kind": "pic", "use": "face", "facts": ["event:safe-write"]}]
+        write(path, part)
+        result = self.run_tool("manga.py", "finish", "--out", self.out, status=1)
+        self.assertIn("use two or three ordered scenes for a split", result)
+        self.assertIn("write a new evidence-backed detail scene", result)
+
+    def test_reader_embeds_art_keeps_frames_and_preserves_sources(self):
+        from PIL import Image
+
+        self.prepare()
+        self.write_parts()
+        self.run_tool("manga.py", "finish", "--out", self.out)
+        art = self.out / "illustration"
+        root = "cut:route:export"
+        self.run_tool("artwork.py", "prepare", "--edition", self.out, "--out", art, "--parent", root)
+        frames = read(art / "frames.json")
+        frame_bytes = (art / "frames.json").read_bytes()
+        self.assertEqual(frames["lettering"], "integrated")
+        index = read(art / "image-jobs.json")
+        image = art / "art" / "panel.png"
+        image.parent.mkdir()
+        Image.new("RGB", (40, 24), "white").save(image)
+        write(image.parent / "manifest.json", {
+            "lettering": "integrated", "scriptSha256": index["scriptSha256"],
+            "pictures": {"partial-file/face": {"file": "art/panel.png", "w": 40, "h": 24}},
+        })
+
+        result = self.run_tool("build_reader.py", "--edition", self.out, "--root", root)
+        self.assertIn("5 pictures use script text while artwork is missing: partial-file/beat0, partial-file/beat1, safe-write/beat0, safe-write/beat1, safe-write/face", result)
+        html = (self.out / "reader" / "index.html").read_text()
+        payload = re.search(r"window.COMIC_DATA = (.+);</script>", html).group(1)
+        data = json.loads(payload)
+        first, second = data["root"]["bands"][0]
+        left, top, _, _ = frames["nodes"][root]["box"]
+        x, y, w, h = frames["nodes"][first["id"]]["box"]
+        self.assertEqual(first["box"], [round(x - left, 4), round(y - top, 4), w, h])
+        self.assertTrue(first["cell"]["baked"])
+        image = data["images"][first["cell"]["pic"]]
+        self.assertTrue(image["src"].startswith("data:image/png;base64,"))
+        self.assertLessEqual(abs(image["h"] * w / h - image["w"]), 1)
+        self.assertNotIn("pic", second["cell"])
+        self.assertNotIn("pic", first["bands"][0][0]["cell"])
+        self.assertEqual([cut["kind"] for cut in first["bands"][0]], ["beat", "beat"])
+        self.assertNotIn("cuts", first)
+        self.assertEqual(first["cell"]["details"]["cards"][0]["locator"], "issues/1")
+        self.assertEqual((art / "frames.json").read_bytes(), frame_bytes)
+
+    def test_transition_cannot_be_a_text_exception_and_captions_need_a_distinct_job(self):
+        self.prepare()
+        self.write_parts()
+        path = self.out / "script.parts" / "verification.json"
+        part = read(path)
+        event = part["events"]["verify-save"]
+        event["face"]["cap"] = event["change"]
+        event["beats"].append({"kind": "text", "text": "No release record.", "reason": "unknown",
+                               "why": "The scene changes.", "facts": ["unknown:verify-save"]})
+        write(path, part)
+        result = self.run_tool("manga.py", "finish", "--out", self.out, status=1)
+        self.assertIn("repeats the picture", result)
+        self.assertIn("scene changes belong", result)
 
     def test_bad_citation_cannot_publish_a_script(self):
         self.prepare()

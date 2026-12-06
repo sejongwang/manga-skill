@@ -1,10 +1,10 @@
 # Manga
 
-Manga is a Codex skill that turns a codebase and its available history into an evidence-backed manga. It organizes changes into thematic routes, writes what each panel should show, and assigns each fact a place in the panel hierarchy. For illustrated editions, Codex's built-in ImageGen fills reference sheets made from the fixed cuts.
+Manga is a Codex skill that turns a codebase and its available history into an evidence-backed manga. It organizes changes into thematic routes, writes what each panel should show, and assigns each fact a place in the panel hierarchy. Codex's built-in ImageGen draws the pictures, and Manga assembles a zoomable offline reader from the fixed cuts.
 
 ## Install
 
-Requires Codex, Python 3.10 or later, and Git for history-backed editions. Illustration also uses Node.js and a Codex session with built-in ImageGen.
+Requires Codex and Python 3.10 or later. History-backed editions use Git. The reader uses Node.js to prepare frames, and illustrated editions use Codex with built-in ImageGen.
 
 ```sh
 git clone https://github.com/sejongwang/manga-skill.git
@@ -17,8 +17,9 @@ Open Codex in the codebase you want to analyze. Mention the skill using any of t
 
 ```text
 $manga Plan the development story of this repository.
-$manga Trace the export feature since v1.2 and illustrate that route.
-$manga Create an illustrated account of /path/to/another/checkout.
+$manga Make a zoomable comic of the export changes from v1.2 to v1.4.
+$manga Make a comic with code-set captions, dialogue, and speech leaders.
+$manga Turn these incident notes into an illustrated comic with source links.
 ```
 
 The same planning skill can be loaded in Claude Code by linking the repository's `.claude/skills/manga` into `~/.claude/skills/manga` and running `/manga`. The built-in illustration workflow runs in Codex.
@@ -32,8 +33,9 @@ The same planning skill can be loaded in Claude Code by linking the repository's
 | `script.json` | Drawing directions, captions, optional dramatized dialogue, and fact references |
 | `illustration/frames.json` | Fixed cut rectangles and reserved picture areas |
 | `illustration/art/manifest.json` | Imported panel PNGs, raw ImageGen sheets, and artwork warnings |
+| `reader/index.html` | Offline comic with zoom, in-place panel expansion, and source details |
 
-The edition retains the editorial draft, route briefs, and writer fragments for revision. The metro is a data graph. Frames, script, and artwork are separate inputs for a comic reader.
+Open `reader/index.html` in a browser. Click a panel to open its next scenes, use the toolbar or pinch to zoom, and drag to move around. The number in the lower-right corner gives the maximum remaining levels for that panel. A panel at the deepest available level uses that corner for a **Sources** link when records or unresolved details are available. ImageGen can draw lettering into the art, or the reader can typeset titles, dates, captions, and dialogue and draw speech leaders. The edition retains the metro, script, and frames so it can be rebuilt when more art or evidence is available.
 
 ## Example and verification
 

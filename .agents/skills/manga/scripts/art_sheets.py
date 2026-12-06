@@ -1,100 +1,199 @@
 """Draw one ImageGen reference sheet from each selected parent frame."""
 
-import math
+import json
 import textwrap
 
 from PIL import Image, ImageDraw, ImageFont
 
 BORDER = 5
 MARGIN = 24
-MIN_GAP = 14
-PIXELS = 1536 * 1024
-STYLE = (
-    "Thin black hand-drawn lines on white, with one small orange accent per drawing. "
-    "Use simple props and anonymous stick figures with round heads. Separate silhouettes clearly. "
-    "Use every reference border and preserve the cells, their order, proportions, gaps and margins. "
-    "Keep gray areas and unnumbered cells white and empty. Replace each number with its drawing. "
-    "Keep a little space between the ink and the border. Use no lettering, speech bubbles, "
-    "labels, numbers, logos, decoration, or watermarks."
-)
+EDIT_SIZE = (1024, 1536)
+REGISTRATION = "red-frames/v1"
+STYLE = """[Drawing style]
+- Draw an explanatory black-and-white science webcomic. People have round heads, line bodies and line limbs, with blank faces. Show reactions through posture and gesture.
+- Use fine, slightly irregular black pen lines on pure white. Omit shading, gradients, textures and background decoration.
+- Orange is the only accent. Apply it to the single named point of attention in each illustrated cell. Keep all other objects black and white, using shapes or positions to show their states.
+- Draw recognizable objects with a few lines. Omit cute mascot styling, emoji-like icons, check marks, X stamps and sparkle lines.
+- Preserve each named prop's shape, relative proportions and usual position across the route. Show the difference through the named visible change.
+- Leave generous white space inside each picture area."""
+
+DIALOGUE = """[Dialogue cells]
+- Leave all speech and speech leaders for the compositor. Only explicitly requested object labels belong in the drawing.
+- Keep the figures apart and give them the same silhouettes in every dialogue cell. Place A on the left and B on the right. Follow the cast descriptions in [Stage].
+- The tops of the heads are the highest ink in the picture area. Leave a little white above them and omit punctuation, effects, or speech balloons around the heads.
+- Keep held objects below the heads and close to the body.
+- Draw only the indicated figures and what they hold. Omit ground lines, shadows, scenery and furniture."""
+
+LETTERING = """[Lettering]
+Paint only the quoted in-drawing labels listed for the cell. Use clear upright glyphs, copy the exact spelling, and put each word on or beside its object. A thin line to a part and a date printed on a drawn timeline are part of the drawing when specifically requested.
+Leave the reserved strip pure white. The compositor draws all page titles, panel borders, text-only panels, date tags, captions, dialogue and speech leaders. Omit template numbers, bubbles, unquoted writing, signatures, watermarks, and logos."""
+
+INTEGRATED_LETTERING = """[Lettering with the drawing]
+Compose each finished panel, including all the quoted copy, in one pass. Within the fixed frame, choose scale, placement and white space around the words to suit the scene.
+Typeset the quoted Korean or Latin words verbatim, once per occurrence. Use precise regular-weight font glyphs, even spacing and straight baselines. Follow the supplied font specimen if present. The specimen supplies letterforms, and its sample words are printed only when that panel requests them.
+Put short captions on open paper. Set dialogue as unboxed text near the speaker and connect it to the speaker with a single thin black line. Connect part labels to the object with the same fine line when it helps. Keep all ink inside its frame. Omit template numbers, speech balloons, decorative boxes, invented text and logos."""
+
+INTEGRATED_DIALOGUE = """[People]
+Use the same anonymous stick figures with blank round heads and line limbs across the route. Keep A on the left and B on the right when both speak. Gesture and the carried object should be as legible as the line of dialogue."""
+
+LIMITS = """[Do not assert]
+Show only the visible observations described for each panel. Use the illustrations to represent recorded contrasts, changes, or chronology. Leave the cause, scale, duration, and resolution of an unverified outcome visually open. Omit evidence-free mechanisms, effect arrows, and success or failure marks that would settle an open question."""
+
+
+def artwork_prompt(size, layout, directions, routes, stages, boundaries, integrated):
+    stage_lines = []
+    for index, route in enumerate(routes, 1):
+        stage = stages[route]
+        stage_lines.append(f"Stage {index}. Keep every recurring silhouette consistent.")
+        for prop in stage.get("props", []):
+            stage_lines.append(f"- {prop['name']}: {prop['look']}")
+            for state, look in (prop.get("states") or {}).items():
+                stage_lines.append(f"  - {state}: {look}")
+        for person in stage.get("cast", []):
+            stage_lines.append(f"- Figure {person['id']}: {person['look']}")
+    return "\n\n".join([
+        (
+            "Use case: precise-object-edit. Edit the supplied reference PNG in place. "
+            f"Return the same portrait canvas at exactly {size[0]} by {size[1]} px. "
+            "Keep every pure red #FF0000 guide rectangle in its original location, with four thin straight red edges. "
+            "Keep all page margins, panel gaps, the white safety margin just inside each red guide, and blank panels white. "
+            "Use red exclusively for those existing rectangle guides. Do not draw any black frames, extra red marks, "
+            "additional boxes around panels, or a newly arranged page. Paint only inside the listed paint regions. "
+            + ("Each numbered cell receives the whole finished panel, art and lettering together. "
+               "Compose freely inside it. Use the white paper and proportions of the reference, and replace "
+               "its gray numbers with the finished content. Keep blank cells and gutters white."
+               if integrated else "Each numbered area receives a drawing. Erase the guides and numbers. "
+               "Keep reserved areas, blank cells and gutters white.")
+        ),
+        "[Fixed layout] Coordinates are x, y, width, height in reference pixels.\n" + "\n".join(layout),
+        STYLE,
+        INTEGRATED_DIALOGUE if integrated else DIALOGUE,
+        "[Stage]\n" + "\n".join(stage_lines),
+        "[Cell directions]\n" + "\n".join(directions),
+        INTEGRATED_LETTERING if integrated else LETTERING,
+        LIMITS + ("\n" + "\n".join(f"- {line}" for line in boundaries) if boundaries else ""),
+    ])
+
+
+def lettering_band(w, h, letters, talk=False):
+    """Return the side and share of the frame reserved for code-set lettering."""
+    if not any(letters):
+        return "top", 0
+    rows = sum(len(textwrap.wrap(paragraph, width=max(8, round(w / (h * .039)))))
+               for line in letters if line for paragraph in line.splitlines())
+    return "top", min(.58, max(.21, .10 + rows * .105))
 
 
 def area_for(rect, letters, talk=False):
-    """Reserve space for code-set lettering before fitting any image."""
     x, y, w, h = rect
-    if not any(letters):
-        return rect
-    on_left = not talk and w / h >= 1.65
-    text_width = w * 0.37 if on_left else w
-    rows = sum(len(textwrap.wrap(line, width=max(8, round(text_width / (h * 0.039)))))
-               for line in letters if line)
-    if on_left:
-        return [x + round(w * 0.39), y, w - round(w * 0.39), h]
-    lines = min(0.52, max(0.18, 0.06 + rows * 0.089))
-    band = round(h * lines)
+    side, share = lettering_band(w, h, letters, talk)
+    if side == "left":
+        band = round(w * share)
+        return [x + band, y, w - band, h]
+    band = round(h * share)
     return [x, y + band, w, h - band]
 
 
 def sheet_geometry(frames, parent):
     nodes = frames["nodes"]
     px, py, pw, ph = nodes[parent]["box"]
-    ratio = pw / ph
-    base_w = math.sqrt(PIXELS * ratio)
-    base_h = base_w / ratio
-    width = 16 * math.ceil((base_w + 2 * MARGIN) / 16)
-    height = 16 * math.ceil((base_h + 2 * MARGIN) / 16)
+    width, height = EDIT_SIZE
     scale = min((width - 2 * MARGIN) / pw, (height - 2 * MARGIN) / ph)
     ox, oy = (width - pw * scale) / 2, (height - ph * scale) / 2
-    inset = max(0, (MIN_GAP - nodes[parent].get("gap", 0) * scale) / 2)
     boxes = {}
     for child in nodes[parent]["kids"]:
         x, y, w, h = nodes[child]["box"]
-        left = round(ox + (x - px) * scale + inset)
-        top = round(oy + (y - py) * scale + inset)
-        right = round(ox + (x + w - px) * scale - inset)
-        bottom = round(oy + (y + h - py) * scale - inset)
+        left = round(ox + (x - px) * scale)
+        top = round(oy + (y - py) * scale)
+        right = round(ox + (x + w - px) * scale)
+        bottom = round(oy + (y + h - py) * scale)
         boxes[child] = left, top, right, bottom
     return (width, height), boxes
 
 
-def draw_sheet(name, parent, frames, by_id, selected, stages, reference):
+def letter_copy(node, art, integrated):
+    """Quote the existing script's copy for the model's assigned text layer."""
+    lines = []
+    def quote(value):
+        return json.dumps(value, ensure_ascii=False)
+    if integrated:
+        for field, label in (("tag", "Date tag"), ("caption", "Caption")):
+            if node.get(field):
+                lines.append(f"{label}: {quote(node[field])}.")
+        for line in node.get("dialogue", []):
+            lines.append(f"Figure {line['who']} says {quote(line['say'])}.")
+    labels = [mark["text"] for mark in art.get("marks", [])]
+    labels += [label for label in art.get("labels", []) if label not in labels]
+    if labels:
+        lines.append(f"Object labels or timeline lettering: {', '.join(map(quote, labels))}.")
+    if not integrated:
+        for mark in art.get("marks", []):
+            lines.append(f"Place {quote(mark['text'])} near {mark['x']:.0%} across / {mark['y']:.0%} down "
+                         "from the picture area's top left.")
+    return lines
+
+
+def draw_sheet(name, parent, frames, by_id, selected, stages, reference, *, integrated=True, full_frame_guides=False):
     size, boxes = sheet_geometry(frames, parent)
     image = Image.new("RGB", size, "white")
     draw = ImageDraw.Draw(image)
-    cells, directions = [], []
+    cells, layout, directions = [], [], []
+    routes, boundaries = {}, {}
     for node_id, (left, top, right, bottom) in boxes.items():
         node = by_id[node_id]
-        rect = [left + BORDER, top + BORDER, right - left - 2 * BORDER, bottom - top - 2 * BORDER]
-        if min(rect[2:]) < 32:
-            raise ValueError(f"{node_id} is too small for reliable artwork extraction")
-        draw.rectangle((left, top, right - 1, bottom - 1), fill="#e8e8e8", outline="#111111", width=BORDER)
+        frame = [left, top, right - left, bottom - top]
         art = node["picture"] if node_id in selected else None
-        cell = {"node": node_id, "rect": rect, "picture": None, "kind": "blank"}
+        output = frame if not art or integrated else area_for(frame, node["letters"], art["kind"] == "talk")
+        guide = frame if full_frame_guides else output
+        ox, oy, ow, oh = guide
+        draw.rectangle((ox, oy, ox + ow - 1, oy + oh - 1), outline="#ff0000", width=BORDER)
+        cell = {"node": node_id, "frame": frame, "guide": guide, "rect": guide, "picture": None, "kind": "blank"}
         cells.append(cell)
+        outer = tuple(guide)
         if art is None:
+            layout.append(f"- Cell {outer}: blank, keep white.")
             continue
-        ax, ay, aw, ah = area_for(rect, node["letters"], art["kind"] == "talk")
+        padx, pady = max(8, round(ow * .045)), max(8, round(oh * .045))
+        ax, ay = max(ox + padx, output[0]), max(oy + pady, output[1])
+        aw = min(ox + ow - padx, output[0] + output[2]) - ax
+        ah = min(oy + oh - pady, output[1] + output[3]) - ay
         if min(aw, ah) < 32:
             raise ValueError(f"{node_id} has too little space left for artwork")
         number = len(directions) + 1
         label = ImageFont.load_default(size=min(50, max(16, round(min(aw, ah) * 0.18))))
         draw.rectangle((ax, ay, ax + aw - 1, ay + ah - 1), fill="white")
         draw.text((ax + aw / 2, ay + ah / 2), str(number), font=label, fill="#999999", anchor="mm")
-        stage = stages[art["route"]]
-        props = " ".join(prop["look"] for prop in stage["props"])
-        cast = {person["id"]: person["look"] for person in stage["cast"]}
-        speakers = [cast[who] for who in art["speakers"]]
+        region = "Use the full cell for art and text." if integrated else "Keep the rest reserved."
+        label_kind = "panel" if integrated else "picture"
+        layout.append(f"- Cell {outer}: {label_kind} {number} at {(ax, ay, aw, ah)}. {region}")
+        route = art["route"]
+        stage_number = routes.setdefault(route, len(routes) + 1)
+        for boundary in art.get("avoid") or ():
+            boundaries[boundary] = None
+        stage = stages[route]
+        visual = art.get("visual") or {}
+        props = {prop["id"]: prop["name"] for prop in stage.get("props", []) if "id" in prop}
+        named_props = [props[prop] for prop in visual.get("props", []) if prop in props]
+        cast = [person["id"] for person in stage.get("cast", [])]
+        speakers = sorted(art["speakers"], key=lambda who: (
+            ("A", "B").index(who) if who in ("A", "B") else 2 + cast.index(who)
+        ))
+        notes = [f"{number}. Stage {stage_number}. {art['direction']}"]
+        if visual.get("kind"):
+            notes.append(f"Composition: {visual['kind']}.")
+        if named_props:
+            notes.append(f"Recurring props: {', '.join(named_props)}.")
+        if visual.get("readWithoutCaption"):
+            notes.append(f"Visible cue to preserve: {visual['readWithoutCaption']}")
+        if visual.get("accent"):
+            notes.append(f"The single orange accent goes on {visual['accent']}.")
+        notes.extend(letter_copy(node, art, integrated))
         if speakers:
-            arrangement = " from left to right: " if len(speakers) > 1 else ": "
-            people = f" Show exactly {len(speakers)} figure(s){arrangement}{'; '.join(speakers)}."
-        else:
-            people = ""
-        directions.append(f"{number}. Picture area {aw}:{ah}. {art['direction']} Props: {props}{people}")
-        cell.update(picture=art["id"], area=[ax, ay, aw, ah], kind=art["kind"], speakers=art["speakers"])
+            notes.append(f"Show only figure{'s' if len(speakers) > 1 else ''} {', '.join(speakers)}"
+                         + (" from left to right." if len(speakers) > 1 else "."))
+        directions.append(" ".join(notes))
+        cell.update(picture=art["id"], area=[ax, ay, aw, ah], output=output, kind=art["kind"], speakers=speakers)
     image.save(reference)
-    prompt = "\n\n".join([
-        "Use case: illustration-story. Fill the numbered areas on reference image 1.",
-        f"The reference canvas is {size[0]}:{size[1]}. {STYLE}",
-        "\n".join(directions),
-    ])
-    return {"sheet": name, "node": parent, "size": size, "cells": cells}, prompt
+    prompt = artwork_prompt(size, layout, directions, routes, stages, boundaries, integrated)
+    return {"sheet": name, "node": parent, "size": size, "cells": cells, "registration": REGISTRATION,
+            "lettering": "integrated" if integrated else "overlay"}, prompt

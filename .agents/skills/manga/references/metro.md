@@ -12,6 +12,8 @@ python3 "$skill/scripts/index_git.py" "$repository" --head "$head" --base "$base
 
 Omit `--base` to index all available ancestry of the selected head. Set `skill` to the path that contains `SKILL.md`. A clean edition can contain only a few stops. Favor a coherent change with a traceable outcome over a commit-by-commit inventory.
 
+For a collection of records, use its project or subject as the `repository` label. Cite stable document sections, dated entries, logs, or file-and-line references as sources. Set the window to the supplied records, state known gaps, and use supported relationships or known chronology to connect scenes. A static explanation can follow a process, contrast, or dependency without implying a development timeline.
+
 ## Draft contract
 
 Use `examples/metro-draft.json` in the distribution as a worked example. The top-level object has these fields:

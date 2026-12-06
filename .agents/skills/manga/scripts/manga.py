@@ -43,12 +43,12 @@ def prepare(args):
     if not show_checks(check_placement.check(plan, metro, editorial=editorial)):
         return 1
     out = args.out
-    strings = load_strings(STRINGS, "en")
+    strings = load_strings(STRINGS, args.lang)
     write_json(out / "development-metro.json", metro)
     write_json(out / "placement-plan.json", plan)
-    script = scaffold(plan, metro, sha256_file(out / "placement-plan.json"), metro_sha, strings, "en")
+    script = scaffold(plan, metro, sha256_file(out / "placement-plan.json"), metro_sha, strings, args.lang)
     write_json(out / "script.scaffold.json", script)
-    write_briefs(plan, metro, strings, "en", out / "briefs")
+    write_briefs(plan, metro, strings, args.lang, out / "briefs")
     (out / "script.parts").mkdir(exist_ok=True)
     print(f"Ready for writing: {out / 'briefs'}")
     print(f"Placement includes {len(plan['nodes'])} cuts and {len(plan['positions'])} fact positions.")
@@ -88,6 +88,7 @@ def main():
     first.add_argument("--editorial", type=Path)
     first.add_argument("--out", required=True, type=Path)
     first.add_argument("--max-depth", type=int, default=5)
+    first.add_argument("--lang", choices=("en", "ko"), default="en")
     final = commands.add_parser("finish", help="Merge and validate the completed route fragments")
     final.add_argument("--out", required=True, type=Path)
     args = parser.parse_args()

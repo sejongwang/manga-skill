@@ -22,5 +22,29 @@
       "chronology": "Later",
       "default": "Then"
     }
+  },
+  "ko": {
+    "gap": {
+      "sameDay": "{n}시간 뒤",
+      "nextDay": "다음 날",
+      "days": "{n}일 뒤",
+      "weeks": "{n}주 뒤"
+    },
+    "connector": {
+      "reverts": "하지만",
+      "reapplies": "다시",
+      "fixes": "이어서",
+      "proposes_to_fix": "이어서",
+      "audits": "이어서",
+      "tested_by": "이어서",
+      "published_in": "이후 배포에서",
+      "tested_change_published": "이어서",
+      "alternative": "한편",
+      "same_surface": "같은 곳에서",
+      "ported_to": "이어서",
+      "followup": "이어서",
+      "chronology": "그 뒤",
+      "default": "이어서"
+    }
   }
 }
