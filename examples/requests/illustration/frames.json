@@ -282,9 +282,9 @@
               "source:strip-code"
             ],
             "id": "card:strip-code",
-            "locator": "a1a6a549a0143d9b32717dbe3d75cd543ae5a4f6:requests/sessions.py#L301-L302",
+            "locator": "a1a6a549a0143d9b32717dbe3d75cd543ae5a4f6:requests/sessions.py#L301-L310",
             "source": "strip-code",
-            "url": "https://github.com/psf/requests/blob/v2.26.0/requests/sessions.py#L301-L302"
+            "url": "https://github.com/psf/requests/blob/v2.26.0/requests/sessions.py#L301-L310"
           },
           {
             "assets": [],
@@ -313,7 +313,7 @@
     },
     "cut:event:header-stripped/beat0": {
       "asset": "header-stripped/beat0",
-      "caption": "The claw removes the badge before anything else.",
+      "caption": "The claw drops the badge, then checks the URL.",
       "facts": [
         "event:header-stripped",
         "source:strip-code"
@@ -322,7 +322,7 @@
       "labels": [],
       "letters": [
         null,
-        "The claw removes the badge before anything else."
+        "The claw drops the badge, then checks the URL."
       ],
       "marks": []
     },
@@ -457,6 +457,17 @@
             "locator": "99b3b492418d0751ca960178d274f89805095e4c:requests/utils.py#L833-L858",
             "source": "fix-util",
             "url": "https://github.com/psf/requests/blob/99b3b492418d0751ca960178d274f89805095e4c/requests/utils.py#L833-L858"
+          },
+          {
+            "assets": [],
+            "excerpt": "/sources/fix-redirect/excerpt",
+            "facts": [
+              "source:fix-redirect"
+            ],
+            "id": "card:fix-redirect",
+            "locator": "99b3b492418d0751ca960178d274f89805095e4c:requests/sessions.py#L214-L214",
+            "source": "fix-redirect",
+            "url": "https://github.com/psf/requests/blob/99b3b492418d0751ca960178d274f89805095e4c/requests/sessions.py#L214"
           }
         ],
         "unknown": null
@@ -493,7 +504,8 @@
       "caption": "Redirects still go through rebuild_proxies.",
       "facts": [
         "event:resolve-proxies-fix",
-        "source:fix-send"
+        "source:fix-send",
+        "source:fix-redirect"
       ],
       "kind": "pic",
       "labels": [],
@@ -517,6 +529,17 @@
             "id": "card:cause-message",
             "locator": "60ea7f0c2def461a9ddc20e7af0fc90b68dbe0de",
             "source": "cause-message",
+            "url": "https://github.com/psf/requests/commit/60ea7f0c2def461a9ddc20e7af0fc90b68dbe0de"
+          },
+          {
+            "assets": [],
+            "excerpt": "/sources/cause-before/excerpt",
+            "facts": [
+              "source:cause-before"
+            ],
+            "id": "card:cause-before",
+            "locator": "60ea7f0c2def461a9ddc20e7af0fc90b68dbe0de",
+            "source": "cause-before",
             "url": "https://github.com/psf/requests/commit/60ea7f0c2def461a9ddc20e7af0fc90b68dbe0de"
           },
           {
@@ -561,7 +584,7 @@
       "caption": "Before, send kept the session's proxies as set.",
       "facts": [
         "event:send-rebuilds-proxies",
-        "source:cause-message"
+        "source:cause-before"
       ],
       "kind": "pic",
       "labels": [],

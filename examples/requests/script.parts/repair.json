@@ -132,7 +132,8 @@
           "cap": "Redirects still go through rebuild_proxies.",
           "facts": [
             "event:resolve-proxies-fix",
-            "source:fix-send"
+            "source:fix-send",
+            "source:fix-redirect"
           ],
           "visual": {
             "kind": "comparison",

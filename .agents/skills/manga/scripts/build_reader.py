@@ -99,7 +99,8 @@ def load_art(art, manifest, key, integrated):
     entry = manifest["pictures"].get(key)
     if not entry:
         return None
-    file = (art / entry["file"]).resolve()
+    # A manifest written on Windows before paths were stored with "/" may hold "\\".
+    file = (art / entry["file"].replace("\\", "/")).resolve()
     if not file.is_relative_to(art.resolve()):
         raise ValueError(f"Artwork path for {key} escapes its edition.")
     if not file.is_file():

@@ -41,7 +41,7 @@
     "editorial": null,
     "metro": {
       "repository": "psf/requests",
-      "sha256": "97c1407c8343bdab04ed8ddd3f87b9ae3fa52364f4ebde2ae67d79bfcc5ce33f"
+      "sha256": "131ef760ad11e8bf3fec8e172f4259d32bacbc76d95350cf28a529cc2546d797"
     }
   },
   "nodes": {
@@ -306,6 +306,11 @@
           "fact": "source:fix-util",
           "reason": "below",
           "to": "cut:part:resolve-proxies-fix:evidence"
+        },
+        {
+          "fact": "source:fix-redirect",
+          "reason": "below",
+          "to": "cut:part:resolve-proxies-fix:evidence"
         }
       ],
       "depth": 2,
@@ -376,6 +381,11 @@
       "deferred": [
         {
           "fact": "source:cause-message",
+          "reason": "below",
+          "to": "cut:part:send-rebuilds-proxies:evidence"
+        },
+        {
+          "fact": "source:cause-before",
           "reason": "below",
           "to": "cut:part:send-rebuilds-proxies:evidence"
         },
@@ -649,9 +659,9 @@
             "source:strip-code"
           ],
           "id": "card:strip-code",
-          "locator": "a1a6a549a0143d9b32717dbe3d75cd543ae5a4f6:requests/sessions.py#L301-L302",
+          "locator": "a1a6a549a0143d9b32717dbe3d75cd543ae5a4f6:requests/sessions.py#L301-L310",
           "source": "strip-code",
-          "url": "https://github.com/psf/requests/blob/v2.26.0/requests/sessions.py#L301-L302"
+          "url": "https://github.com/psf/requests/blob/v2.26.0/requests/sessions.py#L301-L310"
         },
         {
           "assets": [],
@@ -1082,6 +1092,17 @@
           "locator": "99b3b492418d0751ca960178d274f89805095e4c:requests/utils.py#L833-L858",
           "source": "fix-util",
           "url": "https://github.com/psf/requests/blob/99b3b492418d0751ca960178d274f89805095e4c/requests/utils.py#L833-L858"
+        },
+        {
+          "assets": [],
+          "excerpt": "/sources/fix-redirect/excerpt",
+          "facts": [
+            "source:fix-redirect"
+          ],
+          "id": "card:fix-redirect",
+          "locator": "99b3b492418d0751ca960178d274f89805095e4c:requests/sessions.py#L214-L214",
+          "source": "fix-redirect",
+          "url": "https://github.com/psf/requests/blob/99b3b492418d0751ca960178d274f89805095e4c/requests/sessions.py#L214"
         }
       ],
       "children": [],
@@ -1107,13 +1128,13 @@
       "weight": {
         "aggregate": null,
         "components": {
-          "facts": 2.0
+          "facts": 2.3219
         },
         "missing": [],
         "override": null,
         "rank": 1,
         "tie": false,
-        "value": 2.0
+        "value": 2.3219
       }
     },
     "cut:part:resolve-proxies-fix:story": {
@@ -1160,7 +1181,7 @@
             "kind": "field",
             "path": "/events/resolve-proxies-fix/summary"
           },
-          "text": "A maintainer moved the proxy lookup into a new resolve_proxies function, and Session.send calls it instead of rebuild_proxies."
+          "text": "Commit #5924 moved the proxy lookup into a new resolve_proxies function, and Session.send calls it instead of rebuild_proxies."
         },
         {
           "facts": [],
@@ -1200,6 +1221,17 @@
           "id": "card:cause-message",
           "locator": "60ea7f0c2def461a9ddc20e7af0fc90b68dbe0de",
           "source": "cause-message",
+          "url": "https://github.com/psf/requests/commit/60ea7f0c2def461a9ddc20e7af0fc90b68dbe0de"
+        },
+        {
+          "assets": [],
+          "excerpt": "/sources/cause-before/excerpt",
+          "facts": [
+            "source:cause-before"
+          ],
+          "id": "card:cause-before",
+          "locator": "60ea7f0c2def461a9ddc20e7af0fc90b68dbe0de",
+          "source": "cause-before",
           "url": "https://github.com/psf/requests/commit/60ea7f0c2def461a9ddc20e7af0fc90b68dbe0de"
         },
         {
@@ -1248,13 +1280,13 @@
       "weight": {
         "aggregate": null,
         "components": {
-          "facts": 2.0
+          "facts": 2.3219
         },
         "missing": [],
         "override": null,
         "rank": 1,
         "tie": false,
-        "value": 2.0
+        "value": 2.3219
       }
     },
     "cut:part:send-rebuilds-proxies:story": {
@@ -1833,6 +1865,10 @@
       "node": "cut:route:regression",
       "slot": "leg:shipped-2-26>same_surface>header-stripped"
     },
+    "source:cause-before": {
+      "node": "cut:part:send-rebuilds-proxies:evidence",
+      "slot": "card:cause-before"
+    },
     "source:cause-line": {
       "node": "cut:part:send-rebuilds-proxies:evidence",
       "slot": "card:cause-line"
@@ -1852,6 +1888,10 @@
     "source:fix-message": {
       "node": "cut:part:resolve-proxies-fix:evidence",
       "slot": "card:fix-message"
+    },
+    "source:fix-redirect": {
+      "node": "cut:part:resolve-proxies-fix:evidence",
+      "slot": "card:fix-redirect"
     },
     "source:fix-send": {
       "node": "cut:part:resolve-proxies-fix:evidence",
@@ -1909,12 +1949,12 @@
         "root": 1,
         "route": 2
       },
-      "cards": 14,
+      "cards": 16,
       "facts": {
         "claim": 0,
         "event": 7,
         "leg": 6,
-        "source": 14,
+        "source": 16,
         "transfer": 1,
         "unknown": 1
       },
@@ -1954,7 +1994,7 @@
     },
     "editorialRejected": [],
     "missing": {
-      "asset": 14,
+      "asset": 16,
       "claims": 7,
       "manuscript.byEvent": 7
     },

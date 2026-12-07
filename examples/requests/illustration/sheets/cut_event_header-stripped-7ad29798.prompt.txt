@@ -45,7 +45,7 @@ Stage 1. Keep every recurring silhouette consistent.
 
 [Cell directions]
 1. Stage 1. Inside the machine, cut away: the claw lifts the orange badge off the envelope before an arm checks the proxy address card for a name and password. Composition: structure. Recurring props: proxy sorting machine, proxy key badge, request envelope. Visible cue to preserve: The claw takes the badge first; a second arm reaches for the address card afterwards. The single orange accent goes on The claw holding the badge..
-2. Stage 1. Figure A holds up a bare envelope at the closed proxy gate. Figure B points back at the badge lying in the machine's tray. Composition: dialogue. Recurring props: request envelope, proxy key badge, proxy gate. Visible cue to preserve: One figure holds an envelope with no badge at a shut gate; the other points at the badge in the tray. The single orange accent goes on The bare top edge of the envelope.. Show only figures A, B from left to right.
+2. Stage 1. Figure A holds up a bare envelope beside the sorting machine's exit slot. Figure B points at the badge lying in the machine's tray. Composition: dialogue. Recurring props: request envelope, proxy key badge, proxy sorting machine. Visible cue to preserve: One figure holds an envelope with no badge; the other points at the badge in the tray. The single orange accent goes on The bare top edge of the envelope.. Show only figures A, B from left to right.
 
 [Lettering]
 Paint only the quoted in-drawing labels listed for the cell. Use clear upright glyphs, copy the exact spelling, and put each word on or beside its object. A thin line to a part and a date printed on a drawn timeline are part of the drawing when specifically requested.

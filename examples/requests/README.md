@@ -7,7 +7,7 @@ An edition built only from Git records of [psf/requests](https://github.com/psf/
 | `regression` | How did a proxy fix in 2.26.0 start removing the Proxy-Authorization header? |
 | `repair` | How was Proxy-Authorization kept on Session.send, tested, and released in 2.27.0? |
 
-Seven stations, two routes sharing the `header-stripped` station. Every source is a commit, a file at a commit, or the release notes in `HISTORY.md`; all 14 pass the source check in `prepare` with the repository attached. Pull requests and issues were not read, so who reported the regression is left open in the comic.
+Seven stations, two routes sharing the `header-stripped` station. Every source is a commit, a file at a commit, or the release notes in `HISTORY.md`; all 16 pass the source check in `prepare` with the repository attached. Pull requests and issues were not read, so who reported the regression is left open in the comic.
 
 ## Rebuild
 

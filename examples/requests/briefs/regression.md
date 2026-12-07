@@ -191,7 +191,7 @@ A `texts` entry is `{"text":"<text>","facts":["<fact id>"]}` and obeys the budge
 - planned face head: "Rebuild on send" [event:send-rebuilds-proxies]
 - planned face body: needsText (summary longer than 40 characters), write it as the face caption `events["send-rebuilds-proxies"].face.cap`, at most 40 code points
 - part `cut:part:send-rebuilds-proxies:story` (story, grade small) shows title, summary, detail
-- part `cut:part:send-rebuilds-proxies:evidence` (evidence, grade large) shows 3 cards
+- part `cut:part:send-rebuilds-proxies:evidence` (evidence, grade large) shows 4 cards
 
 Story fields (cite the id in brackets):
 
@@ -205,6 +205,8 @@ Other facts housed in this event:
 
 - `source:cause-message` source, kind git, label "Commit 60ea7f0c message", locator 60ea7f0c2def461a9ddc20e7af0fc90b68dbe0de, url https://github.com/psf/requests/commit/60ea7f0c2def461a9ddc20e7af0fc90b68dbe0de
   excerpt: #5677: Rebuild proxies on Session#send
+- `source:cause-before` source, kind git, label "Session.send before 60ea7f0c", locator 60ea7f0c2def461a9ddc20e7af0fc90b68dbe0de, url https://github.com/psf/requests/commit/60ea7f0c2def461a9ddc20e7af0fc90b68dbe0de
+  excerpt: kwargs.setdefault('proxies', self.proxies)
 - `source:cause-line` source, kind git, label "Session.send after 60ea7f0c", locator 60ea7f0c2def461a9ddc20e7af0fc90b68dbe0de:requests/sessions.py#L636-L636, url https://github.com/psf/requests/blob/60ea7f0c2def461a9ddc20e7af0fc90b68dbe0de/requests/sessions.py#L636
   excerpt: kwargs.setdefault('proxies', self.rebuild_proxies(request, self.proxies))
 - `source:cause-tests` source, kind git, label "Environment proxy tests in 60ea7f0c", locator 60ea7f0c2def461a9ddc20e7af0fc90b68dbe0de:tests/test_requests.py#L557-L562, url https://github.com/psf/requests/blob/60ea7f0c2def461a9ddc20e7af0fc90b68dbe0de/tests/test_requests.py#L557-L562
@@ -292,7 +294,7 @@ Story fields (cite the id in brackets):
 Other facts housed in this event:
 
 - `transfer:header-stripped` transfer to routes regression, repair: (none)
-- `source:strip-code` source, kind git, label "rebuild_proxies in 2.26.0", locator a1a6a549a0143d9b32717dbe3d75cd543ae5a4f6:requests/sessions.py#L301-L302, url https://github.com/psf/requests/blob/v2.26.0/requests/sessions.py#L301-L302
+- `source:strip-code` source, kind git, label "rebuild_proxies in 2.26.0", locator a1a6a549a0143d9b32717dbe3d75cd543ae5a4f6:requests/sessions.py#L301-L310, url https://github.com/psf/requests/blob/v2.26.0/requests/sessions.py#L301-L310
   excerpt: if 'Proxy-Authorization' in headers: del headers['Proxy-Authorization']
 - `source:send-call` source, kind git, label "Session.send in 2.26.0", locator a1a6a549a0143d9b32717dbe3d75cd543ae5a4f6:requests/sessions.py#L636-L636, url https://github.com/psf/requests/blob/v2.26.0/requests/sessions.py#L636
   excerpt: kwargs.setdefault('proxies', self.rebuild_proxies(request, self.proxies))

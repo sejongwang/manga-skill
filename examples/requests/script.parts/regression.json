@@ -101,7 +101,7 @@
           "cap": "Before, send kept the session's proxies as set.",
           "facts": [
             "event:send-rebuilds-proxies",
-            "source:cause-message"
+            "source:cause-before"
           ],
           "visual": {
             "kind": "before-after",
@@ -187,7 +187,7 @@
     "header-stripped": {
       "change": "An envelope enters the sorting machine with an orange key badge and leaves without it; the badge lies in the tray.",
       "face": {
-        "pic": "An envelope with an orange key badge enters the left slot of the sorting machine. The claw is down. The same envelope comes out of the right slot bare, and the orange badge lies in the tray below. Ahead, the proxy gate's arm stays closed.",
+        "pic": "An envelope with an orange key badge enters the left slot of the sorting machine. The claw is down. The same envelope comes out of the right slot bare, and the orange badge lies in the tray below.",
         "cap": "rebuild_proxies drops the header on send.",
         "labels": [
           "key badge"
@@ -202,18 +202,17 @@
           "props": [
             "envelope",
             "badge",
-            "sorter",
-            "gate"
+            "sorter"
           ],
           "accent": "The orange badge in the tray.",
-          "readWithoutCaption": "The badge goes in on the envelope and ends up in the tray, and the gate ahead stays shut."
+          "readWithoutCaption": "The badge goes in on the envelope and ends up in the tray."
         }
       },
       "beats": [
         {
           "kind": "pic",
           "pic": "Inside the machine, cut away: the claw lifts the orange badge off the envelope before an arm checks the proxy address card for a name and password.",
-          "cap": "The claw removes the badge before anything else.",
+          "cap": "The claw drops the badge, then checks the URL.",
           "facts": [
             "event:header-stripped",
             "source:strip-code"
@@ -231,7 +230,7 @@
         },
         {
           "kind": "talk",
-          "pic": "Figure A holds up a bare envelope at the closed proxy gate. Figure B points back at the badge lying in the machine's tray.",
+          "pic": "Figure A holds up a bare envelope beside the sorting machine's exit slot. Figure B points at the badge lying in the machine's tray.",
           "dramatized": true,
           "facts": [
             "event:header-stripped",
@@ -242,10 +241,10 @@
             "props": [
               "envelope",
               "badge",
-              "gate"
+              "sorter"
             ],
             "accent": "The bare top edge of the envelope.",
-            "readWithoutCaption": "One figure holds an envelope with no badge at a shut gate; the other points at the badge in the tray."
+            "readWithoutCaption": "One figure holds an envelope with no badge; the other points at the badge in the tray."
           },
           "lines": [
             {
