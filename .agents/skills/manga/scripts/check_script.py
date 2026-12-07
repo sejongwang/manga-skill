@@ -399,6 +399,7 @@ def check(script, plan, metro, sha, strings=STRINGS, strict=False, routes=None):
     """
     visual_first = isinstance(script, dict) and script.get("writing") == WRITING_MODE
     lang = script.get("lang") if isinstance(script, dict) else None
+    lang = lang if isinstance(lang, str) else None  # rule 1 reports a malformed lang
     ctx = Context(plan, metro, sha, strings, routes, visual_first, lang)
     results = []
     for number, (name, fn) in enumerate(zip(NAMES, CHECKS), 1):

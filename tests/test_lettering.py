@@ -159,8 +159,9 @@ class LetteringModeTest(unittest.TestCase):
             self.assertRegex(value, r"^calc\(var\(--b\)\*var\(--[a-z]+-size\)\)$")
 
 
-def leaf(cell_id, sizes, clipped=False, overflow=()):
-    return {"id": cell_id, "visible": True, "clipped": clipped, "overflow": list(overflow), "sizes": sizes}
+def leaf(cell_id, sizes, clipped=False, overflow=(), parent="page"):
+    return {"id": cell_id, "parent": parent, "visible": True, "clipped": clipped, "overflow": list(overflow),
+            "sizes": sizes}
 
 
 def view(leaves, fonts=("Gaegu", "system-ui"), open_id=None, header_overflow=False):
@@ -177,10 +178,12 @@ class EvaluateTest(unittest.TestCase):
 
     def test_each_rule_reports(self):
         cases = {
-            "role cap is 12.5 px in b but 13.6 px in a": [view([leaf("a", {"cap": [13.6]}), leaf("b", {"cap": [12.5]})])],
+            "role cap is 12.5 px in b (1280x800 page fit) but 13.6 px in a": [view([leaf("a", {"cap": [13.6]}), leaf("b", {"cap": [12.5]})])],
             "3 font families": [view([leaf("a", {"cap": [13.6]})], fonts=("Gaegu", "Arial", "system-ui"))],
-            "smallest reading text is 11.0 px in a, under 12 px": [view([leaf("a", {"say": [11.0]})])],
+            "smallest reading text is 11.0 px in a (1280x800 page fit), under 12 px": [view([leaf("a", {"say": [11.0]})])],
             "a does not fit": [view([leaf("a", {"cap": [13.6]}, clipped=True)], open_id="p")],
+            "role say is 12.5 px in c (1280x800 with p open)": [
+                view([leaf("a", {"say": [13.6]})]), view([leaf("c", {"say": [12.5]}, parent="p")], open_id="p")],
             "header overflows": [view([], header_overflow=True)],
         }
         for expected, views in cases.items():
@@ -188,16 +191,60 @@ class EvaluateTest(unittest.TestCase):
                 problems, _ = check_reader.evaluate(views)
                 self.assertTrue(any(expected in line for line in problems), problems)
 
-    def test_opened_views_do_not_compare_sizes(self):
-        problems, _ = check_reader.evaluate([view([leaf("a", {"cap": [35.0]}), leaf("b", {"cap": [13.6]})],
-                                                  open_id="a")])
+    def test_an_opened_view_compares_only_the_opened_cuts_children(self):
+        problems, summary = check_reader.evaluate([
+            view([leaf("a", {"cap": [13.6]})]),
+            view([leaf("a", {"cap": [35.0]}), leaf("a/beat0", {"cap": [13.6]}, parent="a")], open_id="a")])
         self.assertEqual(problems, [])
+        self.assertEqual(summary[1]["roles"], {"cap": [13.6]})
+
+    def test_the_header_is_reported_once_at_page_fit(self):
+        problems, _ = check_reader.evaluate([view([], header_overflow=True),
+                                             view([], open_id="a", header_overflow=True)])
+        self.assertEqual(len([line for line in problems if "header" in line]), 1)
+
+    def test_a_named_browser_must_exist(self):
+        with self.assertRaisesRegex(RuntimeError, "no browser at"):
+            check_reader.find_browser(str(ROOT / "no-such-browser.exe"))
+
+
+class ScriptLangTest(unittest.TestCase):
+    def test_a_malformed_lang_reports_instead_of_crashing(self):
+        import check_script
+        edition = Edition(self)
+        edition.script("en")
+        script = json.loads((edition.out / "script.json").read_text(encoding="utf-8"))
+        plan = json.loads((edition.out / "placement-plan.json").read_text(encoding="utf-8"))
+        metro = json.loads((edition.out / "development-metro.json").read_text(encoding="utf-8"))
+        script["lang"] = ["ko"]
+        result = check_script.check(script, plan, metro, {"plan": "", "metro": ""})
+        self.assertFalse(result["ok"])
+        self.assertTrue(all("crashed" not in line for check in result["checks"] for line in check["failures"]))
+
+
+class BandTest(unittest.TestCase):
+    def test_reader_keeps_the_band_the_picture_was_drawn_around(self):
+        from build_reader import art_band
+        letters = [KO[:29]]
+        self.assertEqual(art_band({"band": ["top", 0.3]}, 100, 80, letters, False), ("top", 0.3))
+        side, share = art_band({"expectedAspect": 100 / (80 * 0.7)}, 100, 80, letters, False)
+        self.assertEqual(side, "top")
+        self.assertAlmostEqual(share, 0.3, places=3)
+        self.assertEqual(art_band({"expectedAspect": 100 / 80}, 100, 80, [], False), ("top", 0))
+
+    def test_ingest_records_the_band(self):
+        edition = Edition(self)
+        edition.script("ko")
+        art = edition.illustrate()
+        manifest = json.loads((art / "art" / "manifest.json").read_text(encoding="utf-8"))
+        bands = [entry.get("band") for entry in manifest["pictures"].values()]
+        self.assertTrue(bands and all(bands), bands)
 
 
 BROWSER = check_reader.find_browser()
 
 
-@unittest.skipUnless(BROWSER and shutil.which("node"), "needs Node.js and a Chromium browser")
+@unittest.skipUnless(BROWSER and check_reader.node_ready(), "needs Node.js 22 or later and a Chromium browser")
 class ReaderCheckTest(unittest.TestCase):
     def build(self, lang):
         edition = Edition(self)
@@ -214,6 +261,17 @@ class ReaderCheckTest(unittest.TestCase):
         fit = report["views"][0]
         self.assertLessEqual(len(fit["fonts"]), 2)
         self.assertGreaterEqual(fit["smallestBodyPx"], 12)
+
+    def test_a_long_generated_subtitle_keeps_to_one_line(self):
+        edition = self.build("en")
+        reader = edition.out / "reader" / "index.html"
+        html = reader.read_text(encoding="utf-8")
+        subtitle = re.search(r'"subtitle": ("[^"]*")', html).group(1)
+        long = json.dumps("example-organization/an-ordinary-length-repository  ·  2025-01-01 – 2025-03-31 Asia/Seoul "
+                          "and more of the window that a generated subtitle can carry", ensure_ascii=False)
+        reader.write_text(html.replace('"subtitle": ' + subtitle, '"subtitle": ' + long), encoding="utf-8", newline="\n")
+        result = edition.run("check_reader.py", "--edition", edition.out, "--browser", BROWSER, "--json", "--fit-only")
+        self.assertTrue(json.loads(result[result.index("{"):])["ok"])
 
     def test_overlong_text_is_clipped_and_fails_instead_of_shrinking(self):
         edition = self.build("ko")

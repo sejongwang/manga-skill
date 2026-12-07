@@ -105,7 +105,8 @@ button.row:hover{color:var(--accent)}
 /* sheet header */
 .sheet-head .in{justify-content:center;align-items:center;text-align:center;padding:0;gap:0}
 .sheet-head h1{font-family:var(--sheet-font);font-size:calc(var(--b)*var(--sheet-size));line-height:1.15}
-.sheet-head .sub{font-family:var(--body-font);font-weight:400;font-size:calc(var(--b)*var(--body-size));line-height:1.1}
+/* the subtitle is generated (repository, window): one line, cut with an ellipsis; the full text is its tooltip */
+.sheet-head .sub{font-family:var(--label-font-role);font-weight:400;font-size:calc(var(--b)*var(--label-size));line-height:1.1;max-width:100%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .sheet-head .note{font-family:var(--label-font-role);font-weight:400;font-size:calc(var(--b)*var(--label-size));line-height:1.1;color:var(--soft);letter-spacing:0}
 
 /* chrome */

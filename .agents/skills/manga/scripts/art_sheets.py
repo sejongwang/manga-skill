@@ -214,6 +214,8 @@ def draw_sheet(name, parent, frames, by_id, selected, stages, reference, *, inte
                          + (" from left to right." if len(speakers) > 1 else "."))
         directions.append(" ".join(notes))
         cell.update(picture=art["id"], area=[ax, ay, aw, ah], output=output, kind=art["kind"], speakers=speakers)
+        if not integrated:
+            cell["band"] = list(lettering_band(frame[2], frame[3], node["letters"], art["kind"] == "talk"))
     image.save(reference)
     prompt = artwork_prompt(size, layout, directions, routes, stages, boundaries, integrated,
                             letter_px(frames, parent, size) if integrated else None)

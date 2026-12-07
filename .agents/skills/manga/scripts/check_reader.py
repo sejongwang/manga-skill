@@ -1,12 +1,12 @@
 """Check a built reader's lettering in a headless Chromium: what the reader shows, not what the script promises.
 
-At the default page-fit zoom of each viewport (1280 x 800 unless given):
+Each viewport (1280 x 800 unless given) is measured at the default page-fit zoom and with every cut that has
+children opened. Over the page-fit cells and the children of each opened cut:
   - the page uses at most two font families,
-  - each lettering role has one size in every visible cell,
+  - each lettering role has one size, in every cell and every view,
   - the smallest reading text (titles, heads, captions, dialogue, prose) is at least MIN_BODY_PX screen px.
-In that view and with every cut that has children opened:
-  - no cell clips or overflows its lettering, and the sheet header fits (the reader never shrinks text to fit),
-  - the reader reported no errors.
+In every view no cell clips or overflows its lettering (the reader never shrinks text to fit), the sheet header
+fits at page fit, and the reader reported no errors.
 Needs Node.js 22 or later and a Chromium build: --browser, MANGA_BROWSER, a Playwright download, Chrome, Chromium or Edge.
 """
 import argparse
@@ -23,6 +23,7 @@ from lettering import MIN_BODY_PX, REFERENCE_VIEWPORT
 SCRIPTS = Path(__file__).resolve().parent
 MEASURE = SCRIPTS / "measure_reader.cjs"
 MAX_FONTS = 2
+BODY_ROLES = ("sheet", "title", "head", "cap", "say", "body")  # reader.js BODY_ROLES and the header title
 SAME = 0.01  # two sizes of one role differ by more than this fraction
 
 
@@ -49,16 +50,34 @@ def browser_candidates():
 
 
 def find_browser(given=None):
-    for candidate in (given, os.environ.get("MANGA_BROWSER"), *browser_candidates()):
-        if candidate and Path(candidate).is_file() and Path(candidate).suffix.lower() in ("", ".exe"):
+    """The browser to use; one named by --browser or MANGA_BROWSER must exist, the rest are searched."""
+    for named in (given, os.environ.get("MANGA_BROWSER")):
+        if named:
+            if not Path(named).is_file():
+                raise RuntimeError(f"no browser at {named}")
+            return named
+    for candidate in browser_candidates():
+        if Path(candidate).is_file() and Path(candidate).suffix.lower() in ("", ".exe"):
             return candidate
     return None
 
 
+def node_ready():
+    """True when Node.js 22 or later, which has the built-in WebSocket measure_reader.cjs uses, is on PATH."""
+    node = shutil.which("node")
+    if node is None:
+        return False
+    result = subprocess.run([node, "--version"], capture_output=True, text=True)
+    try:
+        return int(result.stdout.strip().lstrip("v").split(".")[0]) >= 22
+    except ValueError:
+        return False
+
+
 def measure(reader, browser, viewports, opens=True, screenshots=None):
     """[{viewport, open, state}] from measure_reader.cjs; open is None for the page-fit view."""
-    if shutil.which("node") is None:
-        raise RuntimeError("Node.js is not on PATH")
+    if not node_ready():
+        raise RuntimeError("measuring needs Node.js 22 or later on PATH")
     job = {"browser": browser, "url": Path(reader).resolve().as_uri(), "viewports": [list(v) for v in viewports],
            "opens": opens, "screenshots": str(Path(screenshots).resolve()) if screenshots else ""}
     if screenshots:
@@ -75,41 +94,53 @@ def where(view):
     return f"{w}x{h} " + (f"with {view['open']} open" if view["open"] else "page fit")
 
 
+def reading_cells(view):
+    """The cells a reader reads in a view: all visible cells at page fit, the opened cut's children otherwise."""
+    visible = [leaf for leaf in view["state"]["leaves"] if leaf["visible"]]
+    return visible if view["open"] is None else [leaf for leaf in visible if leaf.get("parent") == view["open"]]
+
+
 def evaluate(views, min_px=MIN_BODY_PX):
     """Return (problems, summary) for measured views."""
-    problems, summary = [], []
+    problems, summary, sizes, fonts = [], [], {}, {}
     for view in views:
-        state, at = view["state"], where(view)
-        visible = [leaf for leaf in state["leaves"] if leaf["visible"]]
+        state, at, size = view["state"], where(view), tuple(view["viewport"])
         problems += [f"{at}: reader error: {error}" for error in state.get("errors", [])]
-        if state["header"]["overflow"]:
-            problems.append(f"{at}: the sheet header overflows; shorten the title or subtitle")
-        for leaf in visible:
-            if leaf["clipped"] or leaf["overflow"]:
+        if view["open"] is None and state["header"]["overflow"]:
+            problems.append(f"{at}: the sheet header overflows; shorten the title")
+        for leaf in state["leaves"]:
+            if leaf["visible"] and (leaf["clipped"] or leaf["overflow"]):
                 what = ", ".join(leaf["overflow"][:3]) or "its lettering"
                 problems.append(f"{at}: {leaf['id']} does not fit {what} at the fixed size; shorten its text")
-        if view["open"]:
-            continue
-        sizes = {}
-        for leaf in visible:
+        mine = sizes.setdefault(size, {})
+        for leaf in reading_cells(view):
             for role, values in leaf["sizes"].items():
-                sizes.setdefault(role, []).extend((value, leaf["id"]) for value in values)
-        for role, values in state["header"]["sizes"].items():
-            sizes.setdefault(role, []).extend((value, "sheet header") for value in values)
-        if len(state["fonts"]) > MAX_FONTS:
-            problems.append(f"{at}: {len(state['fonts'])} font families ({', '.join(state['fonts'])}), over {MAX_FONTS}")
-        for role, values in sorted(sizes.items()):
-            if role == "sheet":
-                continue
+                mine.setdefault(role, []).extend((value, f"{leaf['id']} ({at})") for value in values)
+        if view["open"] is None:
+            for role, values in state["header"]["sizes"].items():
+                mine.setdefault(role, []).extend((value, f"sheet header ({at})") for value in values)
+        fonts.setdefault(size, set()).update(state["fonts"])
+        roles = {}
+        for leaf in reading_cells(view):
+            for role, values in leaf["sizes"].items():
+                roles.setdefault(role, set()).update(values)
+        summary.append({"view": at, "fonts": state["fonts"],
+                        "roles": {role: sorted(values) for role, values in sorted(roles.items())}})
+    for size, roles in sizes.items():
+        at = f"{size[0]}x{size[1]}"
+        if len(fonts[size]) > MAX_FONTS:
+            problems.append(f"{at}: {len(fonts[size])} font families ({', '.join(sorted(fonts[size]))}), over {MAX_FONTS}")
+        for role, values in sorted(roles.items()):
             low, high = min(values), max(values)
-            if high[0] > low[0] * (1 + SAME):
+            if role != "sheet" and high[0] > low[0] * (1 + SAME):
                 problems.append(f"{at}: role {role} is {low[0]} px in {low[1]} but {high[0]} px in {high[1]}")
-        body = [value for role in state["bodyRoles"] + ["sheet"] for value in sizes.get(role, [])]
+        body = [value for role in BODY_ROLES for value in roles.get(role, [])]
         smallest = min(body) if body else None
         if smallest and smallest[0] < min_px:
             problems.append(f"{at}: the smallest reading text is {smallest[0]} px in {smallest[1]}, under {min_px} px")
-        summary.append({"view": at, "fonts": state["fonts"], "smallestBodyPx": smallest and smallest[0],
-                        "roles": {role: sorted({v for v, _ in values}) for role, values in sorted(sizes.items())}})
+        for row in summary:
+            if row["view"].startswith(at + " "):
+                row["smallestBodyPx"] = smallest and smallest[0]
     return problems, summary
 
 
@@ -136,7 +167,11 @@ def main():
     reader = args.reader or args.edition / "reader" / "index.html"
     if not reader.is_file():
         parser.error(f"no reader at {reader}")
-    browser = find_browser(args.browser)
+    try:
+        browser = find_browser(args.browser)
+    except RuntimeError as exc:
+        print(exc, file=sys.stderr)
+        return 2
     if browser is None:
         print("No Chromium browser found; pass --browser or set MANGA_BROWSER.", file=sys.stderr)
         return 2
@@ -150,7 +185,7 @@ def main():
         print(json.dumps({"ok": not problems, "problems": problems, "views": summary}, ensure_ascii=False, indent=2))
     else:
         for row in summary:
-            print(f"{row['view']}: fonts {', '.join(row['fonts'])}; smallest reading text {row['smallestBodyPx']} px")
+            print(f"{row['view']}: fonts {', '.join(row['fonts'])}; sizes {row['roles']}")
         print("\n".join(f"FAIL {line}" for line in problems) or f"PASS {len(views)} views")
     return 1 if problems else 0
 
