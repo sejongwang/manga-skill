@@ -4,22 +4,22 @@
     "cut:route:regression/cover": {
       "band": [
         "top",
-        0
+        0.21
       ],
       "cleanPaper": true,
       "crop": [
         24,
-        61,
+        207,
         976,
-        693
+        547
       ],
       "drift": 0,
-      "expectedAspect": 1.4084,
-      "file": "art/cut_route_regression_cover-e922f022-a9a3b28c4130.png",
+      "expectedAspect": 1.7843,
+      "file": "art/cut_route_regression_cover-e922f022-2ae1e9bf1b38.png",
       "guideOffsetPx": 0.0,
-      "h": 693,
+      "h": 547,
       "index": 0,
-      "original": "returns/cut_root-3f6f1067-a9a3b28c4130.png",
+      "original": "returns/cut_root-3f6f1067-2ae1e9bf1b38.png",
       "registration": "red-frames/v1",
       "sheet": "cut_root-3f6f1067",
       "speakers": [],
@@ -29,22 +29,22 @@
     "cut:route:repair/cover": {
       "band": [
         "top",
-        0
+        0.21
       ],
       "cleanPaper": true,
       "crop": [
         24,
-        782,
+        928,
         976,
-        693
+        547
       ],
       "drift": 0,
-      "expectedAspect": 1.4084,
-      "file": "art/cut_route_repair_cover-358350e6-a9a3b28c4130.png",
+      "expectedAspect": 1.7843,
+      "file": "art/cut_route_repair_cover-358350e6-2ae1e9bf1b38.png",
       "guideOffsetPx": 0.0,
-      "h": 693,
+      "h": 547,
       "index": 1,
-      "original": "returns/cut_root-3f6f1067-a9a3b28c4130.png",
+      "original": "returns/cut_root-3f6f1067-2ae1e9bf1b38.png",
       "registration": "red-frames/v1",
       "sheet": "cut_root-3f6f1067",
       "speakers": [],

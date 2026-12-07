@@ -3,13 +3,13 @@
     {
       "area": [
         68,
-        92,
+        232,
         888,
-        631
+        497
       ],
       "band": [
         "top",
-        0
+        0.21
       ],
       "frame": [
         24,
@@ -19,37 +19,37 @@
       ],
       "guide": [
         24,
-        61,
+        207,
         976,
-        693
+        547
       ],
       "kind": "pic",
       "node": "cut:route:regression",
       "output": [
         24,
-        61,
+        207,
         976,
-        693
+        547
       ],
       "picture": "cut:route:regression/cover",
       "rect": [
         24,
-        61,
+        207,
         976,
-        693
+        547
       ],
       "speakers": []
     },
     {
       "area": [
         68,
-        813,
+        953,
         888,
-        631
+        497
       ],
       "band": [
         "top",
-        0
+        0.21
       ],
       "frame": [
         24,
@@ -59,24 +59,24 @@
       ],
       "guide": [
         24,
-        782,
+        928,
         976,
-        693
+        547
       ],
       "kind": "pic",
       "node": "cut:route:repair",
       "output": [
         24,
-        782,
+        928,
         976,
-        693
+        547
       ],
       "picture": "cut:route:repair/cover",
       "rect": [
         24,
-        782,
+        928,
         976,
-        693
+        547
       ],
       "speakers": []
     }

@@ -95,19 +95,32 @@ def artwork_prompt(size, layout, directions, routes, stages, boundaries, integra
     ])
 
 
-def lettering_band(w, h, letters, talk=False):
-    """Return the side and share of the frame reserved for code-set lettering."""
+TITLED = ("root", "chapter", "route")  # cells whose drawn cover keeps a head in the band (reader.js drawPicture)
+
+
+def lettering_band(w, h, letters, talk=False, head=False, font=None):
+    """Return the side and share of the frame reserved for code-set lettering.
+
+    With head, the first letter is a cut head set at its larger size. font is the reader's base size in the
+    frame's units (letter_px for a sheet); with it the band is at least tall enough for the text at that size."""
     if not any(letters):
         return "top", 0
     # Rows at the frame's letters per row, counting a Hangul or other wide character as 1 / KO_SCALE letters.
     per_row = max(8, round(w / (h * .039)))
-    rows = sum(wrapped_rows(paragraph, per_row) for line in letters if line for paragraph in line.splitlines())
-    return "top", min(.58, max(.21, .10 + rows * .105))
+    counts = [sum(wrapped_rows(paragraph, per_row) for paragraph in line.splitlines()) if line else 0 for line in letters]
+    rows = sum(counts)
+    share = .10 + rows * .105
+    # The band must also hold the text at the reader's fixed size in a shallow frame: padding .65 em,
+    # a gap of .2 em between blocks, 1.44 em a head line and 1.22 em any other line (reader.css .band, .head, .cap).
+    head_rows = counts[0] if head and counts else 0
+    blocks = sum(1 for count in counts if count)
+    ems = .65 + .2 * max(0, blocks - 1) + 1.44 * head_rows + 1.22 * (rows - head_rows) + .1
+    return "top", min(.58, max(.21, share, (font or 0) * ems / h))
 
 
-def area_for(rect, letters, talk=False):
+def area_for(rect, letters, talk=False, head=False, font=None):
     x, y, w, h = rect
-    side, share = lettering_band(w, h, letters, talk)
+    side, share = lettering_band(w, h, letters, talk, head, font)
     if side == "left":
         band = round(w * share)
         return [x + band, y, w - band, h]
@@ -156,6 +169,7 @@ def letter_copy(node, art, integrated):
 
 def draw_sheet(name, parent, frames, by_id, selected, stages, reference, *, integrated=True, full_frame_guides=False):
     size, boxes = sheet_geometry(frames, parent)
+    font = letter_px(frames, parent, size)
     image = Image.new("RGB", size, "white")
     draw = ImageDraw.Draw(image)
     cells, layout, directions = [], [], []
@@ -164,7 +178,8 @@ def draw_sheet(name, parent, frames, by_id, selected, stages, reference, *, inte
         node = by_id[node_id]
         frame = [left, top, right - left, bottom - top]
         art = node["picture"] if node_id in selected else None
-        output = frame if not art or integrated else area_for(frame, node["letters"], art["kind"] == "talk")
+        output = frame if not art or integrated else area_for(frame, node["letters"], art["kind"] == "talk",
+                                                                     node.get("kind") in TITLED, font)
         guide = frame if full_frame_guides else output
         ox, oy, ow, oh = guide
         draw.rectangle((ox, oy, ox + ow - 1, oy + oh - 1), outline="#ff0000", width=BORDER)
@@ -215,7 +230,8 @@ def draw_sheet(name, parent, frames, by_id, selected, stages, reference, *, inte
         directions.append(" ".join(notes))
         cell.update(picture=art["id"], area=[ax, ay, aw, ah], output=output, kind=art["kind"], speakers=speakers)
         if not integrated:
-            cell["band"] = list(lettering_band(frame[2], frame[3], node["letters"], art["kind"] == "talk"))
+            cell["band"] = list(lettering_band(frame[2], frame[3], node["letters"], art["kind"] == "talk",
+                                                       node.get("kind") in TITLED, font))
     image.save(reference)
     prompt = artwork_prompt(size, layout, directions, routes, stages, boundaries, integrated,
                             letter_px(frames, parent, size) if integrated else None)

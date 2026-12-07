@@ -712,6 +712,9 @@
       "head": "Header lost",
       "kind": "route",
       "labels": [],
+      "letters": [
+        "Header lost"
+      ],
       "marks": []
     },
     "cut:route:repair": {
@@ -719,6 +722,9 @@
       "head": "Header restored",
       "kind": "route",
       "labels": [],
+      "letters": [
+        "Header restored"
+      ],
       "marks": []
     }
   },
@@ -726,9 +732,9 @@
     "cut:route:regression/cover": {
       "area": [
         68,
-        92,
+        232,
         888,
-        631
+        497
       ],
       "node": "cut:route:regression",
       "sheet": "cut_root-3f6f1067"
@@ -736,9 +742,9 @@
     "cut:route:repair/cover": {
       "area": [
         68,
-        813,
+        953,
         888,
-        631
+        497
       ],
       "node": "cut:route:repair",
       "sheet": "cut_root-3f6f1067"

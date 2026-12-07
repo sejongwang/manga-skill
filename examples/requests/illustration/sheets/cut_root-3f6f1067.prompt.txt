@@ -1,8 +1,8 @@
 Use case: precise-object-edit. Edit the supplied reference PNG in place. Return the same portrait canvas at exactly 1024 by 1536 px. Preserve every opaque #FF0000 guide pixel exactly as supplied, including all four edges and corners. Keep all page margins, panel gaps, the white safety margin just inside each red guide, and blank panels white. Use red exclusively for those existing rectangle guides. Do not draw any black frames, extra red marks, additional boxes around panels, or a newly arranged page. Paint only inside the listed paint regions. Each numbered area receives a drawing. Replace the gray numbers with art. Keep reserved areas, blank cells and gutters white.
 
 [Fixed layout] Coordinates are x, y, width, height in reference pixels.
-- Cell (24, 61, 976, 693): picture 1 at (68, 92, 888, 631). Keep the rest reserved.
-- Cell (24, 782, 976, 693): picture 2 at (68, 813, 888, 631). Keep the rest reserved.
+- Cell (24, 207, 976, 547): picture 1 at (68, 232, 888, 497). Keep the rest reserved.
+- Cell (24, 928, 976, 547): picture 2 at (68, 953, 888, 497). Keep the rest reserved.
 
 [Drawing style]
 - Draw an explanatory black-and-white science webcomic. People have round heads, line bodies and line limbs, with blank faces. Show reactions through posture and gesture.
