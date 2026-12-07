@@ -29,7 +29,16 @@ Use `examples/metro-draft.json` in the distribution as a worked example. The top
 | `window`, `coverage` | Optional objects recording the selected time or revision range, observations examined, known gaps, and why material was omitted. Include them for editions with known scope limits. |
 | `revision` | Optional object identifying the observed revision. A supplied Git index provides `head`, `baseExclusive`, and `shallow`. |
 
-Use stable ASCII slug IDs for routes and stations. A leg is `{from, to, kind, evidence}` and may have a `question` for the next stop. A `git` source locator starts with a full commit ID and may append `:path`. When given a Git index, the compiler checks each Git locator against its range. Keep source excerpts as recorded, with English editorial prose around them when the source uses another language.
+Use stable ASCII slug IDs for routes and stations. A leg is `{from, to, kind, evidence}` and may have a `question` for the next stop.
+
+### Source kinds and locators
+
+| Kind | Locator | Checked |
+| --- | --- | --- |
+| `git` | `<commit>`, `<commit>:<path>` or `<commit>:<path>#L<first>-L<last>`. `<commit>` is the full ID or an abbreviation of at least 7 hex digits; a `git:` prefix is accepted. | With `--git-index`, the commit must be in the index. With `--repository` as well, the path and line range must exist in that commit. |
+| any other kind, such as `issue`, `pr`, `review`, `release`, `test` or `patch` | A short stable reference such as `issues/1` | A locator that looks like a commit ID is checked as above whatever its kind. A `url` must be an `http` or `https` URL with a host. |
+
+With a Git index, an abbreviated ID becomes the full ID when exactly one indexed commit starts with it; otherwise it is refused. A locator with a path needs `prepare --repository <checkout>`, the checkout the index was read from, and is refused without it. The compiler compares a commit source's `excerpt` with the commit message, and with the diff and the named file when the repository is given. A mismatch is a warning, since an excerpt may shorten its source. Set `excerptTruncated: true` when the excerpt ends early; a trailing `...` or `…` is then ignored. The compiler reports every source problem at once. Only checked commit sources are marked `verified`. The reader labels other sources with a link as not checked against the host. Their hosting records are not compared yet. Keep source excerpts as recorded, with English editorial prose around them when the source uses another language.
 
 ## Edit routes
 

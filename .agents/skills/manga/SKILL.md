@@ -21,7 +21,7 @@ python3 "$skill/scripts/manga.py" prepare --draft "$edition/metro-draft.json" --
 python3 "$skill/scripts/manga.py" finish --out "$edition"
 ```
 
-Pass `--git-index "$edition/git-index.json"` to `prepare` for Git-backed editions and `--lang ko` for a Korean reader. Install the [planning requirements](requirements.txt) into a virtual environment when needed.
+Pass `--git-index "$edition/git-index.json"` and `--repository <checkout>` to `prepare` for Git-backed editions and `--lang ko` for a Korean reader. Install the [planning requirements](requirements.txt) into a virtual environment when needed.
 
 ## Illustrate the panels
 
