@@ -80,8 +80,12 @@ class GitSources:
         if repository is not None and git_index.get("head"):
             try:
                 self.git("cat-file", "-e", f"{git_index['head']}^{{commit}}")
-            except (OSError, subprocess.CalledProcessError):
-                self.problem = f"the repository {repository} does not contain the Git index head {git_index['head']}"
+            except OSError as error:
+                self.problem = f"--repository: Git could not run: {error}"
+            except subprocess.CalledProcessError as error:
+                said = error.stderr.decode("utf-8", "replace").strip().splitlines()
+                self.problem = (f"--repository {repository} does not contain the Git index head {git_index['head']}"
+                                + (f" (git: {said[0]})" if said else ""))
 
     def git(self, *command):
         return subprocess.run(["git", "-C", str(self.repository), *command], capture_output=True, check=True).stdout
@@ -105,14 +109,19 @@ class GitSources:
         if self.repository is None:
             return f"names the path {path}, but no repository is available to check it; pass prepare --repository"
         if self.problem:
-            return self.problem
+            return f"names the path {path}, which cannot be checked without a valid --repository"
         try:
-            self.git("cat-file", "-e", f"{sha}:{path}")
+            kind = self.git("cat-file", "-t", f"{sha}:{path}").decode().strip()
         except (OSError, subprocess.CalledProcessError):
             return f"names {path}, which commit {sha[:12]} does not contain"
+        if kind != "blob":
+            return f"names {path}, which is a {kind}, not a file, in commit {sha[:12]}"
         if lines:
             first, last = int(lines[2]), int(lines[3] or lines[2])
-            count = len(self.git("cat-file", "-p", f"{sha}:{path}").splitlines())
+            try:
+                count = len(self.git("cat-file", "-p", f"{sha}:{path}").splitlines())
+            except (OSError, subprocess.CalledProcessError):
+                return f"names {path}, which could not be read at commit {sha[:12]}"
             if not 1 <= first <= last <= count:
                 return f"names lines {first}-{last} of {path}, which has {count} lines at commit {sha[:12]}"
         return None
@@ -127,7 +136,7 @@ class GitSources:
         texts = [entry.get("subject", "") + "\n" + entry.get("body", "")]
         if self.repository is not None and not self.problem:
             try:
-                texts.append(self.git("show", "--format=", "--no-color", "--no-ext-diff", sha).decode("utf-8", "replace"))
+                texts.append(self.git("show", "--format=", "--no-color", "--no-ext-diff", "--no-textconv", sha).decode("utf-8", "replace"))
                 if target:
                     path = (LINE_RANGE.fullmatch(target) or [None, target])[1]
                     texts.append(self.git("cat-file", "-p", f"{sha}:{path}").decode("utf-8", "replace"))
@@ -159,6 +168,8 @@ def catalog(draft, git_index, repository=None, problems=None, warnings=None):
     warnings = [] if warnings is None else warnings
     rows = identified(draft.get("sources"), "sources")
     git = GitSources(git_index, repository) if git_index is not None else None
+    if git is not None and git.problem:
+        problems.append(git.problem)
     sources = {}
     for key, row in rows.items():
         at = f"sources.{key}"
@@ -190,7 +201,7 @@ def catalog(draft, git_index, repository=None, problems=None, warnings=None):
         src["locator"] = f"{sha}:{target}" if target else sha
         src["verified"] = True
         if not git.excerpt_found(sha, target, src["excerpt"], src.get("excerptTruncated") is True):
-            where = "message, diff or file" if repository is not None else "message (pass prepare --repository to check the diff)"
+            where = "message, diff or file" if repository is not None and not git.problem else "message (pass a valid prepare --repository to check the diff)"
             warnings.append(f"{at}.excerpt does not appear in commit {sha[:12]}'s {where}")
     return sources
 

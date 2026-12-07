@@ -28,9 +28,11 @@ def prepare(args):
     draft = load_json(args.draft)
     git_index = load_json(args.git_index) if args.git_index else None
     warnings = []
-    metro_text = dumps(compile_metro(draft, git_index, args.repository, warnings))
-    for line in warnings:
-        print(f"WARN {line}")
+    try:
+        metro_text = dumps(compile_metro(draft, git_index, args.repository, warnings))
+    finally:
+        for line in warnings:
+            print(f"WARN {line}")
     metro = json.loads(metro_text)
     metro_sha = hashlib.sha256(metro_text.encode("utf-8")).hexdigest()
     editorial, editorial_sha = None, None

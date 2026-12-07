@@ -299,7 +299,9 @@ class PipelineTest(unittest.TestCase):
         base = git("rev-parse", "HEAD")
         (repository / "export.py").write_text("def route():\n    return 'temporary file'\n", encoding="utf-8",
                                               newline="\n")
-        git("add", "export.py")
+        (repository / "docs").mkdir()
+        (repository / "docs" / "notes.md").write_text("Notes.\n", encoding="utf-8", newline="\n")
+        git("add", "export.py", "docs/notes.md")
         git("commit", "-qm", "Write export to a temporary file", "-m", "Replace the destination only after writing.",
             date="2026-06-02T12:00:00Z")
         head = git("rev-parse", "HEAD")
@@ -372,8 +374,28 @@ class PipelineTest(unittest.TestCase):
         self.run_tool("manga.py", "finish", "--out", self.out)
         self.run_tool("build_reader.py", "--edition", self.out)
         html = (self.out / "reader" / "index.html").read_text(encoding="utf-8")
-        self.assertIn('"verified": false', html.replace('"verified":false', '"verified": false'))
+        self.assertIn("https://example.test/issues/1", html)
         self.assertIn("Link not checked against the host.", html)
+        self.assertIn("if (STR.unverified) h('p', 'source-meta', STR.unverified, item);", html)
+
+    def test_refuses_a_wrong_repository_a_directory_and_an_ambiguous_prefix(self):
+        repository, base, head, index = self.git_checkout()
+        source = self.draft["sources"]["atomic-change"]
+        source.update(kind="git", locator=head, excerpt="Write export to a temporary file")
+        elsewhere = self.root / "elsewhere"
+        elsewhere.mkdir()
+        subprocess.run(["git", "-C", str(elsewhere), "init", "-q"], check=True)
+        output = self.prepare("--git-index", index, "--repository", elsewhere, status=2)
+        self.assertIn(f"does not contain the Git index head {head}", output)
+        source["locator"] = f"{head}:docs"
+        self.assertIn("which is a tree, not a file", self.prepare("--git-index", index, "--repository", repository,
+                                                                  status=2))
+        doc = read(index)
+        twin = dict(doc["records"][0], id=f"git:{head[:7]}0" + "0" * 32, locator=f"{head[:7]}0" + "0" * 32)
+        doc["records"].append(twin)
+        write(index, doc)
+        source["locator"] = head[:7]
+        self.assertIn("matches 2 commits in the Git index", self.prepare("--git-index", index, status=2))
 
 
 if __name__ == "__main__":
