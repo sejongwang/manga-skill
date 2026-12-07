@@ -1,0 +1,242 @@
+{
+  "stages": {
+    "repair": {
+      "props": [
+        {
+          "id": "envelope",
+          "name": "request envelope",
+          "look": "A cream paper envelope with a dark wax seal, drawn the same size in every panel.",
+          "states": {
+            "badged": "An orange key badge is clipped to the envelope's top edge.",
+            "bare": "The top edge is empty; only the clip marks show where a badge was."
+          }
+        },
+        {
+          "id": "badge",
+          "name": "proxy key badge",
+          "look": "A small orange tag shaped like a key, with a metal clip.",
+          "states": {
+            "clipped": "Clipped to the envelope.",
+            "dropped": "Lying in the tray under the sorting machine."
+          }
+        },
+        {
+          "id": "sorter",
+          "name": "proxy sorting machine",
+          "look": "A boxy grey machine with a slot on the left, a slot on the right and a mechanical claw over a small tray.",
+          "states": {
+            "bypassed": "The envelope travels past it on the conveyor without entering.",
+            "running": "The envelope passes through both slots and the claw is lowered over it."
+          }
+        },
+        {
+          "id": "signpost",
+          "name": "environment signpost",
+          "look": "A wooden signpost with one arrow pointing toward a proxy gate.",
+          "states": {
+            "read": "The envelope's route bends toward the gate the arrow points to.",
+            "ignored": "The envelope's route runs straight past the arrow."
+          }
+        },
+        {
+          "id": "crate",
+          "name": "release crate",
+          "look": "A wooden shipping crate with a stencilled version number on its side.",
+          "states": {
+            "packed": "The lid is nailed shut.",
+            "shipped": "The crate sits on a truck bed driving away."
+          }
+        },
+        {
+          "id": "reader",
+          "name": "signpost reader",
+          "look": "A small blue booth with a round window that faces the environment signpost; it has no claw.",
+          "states": {
+            "installed": "It stands beside the send conveyor and the conveyor passes under its window.",
+            "absent": "Only an empty concrete pad marks its place."
+          }
+        },
+        {
+          "id": "bench",
+          "name": "test bench",
+          "look": "A workbench with a receiving tray and a magnifying glass on an arm.",
+          "states": {
+            "passed": "A green check lamp is lit above the tray.",
+            "waiting": "The lamp is dark."
+          }
+        }
+      ],
+      "cast": [
+        {
+          "id": "A",
+          "look": "A tall figure with a flat cap and a clipboard."
+        },
+        {
+          "id": "B",
+          "look": "A short figure with round glasses and rolled sleeves."
+        }
+      ]
+    }
+  },
+  "events": {
+    "resolve-proxies-fix": {
+      "change": "The send conveyor stops entering the sorting machine and passes under a new signpost reader with no claw; the envelope keeps its orange badge.",
+      "face": {
+        "pic": "The send conveyor now bypasses the grey sorting machine. It runs under a small blue booth whose window faces the signpost, and the envelope comes out the far side with its orange key badge still clipped on. The grey machine stays on a separate redirect belt.",
+        "cap": "Send now resolves proxies without the claw.",
+        "labels": [
+          "new booth",
+          "old sorter"
+        ],
+        "facts": [
+          "event:resolve-proxies-fix",
+          "source:fix-message",
+          "source:fix-send"
+        ],
+        "visual": {
+          "kind": "comparison",
+          "props": [
+            "envelope",
+            "badge",
+            "sorter",
+            "reader",
+            "signpost"
+          ],
+          "accent": "The orange badge still clipped on.",
+          "readWithoutCaption": "The send belt goes under a clawless blue booth and the envelope keeps its badge, while the grey machine sits on another belt."
+        }
+      },
+      "beats": [
+        {
+          "kind": "pic",
+          "pic": "Figure B unbolts the signpost-reading lens from the grey sorting machine and fits it into the new blue booth on its own pad.",
+          "cap": "The proxy lookup moves into resolve_proxies.",
+          "facts": [
+            "event:resolve-proxies-fix",
+            "source:fix-util"
+          ],
+          "visual": {
+            "kind": "before-after",
+            "props": [
+              "sorter",
+              "reader",
+              "signpost"
+            ],
+            "accent": "The lens being carried across.",
+            "readWithoutCaption": "A lens is moved from the grey machine to the blue booth."
+          }
+        },
+        {
+          "kind": "pic",
+          "pic": "Two belts side by side: the send belt runs under the blue booth with a badged envelope; the redirect belt still feeds the grey machine with its claw.",
+          "cap": "Redirects still go through rebuild_proxies.",
+          "facts": [
+            "event:resolve-proxies-fix",
+            "source:fix-send"
+          ],
+          "visual": {
+            "kind": "comparison",
+            "props": [
+              "envelope",
+              "badge",
+              "sorter",
+              "reader"
+            ],
+            "accent": "The claw on the redirect belt.",
+            "readWithoutCaption": "Only the redirect belt still passes the claw; the send belt passes the blue booth."
+          }
+        }
+      ],
+      "featuredBeat": 2
+    },
+    "preserved-test": {
+      "change": "An envelope with an orange key badge reaches the test bench with its badge still on, and the check lamp lights.",
+      "face": {
+        "pic": "On the test bench, an envelope arrives in the receiving tray with its orange key badge still clipped on. The magnifying glass hangs over the badge and a green check lamp is lit.",
+        "cap": "A new test checks the header arrives intact.",
+        "labels": [
+          "key badge"
+        ],
+        "facts": [
+          "event:preserved-test",
+          "source:fix-test"
+        ],
+        "visual": {
+          "kind": "structure",
+          "props": [
+            "bench",
+            "envelope",
+            "badge"
+          ],
+          "accent": "The green check lamp.",
+          "readWithoutCaption": "The badge is still on the envelope under the magnifier and the lamp is green."
+        }
+      },
+      "beats": []
+    },
+    "shipped-2-27": {
+      "change": "A crate stencilled 2.27.0, holding the blue booth, ships on a truck.",
+      "face": {
+        "pic": "A wooden crate stencilled 2.27.0 with the blue booth inside rides away on a truck bed. An envelope with its orange badge is taped to the crate lid.",
+        "labels": [
+          "2.27.0"
+        ],
+        "facts": [
+          "event:shipped-2-27",
+          "source:notes-2-27",
+          "source:release-2-27"
+        ],
+        "visual": {
+          "kind": "timeline",
+          "props": [
+            "crate",
+            "reader",
+            "envelope",
+            "badge"
+          ],
+          "accent": "The badged envelope on the lid.",
+          "readWithoutCaption": "A 2.27.0 crate drives away with a badged envelope on top."
+        }
+      },
+      "beats": []
+    }
+  },
+  "covers": {
+    "cut:route:repair": {
+      "route": "repair",
+      "pic": "A dated timeline along the send belt: the blue booth replaces the machine on the send belt (Nov 2021), the test bench lamp lights (Nov 2021), and the 2.27.0 crate drives off (Jan 2022). An envelope at the end still carries its orange badge.",
+      "visual": {
+        "kind": "timeline",
+        "props": [
+          "reader",
+          "bench",
+          "crate",
+          "envelope",
+          "badge"
+        ],
+        "accent": "The badge still on the last envelope.",
+        "readWithoutCaption": "Along one belt a booth is installed, a lamp goes green, and a crate ships; the final envelope keeps its badge."
+      },
+      "facts": [
+        "event:resolve-proxies-fix",
+        "event:preserved-test",
+        "event:shipped-2-27"
+      ]
+    }
+  },
+  "texts": {
+    "cut:route:repair#head": {
+      "text": "Header restored",
+      "facts": [
+        "event:resolve-proxies-fix",
+        "event:shipped-2-27"
+      ]
+    },
+    "cut:link:repair:header-stripped#head": {
+      "text": "Lost key",
+      "facts": [
+        "event:header-stripped"
+      ]
+    }
+  }
+}

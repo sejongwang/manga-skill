@@ -1,0 +1,92 @@
+{
+  "cells": [
+    {
+      "area": [
+        68,
+        92,
+        888,
+        631
+      ],
+      "band": [
+        "top",
+        0
+      ],
+      "frame": [
+        24,
+        61,
+        976,
+        693
+      ],
+      "guide": [
+        24,
+        61,
+        976,
+        693
+      ],
+      "kind": "pic",
+      "node": "cut:route:regression",
+      "output": [
+        24,
+        61,
+        976,
+        693
+      ],
+      "picture": "cut:route:regression/cover",
+      "rect": [
+        24,
+        61,
+        976,
+        693
+      ],
+      "speakers": []
+    },
+    {
+      "area": [
+        68,
+        813,
+        888,
+        631
+      ],
+      "band": [
+        "top",
+        0
+      ],
+      "frame": [
+        24,
+        782,
+        976,
+        693
+      ],
+      "guide": [
+        24,
+        782,
+        976,
+        693
+      ],
+      "kind": "pic",
+      "node": "cut:route:repair",
+      "output": [
+        24,
+        782,
+        976,
+        693
+      ],
+      "picture": "cut:route:repair/cover",
+      "rect": [
+        24,
+        782,
+        976,
+        693
+      ],
+      "speakers": []
+    }
+  ],
+  "lettering": "overlay",
+  "node": "cut:root",
+  "registration": "red-frames/v1",
+  "sheet": "cut_root-3f6f1067",
+  "size": [
+    1024,
+    1536
+  ]
+}

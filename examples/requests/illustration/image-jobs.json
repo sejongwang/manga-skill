@@ -1,0 +1,47 @@
+{
+  "fullFrameGuides": false,
+  "jobs": [
+    {
+      "id": "cut_root-3f6f1067",
+      "layout": "sheets/cut_root-3f6f1067.json",
+      "prompt": "sheets/cut_root-3f6f1067.prompt.txt",
+      "reference": "sheets/cut_root-3f6f1067.png"
+    },
+    {
+      "id": "cut_route_regression-6f6761c9",
+      "layout": "sheets/cut_route_regression-6f6761c9.json",
+      "prompt": "sheets/cut_route_regression-6f6761c9.prompt.txt",
+      "reference": "sheets/cut_route_regression-6f6761c9.png"
+    },
+    {
+      "id": "cut_event_send-rebuilds-proxies-f33cf724",
+      "layout": "sheets/cut_event_send-rebuilds-proxies-f33cf724.json",
+      "prompt": "sheets/cut_event_send-rebuilds-proxies-f33cf724.prompt.txt",
+      "reference": "sheets/cut_event_send-rebuilds-proxies-f33cf724.png"
+    },
+    {
+      "id": "cut_event_header-stripped-7ad29798",
+      "layout": "sheets/cut_event_header-stripped-7ad29798.json",
+      "prompt": "sheets/cut_event_header-stripped-7ad29798.prompt.txt",
+      "reference": "sheets/cut_event_header-stripped-7ad29798.png"
+    },
+    {
+      "id": "cut_route_repair-3ea97cfa",
+      "layout": "sheets/cut_route_repair-3ea97cfa.json",
+      "prompt": "sheets/cut_route_repair-3ea97cfa.prompt.txt",
+      "reference": "sheets/cut_route_repair-3ea97cfa.png"
+    },
+    {
+      "id": "cut_event_resolve-proxies-fix-50f78fcd",
+      "layout": "sheets/cut_event_resolve-proxies-fix-50f78fcd.json",
+      "prompt": "sheets/cut_event_resolve-proxies-fix-50f78fcd.prompt.txt",
+      "reference": "sheets/cut_event_resolve-proxies-fix-50f78fcd.png"
+    }
+  ],
+  "lettering": "overlay",
+  "parents": [],
+  "registration": "red-frames/v1",
+  "routes": [],
+  "scriptSha256": "566048ea0ca76dd279538d1ad73fde4fa8b4aa7efae47902c1ac17aa15481824",
+  "unframed": []
+}

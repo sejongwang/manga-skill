@@ -1,0 +1,2210 @@
+{
+  "homes": {
+    "header-stripped": {
+      "basis": "computed",
+      "key": {
+        "deg": 1,
+        "fitDen": 3,
+        "fitNum": 1,
+        "in": 1,
+        "order": 0,
+        "stops": 4
+      },
+      "route": "regression"
+    },
+    "merged-5681": {
+      "basis": "only-route",
+      "route": "regression"
+    },
+    "preserved-test": {
+      "basis": "only-route",
+      "route": "repair"
+    },
+    "resolve-proxies-fix": {
+      "basis": "only-route",
+      "route": "repair"
+    },
+    "send-rebuilds-proxies": {
+      "basis": "only-route",
+      "route": "regression"
+    },
+    "shipped-2-26": {
+      "basis": "only-route",
+      "route": "regression"
+    },
+    "shipped-2-27": {
+      "basis": "only-route",
+      "route": "repair"
+    }
+  },
+  "input": {
+    "editorial": null,
+    "metro": {
+      "repository": "psf/requests",
+      "sha256": "97c1407c8343bdab04ed8ddd3f87b9ae3fa52364f4ebde2ae67d79bfcc5ce33f"
+    }
+  },
+  "nodes": {
+    "cut:event:header-stripped": {
+      "budget": {
+        "body": 40,
+        "head": 15
+      },
+      "cards": [],
+      "children": [
+        "cut:part:header-stripped:story",
+        "cut:part:header-stripped:unknown",
+        "cut:part:header-stripped:evidence"
+      ],
+      "deferred": [
+        {
+          "fact": "unknown:header-stripped",
+          "reason": "below",
+          "to": "cut:part:header-stripped:unknown"
+        },
+        {
+          "fact": "source:strip-code",
+          "reason": "below",
+          "to": "cut:part:header-stripped:evidence"
+        },
+        {
+          "fact": "source:send-call",
+          "reason": "below",
+          "to": "cut:part:header-stripped:evidence"
+        }
+      ],
+      "depth": 2,
+      "elements": [
+        {
+          "facts": [
+            "transfer:header-stripped"
+          ],
+          "goto": [
+            "cut:link:repair:header-stripped"
+          ],
+          "id": "fork:header-stripped",
+          "kind": "fork"
+        }
+      ],
+      "event": "header-stripped",
+      "evidenceCard": false,
+      "grade": "medium",
+      "id": "cut:event:header-stripped",
+      "kind": "event",
+      "open": true,
+      "parent": "cut:route:regression",
+      "role": {
+        "basis": "last",
+        "legKinds": [],
+        "override": null,
+        "value": "ending"
+      },
+      "route": "regression",
+      "texts": [
+        {
+          "facts": [
+            "event:header-stripped"
+          ],
+          "medium": "image",
+          "slot": "head",
+          "source": {
+            "kind": "field",
+            "path": "/events/header-stripped/label"
+          },
+          "text": "Header lost"
+        },
+        {
+          "facts": [],
+          "medium": "caption",
+          "needsText": "summary longer than 40 characters",
+          "slot": "body"
+        }
+      ],
+      "weight": {
+        "aggregate": null,
+        "components": {
+          "local": 0.585,
+          "published": 0.0,
+          "turn": 2.0
+        },
+        "missing": [
+          "observed",
+          "primary"
+        ],
+        "override": null,
+        "rank": 2,
+        "tie": true,
+        "value": 2.585
+      }
+    },
+    "cut:event:merged-5681": {
+      "budget": {
+        "body": 40,
+        "head": 15
+      },
+      "cards": [],
+      "children": [
+        "cut:part:merged-5681:story",
+        "cut:part:merged-5681:evidence"
+      ],
+      "deferred": [
+        {
+          "fact": "source:cause-merge",
+          "reason": "below",
+          "to": "cut:part:merged-5681:evidence"
+        }
+      ],
+      "depth": 2,
+      "elements": [],
+      "event": "merged-5681",
+      "evidenceCard": false,
+      "grade": "medium",
+      "id": "cut:event:merged-5681",
+      "kind": "event",
+      "open": true,
+      "parent": "cut:route:regression",
+      "role": {
+        "basis": "in-leg",
+        "legKinds": [
+          "merge_commit"
+        ],
+        "override": null,
+        "value": "ending"
+      },
+      "route": "regression",
+      "texts": [
+        {
+          "facts": [
+            "event:merged-5681"
+          ],
+          "medium": "image",
+          "slot": "head",
+          "source": {
+            "kind": "field",
+            "path": "/events/merged-5681/label"
+          },
+          "text": "Merged"
+        },
+        {
+          "facts": [],
+          "medium": "caption",
+          "needsText": "summary longer than 40 characters",
+          "slot": "body"
+        }
+      ],
+      "weight": {
+        "aggregate": null,
+        "components": {
+          "local": 1.585,
+          "published": 1.0,
+          "turn": 0.0
+        },
+        "missing": [
+          "observed",
+          "primary"
+        ],
+        "override": null,
+        "rank": 1,
+        "tie": true,
+        "value": 2.585
+      }
+    },
+    "cut:event:preserved-test": {
+      "budget": {
+        "body": 40,
+        "head": 15
+      },
+      "cards": [],
+      "children": [
+        "cut:part:preserved-test:story",
+        "cut:part:preserved-test:evidence"
+      ],
+      "deferred": [
+        {
+          "fact": "source:fix-test",
+          "reason": "below",
+          "to": "cut:part:preserved-test:evidence"
+        }
+      ],
+      "depth": 2,
+      "elements": [],
+      "event": "preserved-test",
+      "evidenceCard": false,
+      "grade": "medium",
+      "id": "cut:event:preserved-test",
+      "kind": "event",
+      "open": true,
+      "parent": "cut:route:repair",
+      "role": {
+        "basis": "in-leg",
+        "legKinds": [
+          "tested_by"
+        ],
+        "override": null,
+        "value": "development"
+      },
+      "route": "repair",
+      "texts": [
+        {
+          "facts": [
+            "event:preserved-test"
+          ],
+          "medium": "image",
+          "slot": "head",
+          "source": {
+            "kind": "field",
+            "path": "/events/preserved-test/label"
+          },
+          "text": "Test"
+        },
+        {
+          "facts": [],
+          "medium": "caption",
+          "needsText": "summary longer than 40 characters",
+          "slot": "body"
+        }
+      ],
+      "weight": {
+        "aggregate": null,
+        "components": {
+          "local": 1.585,
+          "published": 1.0,
+          "turn": 0.0
+        },
+        "missing": [
+          "observed",
+          "primary"
+        ],
+        "override": null,
+        "rank": 2,
+        "tie": false,
+        "value": 2.585
+      }
+    },
+    "cut:event:resolve-proxies-fix": {
+      "budget": {
+        "body": 64,
+        "head": 20
+      },
+      "cards": [],
+      "children": [
+        "cut:part:resolve-proxies-fix:story",
+        "cut:part:resolve-proxies-fix:evidence"
+      ],
+      "deferred": [
+        {
+          "fact": "source:fix-message",
+          "reason": "below",
+          "to": "cut:part:resolve-proxies-fix:evidence"
+        },
+        {
+          "fact": "source:fix-send",
+          "reason": "below",
+          "to": "cut:part:resolve-proxies-fix:evidence"
+        },
+        {
+          "fact": "source:fix-util",
+          "reason": "below",
+          "to": "cut:part:resolve-proxies-fix:evidence"
+        }
+      ],
+      "depth": 2,
+      "elements": [],
+      "event": "resolve-proxies-fix",
+      "evidenceCard": false,
+      "grade": "large",
+      "id": "cut:event:resolve-proxies-fix",
+      "kind": "event",
+      "open": true,
+      "parent": "cut:route:repair",
+      "role": {
+        "basis": "in-leg",
+        "legKinds": [
+          "fixes"
+        ],
+        "override": null,
+        "value": "turn"
+      },
+      "route": "repair",
+      "texts": [
+        {
+          "facts": [
+            "event:resolve-proxies-fix"
+          ],
+          "medium": "image",
+          "slot": "head",
+          "source": {
+            "kind": "field",
+            "path": "/events/resolve-proxies-fix/label"
+          },
+          "text": "Fix"
+        },
+        {
+          "facts": [],
+          "medium": "caption",
+          "needsText": "summary longer than 64 characters",
+          "slot": "body"
+        }
+      ],
+      "weight": {
+        "aggregate": null,
+        "components": {
+          "local": 1.585,
+          "published": 0.0,
+          "turn": 2.0
+        },
+        "missing": [
+          "observed",
+          "primary"
+        ],
+        "override": null,
+        "rank": 1,
+        "tie": false,
+        "value": 3.585
+      }
+    },
+    "cut:event:send-rebuilds-proxies": {
+      "budget": {
+        "body": 40,
+        "head": 15
+      },
+      "cards": [],
+      "children": [
+        "cut:part:send-rebuilds-proxies:story",
+        "cut:part:send-rebuilds-proxies:evidence"
+      ],
+      "deferred": [
+        {
+          "fact": "source:cause-message",
+          "reason": "below",
+          "to": "cut:part:send-rebuilds-proxies:evidence"
+        },
+        {
+          "fact": "source:cause-line",
+          "reason": "below",
+          "to": "cut:part:send-rebuilds-proxies:evidence"
+        },
+        {
+          "fact": "source:cause-tests",
+          "reason": "below",
+          "to": "cut:part:send-rebuilds-proxies:evidence"
+        }
+      ],
+      "depth": 2,
+      "elements": [],
+      "event": "send-rebuilds-proxies",
+      "evidenceCard": false,
+      "grade": "medium",
+      "id": "cut:event:send-rebuilds-proxies",
+      "kind": "event",
+      "open": true,
+      "parent": "cut:route:regression",
+      "role": {
+        "basis": "first",
+        "legKinds": [],
+        "override": null,
+        "value": "intro"
+      },
+      "route": "regression",
+      "texts": [
+        {
+          "facts": [
+            "event:send-rebuilds-proxies"
+          ],
+          "medium": "image",
+          "slot": "head",
+          "source": {
+            "kind": "field",
+            "path": "/events/send-rebuilds-proxies/label"
+          },
+          "text": "Rebuild on send"
+        },
+        {
+          "facts": [],
+          "medium": "caption",
+          "needsText": "summary longer than 40 characters",
+          "slot": "body"
+        }
+      ],
+      "weight": {
+        "aggregate": null,
+        "components": {
+          "local": 1.0,
+          "published": 1.0,
+          "turn": 0.0
+        },
+        "missing": [
+          "observed",
+          "primary"
+        ],
+        "override": null,
+        "rank": 3,
+        "tie": false,
+        "value": 2.0
+      }
+    },
+    "cut:event:shipped-2-26": {
+      "budget": {
+        "body": 40,
+        "head": 15
+      },
+      "cards": [],
+      "children": [
+        "cut:part:shipped-2-26:story",
+        "cut:part:shipped-2-26:evidence"
+      ],
+      "deferred": [
+        {
+          "fact": "source:notes-2-26",
+          "reason": "below",
+          "to": "cut:part:shipped-2-26:evidence"
+        },
+        {
+          "fact": "source:release-2-26",
+          "reason": "below",
+          "to": "cut:part:shipped-2-26:evidence"
+        }
+      ],
+      "depth": 2,
+      "elements": [],
+      "event": "shipped-2-26",
+      "evidenceCard": false,
+      "grade": "medium",
+      "id": "cut:event:shipped-2-26",
+      "kind": "event",
+      "open": true,
+      "parent": "cut:route:regression",
+      "role": {
+        "basis": "in-leg",
+        "legKinds": [
+          "published_in"
+        ],
+        "override": null,
+        "value": "ending"
+      },
+      "route": "regression",
+      "texts": [
+        {
+          "facts": [
+            "event:shipped-2-26"
+          ],
+          "medium": "image",
+          "slot": "head",
+          "source": {
+            "kind": "field",
+            "path": "/events/shipped-2-26/title"
+          },
+          "text": "Requests 2.26.0"
+        },
+        {
+          "facts": [],
+          "medium": "caption",
+          "needsText": "summary longer than 40 characters",
+          "slot": "body"
+        }
+      ],
+      "weight": {
+        "aggregate": null,
+        "components": {
+          "local": 1.585,
+          "published": 0.0,
+          "turn": 0.0
+        },
+        "missing": [
+          "observed",
+          "primary"
+        ],
+        "override": null,
+        "rank": 4,
+        "tie": false,
+        "value": 1.585
+      }
+    },
+    "cut:event:shipped-2-27": {
+      "budget": {
+        "body": 0,
+        "head": 10
+      },
+      "cards": [],
+      "children": [
+        "cut:part:shipped-2-27:story",
+        "cut:part:shipped-2-27:evidence"
+      ],
+      "deferred": [
+        {
+          "fact": "source:notes-2-27",
+          "reason": "below",
+          "to": "cut:part:shipped-2-27:evidence"
+        },
+        {
+          "fact": "source:release-2-27",
+          "reason": "below",
+          "to": "cut:part:shipped-2-27:evidence"
+        }
+      ],
+      "depth": 2,
+      "elements": [],
+      "event": "shipped-2-27",
+      "evidenceCard": false,
+      "grade": "small",
+      "id": "cut:event:shipped-2-27",
+      "kind": "event",
+      "open": true,
+      "parent": "cut:route:repair",
+      "role": {
+        "basis": "in-leg",
+        "legKinds": [
+          "published_in"
+        ],
+        "override": null,
+        "value": "ending"
+      },
+      "route": "repair",
+      "texts": [
+        {
+          "facts": [
+            "event:shipped-2-27"
+          ],
+          "medium": "image",
+          "slot": "head",
+          "source": {
+            "kind": "field",
+            "path": "/events/shipped-2-27/label"
+          },
+          "text": "2.27.0"
+        }
+      ],
+      "weight": {
+        "aggregate": null,
+        "components": {
+          "local": 1.0,
+          "published": 0.0,
+          "turn": 0.0
+        },
+        "missing": [
+          "observed",
+          "primary"
+        ],
+        "override": null,
+        "rank": 3,
+        "tie": false,
+        "value": 1.0
+      }
+    },
+    "cut:link:repair:header-stripped": {
+      "budget": {
+        "body": 0,
+        "head": 10
+      },
+      "cards": [],
+      "children": [],
+      "deferred": [],
+      "depth": 2,
+      "elements": [],
+      "event": "header-stripped",
+      "evidenceCard": false,
+      "goto": "cut:event:header-stripped",
+      "grade": "small",
+      "id": "cut:link:repair:header-stripped",
+      "kind": "link",
+      "open": false,
+      "parent": "cut:route:repair",
+      "role": {
+        "basis": "first",
+        "legKinds": [],
+        "override": null,
+        "value": "intro"
+      },
+      "route": "repair",
+      "texts": [
+        {
+          "facts": [],
+          "medium": "image",
+          "needsText": "no title or label within 10 characters",
+          "slot": "head"
+        }
+      ],
+      "weight": {
+        "aggregate": null,
+        "components": {
+          "link": 0.0
+        },
+        "missing": [],
+        "override": null,
+        "rank": 4,
+        "tie": false,
+        "value": 0.0
+      }
+    },
+    "cut:part:header-stripped:evidence": {
+      "budget": {
+        "body": 40,
+        "head": 15
+      },
+      "cards": [
+        {
+          "assets": [],
+          "excerpt": "/sources/strip-code/excerpt",
+          "facts": [
+            "source:strip-code"
+          ],
+          "id": "card:strip-code",
+          "locator": "a1a6a549a0143d9b32717dbe3d75cd543ae5a4f6:requests/sessions.py#L301-L302",
+          "source": "strip-code",
+          "url": "https://github.com/psf/requests/blob/v2.26.0/requests/sessions.py#L301-L302"
+        },
+        {
+          "assets": [],
+          "excerpt": "/sources/send-call/excerpt",
+          "facts": [
+            "source:send-call"
+          ],
+          "id": "card:send-call",
+          "locator": "a1a6a549a0143d9b32717dbe3d75cd543ae5a4f6:requests/sessions.py#L636-L636",
+          "source": "send-call",
+          "url": "https://github.com/psf/requests/blob/v2.26.0/requests/sessions.py#L636"
+        }
+      ],
+      "children": [],
+      "deferred": [],
+      "depth": 3,
+      "elements": [
+        {
+          "facts": [],
+          "goto": [
+            "cut:part:shipped-2-27:evidence"
+          ],
+          "id": "ref:notes-2-27",
+          "kind": "ref"
+        }
+      ],
+      "event": "header-stripped",
+      "evidenceCard": true,
+      "grade": "medium",
+      "id": "cut:part:header-stripped:evidence",
+      "kind": "part",
+      "open": false,
+      "parent": "cut:event:header-stripped",
+      "part": "evidence",
+      "role": {
+        "basis": "last",
+        "legKinds": [],
+        "override": null,
+        "value": "ending"
+      },
+      "route": "regression",
+      "texts": [],
+      "weight": {
+        "aggregate": null,
+        "components": {
+          "facts": 1.585
+        },
+        "missing": [],
+        "override": null,
+        "rank": 1,
+        "tie": false,
+        "value": 1.585
+      }
+    },
+    "cut:part:header-stripped:story": {
+      "budget": {
+        "body": 40,
+        "head": 15
+      },
+      "cards": [],
+      "children": [],
+      "deferred": [],
+      "depth": 3,
+      "elements": [],
+      "event": "header-stripped",
+      "evidenceCard": false,
+      "grade": "medium",
+      "id": "cut:part:header-stripped:story",
+      "kind": "part",
+      "open": false,
+      "parent": "cut:event:header-stripped",
+      "part": "story",
+      "role": {
+        "basis": "first",
+        "legKinds": [],
+        "override": null,
+        "value": "intro"
+      },
+      "route": "regression",
+      "texts": [
+        {
+          "facts": [],
+          "medium": "caption",
+          "slot": "title",
+          "source": {
+            "kind": "field",
+            "path": "/events/header-stripped/title"
+          },
+          "text": "Header removed on send"
+        },
+        {
+          "facts": [],
+          "medium": "caption",
+          "slot": "summary",
+          "source": {
+            "kind": "field",
+            "path": "/events/header-stripped/summary"
+          },
+          "text": "rebuild_proxies deletes any Proxy-Authorization header before it re-reads credentials from the proxy URL, and in 2.26.0 every Session.send call runs it."
+        },
+        {
+          "facts": [],
+          "medium": "caption",
+          "slot": "detail",
+          "source": {
+            "kind": "field",
+            "path": "/events/header-stripped/detail"
+          },
+          "text": "A header set by the caller, such as a bearer token for the proxy, is removed. The header comes back only when the proxy URL itself carries a user name and password. The 2.27.0 notes later describe this as a regression in 2.26.0."
+        }
+      ],
+      "weight": {
+        "aggregate": null,
+        "components": {
+          "facts": 0.0
+        },
+        "missing": [],
+        "override": null,
+        "rank": 3,
+        "tie": false,
+        "value": 0.0
+      }
+    },
+    "cut:part:header-stripped:unknown": {
+      "budget": {
+        "body": 40,
+        "head": 15
+      },
+      "cards": [],
+      "children": [],
+      "deferred": [],
+      "depth": 3,
+      "elements": [],
+      "event": "header-stripped",
+      "evidenceCard": false,
+      "grade": "medium",
+      "id": "cut:part:header-stripped:unknown",
+      "kind": "part",
+      "open": false,
+      "parent": "cut:event:header-stripped",
+      "part": "unknown",
+      "role": {
+        "basis": "default",
+        "legKinds": [],
+        "override": null,
+        "value": "development"
+      },
+      "route": "regression",
+      "texts": [
+        {
+          "facts": [
+            "unknown:header-stripped"
+          ],
+          "medium": "caption",
+          "slot": "unknown",
+          "source": {
+            "kind": "field",
+            "path": "/events/header-stripped/unknown"
+          },
+          "text": "The Git records do not show who first reported the missing header or when."
+        }
+      ],
+      "weight": {
+        "aggregate": null,
+        "components": {
+          "facts": 1.0
+        },
+        "missing": [],
+        "override": null,
+        "rank": 2,
+        "tie": false,
+        "value": 1.0
+      }
+    },
+    "cut:part:merged-5681:evidence": {
+      "budget": {
+        "body": 64,
+        "head": 20
+      },
+      "cards": [
+        {
+          "assets": [],
+          "excerpt": "/sources/cause-merge/excerpt",
+          "facts": [
+            "source:cause-merge"
+          ],
+          "id": "card:cause-merge",
+          "locator": "8c211a96cdbe9fe320d63d9e1ae15c5c07e179f8",
+          "source": "cause-merge",
+          "url": "https://github.com/psf/requests/commit/8c211a96cdbe9fe320d63d9e1ae15c5c07e179f8"
+        }
+      ],
+      "children": [],
+      "deferred": [],
+      "depth": 3,
+      "elements": [],
+      "event": "merged-5681",
+      "evidenceCard": true,
+      "grade": "large",
+      "id": "cut:part:merged-5681:evidence",
+      "kind": "part",
+      "open": false,
+      "parent": "cut:event:merged-5681",
+      "part": "evidence",
+      "role": {
+        "basis": "last",
+        "legKinds": [],
+        "override": null,
+        "value": "ending"
+      },
+      "route": "regression",
+      "texts": [],
+      "weight": {
+        "aggregate": null,
+        "components": {
+          "facts": 1.0
+        },
+        "missing": [],
+        "override": null,
+        "rank": 1,
+        "tie": false,
+        "value": 1.0
+      }
+    },
+    "cut:part:merged-5681:story": {
+      "budget": {
+        "body": 40,
+        "head": 15
+      },
+      "cards": [],
+      "children": [],
+      "deferred": [],
+      "depth": 3,
+      "elements": [],
+      "event": "merged-5681",
+      "evidenceCard": false,
+      "grade": "medium",
+      "id": "cut:part:merged-5681:story",
+      "kind": "part",
+      "open": false,
+      "parent": "cut:event:merged-5681",
+      "part": "story",
+      "role": {
+        "basis": "first",
+        "legKinds": [],
+        "override": null,
+        "value": "intro"
+      },
+      "route": "regression",
+      "texts": [
+        {
+          "facts": [],
+          "medium": "caption",
+          "slot": "title",
+          "source": {
+            "kind": "field",
+            "path": "/events/merged-5681/title"
+          },
+          "text": "Proxy change merged"
+        },
+        {
+          "facts": [],
+          "medium": "caption",
+          "slot": "summary",
+          "source": {
+            "kind": "field",
+            "path": "/events/merged-5681/summary"
+          },
+          "text": "The change entered the main line as pull request #5681."
+        }
+      ],
+      "weight": {
+        "aggregate": null,
+        "components": {
+          "facts": 0.0
+        },
+        "missing": [],
+        "override": null,
+        "rank": 2,
+        "tie": false,
+        "value": 0.0
+      }
+    },
+    "cut:part:preserved-test:evidence": {
+      "budget": {
+        "body": 64,
+        "head": 20
+      },
+      "cards": [
+        {
+          "assets": [],
+          "excerpt": "/sources/fix-test/excerpt",
+          "facts": [
+            "source:fix-test"
+          ],
+          "id": "card:fix-test",
+          "locator": "99b3b492418d0751ca960178d274f89805095e4c:tests/test_requests.py#L593-L600",
+          "source": "fix-test",
+          "url": "https://github.com/psf/requests/blob/99b3b492418d0751ca960178d274f89805095e4c/tests/test_requests.py#L593-L600"
+        }
+      ],
+      "children": [],
+      "deferred": [],
+      "depth": 3,
+      "elements": [],
+      "event": "preserved-test",
+      "evidenceCard": true,
+      "grade": "large",
+      "id": "cut:part:preserved-test:evidence",
+      "kind": "part",
+      "open": false,
+      "parent": "cut:event:preserved-test",
+      "part": "evidence",
+      "role": {
+        "basis": "last",
+        "legKinds": [],
+        "override": null,
+        "value": "ending"
+      },
+      "route": "repair",
+      "texts": [],
+      "weight": {
+        "aggregate": null,
+        "components": {
+          "facts": 1.0
+        },
+        "missing": [],
+        "override": null,
+        "rank": 1,
+        "tie": false,
+        "value": 1.0
+      }
+    },
+    "cut:part:preserved-test:story": {
+      "budget": {
+        "body": 40,
+        "head": 15
+      },
+      "cards": [],
+      "children": [],
+      "deferred": [],
+      "depth": 3,
+      "elements": [],
+      "event": "preserved-test",
+      "evidenceCard": false,
+      "grade": "medium",
+      "id": "cut:part:preserved-test:story",
+      "kind": "part",
+      "open": false,
+      "parent": "cut:event:preserved-test",
+      "part": "story",
+      "role": {
+        "basis": "first",
+        "legKinds": [],
+        "override": null,
+        "value": "intro"
+      },
+      "route": "repair",
+      "texts": [
+        {
+          "facts": [],
+          "medium": "caption",
+          "slot": "title",
+          "source": {
+            "kind": "field",
+            "path": "/events/preserved-test/title"
+          },
+          "text": "Header kept in test"
+        },
+        {
+          "facts": [],
+          "medium": "caption",
+          "slot": "summary",
+          "source": {
+            "kind": "field",
+            "path": "/events/preserved-test/summary"
+          },
+          "text": "The same commit adds a test that sets Proxy-Authorization on a session, sends a request, and checks that the server received the header unchanged."
+        }
+      ],
+      "weight": {
+        "aggregate": null,
+        "components": {
+          "facts": 0.0
+        },
+        "missing": [],
+        "override": null,
+        "rank": 2,
+        "tie": false,
+        "value": 0.0
+      }
+    },
+    "cut:part:resolve-proxies-fix:evidence": {
+      "budget": {
+        "body": 64,
+        "head": 20
+      },
+      "cards": [
+        {
+          "assets": [],
+          "excerpt": "/sources/fix-message/excerpt",
+          "facts": [
+            "source:fix-message"
+          ],
+          "id": "card:fix-message",
+          "locator": "99b3b492418d0751ca960178d274f89805095e4c",
+          "source": "fix-message",
+          "url": "https://github.com/psf/requests/commit/99b3b492418d0751ca960178d274f89805095e4c"
+        },
+        {
+          "assets": [],
+          "excerpt": "/sources/fix-send/excerpt",
+          "facts": [
+            "source:fix-send"
+          ],
+          "id": "card:fix-send",
+          "locator": "99b3b492418d0751ca960178d274f89805095e4c:requests/sessions.py#L623-L626",
+          "source": "fix-send",
+          "url": "https://github.com/psf/requests/blob/99b3b492418d0751ca960178d274f89805095e4c/requests/sessions.py#L623-L626"
+        },
+        {
+          "assets": [],
+          "excerpt": "/sources/fix-util/excerpt",
+          "facts": [
+            "source:fix-util"
+          ],
+          "id": "card:fix-util",
+          "locator": "99b3b492418d0751ca960178d274f89805095e4c:requests/utils.py#L833-L858",
+          "source": "fix-util",
+          "url": "https://github.com/psf/requests/blob/99b3b492418d0751ca960178d274f89805095e4c/requests/utils.py#L833-L858"
+        }
+      ],
+      "children": [],
+      "deferred": [],
+      "depth": 3,
+      "elements": [],
+      "event": "resolve-proxies-fix",
+      "evidenceCard": true,
+      "grade": "large",
+      "id": "cut:part:resolve-proxies-fix:evidence",
+      "kind": "part",
+      "open": false,
+      "parent": "cut:event:resolve-proxies-fix",
+      "part": "evidence",
+      "role": {
+        "basis": "last",
+        "legKinds": [],
+        "override": null,
+        "value": "ending"
+      },
+      "route": "repair",
+      "texts": [],
+      "weight": {
+        "aggregate": null,
+        "components": {
+          "facts": 2.0
+        },
+        "missing": [],
+        "override": null,
+        "rank": 1,
+        "tie": false,
+        "value": 2.0
+      }
+    },
+    "cut:part:resolve-proxies-fix:story": {
+      "budget": {
+        "body": 0,
+        "head": 10
+      },
+      "cards": [],
+      "children": [],
+      "deferred": [],
+      "depth": 3,
+      "elements": [],
+      "event": "resolve-proxies-fix",
+      "evidenceCard": false,
+      "grade": "small",
+      "id": "cut:part:resolve-proxies-fix:story",
+      "kind": "part",
+      "open": false,
+      "parent": "cut:event:resolve-proxies-fix",
+      "part": "story",
+      "role": {
+        "basis": "first",
+        "legKinds": [],
+        "override": null,
+        "value": "intro"
+      },
+      "route": "repair",
+      "texts": [
+        {
+          "facts": [],
+          "medium": "caption",
+          "slot": "title",
+          "source": {
+            "kind": "field",
+            "path": "/events/resolve-proxies-fix/title"
+          },
+          "text": "Resolve without stripping"
+        },
+        {
+          "facts": [],
+          "medium": "caption",
+          "slot": "summary",
+          "source": {
+            "kind": "field",
+            "path": "/events/resolve-proxies-fix/summary"
+          },
+          "text": "A maintainer moved the proxy lookup into a new resolve_proxies function, and Session.send calls it instead of rebuild_proxies."
+        },
+        {
+          "facts": [],
+          "medium": "caption",
+          "slot": "detail",
+          "source": {
+            "kind": "field",
+            "path": "/events/resolve-proxies-fix/detail"
+          },
+          "text": "resolve_proxies holds the environment lookup that rebuild_proxies used to do inline. Redirects still go through rebuild_proxies and its header handling; Session.send no longer touches the header."
+        }
+      ],
+      "weight": {
+        "aggregate": null,
+        "components": {
+          "facts": 0.0
+        },
+        "missing": [],
+        "override": null,
+        "rank": 2,
+        "tie": false,
+        "value": 0.0
+      }
+    },
+    "cut:part:send-rebuilds-proxies:evidence": {
+      "budget": {
+        "body": 64,
+        "head": 20
+      },
+      "cards": [
+        {
+          "assets": [],
+          "excerpt": "/sources/cause-message/excerpt",
+          "facts": [
+            "source:cause-message"
+          ],
+          "id": "card:cause-message",
+          "locator": "60ea7f0c2def461a9ddc20e7af0fc90b68dbe0de",
+          "source": "cause-message",
+          "url": "https://github.com/psf/requests/commit/60ea7f0c2def461a9ddc20e7af0fc90b68dbe0de"
+        },
+        {
+          "assets": [],
+          "excerpt": "/sources/cause-line/excerpt",
+          "facts": [
+            "source:cause-line"
+          ],
+          "id": "card:cause-line",
+          "locator": "60ea7f0c2def461a9ddc20e7af0fc90b68dbe0de:requests/sessions.py#L636-L636",
+          "source": "cause-line",
+          "url": "https://github.com/psf/requests/blob/60ea7f0c2def461a9ddc20e7af0fc90b68dbe0de/requests/sessions.py#L636"
+        },
+        {
+          "assets": [],
+          "excerpt": "/sources/cause-tests/excerpt",
+          "facts": [
+            "source:cause-tests"
+          ],
+          "id": "card:cause-tests",
+          "locator": "60ea7f0c2def461a9ddc20e7af0fc90b68dbe0de:tests/test_requests.py#L557-L562",
+          "source": "cause-tests",
+          "url": "https://github.com/psf/requests/blob/60ea7f0c2def461a9ddc20e7af0fc90b68dbe0de/tests/test_requests.py#L557-L562"
+        }
+      ],
+      "children": [],
+      "deferred": [],
+      "depth": 3,
+      "elements": [],
+      "event": "send-rebuilds-proxies",
+      "evidenceCard": true,
+      "grade": "large",
+      "id": "cut:part:send-rebuilds-proxies:evidence",
+      "kind": "part",
+      "open": false,
+      "parent": "cut:event:send-rebuilds-proxies",
+      "part": "evidence",
+      "role": {
+        "basis": "last",
+        "legKinds": [],
+        "override": null,
+        "value": "ending"
+      },
+      "route": "regression",
+      "texts": [],
+      "weight": {
+        "aggregate": null,
+        "components": {
+          "facts": 2.0
+        },
+        "missing": [],
+        "override": null,
+        "rank": 1,
+        "tie": false,
+        "value": 2.0
+      }
+    },
+    "cut:part:send-rebuilds-proxies:story": {
+      "budget": {
+        "body": 0,
+        "head": 10
+      },
+      "cards": [],
+      "children": [],
+      "deferred": [],
+      "depth": 3,
+      "elements": [],
+      "event": "send-rebuilds-proxies",
+      "evidenceCard": false,
+      "grade": "small",
+      "id": "cut:part:send-rebuilds-proxies:story",
+      "kind": "part",
+      "open": false,
+      "parent": "cut:event:send-rebuilds-proxies",
+      "part": "story",
+      "role": {
+        "basis": "first",
+        "legKinds": [],
+        "override": null,
+        "value": "intro"
+      },
+      "route": "regression",
+      "texts": [
+        {
+          "facts": [],
+          "medium": "caption",
+          "slot": "title",
+          "source": {
+            "kind": "field",
+            "path": "/events/send-rebuilds-proxies/title"
+          },
+          "text": "Send reads proxy settings"
+        },
+        {
+          "facts": [],
+          "medium": "caption",
+          "slot": "summary",
+          "source": {
+            "kind": "field",
+            "path": "/events/send-rebuilds-proxies/summary"
+          },
+          "text": "A contributor changed Session.send to rebuild its proxy settings for each request, so environment proxies applied to prepared requests too."
+        },
+        {
+          "facts": [],
+          "medium": "caption",
+          "slot": "detail",
+          "source": {
+            "kind": "field",
+            "path": "/events/send-rebuilds-proxies/detail"
+          },
+          "text": "Session.send had used the session's proxies as they were. The change routes them through rebuild_proxies, the method redirects already used. Five new tests send through an unreachable proxy set in the environment and expect a ProxyError."
+        }
+      ],
+      "weight": {
+        "aggregate": null,
+        "components": {
+          "facts": 0.0
+        },
+        "missing": [],
+        "override": null,
+        "rank": 2,
+        "tie": false,
+        "value": 0.0
+      }
+    },
+    "cut:part:shipped-2-26:evidence": {
+      "budget": {
+        "body": 64,
+        "head": 20
+      },
+      "cards": [
+        {
+          "assets": [],
+          "excerpt": "/sources/notes-2-26/excerpt",
+          "facts": [
+            "source:notes-2-26"
+          ],
+          "id": "card:notes-2-26",
+          "locator": "a1a6a549a0143d9b32717dbe3d75cd543ae5a4f6:HISTORY.md#L17-L18",
+          "source": "notes-2-26",
+          "url": "https://github.com/psf/requests/blob/v2.26.0/HISTORY.md#L17-L18"
+        },
+        {
+          "assets": [],
+          "excerpt": "/sources/release-2-26/excerpt",
+          "facts": [
+            "source:release-2-26"
+          ],
+          "id": "card:release-2-26",
+          "locator": "a1a6a549a0143d9b32717dbe3d75cd543ae5a4f6",
+          "source": "release-2-26",
+          "url": "https://github.com/psf/requests/releases/tag/v2.26.0"
+        }
+      ],
+      "children": [],
+      "deferred": [],
+      "depth": 3,
+      "elements": [],
+      "event": "shipped-2-26",
+      "evidenceCard": true,
+      "grade": "large",
+      "id": "cut:part:shipped-2-26:evidence",
+      "kind": "part",
+      "open": false,
+      "parent": "cut:event:shipped-2-26",
+      "part": "evidence",
+      "role": {
+        "basis": "last",
+        "legKinds": [],
+        "override": null,
+        "value": "ending"
+      },
+      "route": "regression",
+      "texts": [],
+      "weight": {
+        "aggregate": null,
+        "components": {
+          "facts": 1.585
+        },
+        "missing": [],
+        "override": null,
+        "rank": 1,
+        "tie": false,
+        "value": 1.585
+      }
+    },
+    "cut:part:shipped-2-26:story": {
+      "budget": {
+        "body": 40,
+        "head": 15
+      },
+      "cards": [],
+      "children": [],
+      "deferred": [],
+      "depth": 3,
+      "elements": [],
+      "event": "shipped-2-26",
+      "evidenceCard": false,
+      "grade": "medium",
+      "id": "cut:part:shipped-2-26:story",
+      "kind": "part",
+      "open": false,
+      "parent": "cut:event:shipped-2-26",
+      "part": "story",
+      "role": {
+        "basis": "first",
+        "legKinds": [],
+        "override": null,
+        "value": "intro"
+      },
+      "route": "regression",
+      "texts": [
+        {
+          "facts": [],
+          "medium": "caption",
+          "slot": "summary",
+          "source": {
+            "kind": "field",
+            "path": "/events/shipped-2-26/summary"
+          },
+          "text": "The 2.26.0 release notes say Session.send now resolves proxy configurations the same way Session.request does."
+        }
+      ],
+      "weight": {
+        "aggregate": null,
+        "components": {
+          "facts": 0.0
+        },
+        "missing": [],
+        "override": null,
+        "rank": 2,
+        "tie": false,
+        "value": 0.0
+      }
+    },
+    "cut:part:shipped-2-27:evidence": {
+      "budget": {
+        "body": 64,
+        "head": 20
+      },
+      "cards": [
+        {
+          "assets": [],
+          "excerpt": "/sources/notes-2-27/excerpt",
+          "facts": [
+            "source:notes-2-27"
+          ],
+          "id": "card:notes-2-27",
+          "locator": "0192aac24123735b3eaf9b08df46429bb770c283:HISTORY.md#L41-L42",
+          "source": "notes-2-27",
+          "url": "https://github.com/psf/requests/blob/v2.27.0/HISTORY.md#L41-L42"
+        },
+        {
+          "assets": [],
+          "excerpt": "/sources/release-2-27/excerpt",
+          "facts": [
+            "source:release-2-27"
+          ],
+          "id": "card:release-2-27",
+          "locator": "0192aac24123735b3eaf9b08df46429bb770c283",
+          "source": "release-2-27",
+          "url": "https://github.com/psf/requests/releases/tag/v2.27.0"
+        }
+      ],
+      "children": [],
+      "deferred": [],
+      "depth": 3,
+      "elements": [],
+      "event": "shipped-2-27",
+      "evidenceCard": true,
+      "grade": "large",
+      "id": "cut:part:shipped-2-27:evidence",
+      "kind": "part",
+      "open": false,
+      "parent": "cut:event:shipped-2-27",
+      "part": "evidence",
+      "role": {
+        "basis": "last",
+        "legKinds": [],
+        "override": null,
+        "value": "ending"
+      },
+      "route": "repair",
+      "texts": [],
+      "weight": {
+        "aggregate": null,
+        "components": {
+          "facts": 1.585
+        },
+        "missing": [],
+        "override": null,
+        "rank": 1,
+        "tie": false,
+        "value": 1.585
+      }
+    },
+    "cut:part:shipped-2-27:story": {
+      "budget": {
+        "body": 40,
+        "head": 15
+      },
+      "cards": [],
+      "children": [],
+      "deferred": [],
+      "depth": 3,
+      "elements": [],
+      "event": "shipped-2-27",
+      "evidenceCard": false,
+      "grade": "medium",
+      "id": "cut:part:shipped-2-27:story",
+      "kind": "part",
+      "open": false,
+      "parent": "cut:event:shipped-2-27",
+      "part": "story",
+      "role": {
+        "basis": "first",
+        "legKinds": [],
+        "override": null,
+        "value": "intro"
+      },
+      "route": "repair",
+      "texts": [
+        {
+          "facts": [],
+          "medium": "caption",
+          "slot": "title",
+          "source": {
+            "kind": "field",
+            "path": "/events/shipped-2-27/title"
+          },
+          "text": "Requests 2.27.0"
+        },
+        {
+          "facts": [],
+          "medium": "caption",
+          "slot": "summary",
+          "source": {
+            "kind": "field",
+            "path": "/events/shipped-2-27/summary"
+          },
+          "text": "The 2.27.0 release notes list the fix for the 2.26.0 regression that stripped Proxy-Authorization from Session.send."
+        }
+      ],
+      "weight": {
+        "aggregate": null,
+        "components": {
+          "facts": 0.0
+        },
+        "missing": [],
+        "override": null,
+        "rank": 2,
+        "tie": false,
+        "value": 0.0
+      }
+    },
+    "cut:root": {
+      "budget": {
+        "body": 64,
+        "head": 20
+      },
+      "cards": [],
+      "children": [
+        "cut:route:regression",
+        "cut:route:repair"
+      ],
+      "deferred": [],
+      "depth": 0,
+      "elements": [],
+      "evidenceCard": false,
+      "grade": "large",
+      "id": "cut:root",
+      "kind": "root",
+      "open": true,
+      "parent": null,
+      "role": {
+        "basis": "only",
+        "legKinds": [],
+        "override": null,
+        "value": "intro"
+      },
+      "texts": [
+        {
+          "facts": [],
+          "medium": "image",
+          "needsText": "root title",
+          "slot": "head"
+        },
+        {
+          "facts": [],
+          "medium": "caption",
+          "needsText": "root sentence",
+          "slot": "body"
+        }
+      ],
+      "weight": {
+        "aggregate": "mean",
+        "components": {
+          "cut:route:regression": 2.1887,
+          "cut:route:repair": 2.39
+        },
+        "missing": [],
+        "override": null,
+        "rank": 1,
+        "tie": false,
+        "value": 2.2893
+      }
+    },
+    "cut:route:regression": {
+      "budget": {
+        "body": 40,
+        "head": 15
+      },
+      "cards": [],
+      "children": [
+        "cut:event:send-rebuilds-proxies",
+        "cut:event:merged-5681",
+        "cut:event:shipped-2-26",
+        "cut:event:header-stripped"
+      ],
+      "deferred": [],
+      "depth": 1,
+      "elements": [
+        {
+          "facts": [
+            "leg:send-rebuilds-proxies>merge_commit>merged-5681"
+          ],
+          "id": "leg:send-rebuilds-proxies>merge_commit>merged-5681",
+          "kind": "leg",
+          "legKind": "merge_commit"
+        },
+        {
+          "facts": [
+            "leg:merged-5681>published_in>shipped-2-26"
+          ],
+          "id": "leg:merged-5681>published_in>shipped-2-26",
+          "kind": "leg",
+          "legKind": "published_in"
+        },
+        {
+          "facts": [
+            "leg:shipped-2-26>same_surface>header-stripped"
+          ],
+          "id": "leg:shipped-2-26>same_surface>header-stripped",
+          "kind": "leg",
+          "legKind": "same_surface"
+        }
+      ],
+      "evidenceCard": false,
+      "grade": "medium",
+      "id": "cut:route:regression",
+      "kind": "route",
+      "open": true,
+      "parent": "cut:root",
+      "role": {
+        "basis": "first",
+        "legKinds": [],
+        "override": null,
+        "value": "intro"
+      },
+      "route": "regression",
+      "span": {
+        "end": "2021-07-13T07:52:02-07:00",
+        "start": "2020-12-08T18:37:18+01:00"
+      },
+      "texts": [
+        {
+          "facts": [],
+          "medium": "image",
+          "needsText": "title longer than 15 characters",
+          "slot": "head"
+        },
+        {
+          "facts": [],
+          "medium": "caption",
+          "needsText": "question longer than 40 characters",
+          "slot": "body"
+        }
+      ],
+      "weight": {
+        "aggregate": "mean",
+        "components": {
+          "cut:event:header-stripped": 2.585,
+          "cut:event:merged-5681": 2.585,
+          "cut:event:send-rebuilds-proxies": 2.0,
+          "cut:event:shipped-2-26": 1.585
+        },
+        "missing": [],
+        "override": null,
+        "rank": 2,
+        "tie": false,
+        "value": 2.1887
+      }
+    },
+    "cut:route:repair": {
+      "budget": {
+        "body": 40,
+        "head": 15
+      },
+      "cards": [],
+      "children": [
+        "cut:link:repair:header-stripped",
+        "cut:event:resolve-proxies-fix",
+        "cut:event:preserved-test",
+        "cut:event:shipped-2-27"
+      ],
+      "deferred": [],
+      "depth": 1,
+      "elements": [
+        {
+          "facts": [
+            "leg:header-stripped>fixes>resolve-proxies-fix"
+          ],
+          "id": "leg:header-stripped>fixes>resolve-proxies-fix",
+          "kind": "leg",
+          "legKind": "fixes"
+        },
+        {
+          "facts": [
+            "leg:resolve-proxies-fix>tested_by>preserved-test"
+          ],
+          "id": "leg:resolve-proxies-fix>tested_by>preserved-test",
+          "kind": "leg",
+          "legKind": "tested_by"
+        },
+        {
+          "facts": [
+            "leg:preserved-test>published_in>shipped-2-27"
+          ],
+          "id": "leg:preserved-test>published_in>shipped-2-27",
+          "kind": "leg",
+          "legKind": "published_in"
+        }
+      ],
+      "evidenceCard": false,
+      "grade": "medium",
+      "id": "cut:route:repair",
+      "kind": "route",
+      "open": true,
+      "parent": "cut:root",
+      "role": {
+        "basis": "last",
+        "legKinds": [],
+        "override": null,
+        "value": "ending"
+      },
+      "route": "repair",
+      "span": {
+        "end": "2022-01-03T07:59:10-07:00",
+        "start": "2021-11-24T11:21:01-08:00"
+      },
+      "texts": [
+        {
+          "facts": [],
+          "medium": "image",
+          "needsText": "title longer than 15 characters",
+          "slot": "head"
+        },
+        {
+          "facts": [],
+          "medium": "caption",
+          "needsText": "question longer than 40 characters",
+          "slot": "body"
+        }
+      ],
+      "weight": {
+        "aggregate": "mean",
+        "components": {
+          "cut:event:preserved-test": 2.585,
+          "cut:event:resolve-proxies-fix": 3.585,
+          "cut:event:shipped-2-27": 1.0
+        },
+        "missing": [],
+        "override": null,
+        "rank": 1,
+        "tie": false,
+        "value": 2.39
+      }
+    }
+  },
+  "positions": {
+    "event:header-stripped": {
+      "node": "cut:event:header-stripped",
+      "slot": "head"
+    },
+    "event:merged-5681": {
+      "node": "cut:event:merged-5681",
+      "slot": "head"
+    },
+    "event:preserved-test": {
+      "node": "cut:event:preserved-test",
+      "slot": "head"
+    },
+    "event:resolve-proxies-fix": {
+      "node": "cut:event:resolve-proxies-fix",
+      "slot": "head"
+    },
+    "event:send-rebuilds-proxies": {
+      "node": "cut:event:send-rebuilds-proxies",
+      "slot": "head"
+    },
+    "event:shipped-2-26": {
+      "node": "cut:event:shipped-2-26",
+      "slot": "head"
+    },
+    "event:shipped-2-27": {
+      "node": "cut:event:shipped-2-27",
+      "slot": "head"
+    },
+    "leg:header-stripped>fixes>resolve-proxies-fix": {
+      "node": "cut:route:repair",
+      "slot": "leg:header-stripped>fixes>resolve-proxies-fix"
+    },
+    "leg:merged-5681>published_in>shipped-2-26": {
+      "node": "cut:route:regression",
+      "slot": "leg:merged-5681>published_in>shipped-2-26"
+    },
+    "leg:preserved-test>published_in>shipped-2-27": {
+      "node": "cut:route:repair",
+      "slot": "leg:preserved-test>published_in>shipped-2-27"
+    },
+    "leg:resolve-proxies-fix>tested_by>preserved-test": {
+      "node": "cut:route:repair",
+      "slot": "leg:resolve-proxies-fix>tested_by>preserved-test"
+    },
+    "leg:send-rebuilds-proxies>merge_commit>merged-5681": {
+      "node": "cut:route:regression",
+      "slot": "leg:send-rebuilds-proxies>merge_commit>merged-5681"
+    },
+    "leg:shipped-2-26>same_surface>header-stripped": {
+      "node": "cut:route:regression",
+      "slot": "leg:shipped-2-26>same_surface>header-stripped"
+    },
+    "source:cause-line": {
+      "node": "cut:part:send-rebuilds-proxies:evidence",
+      "slot": "card:cause-line"
+    },
+    "source:cause-merge": {
+      "node": "cut:part:merged-5681:evidence",
+      "slot": "card:cause-merge"
+    },
+    "source:cause-message": {
+      "node": "cut:part:send-rebuilds-proxies:evidence",
+      "slot": "card:cause-message"
+    },
+    "source:cause-tests": {
+      "node": "cut:part:send-rebuilds-proxies:evidence",
+      "slot": "card:cause-tests"
+    },
+    "source:fix-message": {
+      "node": "cut:part:resolve-proxies-fix:evidence",
+      "slot": "card:fix-message"
+    },
+    "source:fix-send": {
+      "node": "cut:part:resolve-proxies-fix:evidence",
+      "slot": "card:fix-send"
+    },
+    "source:fix-test": {
+      "node": "cut:part:preserved-test:evidence",
+      "slot": "card:fix-test"
+    },
+    "source:fix-util": {
+      "node": "cut:part:resolve-proxies-fix:evidence",
+      "slot": "card:fix-util"
+    },
+    "source:notes-2-26": {
+      "node": "cut:part:shipped-2-26:evidence",
+      "slot": "card:notes-2-26"
+    },
+    "source:notes-2-27": {
+      "node": "cut:part:shipped-2-27:evidence",
+      "slot": "card:notes-2-27"
+    },
+    "source:release-2-26": {
+      "node": "cut:part:shipped-2-26:evidence",
+      "slot": "card:release-2-26"
+    },
+    "source:release-2-27": {
+      "node": "cut:part:shipped-2-27:evidence",
+      "slot": "card:release-2-27"
+    },
+    "source:send-call": {
+      "node": "cut:part:header-stripped:evidence",
+      "slot": "card:send-call"
+    },
+    "source:strip-code": {
+      "node": "cut:part:header-stripped:evidence",
+      "slot": "card:strip-code"
+    },
+    "transfer:header-stripped": {
+      "node": "cut:event:header-stripped",
+      "slot": "fork:header-stripped"
+    },
+    "unknown:header-stripped": {
+      "node": "cut:part:header-stripped:unknown",
+      "slot": "unknown"
+    }
+  },
+  "report": {
+    "brokenGroups": [],
+    "collapsedAtCap": [],
+    "counts": {
+      "byKind": {
+        "event": 7,
+        "link": 1,
+        "part": 15,
+        "root": 1,
+        "route": 2
+      },
+      "cards": 14,
+      "facts": {
+        "claim": 0,
+        "event": 7,
+        "leg": 6,
+        "source": 14,
+        "transfer": 1,
+        "unknown": 1
+      },
+      "links": 1,
+      "nodes": 26
+    },
+    "depth": {
+      "eventsByDepth": {
+        "2": 7
+      },
+      "leavesByDepth": {
+        "2": 1,
+        "3": 15
+      },
+      "max": 3,
+      "nodesByDepth": {
+        "0": 1,
+        "1": 2,
+        "2": 8,
+        "3": 15
+      },
+      "overDepth": [],
+      "routes": {
+        "regression": {
+          "deepestLeaf": 3,
+          "depth": 1,
+          "groupLevels": 0,
+          "stops": 4
+        },
+        "repair": {
+          "deepestLeaf": 3,
+          "depth": 1,
+          "groupLevels": 0,
+          "stops": 4
+        }
+      }
+    },
+    "editorialRejected": [],
+    "missing": {
+      "asset": 14,
+      "claims": 7,
+      "manuscript.byEvent": 7
+    },
+    "needsJudgment": [
+      {
+        "node": "cut:root",
+        "what": "first split computed without editorial chapters"
+      }
+    ],
+    "needsRole": [],
+    "needsText": [
+      {
+        "node": "cut:event:header-stripped",
+        "slot": "body"
+      },
+      {
+        "node": "cut:event:merged-5681",
+        "slot": "body"
+      },
+      {
+        "node": "cut:event:preserved-test",
+        "slot": "body"
+      },
+      {
+        "node": "cut:event:resolve-proxies-fix",
+        "slot": "body"
+      },
+      {
+        "node": "cut:event:send-rebuilds-proxies",
+        "slot": "body"
+      },
+      {
+        "node": "cut:event:shipped-2-26",
+        "slot": "body"
+      },
+      {
+        "node": "cut:link:repair:header-stripped",
+        "slot": "head"
+      },
+      {
+        "node": "cut:root",
+        "slot": "head"
+      },
+      {
+        "node": "cut:root",
+        "slot": "body"
+      },
+      {
+        "node": "cut:route:regression",
+        "slot": "head"
+      },
+      {
+        "node": "cut:route:regression",
+        "slot": "body"
+      },
+      {
+        "node": "cut:route:repair",
+        "slot": "head"
+      },
+      {
+        "node": "cut:route:repair",
+        "slot": "body"
+      }
+    ],
+    "overBudget": [
+      {
+        "node": "cut:part:header-stripped:story",
+        "slot": "summary"
+      },
+      {
+        "node": "cut:part:header-stripped:story",
+        "slot": "detail"
+      },
+      {
+        "node": "cut:part:header-stripped:unknown",
+        "slot": "unknown"
+      },
+      {
+        "node": "cut:part:merged-5681:story",
+        "slot": "summary"
+      },
+      {
+        "node": "cut:part:preserved-test:story",
+        "slot": "summary"
+      },
+      {
+        "node": "cut:part:resolve-proxies-fix:story",
+        "slot": "title"
+      },
+      {
+        "node": "cut:part:resolve-proxies-fix:story",
+        "slot": "summary"
+      },
+      {
+        "node": "cut:part:resolve-proxies-fix:story",
+        "slot": "detail"
+      },
+      {
+        "node": "cut:part:send-rebuilds-proxies:story",
+        "slot": "title"
+      },
+      {
+        "node": "cut:part:send-rebuilds-proxies:story",
+        "slot": "summary"
+      },
+      {
+        "node": "cut:part:send-rebuilds-proxies:story",
+        "slot": "detail"
+      },
+      {
+        "node": "cut:part:shipped-2-26:story",
+        "slot": "summary"
+      },
+      {
+        "node": "cut:part:shipped-2-27:story",
+        "slot": "summary"
+      }
+    ],
+    "ties": [
+      "cut:route:regression"
+    ],
+    "unmappedKinds": {},
+    "unplaced": []
+  },
+  "root": "cut:root",
+  "schema": "manga/metro-placement-plan/v1",
+  "settings": {
+    "budgets": {
+      "large": {
+        "body": 64,
+        "head": 20
+      },
+      "medium": {
+        "body": 40,
+        "head": 15
+      },
+      "small": {
+        "body": 0,
+        "head": 10
+      }
+    },
+    "grade": {
+      "largeLead": 1.0,
+      "smallGap": 2.0
+    },
+    "legKinds": {
+      "addressed_by": {
+        "link": "surface",
+        "role": "turn"
+      },
+      "alternative": {
+        "link": "surface",
+        "role": "aside"
+      },
+      "audits": {
+        "link": "surface",
+        "role": "development"
+      },
+      "chronology": {
+        "link": "sequence",
+        "role": "development"
+      },
+      "cross_reference": {
+        "link": "sequence",
+        "role": "aside"
+      },
+      "fixes": {
+        "link": "surface",
+        "role": "turn"
+      },
+      "followup": {
+        "link": "sequence",
+        "role": "development"
+      },
+      "git_parent": {
+        "link": "sequence",
+        "role": "development"
+      },
+      "included_in_merged_pr": {
+        "link": "surface",
+        "role": "ending"
+      },
+      "merge_commit": {
+        "link": "surface",
+        "role": "ending"
+      },
+      "ported_to": {
+        "link": "surface",
+        "role": "development"
+      },
+      "pr_commit": {
+        "link": "surface",
+        "role": "development"
+      },
+      "proposes_to_fix": {
+        "link": "surface",
+        "role": "turn"
+      },
+      "published_in": {
+        "link": "sequence",
+        "role": "ending"
+      },
+      "reapplies": {
+        "link": "surface",
+        "role": "turn"
+      },
+      "ref_afterCommit": {
+        "link": "sequence",
+        "role": "development"
+      },
+      "ref_beforeCommit": {
+        "link": "sequence",
+        "role": "development"
+      },
+      "reverts": {
+        "link": "surface",
+        "role": "turn"
+      },
+      "review_dismissed": {
+        "link": "surface",
+        "role": "turn"
+      },
+      "reviewed_revision": {
+        "link": "surface",
+        "role": "development"
+      },
+      "same_surface": {
+        "link": "surface",
+        "role": "development"
+      },
+      "tested_by": {
+        "link": "surface",
+        "role": "development"
+      },
+      "tested_change_published": {
+        "link": "sequence",
+        "role": "ending"
+      },
+      "thread_event": {
+        "link": "sequence",
+        "role": "development"
+      }
+    },
+    "maxChildren": 4,
+    "maxDepth": 5,
+    "minChildren": 2,
+    "sceneMax": 4,
+    "weight": {
+      "aggregate": "mean",
+      "formula": "sum of the terms the input can supply: observed = log2(1 + observed claims the event reaches); primary = log2(1 + manuscript.byEvent fragments with role primary); turn = 2 when a touching leg has a turn kind; published = 1 when an outgoing leg has an ending kind; local = log2((1 + touching legs) / routes through the event)"
+    }
+  }
+}

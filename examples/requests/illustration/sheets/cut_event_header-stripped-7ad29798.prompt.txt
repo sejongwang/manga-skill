@@ -1,0 +1,56 @@
+Use case: precise-object-edit. Edit the supplied reference PNG in place. Return the same portrait canvas at exactly 1024 by 1536 px. Preserve every opaque #FF0000 guide pixel exactly as supplied, including all four edges and corners. Keep all page margins, panel gaps, the white safety margin just inside each red guide, and blank panels white. Use red exclusively for those existing rectangle guides. Do not draw any black frames, extra red marks, additional boxes around panels, or a newly arranged page. Paint only inside the listed paint regions. Each numbered area receives a drawing. Replace the gray numbers with art. Keep reserved areas, blank cells and gutters white.
+
+[Fixed layout] Coordinates are x, y, width, height in reference pixels.
+- Cell (24, 711, 644, 395): picture 1 at (53, 729, 586, 359). Keep the rest reserved.
+- Cell (675, 822, 325, 284): picture 2 at (690, 835, 295, 258). Keep the rest reserved.
+
+[Drawing style]
+- Draw an explanatory black-and-white science webcomic. People have round heads, line bodies and line limbs, with blank faces. Show reactions through posture and gesture.
+- Use fine, slightly irregular black pen lines on pure white. Omit shading, gradients, textures and background decoration.
+- Orange is the only accent. Apply it to the single named point of attention in each illustrated cell. Keep all other objects black and white, using shapes or positions to show their states.
+- Draw recognizable objects with a few lines. Omit cute mascot styling, emoji-like icons, check marks, X stamps and sparkle lines.
+- Preserve each named prop's shape, relative proportions and usual position across the route. Show the difference through the named visible change.
+- Compose for each supplied rectangle. Stack related elements in tall areas and arrange them side by side in shallow ones.
+- Make the figures, props and labels large enough to read on the whole page. Use white space to separate elements and keep the main action prominent.
+
+[Dialogue cells]
+- Leave all speech and speech leaders for the compositor. Only explicitly requested object labels belong in the drawing.
+- Keep the figures apart and give them the same silhouettes in every dialogue cell. Place A on the left and B on the right. Follow the cast descriptions in [Stage].
+- The tops of the heads are the highest ink in the picture area. Leave a little white above them and omit punctuation, effects, or speech balloons around the heads.
+- Keep held objects below the heads and close to the body.
+- Draw only the indicated figures and what they hold. Omit ground lines, shadows, scenery and furniture.
+
+[Stage]
+Stage 1. Keep every recurring silhouette consistent.
+- request envelope: A cream paper envelope with a dark wax seal, drawn the same size in every panel.
+  - badged: An orange key badge is clipped to the envelope's top edge.
+  - bare: The top edge is empty; only the clip marks show where a badge was.
+- proxy key badge: A small orange tag shaped like a key, with a metal clip.
+  - clipped: Clipped to the envelope.
+  - dropped: Lying in the tray under the sorting machine.
+- proxy sorting machine: A boxy grey machine with a slot on the left, a slot on the right and a mechanical claw over a small tray.
+  - bypassed: The envelope travels past it on the conveyor without entering.
+  - running: The envelope passes through both slots and the claw is lowered over it.
+- environment signpost: A wooden signpost with one arrow pointing toward a proxy gate.
+  - ignored: The envelope's route runs straight past the arrow.
+  - read: The envelope's route bends toward the gate the arrow points to.
+- proxy gate: A striped barrier arm beside a small booth with a keyhole.
+  - closed: The arm is horizontal and blocks the road.
+  - open: The arm is raised.
+- release crate: A wooden shipping crate with a stencilled version number on its side.
+  - packed: The lid is nailed shut.
+  - shipped: The crate sits on a truck bed driving away.
+- Figure A: A tall figure with a flat cap and a clipboard.
+- Figure B: A short figure with round glasses and rolled sleeves.
+
+[Cell directions]
+1. Stage 1. Inside the machine, cut away: the claw lifts the orange badge off the envelope before an arm checks the proxy address card for a name and password. Composition: structure. Recurring props: proxy sorting machine, proxy key badge, request envelope. Visible cue to preserve: The claw takes the badge first; a second arm reaches for the address card afterwards. The single orange accent goes on The claw holding the badge..
+2. Stage 1. Figure A holds up a bare envelope at the closed proxy gate. Figure B points back at the badge lying in the machine's tray. Composition: dialogue. Recurring props: request envelope, proxy key badge, proxy gate. Visible cue to preserve: One figure holds an envelope with no badge at a shut gate; the other points at the badge in the tray. The single orange accent goes on The bare top edge of the envelope.. Show only figures A, B from left to right.
+
+[Lettering]
+Paint only the quoted in-drawing labels listed for the cell. Use clear upright glyphs, copy the exact spelling, and put each word on or beside its object. A thin line to a part and a date printed on a drawn timeline are part of the drawing when specifically requested.
+Leave the reserved strip pure white. The compositor draws all page titles, panel borders, text-only panels, date tags, captions, dialogue and speech leaders. Omit template numbers, bubbles, unquoted writing, signatures, watermarks, and logos.
+
+[Do not assert]
+Show only the visible observations described for each panel. Use the illustrations to represent recorded contrasts, changes, or chronology. Leave the cause, scale, duration, and resolution of an unverified outcome visually open. Omit evidence-free mechanisms, effect arrows, and success or failure marks that would settle an open question.
+- The Git records do not show who first reported the missing header or when.

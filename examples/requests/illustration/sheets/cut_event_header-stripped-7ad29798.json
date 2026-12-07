@@ -1,0 +1,95 @@
+{
+  "cells": [
+    {
+      "area": [
+        53,
+        729,
+        586,
+        359
+      ],
+      "band": [
+        "top",
+        0.41500000000000004
+      ],
+      "frame": [
+        24,
+        430,
+        644,
+        676
+      ],
+      "guide": [
+        24,
+        711,
+        644,
+        395
+      ],
+      "kind": "pic",
+      "node": "cut:event:header-stripped/beat0",
+      "output": [
+        24,
+        711,
+        644,
+        395
+      ],
+      "picture": "header-stripped/beat0",
+      "rect": [
+        24,
+        711,
+        644,
+        395
+      ],
+      "speakers": []
+    },
+    {
+      "area": [
+        690,
+        835,
+        295,
+        258
+      ],
+      "band": [
+        "top",
+        0.58
+      ],
+      "frame": [
+        675,
+        430,
+        325,
+        676
+      ],
+      "guide": [
+        675,
+        822,
+        325,
+        284
+      ],
+      "kind": "talk",
+      "node": "cut:event:header-stripped/beat1",
+      "output": [
+        675,
+        822,
+        325,
+        284
+      ],
+      "picture": "header-stripped/beat1",
+      "rect": [
+        675,
+        822,
+        325,
+        284
+      ],
+      "speakers": [
+        "A",
+        "B"
+      ]
+    }
+  ],
+  "lettering": "overlay",
+  "node": "cut:event:header-stripped",
+  "registration": "red-frames/v1",
+  "sheet": "cut_event_header-stripped-7ad29798",
+  "size": [
+    1024,
+    1536
+  ]
+}

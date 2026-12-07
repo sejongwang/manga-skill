@@ -1,0 +1,856 @@
+{
+  "lettering": "overlay",
+  "nodes": {
+    "cut:event:header-stripped": {
+      "ar": 1.4437,
+      "box": [
+        139.3377,
+        101.3377,
+        136.6623,
+        94.6623
+      ],
+      "depth": 2,
+      "frame": "c2(LL)",
+      "gap": 1.0205,
+      "how": {
+        "cost": 0.573,
+        "dist": 1,
+        "pool": 4,
+        "source": "inner"
+      },
+      "kids": [
+        "cut:event:header-stripped/beat0",
+        "cut:event:header-stripped/beat1"
+      ],
+      "parent": "cut:route:regression"
+    },
+    "cut:event:header-stripped/beat0": {
+      "ar": 0.9524,
+      "box": [
+        139.3377,
+        101.3377,
+        90.152,
+        94.6623
+      ],
+      "depth": 3,
+      "parent": "cut:event:header-stripped"
+    },
+    "cut:event:header-stripped/beat1": {
+      "ar": 0.4805,
+      "box": [
+        230.5103,
+        101.3377,
+        45.4897,
+        94.6623
+      ],
+      "depth": 3,
+      "parent": "cut:event:header-stripped"
+    },
+    "cut:event:merged-5681": {
+      "ar": 1.3852,
+      "box": [
+        139.3377,
+        0,
+        136.6623,
+        98.6623
+      ],
+      "depth": 2,
+      "parent": "cut:route:regression"
+    },
+    "cut:event:preserved-test": {
+      "ar": 1.3852,
+      "box": [
+        0,
+        301.3377,
+        136.6623,
+        98.6623
+      ],
+      "depth": 2,
+      "parent": "cut:route:repair"
+    },
+    "cut:event:resolve-proxies-fix": {
+      "ar": 2.1726,
+      "box": [
+        70.3377,
+        204,
+        205.6623,
+        94.6623
+      ],
+      "depth": 2,
+      "frame": "c3(LL)",
+      "gap": 1.2519,
+      "how": {
+        "cost": 1.006,
+        "dist": 0,
+        "pool": 5,
+        "source": "inner"
+      },
+      "kids": [
+        "cut:event:resolve-proxies-fix/beat0",
+        "cut:event:resolve-proxies-fix/beat1"
+      ],
+      "parent": "cut:route:repair"
+    },
+    "cut:event:resolve-proxies-fix/beat0": {
+      "ar": 0.5259,
+      "box": [
+        70.3377,
+        204,
+        49.7864,
+        94.6623
+      ],
+      "depth": 3,
+      "parent": "cut:event:resolve-proxies-fix"
+    },
+    "cut:event:resolve-proxies-fix/beat1": {
+      "ar": 1.6334,
+      "box": [
+        121.3759,
+        204,
+        154.6241,
+        94.6623
+      ],
+      "depth": 3,
+      "parent": "cut:event:resolve-proxies-fix"
+    },
+    "cut:event:send-rebuilds-proxies": {
+      "ar": 1.3852,
+      "box": [
+        0,
+        0,
+        136.6623,
+        98.6623
+      ],
+      "depth": 2,
+      "frame": "c1(LL)",
+      "gap": 1.0418,
+      "how": {
+        "cost": 0.698,
+        "dist": 1,
+        "pool": 4,
+        "source": "inner"
+      },
+      "kids": [
+        "cut:event:send-rebuilds-proxies/beat0",
+        "cut:event:send-rebuilds-proxies/beat1"
+      ],
+      "parent": "cut:route:regression"
+    },
+    "cut:event:send-rebuilds-proxies/beat0": {
+      "ar": 0.461,
+      "box": [
+        0,
+        0,
+        45.4791,
+        98.6623
+      ],
+      "depth": 3,
+      "parent": "cut:event:send-rebuilds-proxies"
+    },
+    "cut:event:send-rebuilds-proxies/beat1": {
+      "ar": 0.9136,
+      "box": [
+        46.5209,
+        0,
+        90.1414,
+        98.6623
+      ],
+      "depth": 3,
+      "parent": "cut:event:send-rebuilds-proxies"
+    },
+    "cut:event:shipped-2-26": {
+      "ar": 1.4437,
+      "box": [
+        0,
+        101.3377,
+        136.6623,
+        94.6623
+      ],
+      "depth": 2,
+      "parent": "cut:route:regression"
+    },
+    "cut:event:shipped-2-27": {
+      "ar": 1.3852,
+      "box": [
+        139.3377,
+        301.3377,
+        136.6623,
+        98.6623
+      ],
+      "depth": 2,
+      "parent": "cut:route:repair"
+    },
+    "cut:link:repair:header-stripped": {
+      "ar": 0.7148,
+      "box": [
+        0,
+        204,
+        67.6623,
+        94.6623
+      ],
+      "depth": 2,
+      "parent": "cut:route:repair"
+    },
+    "cut:root": {
+      "ar": 0.69,
+      "box": [
+        0,
+        0,
+        276,
+        400
+      ],
+      "depth": 0,
+      "frame": "r0(LL)",
+      "gap": 8,
+      "how": {
+        "cost": 0,
+        "dist": 0,
+        "pool": 5,
+        "source": "inner"
+      },
+      "kids": [
+        "cut:route:regression",
+        "cut:route:repair"
+      ],
+      "parent": null
+    },
+    "cut:route:regression": {
+      "ar": 1.4082,
+      "box": [
+        0,
+        0,
+        276,
+        196
+      ],
+      "depth": 1,
+      "frame": "r0(c0(LL)c0(LL))",
+      "gap": 2.6754,
+      "how": {
+        "cost": 0.3,
+        "dist": 0,
+        "pool": 211,
+        "source": "inner"
+      },
+      "kids": [
+        "cut:event:send-rebuilds-proxies",
+        "cut:event:merged-5681",
+        "cut:event:shipped-2-26",
+        "cut:event:header-stripped"
+      ],
+      "parent": "cut:root"
+    },
+    "cut:route:repair": {
+      "ar": 1.4082,
+      "box": [
+        0,
+        204,
+        276,
+        196
+      ],
+      "depth": 1,
+      "frame": "r0(c3(LL)c0(LL))",
+      "gap": 2.6754,
+      "how": {
+        "cost": 0.3,
+        "dist": 1,
+        "pool": 211,
+        "source": "inner"
+      },
+      "kids": [
+        "cut:link:repair:header-stripped",
+        "cut:event:resolve-proxies-fix",
+        "cut:event:preserved-test",
+        "cut:event:shipped-2-27"
+      ],
+      "parent": "cut:root"
+    }
+  },
+  "page": {
+    "h": 400,
+    "w": 276
+  },
+  "panels": {
+    "cut:event:header-stripped": {
+      "asset": "header-stripped/face",
+      "caption": "rebuild_proxies drops the header on send.",
+      "details": {
+        "cards": [
+          {
+            "assets": [],
+            "excerpt": "/sources/strip-code/excerpt",
+            "facts": [
+              "source:strip-code"
+            ],
+            "id": "card:strip-code",
+            "locator": "a1a6a549a0143d9b32717dbe3d75cd543ae5a4f6:requests/sessions.py#L301-L302",
+            "source": "strip-code",
+            "url": "https://github.com/psf/requests/blob/v2.26.0/requests/sessions.py#L301-L302"
+          },
+          {
+            "assets": [],
+            "excerpt": "/sources/send-call/excerpt",
+            "facts": [
+              "source:send-call"
+            ],
+            "id": "card:send-call",
+            "locator": "a1a6a549a0143d9b32717dbe3d75cd543ae5a4f6:requests/sessions.py#L636-L636",
+            "source": "send-call",
+            "url": "https://github.com/psf/requests/blob/v2.26.0/requests/sessions.py#L636"
+          }
+        ],
+        "unknown": "The Git records do not show who first reported the missing header or when."
+      },
+      "head": "Header lost",
+      "kind": "pic",
+      "labels": [
+        "key badge"
+      ],
+      "letters": [
+        null,
+        "rebuild_proxies drops the header on send."
+      ],
+      "marks": []
+    },
+    "cut:event:header-stripped/beat0": {
+      "asset": "header-stripped/beat0",
+      "caption": "The claw removes the badge before anything else.",
+      "facts": [
+        "event:header-stripped",
+        "source:strip-code"
+      ],
+      "kind": "pic",
+      "labels": [],
+      "letters": [
+        null,
+        "The claw removes the badge before anything else."
+      ],
+      "marks": []
+    },
+    "cut:event:header-stripped/beat1": {
+      "asset": "header-stripped/beat1",
+      "dialogue": [
+        {
+          "facts": [
+            "event:header-stripped"
+          ],
+          "say": "We set the key badge.",
+          "who": "A"
+        },
+        {
+          "facts": [
+            "event:header-stripped",
+            "source:send-call"
+          ],
+          "say": "Send ran the sorter on it.",
+          "who": "B"
+        }
+      ],
+      "facts": [
+        "event:header-stripped",
+        "source:send-call"
+      ],
+      "kind": "talk",
+      "labels": [],
+      "letters": [
+        null,
+        null,
+        "We set the key badge.",
+        "Send ran the sorter on it."
+      ],
+      "marks": []
+    },
+    "cut:event:merged-5681": {
+      "asset": "merged-5681/face",
+      "caption": "Pull request #5681 joins the main line.",
+      "details": {
+        "cards": [
+          {
+            "assets": [],
+            "excerpt": "/sources/cause-merge/excerpt",
+            "facts": [
+              "source:cause-merge"
+            ],
+            "id": "card:cause-merge",
+            "locator": "8c211a96cdbe9fe320d63d9e1ae15c5c07e179f8",
+            "source": "cause-merge",
+            "url": "https://github.com/psf/requests/commit/8c211a96cdbe9fe320d63d9e1ae15c5c07e179f8"
+          }
+        ],
+        "unknown": null
+      },
+      "head": "Merged",
+      "kind": "pic",
+      "labels": [
+        "#5681"
+      ],
+      "letters": [
+        "6 weeks later:",
+        "Pull request #5681 joins the main line."
+      ],
+      "marks": [],
+      "tag": "6 weeks later:"
+    },
+    "cut:event:preserved-test": {
+      "asset": "preserved-test/face",
+      "caption": "A new test checks the header arrives intact.",
+      "details": {
+        "cards": [
+          {
+            "assets": [],
+            "excerpt": "/sources/fix-test/excerpt",
+            "facts": [
+              "source:fix-test"
+            ],
+            "id": "card:fix-test",
+            "locator": "99b3b492418d0751ca960178d274f89805095e4c:tests/test_requests.py#L593-L600",
+            "source": "fix-test",
+            "url": "https://github.com/psf/requests/blob/99b3b492418d0751ca960178d274f89805095e4c/tests/test_requests.py#L593-L600"
+          }
+        ],
+        "unknown": null
+      },
+      "head": "Test",
+      "kind": "pic",
+      "labels": [
+        "key badge"
+      ],
+      "letters": [
+        null,
+        "A new test checks the header arrives intact."
+      ],
+      "marks": []
+    },
+    "cut:event:resolve-proxies-fix": {
+      "asset": "resolve-proxies-fix/face",
+      "caption": "Send now resolves proxies without the claw.",
+      "details": {
+        "cards": [
+          {
+            "assets": [],
+            "excerpt": "/sources/fix-message/excerpt",
+            "facts": [
+              "source:fix-message"
+            ],
+            "id": "card:fix-message",
+            "locator": "99b3b492418d0751ca960178d274f89805095e4c",
+            "source": "fix-message",
+            "url": "https://github.com/psf/requests/commit/99b3b492418d0751ca960178d274f89805095e4c"
+          },
+          {
+            "assets": [],
+            "excerpt": "/sources/fix-send/excerpt",
+            "facts": [
+              "source:fix-send"
+            ],
+            "id": "card:fix-send",
+            "locator": "99b3b492418d0751ca960178d274f89805095e4c:requests/sessions.py#L623-L626",
+            "source": "fix-send",
+            "url": "https://github.com/psf/requests/blob/99b3b492418d0751ca960178d274f89805095e4c/requests/sessions.py#L623-L626"
+          },
+          {
+            "assets": [],
+            "excerpt": "/sources/fix-util/excerpt",
+            "facts": [
+              "source:fix-util"
+            ],
+            "id": "card:fix-util",
+            "locator": "99b3b492418d0751ca960178d274f89805095e4c:requests/utils.py#L833-L858",
+            "source": "fix-util",
+            "url": "https://github.com/psf/requests/blob/99b3b492418d0751ca960178d274f89805095e4c/requests/utils.py#L833-L858"
+          }
+        ],
+        "unknown": null
+      },
+      "head": "Fix",
+      "kind": "pic",
+      "labels": [
+        "new booth",
+        "old sorter"
+      ],
+      "letters": [
+        null,
+        "Send now resolves proxies without the claw."
+      ],
+      "marks": []
+    },
+    "cut:event:resolve-proxies-fix/beat0": {
+      "asset": "resolve-proxies-fix/beat0",
+      "caption": "The proxy lookup moves into resolve_proxies.",
+      "facts": [
+        "event:resolve-proxies-fix",
+        "source:fix-util"
+      ],
+      "kind": "pic",
+      "labels": [],
+      "letters": [
+        null,
+        "The proxy lookup moves into resolve_proxies."
+      ],
+      "marks": []
+    },
+    "cut:event:resolve-proxies-fix/beat1": {
+      "asset": "resolve-proxies-fix/beat1",
+      "caption": "Redirects still go through rebuild_proxies.",
+      "facts": [
+        "event:resolve-proxies-fix",
+        "source:fix-send"
+      ],
+      "kind": "pic",
+      "labels": [],
+      "letters": [
+        null,
+        "Redirects still go through rebuild_proxies."
+      ],
+      "marks": []
+    },
+    "cut:event:send-rebuilds-proxies": {
+      "asset": "send-rebuilds-proxies/face",
+      "caption": "Send now rebuilds proxies for every request.",
+      "details": {
+        "cards": [
+          {
+            "assets": [],
+            "excerpt": "/sources/cause-message/excerpt",
+            "facts": [
+              "source:cause-message"
+            ],
+            "id": "card:cause-message",
+            "locator": "60ea7f0c2def461a9ddc20e7af0fc90b68dbe0de",
+            "source": "cause-message",
+            "url": "https://github.com/psf/requests/commit/60ea7f0c2def461a9ddc20e7af0fc90b68dbe0de"
+          },
+          {
+            "assets": [],
+            "excerpt": "/sources/cause-line/excerpt",
+            "facts": [
+              "source:cause-line"
+            ],
+            "id": "card:cause-line",
+            "locator": "60ea7f0c2def461a9ddc20e7af0fc90b68dbe0de:requests/sessions.py#L636-L636",
+            "source": "cause-line",
+            "url": "https://github.com/psf/requests/blob/60ea7f0c2def461a9ddc20e7af0fc90b68dbe0de/requests/sessions.py#L636"
+          },
+          {
+            "assets": [],
+            "excerpt": "/sources/cause-tests/excerpt",
+            "facts": [
+              "source:cause-tests"
+            ],
+            "id": "card:cause-tests",
+            "locator": "60ea7f0c2def461a9ddc20e7af0fc90b68dbe0de:tests/test_requests.py#L557-L562",
+            "source": "cause-tests",
+            "url": "https://github.com/psf/requests/blob/60ea7f0c2def461a9ddc20e7af0fc90b68dbe0de/tests/test_requests.py#L557-L562"
+          }
+        ],
+        "unknown": null
+      },
+      "head": "Rebuild on send",
+      "kind": "pic",
+      "labels": [
+        "send",
+        "sorter"
+      ],
+      "letters": [
+        null,
+        "Send now rebuilds proxies for every request."
+      ],
+      "marks": []
+    },
+    "cut:event:send-rebuilds-proxies/beat0": {
+      "asset": "send-rebuilds-proxies/beat0",
+      "caption": "Before, send kept the session's proxies as set.",
+      "facts": [
+        "event:send-rebuilds-proxies",
+        "source:cause-message"
+      ],
+      "kind": "pic",
+      "labels": [],
+      "letters": [
+        null,
+        "Before, send kept the session's proxies as set."
+      ],
+      "marks": []
+    },
+    "cut:event:send-rebuilds-proxies/beat1": {
+      "asset": "send-rebuilds-proxies/beat1",
+      "caption": "Five new tests expect a ProxyError.",
+      "facts": [
+        "event:send-rebuilds-proxies",
+        "source:cause-tests"
+      ],
+      "kind": "pic",
+      "labels": [],
+      "letters": [
+        null,
+        "Five new tests expect a ProxyError."
+      ],
+      "marks": []
+    },
+    "cut:event:shipped-2-26": {
+      "asset": "shipped-2-26/face",
+      "caption": "The 2.26.0 notes: send matches request.",
+      "details": {
+        "cards": [
+          {
+            "assets": [],
+            "excerpt": "/sources/notes-2-26/excerpt",
+            "facts": [
+              "source:notes-2-26"
+            ],
+            "id": "card:notes-2-26",
+            "locator": "a1a6a549a0143d9b32717dbe3d75cd543ae5a4f6:HISTORY.md#L17-L18",
+            "source": "notes-2-26",
+            "url": "https://github.com/psf/requests/blob/v2.26.0/HISTORY.md#L17-L18"
+          },
+          {
+            "assets": [],
+            "excerpt": "/sources/release-2-26/excerpt",
+            "facts": [
+              "source:release-2-26"
+            ],
+            "id": "card:release-2-26",
+            "locator": "a1a6a549a0143d9b32717dbe3d75cd543ae5a4f6",
+            "source": "release-2-26",
+            "url": "https://github.com/psf/requests/releases/tag/v2.26.0"
+          }
+        ],
+        "unknown": null
+      },
+      "head": "Requests 2.26.0",
+      "kind": "pic",
+      "labels": [
+        "2.26.0"
+      ],
+      "letters": [
+        null,
+        "The 2.26.0 notes: send matches request."
+      ],
+      "marks": []
+    },
+    "cut:event:shipped-2-27": {
+      "asset": "shipped-2-27/face",
+      "details": {
+        "cards": [
+          {
+            "assets": [],
+            "excerpt": "/sources/notes-2-27/excerpt",
+            "facts": [
+              "source:notes-2-27"
+            ],
+            "id": "card:notes-2-27",
+            "locator": "0192aac24123735b3eaf9b08df46429bb770c283:HISTORY.md#L41-L42",
+            "source": "notes-2-27",
+            "url": "https://github.com/psf/requests/blob/v2.27.0/HISTORY.md#L41-L42"
+          },
+          {
+            "assets": [],
+            "excerpt": "/sources/release-2-27/excerpt",
+            "facts": [
+              "source:release-2-27"
+            ],
+            "id": "card:release-2-27",
+            "locator": "0192aac24123735b3eaf9b08df46429bb770c283",
+            "source": "release-2-27",
+            "url": "https://github.com/psf/requests/releases/tag/v2.27.0"
+          }
+        ],
+        "unknown": null
+      },
+      "head": "2.27.0",
+      "kind": "pic",
+      "labels": [
+        "2.27.0"
+      ],
+      "letters": [
+        null,
+        null
+      ],
+      "marks": []
+    },
+    "cut:link:repair:header-stripped": {
+      "goto": "cut:event:header-stripped",
+      "head": "Lost key",
+      "kind": "link",
+      "letters": [
+        "Lost key",
+        null
+      ]
+    },
+    "cut:root": {
+      "head": "Lost proxy header",
+      "kind": "root",
+      "letters": [
+        "Lost proxy header",
+        "2.26.0 dropped Proxy-Authorization on send; 2.27.0 fixed it."
+      ]
+    },
+    "cut:route:regression": {
+      "asset": "cut:route:regression/cover",
+      "head": "Header lost",
+      "kind": "route",
+      "labels": [],
+      "marks": []
+    },
+    "cut:route:repair": {
+      "asset": "cut:route:repair/cover",
+      "head": "Header restored",
+      "kind": "route",
+      "labels": [],
+      "marks": []
+    }
+  },
+  "pictures": {
+    "cut:route:regression/cover": {
+      "area": [
+        68,
+        92,
+        888,
+        631
+      ],
+      "node": "cut:route:regression",
+      "sheet": "cut_root-3f6f1067"
+    },
+    "cut:route:repair/cover": {
+      "area": [
+        68,
+        813,
+        888,
+        631
+      ],
+      "node": "cut:route:repair",
+      "sheet": "cut_root-3f6f1067"
+    },
+    "header-stripped/beat0": {
+      "area": [
+        53,
+        729,
+        586,
+        359
+      ],
+      "node": "cut:event:header-stripped/beat0",
+      "sheet": "cut_event_header-stripped-7ad29798"
+    },
+    "header-stripped/beat1": {
+      "area": [
+        690,
+        835,
+        295,
+        258
+      ],
+      "node": "cut:event:header-stripped/beat1",
+      "sheet": "cut_event_header-stripped-7ad29798"
+    },
+    "header-stripped/face": {
+      "area": [
+        539,
+        894,
+        439,
+        211
+      ],
+      "node": "cut:event:header-stripped",
+      "sheet": "cut_route_regression-6f6761c9"
+    },
+    "merged-5681/face": {
+      "area": [
+        539,
+        575,
+        439,
+        186
+      ],
+      "node": "cut:event:merged-5681",
+      "sheet": "cut_route_regression-6f6761c9"
+    },
+    "preserved-test/face": {
+      "area": [
+        46,
+        885,
+        439,
+        219
+      ],
+      "node": "cut:event:preserved-test",
+      "sheet": "cut_route_repair-3ea97cfa"
+    },
+    "resolve-proxies-fix/beat0": {
+      "area": [
+        35,
+        813,
+        214,
+        171
+      ],
+      "node": "cut:event:resolve-proxies-fix/beat0",
+      "sheet": "cut_event_resolve-proxies-fix-50f78fcd"
+    },
+    "resolve-proxies-fix/beat1": {
+      "area": [
+        299,
+        697,
+        668,
+        282
+      ],
+      "node": "cut:event:resolve-proxies-fix/beat1",
+      "sheet": "cut_event_resolve-proxies-fix-50f78fcd"
+    },
+    "resolve-proxies-fix/face": {
+      "area": [
+        306,
+        503,
+        661,
+        241
+      ],
+      "node": "cut:event:resolve-proxies-fix",
+      "sheet": "cut_route_repair-3ea97cfa"
+    },
+    "send-rebuilds-proxies/beat0": {
+      "area": [
+        39,
+        837,
+        295,
+        270
+      ],
+      "node": "cut:event:send-rebuilds-proxies/beat0",
+      "sheet": "cut_event_send-rebuilds-proxies-f33cf724"
+    },
+    "send-rebuilds-proxies/beat1": {
+      "area": [
+        385,
+        656,
+        586,
+        442
+      ],
+      "node": "cut:event:send-rebuilds-proxies/beat1",
+      "sheet": "cut_event_send-rebuilds-proxies-f33cf724"
+    },
+    "send-rebuilds-proxies/face": {
+      "area": [
+        46,
+        540,
+        439,
+        219
+      ],
+      "node": "cut:event:send-rebuilds-proxies",
+      "sheet": "cut_route_regression-6f6761c9"
+    },
+    "shipped-2-26/face": {
+      "area": [
+        46,
+        894,
+        439,
+        211
+      ],
+      "node": "cut:event:shipped-2-26",
+      "sheet": "cut_route_regression-6f6761c9"
+    },
+    "shipped-2-27/face": {
+      "area": [
+        539,
+        782,
+        439,
+        317
+      ],
+      "node": "cut:event:shipped-2-27",
+      "sheet": "cut_route_repair-3ea97cfa"
+    }
+  },
+  "schema": "manga/metro-comic-frames/v1",
+  "warnings": []
+}
