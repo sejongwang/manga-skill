@@ -212,7 +212,7 @@
         {
           "kind": "pic",
           "pic": "Inside the machine, cut away: the claw lifts the orange badge off the envelope before an arm checks the proxy address card for a name and password.",
-          "cap": "The claw drops the badge, then checks the URL.",
+          "cap": "Badge dropped, then the proxy URL is read.",
           "facts": [
             "event:header-stripped",
             "source:strip-code"

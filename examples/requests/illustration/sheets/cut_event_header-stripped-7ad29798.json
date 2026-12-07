@@ -3,13 +3,13 @@
     {
       "area": [
         53,
-        729,
+        661,
         586,
-        359
+        424
       ],
       "band": [
         "top",
-        0.41500000000000004
+        0.31
       ],
       "frame": [
         24,
@@ -19,24 +19,24 @@
       ],
       "guide": [
         24,
-        711,
+        640,
         644,
-        395
+        466
       ],
       "kind": "pic",
       "node": "cut:event:header-stripped/beat0",
       "output": [
         24,
-        711,
+        640,
         644,
-        395
+        466
       ],
       "picture": "header-stripped/beat0",
       "rect": [
         24,
-        711,
+        640,
         644,
-        395
+        466
       ],
       "speakers": []
     },
