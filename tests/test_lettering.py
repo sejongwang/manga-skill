@@ -262,6 +262,16 @@ class ReaderCheckTest(unittest.TestCase):
         self.assertLessEqual(len(fit["fonts"]), 2)
         self.assertGreaterEqual(fit["smallestBodyPx"], 12)
 
+    def test_drawn_route_covers_keep_their_titles(self):
+        edition = self.build("en")
+        frames = json.loads((edition.out / "illustration" / "frames.json").read_text(encoding="utf-8"))
+        cover = frames["panels"]["cut:route:export"]
+        self.assertEqual(cover["letters"], [cover["head"]])
+        result = edition.run("check_reader.py", "--edition", edition.out, "--browser", BROWSER, "--json", "--fit-only")
+        report = json.loads(result[result.index("{"):])
+        self.assertTrue(report["ok"], report["problems"])
+        self.assertIn("head", report["views"][0]["roles"])
+
     def test_a_long_generated_subtitle_keeps_to_one_line(self):
         edition = self.build("en")
         reader = edition.out / "reader" / "index.html"

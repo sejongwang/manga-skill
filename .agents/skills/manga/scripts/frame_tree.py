@@ -106,8 +106,8 @@ def frame_tree(plan, script):
         result = cell(node_id, node["grade"], kind=node["kind"], picture=art,
                       reuse=cover.get("use") if cover else None)
         result["head"] = text_of(node, "head", script)
-        if not cover:
-            result["letters"] = [result["head"], text_of(node, "body", script)]
+        # A cover's drawing replaces the body text; its title is still lettered above the drawing.
+        result["letters"] = [result["head"]] if cover else [result["head"], text_of(node, "body", script)]
         result.update(bands=bands, bandGrades=grades, goto=node.get("goto"))
         return result
 

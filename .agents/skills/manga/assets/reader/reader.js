@@ -275,6 +275,8 @@ const goButton = (parent, text, id, cls) => {
 };
 function drawPicture(b, c, n) {
   const L = letterBand(b);
+  // A drawn cover of a route, chapter or the root keeps its title in the band; event and scene pictures letter only tags, captions and dialogue.
+  if (!['event', 'beat'].includes(n.node.kind) && c.head) h('h2', 'head', c.head, L);
   addTag(L, c.tag);
   if (c.cap) h('p', 'cap', c.cap, L);
   if (c.beat === 'talk') {

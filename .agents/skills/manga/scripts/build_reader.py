@@ -80,7 +80,7 @@ def get_details(panel, event, metro):
     return {"unknown": unknown, "cards": cards} if unknown or cards else None
 
 
-def art_band(entry, w, h, letters, talk):
+def art_band(entry, w, h, letters, talk, head=False):
     """The lettering band the picture was drawn around: stored at ingest, else recovered from the drawn aspect.
 
     The band is not recomputed from the text, so a later change to the estimate cannot squeeze an imported drawing."""
@@ -92,7 +92,7 @@ def art_band(entry, w, h, letters, talk):
         share = 1 - w / aspect / h
         return "top", round(min(.58, share), 4) if share > .005 else 0
     from art_sheets import lettering_band
-    return lettering_band(w, h, letters, talk)
+    return lettering_band(w, h, letters, talk, head)
 
 
 def load_art(art, manifest, key, integrated):
@@ -244,7 +244,8 @@ def reader_data(plan, metro, script, frames, manifest, art, root):
                 row = asset_row(asset, script)
                 aw, ah = w, h
                 if not integrated:
-                    side, share = art_band(manifest["pictures"][asset], w, h, panel.get("letters", []), bool(dialogue))
+                    side, share = art_band(manifest["pictures"][asset], w, h, panel.get("letters", []), bool(dialogue),
+                                           panel.get("kind") in ("root", "chapter", "route"))
                     entry.update(side=side, letter=share)
                     if side == "left":
                         aw *= 1 - share
