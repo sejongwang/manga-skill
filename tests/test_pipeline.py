@@ -308,7 +308,8 @@ class PipelineTest(unittest.TestCase):
         self.assertIn("strictly increasing known times", self.prepare(status=2))
         self.assertFalse((self.out / "development-metro.json").exists())
 
-    def test_indexes_real_git_range_and_rejects_an_out_of_range_source(self):
+    def git_checkout(self):
+        """A two-commit checkout and its index: (repository, base, head, index). Only head is in the index."""
         repository = self.root / "checkout"
         repository.mkdir()
 
@@ -321,18 +322,105 @@ class PipelineTest(unittest.TestCase):
         git("config", "user.email", "sample@example.test")
         git("commit", "--allow-empty", "-qm", "Base")
         base = git("rev-parse", "HEAD")
-        (repository / "export.py").write_text("def route():\n    return 'temporary file'\n", encoding="utf-8")
-        git("add", "export.py")
-        git("commit", "-qm", "Write export to a temporary file", date="2026-06-02T12:00:00Z")
+        (repository / "export.py").write_text("def route():\n    return 'temporary file'\n", encoding="utf-8",
+                                              newline="\n")
+        (repository / "docs").mkdir()
+        (repository / "docs" / "notes.md").write_text("Notes.\n", encoding="utf-8", newline="\n")
+        git("add", "export.py", "docs/notes.md")
+        git("commit", "-qm", "Write export to a temporary file", "-m", "Replace the destination only after writing.",
+            date="2026-06-02T12:00:00Z")
         head = git("rev-parse", "HEAD")
         index = self.root / "git-index.json"
         self.run_tool("index_git.py", repository, "--base", base, "--head", "HEAD", "--out", index)
+        return repository, base, head, index
+
+    def test_indexes_real_git_range_and_rejects_an_out_of_range_source(self):
+        repository, base, head, index = self.git_checkout()
         self.assertEqual([row["locator"] for row in read(index)["records"]], [head])
-        self.draft["sources"]["atomic-change"].update(kind="git", locator=f"{head}:export.py")
-        self.prepare("--git-index", index)
-        self.assertEqual(read(self.out / "development-metro.json")["revision"]["baseExclusive"], base)
+        self.draft["sources"]["atomic-change"].update(kind="git", locator=f"{head}:export.py",
+                                                       excerpt="Write export to a temporary file")
+        self.prepare("--git-index", index, "--repository", repository)
+        metro = read(self.out / "development-metro.json")
+        self.assertEqual(metro["revision"]["baseExclusive"], base)
+        self.assertTrue(metro["sources"]["atomic-change"]["verified"])
         self.draft["sources"]["atomic-change"]["locator"] = base
         self.assertIn("outside the Git index", self.prepare("--git-index", index, status=2))
+
+    def test_checks_commit_locators_whatever_their_kind(self):
+        repository, base, head, index = self.git_checkout()
+        source = self.draft["sources"]["atomic-change"]
+        source.update(kind="commit", locator=f"git:{head[:7]}", excerpt="Replace the destination only after writing.")
+        output = self.prepare("--git-index", index)
+        self.assertNotIn("WARN", output)
+        compiled = read(self.out / "development-metro.json")["sources"]["atomic-change"]
+        self.assertEqual(compiled["locator"], head)
+        self.assertTrue(compiled["verified"])
+        for locator, message in ((base[:7], f"outside the Git index: {base[:7]}"),
+                                 (f"{head}:missing.py", "names missing.py, which commit"),
+                                 (f"{head}:export.py#L2-L9", "names lines 2-9 of export.py, which has 2 lines")):
+            with self.subTest(locator=locator):
+                source["locator"] = locator
+                self.assertIn(message, self.prepare("--git-index", index, "--repository", repository, status=2))
+        source["locator"] = f"{head}:export.py#L1-L2"
+        self.prepare("--git-index", index, "--repository", repository)
+        source["locator"] = f"{head}:export.py"
+        self.assertIn("no repository is available to check it", self.prepare("--git-index", index, status=2))
+
+    def test_warns_about_a_changed_excerpt_and_respects_a_truncated_one(self):
+        repository, _, head, index = self.git_checkout()
+        source = self.draft["sources"]["atomic-change"]
+        source.update(kind="git", locator=head, excerpt="Rewrote the exporter to be safe.")
+        output = self.prepare("--git-index", index, "--repository", repository)
+        self.assertIn(f"WARN sources.atomic-change.excerpt does not appear in commit {head[:12]}", output)
+        source.update(excerpt="Write export to a temp…", excerptTruncated=True)
+        self.assertNotIn("WARN sources", self.prepare("--git-index", index, "--repository", repository))
+        source.update(locator=f"{head}:export.py", excerpt="return 'temporary file'")
+        del source["excerptTruncated"]
+        self.assertNotIn("WARN sources", self.prepare("--git-index", index, "--repository", repository))
+
+    def test_reports_every_source_problem_at_once(self):
+        repository, base, head, index = self.git_checkout()
+        sources = self.draft["sources"]
+        sources["atomic-change"].update(kind="commit", locator=base)
+        sources["partial-report"].update(locator=f"{head}:nowhere.py")
+        sources["interrupt-test"].update(kind="git", locator="checks/3")
+        sources["partial-report"]["url"] = "ftp://example.test/issues/1"
+        output = self.prepare("--git-index", index, "--repository", repository, status=2)
+        for message in ("sources.atomic-change.locator is outside the Git index",
+                        "sources.partial-report.url must be an http or https URL",
+                        "sources.partial-report.locator names nowhere.py",
+                        "sources.interrupt-test.locator must be a commit ID"):
+            self.assertIn(message, output)
+
+    def test_reader_marks_a_linked_source_as_unchecked(self):
+        self.draft["sources"]["partial-report"]["url"] = "https://example.test/issues/1"
+        self.prepare()
+        self.write_parts()
+        self.run_tool("manga.py", "finish", "--out", self.out)
+        self.run_tool("build_reader.py", "--edition", self.out)
+        html = (self.out / "reader" / "index.html").read_text(encoding="utf-8")
+        self.assertIn("https://example.test/issues/1", html)
+        self.assertIn("Link not checked against the host.", html)
+        self.assertIn("if (STR.unverified) h('p', 'source-meta', STR.unverified, item);", html)
+
+    def test_refuses_a_wrong_repository_a_directory_and_an_ambiguous_prefix(self):
+        repository, base, head, index = self.git_checkout()
+        source = self.draft["sources"]["atomic-change"]
+        source.update(kind="git", locator=head, excerpt="Write export to a temporary file")
+        elsewhere = self.root / "elsewhere"
+        elsewhere.mkdir()
+        subprocess.run(["git", "-C", str(elsewhere), "init", "-q"], check=True)
+        output = self.prepare("--git-index", index, "--repository", elsewhere, status=2)
+        self.assertIn(f"does not contain the Git index head {head}", output)
+        source["locator"] = f"{head}:docs"
+        self.assertIn("which is a tree, not a file", self.prepare("--git-index", index, "--repository", repository,
+                                                                  status=2))
+        doc = read(index)
+        twin = dict(doc["records"][0], id=f"git:{head[:7]}0" + "0" * 32, locator=f"{head[:7]}0" + "0" * 32)
+        doc["records"].append(twin)
+        write(index, doc)
+        source["locator"] = head[:7]
+        self.assertIn("matches 2 commits in the Git index", self.prepare("--git-index", index, status=2))
 
 
 if __name__ == "__main__":
