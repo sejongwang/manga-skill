@@ -1,0 +1,92 @@
+{
+  "cells": [
+    {
+      "area": [
+        35,
+        813,
+        214,
+        171
+      ],
+      "band": [
+        "top",
+        0.58
+      ],
+      "frame": [
+        24,
+        543,
+        236,
+        450
+      ],
+      "guide": [
+        24,
+        804,
+        236,
+        189
+      ],
+      "kind": "pic",
+      "node": "cut:event:resolve-proxies-fix/beat0",
+      "output": [
+        24,
+        804,
+        236,
+        189
+      ],
+      "picture": "resolve-proxies-fix/beat0",
+      "rect": [
+        24,
+        804,
+        236,
+        189
+      ],
+      "speakers": []
+    },
+    {
+      "area": [
+        299,
+        697,
+        668,
+        282
+      ],
+      "band": [
+        "top",
+        0.31
+      ],
+      "frame": [
+        266,
+        543,
+        734,
+        450
+      ],
+      "guide": [
+        266,
+        683,
+        734,
+        310
+      ],
+      "kind": "pic",
+      "node": "cut:event:resolve-proxies-fix/beat1",
+      "output": [
+        266,
+        683,
+        734,
+        310
+      ],
+      "picture": "resolve-proxies-fix/beat1",
+      "rect": [
+        266,
+        683,
+        734,
+        310
+      ],
+      "speakers": []
+    }
+  ],
+  "lettering": "overlay",
+  "node": "cut:event:resolve-proxies-fix",
+  "registration": "red-frames/v1",
+  "sheet": "cut_event_resolve-proxies-fix-50f78fcd",
+  "size": [
+    1024,
+    1536
+  ]
+}

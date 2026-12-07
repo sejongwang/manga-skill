@@ -1,0 +1,172 @@
+{
+  "cells": [
+    {
+      "area": [
+        46,
+        540,
+        439,
+        219
+      ],
+      "band": [
+        "top",
+        0.31
+      ],
+      "frame": [
+        24,
+        421,
+        483,
+        349
+      ],
+      "guide": [
+        24,
+        529,
+        483,
+        241
+      ],
+      "kind": "pic",
+      "node": "cut:event:send-rebuilds-proxies",
+      "output": [
+        24,
+        529,
+        483,
+        241
+      ],
+      "picture": "send-rebuilds-proxies/face",
+      "rect": [
+        24,
+        529,
+        483,
+        241
+      ],
+      "speakers": []
+    },
+    {
+      "area": [
+        539,
+        575,
+        439,
+        186
+      ],
+      "band": [
+        "top",
+        0.41500000000000004
+      ],
+      "frame": [
+        517,
+        421,
+        483,
+        349
+      ],
+      "guide": [
+        517,
+        566,
+        483,
+        204
+      ],
+      "kind": "pic",
+      "node": "cut:event:merged-5681",
+      "output": [
+        517,
+        566,
+        483,
+        204
+      ],
+      "picture": "merged-5681/face",
+      "rect": [
+        517,
+        566,
+        483,
+        204
+      ],
+      "speakers": []
+    },
+    {
+      "area": [
+        46,
+        894,
+        439,
+        211
+      ],
+      "band": [
+        "top",
+        0.31
+      ],
+      "frame": [
+        24,
+        780,
+        483,
+        335
+      ],
+      "guide": [
+        24,
+        884,
+        483,
+        231
+      ],
+      "kind": "pic",
+      "node": "cut:event:shipped-2-26",
+      "output": [
+        24,
+        884,
+        483,
+        231
+      ],
+      "picture": "shipped-2-26/face",
+      "rect": [
+        24,
+        884,
+        483,
+        231
+      ],
+      "speakers": []
+    },
+    {
+      "area": [
+        539,
+        894,
+        439,
+        211
+      ],
+      "band": [
+        "top",
+        0.31
+      ],
+      "frame": [
+        517,
+        780,
+        483,
+        335
+      ],
+      "guide": [
+        517,
+        884,
+        483,
+        231
+      ],
+      "kind": "pic",
+      "node": "cut:event:header-stripped",
+      "output": [
+        517,
+        884,
+        483,
+        231
+      ],
+      "picture": "header-stripped/face",
+      "rect": [
+        517,
+        884,
+        483,
+        231
+      ],
+      "speakers": []
+    }
+  ],
+  "lettering": "overlay",
+  "node": "cut:route:regression",
+  "registration": "red-frames/v1",
+  "sheet": "cut_route_regression-6f6761c9",
+  "size": [
+    1024,
+    1536
+  ]
+}

@@ -1,0 +1,60 @@
+Use case: precise-object-edit. Edit the supplied reference PNG in place. Return the same portrait canvas at exactly 1024 by 1536 px. Preserve every opaque #FF0000 guide pixel exactly as supplied, including all four edges and corners. Keep all page margins, panel gaps, the white safety margin just inside each red guide, and blank panels white. Use red exclusively for those existing rectangle guides. Do not draw any black frames, extra red marks, additional boxes around panels, or a newly arranged page. Paint only inside the listed paint regions. Each numbered area receives a drawing. Replace the gray numbers with art. Keep reserved areas, blank cells and gutters white.
+
+[Fixed layout] Coordinates are x, y, width, height in reference pixels.
+- Cell (24, 529, 483, 241): picture 1 at (46, 540, 439, 219). Keep the rest reserved.
+- Cell (517, 566, 483, 204): picture 2 at (539, 575, 439, 186). Keep the rest reserved.
+- Cell (24, 884, 483, 231): picture 3 at (46, 894, 439, 211). Keep the rest reserved.
+- Cell (517, 884, 483, 231): picture 4 at (539, 894, 439, 211). Keep the rest reserved.
+
+[Drawing style]
+- Draw an explanatory black-and-white science webcomic. People have round heads, line bodies and line limbs, with blank faces. Show reactions through posture and gesture.
+- Use fine, slightly irregular black pen lines on pure white. Omit shading, gradients, textures and background decoration.
+- Orange is the only accent. Apply it to the single named point of attention in each illustrated cell. Keep all other objects black and white, using shapes or positions to show their states.
+- Draw recognizable objects with a few lines. Omit cute mascot styling, emoji-like icons, check marks, X stamps and sparkle lines.
+- Preserve each named prop's shape, relative proportions and usual position across the route. Show the difference through the named visible change.
+- Compose for each supplied rectangle. Stack related elements in tall areas and arrange them side by side in shallow ones.
+- Make the figures, props and labels large enough to read on the whole page. Use white space to separate elements and keep the main action prominent.
+
+[Dialogue cells]
+- Leave all speech and speech leaders for the compositor. Only explicitly requested object labels belong in the drawing.
+- Keep the figures apart and give them the same silhouettes in every dialogue cell. Place A on the left and B on the right. Follow the cast descriptions in [Stage].
+- The tops of the heads are the highest ink in the picture area. Leave a little white above them and omit punctuation, effects, or speech balloons around the heads.
+- Keep held objects below the heads and close to the body.
+- Draw only the indicated figures and what they hold. Omit ground lines, shadows, scenery and furniture.
+
+[Stage]
+Stage 1. Keep every recurring silhouette consistent.
+- request envelope: A cream paper envelope with a dark wax seal, drawn the same size in every panel.
+  - badged: An orange key badge is clipped to the envelope's top edge.
+  - bare: The top edge is empty; only the clip marks show where a badge was.
+- proxy key badge: A small orange tag shaped like a key, with a metal clip.
+  - clipped: Clipped to the envelope.
+  - dropped: Lying in the tray under the sorting machine.
+- proxy sorting machine: A boxy grey machine with a slot on the left, a slot on the right and a mechanical claw over a small tray.
+  - bypassed: The envelope travels past it on the conveyor without entering.
+  - running: The envelope passes through both slots and the claw is lowered over it.
+- environment signpost: A wooden signpost with one arrow pointing toward a proxy gate.
+  - ignored: The envelope's route runs straight past the arrow.
+  - read: The envelope's route bends toward the gate the arrow points to.
+- proxy gate: A striped barrier arm beside a small booth with a keyhole.
+  - closed: The arm is horizontal and blocks the road.
+  - open: The arm is raised.
+- release crate: A wooden shipping crate with a stencilled version number on its side.
+  - packed: The lid is nailed shut.
+  - shipped: The crate sits on a truck bed driving away.
+- Figure A: A tall figure with a flat cap and a clipboard.
+- Figure B: A short figure with round glasses and rolled sleeves.
+
+[Cell directions]
+1. Stage 1. A conveyor belt carries a sealed envelope into the left slot of the grey sorting machine. Behind the machine the wooden signpost points toward a distant proxy gate, and the conveyor bends toward it. A dashed straight track shows the old route that skipped the machine. Composition: before-after. Recurring props: request envelope, proxy sorting machine, environment signpost. Visible cue to preserve: The conveyor now enters the machine and bends toward the signpost's arrow, while a dashed old track runs straight past. The single orange accent goes on The bend in the conveyor toward the signpost.. Object labels or timeline lettering: "send", "sorter".
+2. Stage 1. A short side conveyor carrying the rerouted machine joins a wide main conveyor at a switch. Figure A pulls the switch lever while Figure B watches with a clipboard. Composition: structure. Recurring props: proxy sorting machine. Visible cue to preserve: A side belt carrying the machine merges into the wide main belt at a pulled lever. The single orange accent goes on The switch lever.. Object labels or timeline lettering: "#5681".
+3. Stage 1. The grey sorting machine is lowered into a wooden crate stencilled 2.26.0. A truck waits beside it with its tailgate down. Composition: timeline. Recurring props: release crate, proxy sorting machine. Visible cue to preserve: The machine goes into a crate marked 2.26.0 next to a waiting truck. The single orange accent goes on The stencilled version number.. Object labels or timeline lettering: "2.26.0".
+4. Stage 1. An envelope with an orange key badge enters the left slot of the sorting machine. The claw is down. The same envelope comes out of the right slot bare, and the orange badge lies in the tray below. Ahead, the proxy gate's arm stays closed. Composition: before-after. Recurring props: request envelope, proxy key badge, proxy sorting machine, proxy gate. Visible cue to preserve: The badge goes in on the envelope and ends up in the tray, and the gate ahead stays shut. The single orange accent goes on The orange badge in the tray.. Object labels or timeline lettering: "key badge".
+
+[Lettering]
+Paint only the quoted in-drawing labels listed for the cell. Use clear upright glyphs, copy the exact spelling, and put each word on or beside its object. A thin line to a part and a date printed on a drawn timeline are part of the drawing when specifically requested.
+Leave the reserved strip pure white. The compositor draws all page titles, panel borders, text-only panels, date tags, captions, dialogue and speech leaders. Omit template numbers, bubbles, unquoted writing, signatures, watermarks, and logos.
+
+[Do not assert]
+Show only the visible observations described for each panel. Use the illustrations to represent recorded contrasts, changes, or chronology. Leave the cause, scale, duration, and resolution of an unverified outcome visually open. Omit evidence-free mechanisms, effect arrows, and success or failure marks that would settle an open question.
+- The Git records do not show who first reported the missing header or when.

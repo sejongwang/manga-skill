@@ -1,0 +1,121 @@
+{
+  "covers": {},
+  "events": {
+    "header-stripped": {
+      "avoid": [
+        "The Git records do not show who first reported the missing header or when."
+      ],
+      "beats": [],
+      "change": null,
+      "face": null,
+      "lead": {
+        "connector": "In the same place",
+        "from": "shipped-2-26",
+        "hours": null,
+        "legKind": "same_surface",
+        "tag": null
+      },
+      "route": "regression"
+    },
+    "merged-5681": {
+      "avoid": [],
+      "beats": [],
+      "change": null,
+      "face": null,
+      "lead": {
+        "connector": "Then",
+        "from": "send-rebuilds-proxies",
+        "hours": 1133.37,
+        "legKind": "merge_commit",
+        "tag": "6 weeks later:"
+      },
+      "route": "regression"
+    },
+    "preserved-test": {
+      "avoid": [],
+      "beats": [],
+      "change": null,
+      "face": null,
+      "lead": {
+        "connector": "Then",
+        "from": "resolve-proxies-fix",
+        "hours": 0.0,
+        "legKind": "tested_by",
+        "tag": null
+      },
+      "route": "repair"
+    },
+    "resolve-proxies-fix": {
+      "avoid": [],
+      "beats": [],
+      "change": null,
+      "face": null,
+      "lead": {
+        "connector": "Then",
+        "from": "header-stripped",
+        "hours": null,
+        "legKind": "fixes",
+        "tag": null
+      },
+      "route": "repair"
+    },
+    "send-rebuilds-proxies": {
+      "avoid": [],
+      "beats": [],
+      "change": null,
+      "face": null,
+      "lead": null,
+      "route": "regression"
+    },
+    "shipped-2-26": {
+      "avoid": [],
+      "beats": [],
+      "change": null,
+      "face": null,
+      "lead": {
+        "connector": "And",
+        "from": "merged-5681",
+        "hours": 4071.87,
+        "legKind": "published_in",
+        "tag": "24 weeks later:"
+      },
+      "route": "regression"
+    },
+    "shipped-2-27": {
+      "avoid": [],
+      "beats": [],
+      "change": null,
+      "face": null,
+      "lead": {
+        "connector": "And",
+        "from": "preserved-test",
+        "hours": 955.64,
+        "legKind": "published_in",
+        "tag": "5 weeks later:"
+      },
+      "route": "repair"
+    }
+  },
+  "input": {
+    "metro": {
+      "sha256": "97c1407c8343bdab04ed8ddd3f87b9ae3fa52364f4ebde2ae67d79bfcc5ce33f"
+    },
+    "plan": {
+      "sha256": "658f4142236073408762e745bc33c08b847b4ad52478c9bc0b2c82ac4859b017"
+    }
+  },
+  "lang": "en",
+  "schema": "manga/metro-comic-script/v1",
+  "stages": {
+    "regression": {
+      "cast": [],
+      "props": []
+    },
+    "repair": {
+      "cast": [],
+      "props": []
+    }
+  },
+  "texts": {},
+  "writing": "visual-first"
+}

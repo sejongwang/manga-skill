@@ -1,0 +1,318 @@
+{
+  "stages": {
+    "regression": {
+      "props": [
+        {
+          "id": "envelope",
+          "name": "request envelope",
+          "look": "A cream paper envelope with a dark wax seal, drawn the same size in every panel.",
+          "states": {
+            "badged": "An orange key badge is clipped to the envelope's top edge.",
+            "bare": "The top edge is empty; only the clip marks show where a badge was."
+          }
+        },
+        {
+          "id": "badge",
+          "name": "proxy key badge",
+          "look": "A small orange tag shaped like a key, with a metal clip.",
+          "states": {
+            "clipped": "Clipped to the envelope.",
+            "dropped": "Lying in the tray under the sorting machine."
+          }
+        },
+        {
+          "id": "sorter",
+          "name": "proxy sorting machine",
+          "look": "A boxy grey machine with a slot on the left, a slot on the right and a mechanical claw over a small tray.",
+          "states": {
+            "bypassed": "The envelope travels past it on the conveyor without entering.",
+            "running": "The envelope passes through both slots and the claw is lowered over it."
+          }
+        },
+        {
+          "id": "signpost",
+          "name": "environment signpost",
+          "look": "A wooden signpost with one arrow pointing toward a proxy gate.",
+          "states": {
+            "read": "The envelope's route bends toward the gate the arrow points to.",
+            "ignored": "The envelope's route runs straight past the arrow."
+          }
+        },
+        {
+          "id": "gate",
+          "name": "proxy gate",
+          "look": "A striped barrier arm beside a small booth with a keyhole.",
+          "states": {
+            "open": "The arm is raised.",
+            "closed": "The arm is horizontal and blocks the road."
+          }
+        },
+        {
+          "id": "crate",
+          "name": "release crate",
+          "look": "A wooden shipping crate with a stencilled version number on its side.",
+          "states": {
+            "packed": "The lid is nailed shut.",
+            "shipped": "The crate sits on a truck bed driving away."
+          }
+        }
+      ],
+      "cast": [
+        {
+          "id": "A",
+          "look": "A tall figure with a flat cap and a clipboard."
+        },
+        {
+          "id": "B",
+          "look": "A short figure with round glasses and rolled sleeves."
+        }
+      ]
+    }
+  },
+  "events": {
+    "send-rebuilds-proxies": {
+      "change": "Before, send envelopes skipped the sorting machine; after, each one goes through it.",
+      "face": {
+        "pic": "A conveyor belt carries a sealed envelope into the left slot of the grey sorting machine. Behind the machine the wooden signpost points toward a distant proxy gate, and the conveyor bends toward it. A dashed straight track shows the old route that skipped the machine.",
+        "cap": "Send now rebuilds proxies for every request.",
+        "labels": [
+          "send",
+          "sorter"
+        ],
+        "facts": [
+          "event:send-rebuilds-proxies",
+          "source:cause-line"
+        ],
+        "visual": {
+          "kind": "before-after",
+          "props": [
+            "envelope",
+            "sorter",
+            "signpost"
+          ],
+          "accent": "The bend in the conveyor toward the signpost.",
+          "readWithoutCaption": "The conveyor now enters the machine and bends toward the signpost's arrow, while a dashed old track runs straight past."
+        }
+      },
+      "beats": [
+        {
+          "kind": "pic",
+          "pic": "Close-up of the old route: an envelope rides straight past the grey machine and the signpost, whose arrow it never follows.",
+          "cap": "Before, send kept the session's proxies as set.",
+          "facts": [
+            "event:send-rebuilds-proxies",
+            "source:cause-message"
+          ],
+          "visual": {
+            "kind": "before-after",
+            "props": [
+              "envelope",
+              "sorter",
+              "signpost"
+            ],
+            "accent": "The envelope passing the signpost.",
+            "readWithoutCaption": "The envelope's path runs straight by the signpost and the idle machine."
+          }
+        },
+        {
+          "kind": "pic",
+          "pic": "Five envelopes in a row each ride into the machine and turn toward a closed proxy gate that leads nowhere; a red error stamp lands on each one.",
+          "cap": "Five new tests expect a ProxyError.",
+          "facts": [
+            "event:send-rebuilds-proxies",
+            "source:cause-tests"
+          ],
+          "visual": {
+            "kind": "structure",
+            "props": [
+              "envelope",
+              "sorter",
+              "gate"
+            ],
+            "accent": "The red error stamps.",
+            "readWithoutCaption": "Five envelopes reach a closed gate and each gets the same red stamp."
+          }
+        }
+      ],
+      "featuredBeat": 2
+    },
+    "merged-5681": {
+      "change": "The rerouted conveyor joins the main line of conveyors in the factory.",
+      "face": {
+        "pic": "A short side conveyor carrying the rerouted machine joins a wide main conveyor at a switch. Figure A pulls the switch lever while Figure B watches with a clipboard.",
+        "cap": "Pull request #5681 joins the main line.",
+        "labels": [
+          "#5681"
+        ],
+        "facts": [
+          "event:merged-5681",
+          "source:cause-merge"
+        ],
+        "visual": {
+          "kind": "structure",
+          "props": [
+            "sorter"
+          ],
+          "accent": "The switch lever.",
+          "readWithoutCaption": "A side belt carrying the machine merges into the wide main belt at a pulled lever."
+        }
+      },
+      "beats": []
+    },
+    "shipped-2-26": {
+      "change": "The release crate for 2.26.0 is packed with the rerouted machine inside and shipped.",
+      "face": {
+        "pic": "The grey sorting machine is lowered into a wooden crate stencilled 2.26.0. A truck waits beside it with its tailgate down.",
+        "cap": "The 2.26.0 notes: send matches request.",
+        "labels": [
+          "2.26.0"
+        ],
+        "facts": [
+          "event:shipped-2-26",
+          "source:notes-2-26",
+          "source:release-2-26"
+        ],
+        "visual": {
+          "kind": "timeline",
+          "props": [
+            "crate",
+            "sorter"
+          ],
+          "accent": "The stencilled version number.",
+          "readWithoutCaption": "The machine goes into a crate marked 2.26.0 next to a waiting truck."
+        }
+      },
+      "beats": []
+    },
+    "header-stripped": {
+      "change": "An envelope enters the sorting machine with an orange key badge and leaves without it; the badge lies in the tray.",
+      "face": {
+        "pic": "An envelope with an orange key badge enters the left slot of the sorting machine. The claw is down. The same envelope comes out of the right slot bare, and the orange badge lies in the tray below. Ahead, the proxy gate's arm stays closed.",
+        "cap": "rebuild_proxies drops the header on send.",
+        "labels": [
+          "key badge"
+        ],
+        "facts": [
+          "event:header-stripped",
+          "source:strip-code",
+          "source:send-call"
+        ],
+        "visual": {
+          "kind": "before-after",
+          "props": [
+            "envelope",
+            "badge",
+            "sorter",
+            "gate"
+          ],
+          "accent": "The orange badge in the tray.",
+          "readWithoutCaption": "The badge goes in on the envelope and ends up in the tray, and the gate ahead stays shut."
+        }
+      },
+      "beats": [
+        {
+          "kind": "pic",
+          "pic": "Inside the machine, cut away: the claw lifts the orange badge off the envelope before an arm checks the proxy address card for a name and password.",
+          "cap": "The claw removes the badge before anything else.",
+          "facts": [
+            "event:header-stripped",
+            "source:strip-code"
+          ],
+          "visual": {
+            "kind": "structure",
+            "props": [
+              "sorter",
+              "badge",
+              "envelope"
+            ],
+            "accent": "The claw holding the badge.",
+            "readWithoutCaption": "The claw takes the badge first; a second arm reaches for the address card afterwards."
+          }
+        },
+        {
+          "kind": "talk",
+          "pic": "Figure A holds up a bare envelope at the closed proxy gate. Figure B points back at the badge lying in the machine's tray.",
+          "dramatized": true,
+          "facts": [
+            "event:header-stripped",
+            "source:send-call"
+          ],
+          "visual": {
+            "kind": "dialogue",
+            "props": [
+              "envelope",
+              "badge",
+              "gate"
+            ],
+            "accent": "The bare top edge of the envelope.",
+            "readWithoutCaption": "One figure holds an envelope with no badge at a shut gate; the other points at the badge in the tray."
+          },
+          "lines": [
+            {
+              "who": "A",
+              "say": "We set the key badge.",
+              "facts": [
+                "event:header-stripped"
+              ]
+            },
+            {
+              "who": "B",
+              "say": "Send ran the sorter on it.",
+              "facts": [
+                "event:header-stripped",
+                "source:send-call"
+              ]
+            }
+          ]
+        }
+      ],
+      "featuredBeat": 1
+    }
+  },
+  "covers": {
+    "cut:route:regression": {
+      "route": "regression",
+      "pic": "A dated timeline along a conveyor: the machine is added to the send belt (Dec 2020), the side belt merges (Jan 2021), the 2.26.0 crate ships (Jul 2021), and at the end an envelope comes out bare with its orange badge in the tray.",
+      "visual": {
+        "kind": "timeline",
+        "props": [
+          "sorter",
+          "crate",
+          "envelope",
+          "badge"
+        ],
+        "accent": "The badge in the tray at the end of the line.",
+        "readWithoutCaption": "Along one belt, a machine is added, merged and shipped, and the last envelope loses its badge."
+      },
+      "facts": [
+        "event:send-rebuilds-proxies",
+        "event:merged-5681",
+        "event:shipped-2-26",
+        "event:header-stripped"
+      ]
+    }
+  },
+  "texts": {
+    "cut:root#head": {
+      "text": "Lost proxy header",
+      "facts": [
+        "event:header-stripped",
+        "event:shipped-2-27"
+      ]
+    },
+    "cut:root#body": {
+      "text": "2.26.0 dropped Proxy-Authorization on send; 2.27.0 fixed it.",
+      "facts": [
+        "event:shipped-2-26",
+        "event:header-stripped",
+        "event:shipped-2-27"
+      ]
+    },
+    "cut:route:regression#head": {
+      "text": "Header lost",
+      "facts": [
+        "event:header-stripped"
+      ]
+    }
+  }
+}

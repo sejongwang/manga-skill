@@ -1,0 +1,155 @@
+{
+  "cells": [
+    {
+      "frame": [
+        24,
+        421,
+        239,
+        335
+      ],
+      "guide": [
+        24,
+        421,
+        239,
+        335
+      ],
+      "kind": "blank",
+      "node": "cut:link:repair:header-stripped",
+      "picture": null,
+      "rect": [
+        24,
+        421,
+        239,
+        335
+      ]
+    },
+    {
+      "area": [
+        306,
+        503,
+        661,
+        241
+      ],
+      "band": [
+        "top",
+        0.21
+      ],
+      "frame": [
+        273,
+        421,
+        727,
+        335
+      ],
+      "guide": [
+        273,
+        491,
+        727,
+        265
+      ],
+      "kind": "pic",
+      "node": "cut:event:resolve-proxies-fix",
+      "output": [
+        273,
+        491,
+        727,
+        265
+      ],
+      "picture": "resolve-proxies-fix/face",
+      "rect": [
+        273,
+        491,
+        727,
+        265
+      ],
+      "speakers": []
+    },
+    {
+      "area": [
+        46,
+        885,
+        439,
+        219
+      ],
+      "band": [
+        "top",
+        0.31
+      ],
+      "frame": [
+        24,
+        766,
+        483,
+        349
+      ],
+      "guide": [
+        24,
+        874,
+        483,
+        241
+      ],
+      "kind": "pic",
+      "node": "cut:event:preserved-test",
+      "output": [
+        24,
+        874,
+        483,
+        241
+      ],
+      "picture": "preserved-test/face",
+      "rect": [
+        24,
+        874,
+        483,
+        241
+      ],
+      "speakers": []
+    },
+    {
+      "area": [
+        539,
+        782,
+        439,
+        317
+      ],
+      "band": [
+        "top",
+        0
+      ],
+      "frame": [
+        517,
+        766,
+        483,
+        349
+      ],
+      "guide": [
+        517,
+        766,
+        483,
+        349
+      ],
+      "kind": "pic",
+      "node": "cut:event:shipped-2-27",
+      "output": [
+        517,
+        766,
+        483,
+        349
+      ],
+      "picture": "shipped-2-27/face",
+      "rect": [
+        517,
+        766,
+        483,
+        349
+      ],
+      "speakers": []
+    }
+  ],
+  "lettering": "overlay",
+  "node": "cut:route:repair",
+  "registration": "red-frames/v1",
+  "sheet": "cut_route_repair-3ea97cfa",
+  "size": [
+    1024,
+    1536
+  ]
+}
