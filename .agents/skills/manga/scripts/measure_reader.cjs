@@ -11,7 +11,8 @@ const fs = require('fs');
 const os = require('os');
 const path = require('path');
 
-const TIMEOUT = 60000;
+const TIMEOUT = 60000;          // one step: the browser port, one DevTools reply, one reader load
+const DEADLINE = 480000;        // the whole run; the caller waits 600 s
 const sleep = ms => new Promise(r => setTimeout(r, ms));
 
 async function readStdin() {
@@ -51,9 +52,12 @@ function connect(endpoint) {
     }
   };
   const send = (method, params = {}, sessionId) => new Promise((resolve, reject) => {
-    pending.set(++id, {resolve, reject});
-    ws.send(JSON.stringify({id, method, params, ...(sessionId ? {sessionId} : {})}));
+    const n = ++id, timer = setTimeout(() => { pending.delete(n); reject(new Error(`no DevTools reply to ${method}`)); }, TIMEOUT);
+    pending.set(n, {resolve: v => { clearTimeout(timer); resolve(v); }, reject: e => { clearTimeout(timer); reject(e); }});
+    ws.send(JSON.stringify({id: n, method, params, ...(sessionId ? {sessionId} : {})}));
   });
+  // A closed connection (the browser died) fails every outstanding request at once.
+  ws.onclose = () => { for (const {reject} of pending.values()) reject(new Error('the DevTools connection closed')); pending.clear(); };
   return new Promise((resolve, reject) => { ws.onopen = () => resolve({ws, send}); ws.onerror = () => reject(new Error('DevTools connection failed')); });
 }
 
@@ -80,6 +84,10 @@ async function view(send, session, url, [width, height], shot) {
 async function main() {
   const job = await readStdin();
   const {child, profile, endpoint} = await launch(job.browser);
+  // Stop the browser on every way out, including a deadline, so no headless process or profile is left behind.
+  const cleanup = () => { try { child.kill(); } catch (_) {} try { fs.rmSync(profile, {recursive: true, force: true}); } catch (_) {} };
+  const deadline = setTimeout(() => { process.stderr.write('measuring the reader took too long\n'); cleanup(); process.exit(1); }, DEADLINE);
+  process.on('SIGTERM', () => { cleanup(); process.exit(1); });
   try {
     const {ws, send} = await connect(endpoint);
     const {targetId} = await send('Target.createTarget', {url: 'about:blank'});
@@ -100,6 +108,7 @@ async function main() {
     process.stdout.write(JSON.stringify(views));
     ws.close();
   } finally {
+    clearTimeout(deadline);
     child.kill();
     for (let i = 0; i < 20; i++) { try { fs.rmSync(profile, {recursive: true, force: true}); break; } catch (_) { await sleep(100); } }
   }

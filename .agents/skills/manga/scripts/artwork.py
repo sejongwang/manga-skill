@@ -177,6 +177,8 @@ def ingest(args):
             warnings.append("Model crop aspect differs from the reference; the published canvas uses the fixed frame")
         if "heads" in entry and len(entry["heads"]) != len(cell["speakers"]):
             warnings.append("Speaker anchors need visual inspection")
+        if cell.get("band"):
+            entry["band"] = cell["band"]
         entry.update(file=str(file.relative_to(out)), original=str(raw.relative_to(out)),
                      expectedAspect=round(expected_aspect, 4), speakers=cell["speakers"], warnings=warnings)
         pictures[picture_id] = entry

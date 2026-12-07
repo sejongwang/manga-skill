@@ -358,7 +358,7 @@ function placeTalk(C, f) {
 }
 const roomy = b => b.scrollHeight <= b.clientHeight + 1 && b.scrollWidth <= b.clientWidth + 1;
 function fits(C) { return roomy(C.band || C.body) && metroOk(C); }
-// Lines given up, in this order, when a cell does not fit at the floor: a chapter's route questions, excerpts and
+// Lines given up, in this order, when a cell does not fit: a chapter's route questions, excerpts and
 // bodies may go entirely, the rest keep at least one line. Heads go last.
 const CLAMP = [['.routes li span', 0], ['.body', 0], ['.routes li', 1], ['.letter p:not(.lead)', 1], ['.lab', 1], ['.row', 1], ['.lead', 1], ['.head', 1]];
 const linesOf = e => { const lh = parseFloat(getComputedStyle(e).lineHeight); return e.offsetHeight && lh > 0 ? Math.round(e.offsetHeight / lh) : 0; };
@@ -404,13 +404,14 @@ function paint(n, alpha, e) {
 const header = (() => {
   const el = h('div', 'cell sheet-head', null, txtEl), body = h('div', 'in', null, el);
   el.style.setProperty('--b', PX + 'px');
-  h('h1', null, DATA.title || '', body); if (DATA.subtitle) h('p', 'sub', DATA.subtitle, body);
+  h('h1', null, DATA.title || '', body); if (DATA.subtitle) h('p', 'sub', DATA.subtitle, body).title = DATA.subtitle;
   const talks = d => (d.cell && d.cell.beat === 'talk') || kidsOf(d).some(talks);
   if (talks(DATA.root)) h('p', 'note', STR.dramatized, body);
   return {el, body, key: ''};
 })();
 function paintHeader(e) {
-  // The header letters at the page's base like every cell at the page fit; a title too long for it overflows and is reported.
+  // The header letters at the page's base like every cell at the page fit. The subtitle keeps to one line; a title too
+// long for the band overflows and is reported.
   const C = header, R = HEAD_RECT, K = PX / CONFIG.font;
   if (C.key !== String(fontsReady)) {
     C.el.style.transform = 'none'; C.el.style.width = R.w * K + 'px'; C.el.style.height = R.h * K + 'px';
@@ -771,7 +772,7 @@ let rt = 0; addEventListener('resize', () => { clearTimeout(rt); rt = setTimeout
 // Lettering roles as reader.css sizes them; state() reports each in screen px so siblings can be compared.
 // BODY_ROLES are the reading text that check_reader.py holds to its minimum size; tags and labels are metadata.
 const ROLES = {title: '.head.big', head: '.head:not(.big), .letter .lead', cap: '.cap, .letter p:not(.lead)', say: '.say',
-  body: '.body, .lab, .row, .routes li', tag: '.tag', label: '.chip, .meta, .time, .conn'};
+  body: '.body, .lab, .row, .routes li', tag: '.tag', label: '.chip, .time, .conn'};
 const BODY_ROLES = ['title', 'head', 'cap', 'say', 'body'];
 // The families the lettering uses: the first name of each element's computed font-family, over all drawn text.
 function fontsUsed() {
@@ -817,7 +818,7 @@ function state() {
   const hb = header.el.getBoundingClientRect();
   return {focus: focus ? focus.node.id : null, leaves, errors: errors.slice(), cam: {...cam}, stops: {sAll, sBase, sClose}, stop: stopIdx,
     header: {overflow: !!header.overflow, rect: {x: hb.x, y: hb.y, w: hb.width, h: hb.height},
-      sizes: Object.fromEntries([['sheet', 'h1'], ['body', '.sub'], ['label', '.note']].map(([role, sel]) => [role,
+      sizes: Object.fromEntries([['sheet', 'h1'], ['label', '.sub, .note']].map(([role, sel]) => [role,
         [...header.el.querySelectorAll(sel)].map(x => +(parseFloat(getComputedStyle(x).fontSize) * hb.width / header.el.offsetWidth).toFixed(2))]))},
     fonts: fontsUsed(), bodyRoles: BODY_ROLES, lettering: DATA.lettering,
     showPath, pathD: pathEl.getAttribute('d') || '', msg: msgEl.textContent, fontsReady, fullscreen: !!document.fullscreenElement,
