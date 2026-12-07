@@ -1,6 +1,7 @@
 {
   "unknown": "Not known yet:",
   "dramatized": "Dialogue is dramatized from the records.",
+  "unverified": "Link not checked against the host.",
   "sceneHead": "{n} linked stops",
   "ui": {
     "stage": "One comic page. Click a cell to split it into smaller cells in place",

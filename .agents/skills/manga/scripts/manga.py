@@ -27,7 +27,10 @@ def show_checks(result):
 def prepare(args):
     draft = load_json(args.draft)
     git_index = load_json(args.git_index) if args.git_index else None
-    metro_text = dumps(compile_metro(draft, git_index))
+    warnings = []
+    metro_text = dumps(compile_metro(draft, git_index, args.repository, warnings))
+    for line in warnings:
+        print(f"WARN {line}")
     metro = json.loads(metro_text)
     metro_sha = hashlib.sha256(metro_text.encode("utf-8")).hexdigest()
     editorial, editorial_sha = None, None
@@ -85,6 +88,7 @@ def main():
     first = commands.add_parser("prepare", help="Compile the metro, check cut placement and write briefs")
     first.add_argument("--draft", required=True, type=Path)
     first.add_argument("--git-index", type=Path)
+    first.add_argument("--repository", type=Path, help="The checkout the Git index was read from, to check paths and diffs")
     first.add_argument("--editorial", type=Path)
     first.add_argument("--out", required=True, type=Path)
     first.add_argument("--max-depth", type=int, default=5)

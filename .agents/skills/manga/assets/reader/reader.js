@@ -595,6 +595,7 @@ function showSources(node) {
         link.href = card.url;
         link.target = '_blank';
         link.rel = 'noopener noreferrer';
+        if (!card.verified && STR.unverified) h('p', 'source-meta', STR.unverified, item);
       } else {
         h('b', null, card.title, item);
         if (card.locator) h('p', 'source-meta', card.locator, item);

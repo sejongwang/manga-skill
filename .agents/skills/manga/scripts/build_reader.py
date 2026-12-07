@@ -62,6 +62,7 @@ def source_card(source_id, source):
         "kind": source.get("kind"),
         "time": source.get("time"),
         "url": url,
+        "verified": source.get("verified") is True,
     }
 
 
