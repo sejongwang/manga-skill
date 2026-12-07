@@ -28,9 +28,11 @@ python3 "$skill/scripts/check_reader.py" --edition "$edition"
 
 `prepare` keeps the existing `script.parts/`. To redraw, run `artwork.py prepare --edition "$edition" --out "$edition/illustration"` and follow [Illustrating fixed cuts](../../.agents/skills/manga/references/illustration.md).
 
-## Artwork status
+## Artwork
 
-The six ImageGen jobs in `illustration/image-jobs.json` are prepared with overlay lettering and not yet drawn, so the reader shows script text in place of the 15 pictures. For each job, edit `illustration/<reference>` in Codex with `image_gen` and the prompt in `illustration/<prompt>`, then import it:
+All six ImageGen jobs in `illustration/image-jobs.json` are drawn and imported (15 pictures, overlay lettering). They were run with Codex's built-in `image_gen` through `codex exec`; the original returns are in `illustration/returns/` and the imported crops in `illustration/art/`. The composed-reader review, including the two jobs that were redrawn, is in [review/REVIEW.md](review/REVIEW.md).
+
+To redraw a job, edit `illustration/<reference>` with `image_gen` and the prompt in `illustration/<prompt>`, then import it:
 
 ```sh
 python3 "$skill/scripts/artwork.py" ingest --out "$edition/illustration" --job <job id> --image <returned png>
