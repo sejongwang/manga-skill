@@ -11,7 +11,7 @@ MARGIN = 24
 EDIT_SIZE = (1024, 1536)
 REGISTRATION = "red-frames/v1"
 # The reader's base lettering size in page units (reader.js CONFIG.font) and its role multiples (reader.css).
-READER_FONT = 10.5
+READER_FONT = 12.5
 ROLE_SIZES = {"caption and dialogue": 1, "panel head": 1.2, "date tag": .8}
 STYLE = """[Drawing style]
 - Draw an explanatory black-and-white science webcomic. People have round heads, line bodies and line limbs, with blank faces. Show reactions through posture and gesture.
@@ -48,7 +48,10 @@ Show only the visible observations described for each panel. Use the illustratio
 def letter_px(frames, parent, size):
     """Font size in sheet px at which the reader would letter this parent's children, opened about as large as the page."""
     page = frames.get("page") or {"w": 276, "h": 400}
-    _, _, pw, ph = frames["nodes"][parent]["box"]
+    if frames.get("pageMode") == "independent":
+        pw, ph = page["w"], page["h"]
+    else:
+        _, _, pw, ph = frames["nodes"][parent]["box"]
     width, height = size
     scale = min((width - 2 * MARGIN) / pw, (height - 2 * MARGIN) / ph)
     return READER_FONT * scale * min(pw / page["w"], ph / page["h"])
@@ -130,7 +133,11 @@ def area_for(rect, letters, talk=False, head=False, font=None):
 
 def sheet_geometry(frames, parent):
     nodes = frames["nodes"]
-    px, py, pw, ph = nodes[parent]["box"]
+    page = frames.get("page") or {"w": 276, "h": 400}
+    if frames.get("pageMode") == "independent":
+        px, py, pw, ph = 0, 0, page["w"], page["h"]
+    else:
+        px, py, pw, ph = nodes[parent]["box"]
     width, height = EDIT_SIZE
     scale = min((width - 2 * MARGIN) / pw, (height - 2 * MARGIN) / ph)
     ox, oy = (width - pw * scale) / 2, (height - ph * scale) / 2

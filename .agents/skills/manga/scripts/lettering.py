@@ -10,9 +10,13 @@ import unicodedata
 LIMITS = {"caption": 48, "say": 26, "tag": 12, "textBeat": 70}
 KO_SCALE = 0.6
 SCALES = {"ko": KO_SCALE}
-# Smallest body lettering, in screen px, at the default page-fit zoom in the reference viewport.
+# Smallest body lettering, in screen px, at the page fit of a desktop viewport (the reference one or larger).
 MIN_BODY_PX = 12
 REFERENCE_VIEWPORT = (1280, 800)
+# At or under this viewport width the page fit is an overview; reading happens one cut at a time in focused
+# reading (reader.js CONFIG.narrow), whose reading text is at least FOCUS_MIN_PX.
+NARROW_PX = 480
+FOCUS_MIN_PX = 16
 # Width of a wide (East Asian) character in units of an average Latin letter, for band estimates.
 WIDE = 1 / KO_SCALE
 

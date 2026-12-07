@@ -6,6 +6,7 @@ import json
 import math
 import subprocess
 import sys
+from contextlib import contextmanager
 from pathlib import Path
 
 from comic_lib import load_json, sha256_file, slug, write_json, write_json_atomically
@@ -16,6 +17,11 @@ INDEX = "image-jobs.json"
 FRAME_SCHEMA = "manga/metro-comic-frames/v1"
 MANIFEST_SCHEMA = "manga/artwork/v1"
 DRIFT_LIMIT = 0.10
+
+
+def layout_fingerprint(script_sha, plan_sha):
+    return {"chooseFramesSha256": sha256_file(CHOOSER), "scriptSha256": script_sha,
+            "planSha256": plan_sha, "pageMode": "independent"}
 
 
 def choose_frames(tree):
@@ -43,14 +49,32 @@ def prepare(args):
     from art_sheets import REGISTRATION, draw_sheet
 
     script, plan, script_sha = inputs(args.edition)
-    tree = frame_tree(plan, script)
-    frames = choose_frames(tree)
-    by_id = {node["id"]: node for node in walk(tree)}
+    fingerprint = layout_fingerprint(script_sha, script["input"]["plan"]["sha256"])
     routes = set(args.route)
     known_routes = {home["route"] for home in plan["homes"].values()}
     if routes - known_routes:
         raise ValueError(f"Unknown routes: {', '.join(sorted(routes - known_routes))}")
     parents = set(args.parent)
+    out = args.out
+    index_path = out / INDEX
+    frames_path = out / "frames.json"
+    if index_path.exists():
+        existing = load_json(index_path)
+        if (existing["scriptSha256"], existing["routes"], existing.get("parents", []),
+                existing.get("lettering", "overlay"), existing.get("registration"),
+                existing.get("fullFrameGuides", False)) != (
+                    script_sha, sorted(routes), sorted(parents), args.lettering, REGISTRATION, args.full_frame_guides):
+            raise ValueError("This output folder already holds a different illustration run. Choose a new folder.")
+        if not getattr(args, "rebuild_frames", False) and existing.get("layoutFingerprint") == fingerprint:
+            cached = load_json(frames_path) if frames_path.is_file() else {}
+            if cached.get("layoutFingerprint") == fingerprint and "pictures" in cached:
+                print(f"Using existing image jobs: {index_path}")
+                return 0
+
+    tree = frame_tree(plan, script, load_json(args.edition / "development-metro.json"))
+    frames = choose_frames(tree)
+    frames["layoutFingerprint"] = fingerprint
+    by_id = {node["id"]: node for node in walk(tree)}
     if parents - frames["nodes"].keys():
         raise ValueError(f"Unknown frame parents: {', '.join(sorted(parents - frames['nodes'].keys()))}")
     groups, unframed = {}, []
@@ -61,27 +85,21 @@ def prepare(args):
         frame = frames["nodes"].get(node_id)
         if frame is None:
             unframed.append(pic["id"])
-        elif not parents or frame["parent"] in parents:
+        elif frame["parent"] is not None and (not parents or frame["parent"] in parents):
             groups.setdefault(frame["parent"], set()).add(node_id)
-
-    out = args.out
-    index_path = out / INDEX
-    if index_path.exists():
-        existing = load_json(index_path)
-        if (existing["scriptSha256"], existing["routes"], existing.get("parents", []),
-                existing.get("lettering", "overlay"), existing.get("registration"),
-                existing.get("fullFrameGuides", False)) == (
-                    script_sha, sorted(routes), sorted(parents), args.lettering, REGISTRATION, args.full_frame_guides):
-            print(f"Using existing image jobs: {index_path}")
-            return 0
-        raise ValueError("This output folder already holds a different illustration run. Choose a new folder.")
 
     jobs, pictures = [], {}
     for parent, selected in groups.items():
         stem = f"{slug(parent)}-{hashlib.sha256(parent.encode()).hexdigest()[:8]}"
         reference = out / "sheets" / f"{stem}.png"
         reference.parent.mkdir(parents=True, exist_ok=True)
-        sheet, prompt = draw_sheet(stem, parent, frames, by_id, selected, script["stages"], reference,
+        # The sheet renderer takes a parent canvas and child rectangles in the same coordinate system.
+        page_frames = frames
+        if frames.get("pageMode") == "independent":
+            page = frames["page"]
+            nodes = frames["nodes"]
+            page_frames = dict(frames, nodes={**nodes, parent: dict(nodes[parent], box=[0, 0, page["w"], page["h"]])})
+        sheet, prompt = draw_sheet(stem, parent, page_frames, by_id, selected, script["stages"], reference,
                                    integrated=args.lettering == "integrated", full_frame_guides=args.full_frame_guides)
         metadata = reference.with_suffix(".json")
         prompt_path = reference.with_suffix(".prompt.txt")
@@ -98,10 +116,13 @@ def prepare(args):
     frames["lettering"] = args.lettering
     frames["pictures"] = pictures
     frames["panels"] = panel_entries(by_id, frames["nodes"])
-    write_json(out / "frames.json", frames)
-    write_json(index_path, {"scriptSha256": script_sha, "routes": sorted(routes), "parents": sorted(parents),
-                                 "registration": REGISTRATION, "fullFrameGuides": args.full_frame_guides,
-                                 "jobs": jobs, "unframed": unframed, "lettering": args.lettering})
+    out.mkdir(parents=True, exist_ok=True)
+    write_json_atomically(frames_path, frames)
+    write_json_atomically(index_path, {
+        "layoutFingerprint": fingerprint, "scriptSha256": script_sha, "routes": sorted(routes),
+        "parents": sorted(parents), "registration": REGISTRATION, "fullFrameGuides": args.full_frame_guides,
+        "jobs": jobs, "unframed": unframed, "lettering": args.lettering,
+    })
     print(f"Prepared {len(jobs)} ImageGen jobs for {len(pictures)} pictures: {index_path}")
     for warning in frames["warnings"]:
         print(f"Warning: {warning['id']}: {warning['note']}")
@@ -134,8 +155,85 @@ def compose_sheet(sheet, result, path):
     page.save(path)
 
 
+def ink_thumbnails(image):
+    """Normalize margins and scale for both proportionally fitted and stretched copies."""
+    import numpy as np
+    from PIL import Image, ImageOps
+
+    gray = image.convert("L")
+    ink = gray.point(lambda v: 255 if v < 224 else 0).getbbox()
+    drawing = gray.crop(ink) if ink else gray
+    fitted = ImageOps.contain(drawing, (32, 32), Image.Resampling.LANCZOS)
+    canvas = Image.new("L", (32, 32), 255)
+    canvas.paste(fitted, ((32 - fitted.width) // 2, (32 - fitted.height) // 2))
+    stretched = drawing.resize((32, 32), Image.Resampling.LANCZOS)
+    return np.asarray(canvas, dtype=float), np.asarray(stretched, dtype=float)
+
+
+def reject_clones(out, frames, existing, result):
+    import numpy as np
+    from PIL import Image
+
+    panels = frames["panels"]
+    thumbnails = {}
+
+    def thumbnail(key):
+        if key not in thumbnails:
+            if key in result:
+                thumbnails[key] = ink_thumbnails(result[key][0])
+            else:
+                path = (out / existing[key]["file"].replace("\\", "/")).resolve()
+                if not path.is_relative_to(out.resolve()):
+                    raise ValueError(f"Artwork path for {key} escapes its edition")
+                with Image.open(path) as image:
+                    thumbnails[key] = ink_thumbnails(image)
+        return thumbnails[key]
+
+    def matches(original, detail, max_error, min_correlation):
+        if np.abs(original - detail).mean() > max_error or min(original.std(), detail.std()) == 0:
+            return False
+        return np.corrcoef(original.ravel(), detail.ravel())[0, 1] >= min_correlation
+
+    for node, frame in frames["nodes"].items():
+        child = panels[node].get("asset")
+        parent = panels.get(frame.get("parent"), {}).get("asset")
+        if not child or not parent or not (child in result or parent in result):
+            continue
+        if any(key not in existing and key not in result for key in (parent, child)):
+            continue
+        original, warped_original = thumbnail(parent)
+        detail, warped_detail = thumbnail(child)
+        # Stretching also turns independent outlines into the same shape. Require matching
+        # interior detail as well before rejecting artwork on the stretched comparison alone.
+        warped_match = (matches(warped_original, warped_detail, 4, .99)
+                        and matches(warped_original[8:24, 8:24], warped_detail[8:24, 8:24], 4, .99))
+        if (np.array_equal(original, detail) or matches(original, detail, 8, .97)
+                or warped_match):
+            raise ValueError(f"Child artwork {child} duplicates its parent {parent}. Draw a distinct child panel.")
+
+
+@contextmanager
+def ingest_lock(out):
+    """Serialize the clone check and manifest update across jobs in this illustration run."""
+    with (out / ".ingest.lock").open("a+b") as handle:
+        handle.seek(0)
+        if sys.platform == "win32":
+            import msvcrt
+            msvcrt.locking(handle.fileno(), msvcrt.LK_LOCK, 1)
+        else:
+            import fcntl
+            fcntl.flock(handle, fcntl.LOCK_EX)
+        yield
+
+
 def ingest(args):
-    from cut_art import cut
+    with ingest_lock(args.out):
+        return ingest_job(args)
+
+
+def ingest_job(args):
+    from art_sheets import REGISTRATION
+    from cut_art import cut, recover_registration, registered_cut
 
     out = args.out
     index = load_json(out / INDEX)
@@ -149,8 +247,23 @@ def ingest(args):
     if raw.resolve() != args.image.resolve():
         raw.write_bytes(args.image.read_bytes())
     result, error = cut(sheet, raw)
+    registration = {}
     if error:
-        raise ValueError(f"{error}. Raw sheet saved at {raw}")
+        if not getattr(args, "recover_guides", False) or sheet.get("registration") != REGISTRATION:
+            raise ValueError(f"{error}. Raw sheet saved at {raw}")
+        try:
+            recovered = recover_registration(sheet, raw, out / job["reference"])
+            result, failure = registered_cut(sheet, recovered)
+            if failure:
+                raise ValueError(failure)
+        except ValueError as failure:
+            raise ValueError(f"{error}. Guide recovery failed: {failure}. Raw sheet saved at {raw}") from failure
+        registered = out / "registered" / f"{raw.stem}.png"
+        registered.parent.mkdir(parents=True, exist_ok=True)
+        recovered.save(registered)
+        registration = {"registeredSheet": registered.relative_to(out).as_posix(), "rawRegistrationError": error}
+        print(f"Recovered guides for {args.job}: {registered}")
+        print(f"Original registration failure: {error}")
 
     manifest_path = out / "art" / "manifest.json"
     manifest = (load_json(manifest_path) if manifest_path.exists() else
@@ -158,6 +271,7 @@ def ingest(args):
     if manifest.get("scriptSha256") != index["scriptSha256"]:
         raise ValueError("The artwork manifest belongs to another script")
     pictures = dict(manifest["pictures"])
+    reject_clones(out, load_json(out / "frames.json"), pictures, result)
     manifest_path.parent.mkdir(parents=True, exist_ok=True)
     by_picture = {item["picture"]: item for item in sheet["cells"] if item["picture"]}
     for picture_id, (picture, entry) in result.items():
@@ -177,6 +291,7 @@ def ingest(args):
             warnings.append("Model crop aspect differs from the reference; the published canvas uses the fixed frame")
         if "heads" in entry and len(entry["heads"]) != len(cell["speakers"]):
             warnings.append("Speaker anchors need visual inspection")
+        entry.update(registration)
         if cell.get("band"):
             entry["band"] = cell["band"]
         entry.update(file=file.relative_to(out).as_posix(), original=raw.relative_to(out).as_posix(),
@@ -201,6 +316,7 @@ def main():
     first = commands.add_parser("prepare", help="Choose fixed frames and produce image jobs")
     first.add_argument("--edition", required=True, type=Path)
     first.add_argument("--out", required=True, type=Path)
+    first.add_argument("--rebuild-frames", action="store_true", help="Recompute frames and their reference sheets")
     first.add_argument("--route", action="append", default=[], help="Illustrate a selected home route")
     first.add_argument("--parent", action="append", default=[], help="Keep the selected existing parent frame as one sheet")
     first.add_argument("--lettering", choices=("integrated", "overlay"), default="overlay",
@@ -211,6 +327,8 @@ def main():
     final.add_argument("--out", required=True, type=Path)
     final.add_argument("--job", required=True)
     final.add_argument("--image", required=True, type=Path)
+    final.add_argument("--recover-guides", action="store_true",
+                       help="Fit identifiable panel interiors into the original stencil after a raw check fails")
     args = parser.parse_args()
     try:
         return prepare(args) if args.command == "prepare" else ingest(args)

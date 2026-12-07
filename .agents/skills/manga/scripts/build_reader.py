@@ -10,32 +10,32 @@ import sys
 from pathlib import Path
 from urllib.parse import urlsplit
 
-from artwork import FRAME_SCHEMA, INDEX, choose_frames, inputs
-from comic_lib import SKILL, load_json
-from frame_tree import frame_tree, panel_entries, text_of, walk
+from artwork import FRAME_SCHEMA, choose_frames, inputs, layout_fingerprint
+from comic_lib import SKILL, load_json, write_json_atomically
+from frame_tree import frame_tree, panel_entries, scene_key, text_of, walk
 
 ASSETS = SKILL / "assets" / "reader"
 TEMPLATE_FIELD = re.compile(r"\{\{(lang|title|css|data|js)\}\}")
 
 
-def edition_frames(plan, script, script_sha, art):
-    if art and (art / "frames.json").is_file():
-        index = load_json(art / INDEX)
-        if index["scriptSha256"] != script_sha:
-            raise ValueError("The illustration frames belong to a different script.")
-        frames = load_json(art / "frames.json")
-        obsolete_cut = any(panel.get("kind") == "details" for panel in frames["panels"].values())
-        one_beat = any(record.get("kids") == [f"{node_id}/beat0"] for node_id, record in frames["nodes"].items())
-        if obsolete_cut or one_beat:
-            frames = None
-    else:
-        frames = None
-    if frames is None:
-        tree = frame_tree(plan, script)
-        frames = choose_frames(tree)
-        frames["panels"] = panel_entries({node["id"]: node for node in walk(tree)}, frames["nodes"])
-    if frames["schema"] != FRAME_SCHEMA:
-        raise ValueError("The reader needs an edition's fixed frame file.")
+def edition_frames(plan, script, script_sha, art, *, metro=None, rebuild=False):
+    path = art / "frames.json" if art is not None else None
+    fingerprint = layout_fingerprint(script_sha, script["input"]["plan"]["sha256"])
+    cached = load_json(path) if path and path.is_file() else {}
+    if (not rebuild and cached.get("schema") == FRAME_SCHEMA and cached.get("layoutFingerprint") == fingerprint
+            and cached.get("pageMode") == fingerprint["pageMode"]):
+        return cached
+    tree = frame_tree(plan, script, metro)
+    frames = choose_frames(tree)
+    frames["panels"] = panel_entries({node["id"]: node for node in walk(tree)}, frames["nodes"])
+    frames["layoutFingerprint"] = fingerprint
+    if "lettering" in cached:
+        frames["lettering"] = cached["lettering"]
+    if cached.get("layoutFingerprint") == fingerprint and "pictures" in cached:
+        frames["pictures"] = cached["pictures"]
+    if path:
+        path.parent.mkdir(parents=True, exist_ok=True)
+        write_json_atomically(path, frames)
     return frames
 
 
@@ -156,15 +156,15 @@ def frame_scope(records, panels, root):
 
 
 def asset_row(key, script):
-    event_id, _, scene = key.rpartition("/")
-    event = script["events"].get(event_id, {})
-    row = (event.get("face") or {}) if scene == "face" else {}
-    if scene.startswith("beat") and scene[4:].isdigit():
-        beats = event.get("beats", [])
-        index = int(scene[4:])
-        row = beats[index] if index < len(beats) else {}
-    if scene == "cover":
-        row = script.get("covers", {}).get(event_id, {})
+    parent, _, last = key.rpartition("/")
+    if last == "cover" and parent in script.get("covers", {}):
+        return script["covers"][parent]
+    event, *scenes = key.split("/")
+    row = script["events"].get(event, {})
+    if scenes == ["face"]:
+        return row.get("face") or {}
+    for name in scenes:
+        row = next((beat for i, beat in enumerate(row.get("beats", [])) if scene_key(beat, i) == name), {})
     return row
 
 
@@ -175,10 +175,33 @@ def describe_asset(row, integrated):
     return " ".join(part for part in [cue, *words] if part)
 
 
+def metro_payload(metro, script):
+    payload = dict(metro)
+    for key in ("mode", "depthProfile", "leafGrain", "questions"):
+        default = "history" if key == "mode" else [] if key == "questions" else None
+        payload.setdefault(key, script.get(key, default))
+    transfers = metro.get("transfers", {})
+    if isinstance(transfers, dict):
+        transfers = [dict(record, station=station) for station, record in transfers.items()]
+    payload["transfers"] = transfers
+    coverage = dict(metro.get("coverage", {}))
+    if "window" in metro:
+        coverage.setdefault("window", metro["window"])
+    payload["coverage"] = coverage
+    payload.setdefault("claims", {})
+    payload.setdefault("unknowns", [{"id": key, "text": event["unknown"]} for key, event in metro["events"].items()
+                                   if event.get("unknown")])
+    return payload
+
+
 def reader_data(plan, metro, script, frames, manifest, art, root):
     records, panels = frames["nodes"], frames["panels"]
     scope = frame_scope(records, panels, root)
+    page = frames["page"]
+    page_mode = frames.get("pageMode")
     left, top, width, height = records[root]["box"]
+    if page_mode == "independent":
+        left, top, width, height = 0, 0, page["w"], page["h"]
     routes = {route["id"]: route for route in metro["routes"]}
     images, sources, variants, missing = {}, {}, {}, set()
     integrated = manifest.get("lettering", frames.get("lettering", "overlay")) == "integrated"
@@ -189,7 +212,10 @@ def reader_data(plan, metro, script, frames, manifest, art, root):
         x, y, w, h = record["box"]
         plan_node = plan["nodes"].get(node_id, {})
         event = metro["events"].get(plan_node.get("event"), {})
-        route = routes.get(plan_node.get("route"), {})
+        owner = plan["nodes"].get(node_id.split("/", 1)[0], {})
+        route = routes.get(owner.get("route"), {})
+        station = owner.get("event")
+        legs = [leg for leg in route.get("legs", []) if not station or station in (leg["from"], leg["to"])]
         head = panel.get("head") or event.get("title") or route.get("title") or head_inherited or metro["repository"]
         body = panel.get("caption") or event.get("summary")
         if not body and plan_node:
@@ -200,6 +226,7 @@ def reader_data(plan, metro, script, frames, manifest, art, root):
         entry = {
             "head": head, "body": body, "tag": panel.get("tag"), "cap": panel.get("caption"),
             "text": panel.get("text"), "details": details,
+            "routeQuestion": route.get("question"), "legs": legs, "question": panel.get("question"),
         }
         kind = panel.get("kind", "event")
         if kind in ("pic", "talk"):
@@ -260,14 +287,21 @@ def reader_data(plan, metro, script, frames, manifest, art, root):
             else:
                 missing.add(asset)
         if dialogue:
-            cast = script["stages"].get(plan_node.get("route"), {}).get("cast", [])
+            cast = script["stages"].get(owner.get("route"), {}).get("cast", [])
             order = {actor["id"]: index for index, actor in enumerate(cast)}
             entry["lines"] = [{"id": line["who"], "who": order.get(line["who"], position), "say": line["say"]}
                               for position, line in enumerate(dialogue)]
             entry["beat"] = "talk"
         if kind == "beat" and not entry.get("cap") and not entry.get("pic"):
             entry["cap"] = body or head
-        node = {"id": node_id, "kind": kind, "box": [round(x - left, 4), round(y - top, 4), w, h], "cell": entry}
+        box = [round(x - left, 4), round(y - top, 4), w, h]
+        if node_id == root and page_mode == "independent":
+            box = [0, 0, width, height]
+        node = {"id": node_id, "kind": kind, "box": box, "cell": entry,
+                "grade": record.get("grade", panel.get("grade", owner.get("grade", "medium"))),
+                "emphasisType": record.get("emphasisType", panel.get("emphasisType")),
+                "marks": record.get("marks", []), "sig": record.get("sig"), "pageMode": page_mode,
+                "routeQuestion": entry["routeQuestion"], "legs": legs, "question": entry["question"]}
         children = [build(child, details, head) for child in record.get("kids", [])]
         if children:
             node["bands"] = [children]
@@ -291,6 +325,7 @@ def reader_data(plan, metro, script, frames, manifest, art, root):
     else:
         subtitle = metro["repository"] + suffix
     return {
+        "metro": metro_payload(metro, script),
         "lang": script.get("lang", "en"),
         "title": title or tree["cell"]["head"],
         "subtitle": subtitle,
@@ -303,16 +338,18 @@ def reader_data(plan, metro, script, frames, manifest, art, root):
     }, sorted(missing)
 
 
-def build_reader(edition, out, art=None, root=None):
+def build_reader(edition, out, art=None, root=None, *, require_art=False, rebuild_frames=False):
     script, plan, script_sha = inputs(edition)
     metro = load_json(edition / "development-metro.json")
     art = art if art is not None else edition / "illustration"
-    frames = edition_frames(plan, script, script_sha, art)
+    frames = edition_frames(plan, script, script_sha, art, metro=metro, rebuild=rebuild_frames)
     manifest_path = art / "art" / "manifest.json"
     manifest = load_json(manifest_path) if manifest_path.is_file() else {"pictures": {}}
     if manifest.get("scriptSha256", script_sha) != script_sha:
         raise ValueError("The artwork was generated for a different script.")
     data, missing = reader_data(plan, metro, script, frames, manifest, art, root or plan["root"])
+    if require_art and missing:
+        raise ValueError(f"Missing artwork for {len(missing)} pictures: {', '.join(missing)}")
     css = (ASSETS / "reader.css").read_text(encoding="utf-8")
     if data["lettering"] == "overlay":
         font = base64.b64encode((ASSETS / "gaegu-bold.woff2").read_bytes()).decode("ascii")
@@ -337,10 +374,14 @@ def main():
     parser.add_argument("--art", type=Path, help="Illustration folder holding the fixed frames and artwork")
     parser.add_argument("--out", type=Path, help="Offline HTML file (default: EDITION/reader/index.html)")
     parser.add_argument("--root", help="Start at a route or chapter while keeping its fixed frame")
+    parser.add_argument("--require-art", action="store_true",
+                        help="Build only if every planned picture in the selected reader has artwork")
+    parser.add_argument("--rebuild-frames", action="store_true", help="Recompute the edition's fixed frames")
     args = parser.parse_args()
     out = args.out or args.edition / "reader" / "index.html"
     try:
-        missing, warnings = build_reader(args.edition, out, args.art, args.root)
+        missing, warnings = build_reader(args.edition, out, args.art, args.root,
+                                         require_art=args.require_art, rebuild_frames=args.rebuild_frames)
     except (OSError, ValueError, KeyError) as error:
         print(f"reader: {error}", file=sys.stderr)
         return 2

@@ -15,8 +15,7 @@ REMNANT = 0.35       # a row or column along the edge with this share of grey pi
 # this after normalising, so a row that is 35% below it is a border remnant, not paper noise.
 REMNANT_GREY = 245
 # A returned guide pixel counts as #FF0000 when red is within this of 255 and green and blue within this of 0.
-# JPEG quality 95 leaves 0.01% of guide pixels outside it; 0.3px blur and resampling leave none.
-GUIDE_TOLERANCE = 96
+GUIDE_TOLERANCE = 60
 # Codex ImageGen returns redraw each guide edge up to 1px from its place (4 of 4 returns, 2026-12-07), so an edge
 # may sit this far from the guide. A 2px offset is a misregistration.
 GUIDE_SHIFT = 1.0
@@ -202,7 +201,11 @@ def heads(picture):
     return sorted(found)
 
 
-def guide_edges(cell, red, reddish, guides):
+def guide_red(r, g, b):
+    return (r >= 255 - GUIDE_TOLERANCE) & (g <= GUIDE_TOLERANCE) & (b <= GUIDE_TOLERANCE)
+
+
+def guide_edges(cell, red, stroke, reddish, guides):
     """Yield (edge, lines, lines with red, lines with reddish, median offset in px, lines far off) for each side
     of a cell's guide. Each line crosses the edge within GUIDE_HALO of the guide stroke; its offset compares the
     centre of the returned red with the centre of the expected guide on the same line. A touching neighbour's
@@ -219,11 +222,11 @@ def guide_edges(cell, red, reddish, guides):
             yield edge, 0, 0, 0, 0.0, 0
             continue
         pick = np.ix_(along, across) if vertical else np.ix_(across, along)
-        got, want, hue = (mask[pick] for mask in (red, guides, reddish))
+        core, got, want, hue = (mask[pick] for mask in (red, stroke, guides, reddish))
         if vertical:
-            got, want, hue = got.T, want.T, hue.T
+            core, got, want, hue = core.T, got.T, want.T, hue.T
         counts = got.sum(axis=0)
-        seen = counts > 0
+        seen = core.any(axis=0)
         place, far = 0.0, 0
         if seen.any():
             centre = (got * across[:, None]).sum(axis=0)[seen] / counts[seen]
@@ -241,7 +244,10 @@ def registered_cut(sheet, image):
     pixels = np.array(image)
     channels = pixels.astype(int)
     r, g, b = channels[..., 0], channels[..., 1], channels[..., 2]
-    red = (r >= 255 - GUIDE_TOLERANCE) & (g <= GUIDE_TOLERANCE) & (b <= GUIDE_TOLERANCE)
+    red = guide_red(r, g, b)
+    # JPEG chroma subsampling can darken just one side of a stroke. Its fringe contributes to
+    # position only on sample lines that also contain a strongly red core.
+    stroke = (r >= 159) & (g <= 96) & (b <= 96)
     reddish = r - np.maximum(g, b) >= REDDISH
     stencil = Image.new("1", image.size)
     draw = ImageDraw.Draw(stencil)
@@ -256,7 +262,7 @@ def registered_cut(sheet, image):
     offsets = {}
     for cell in sheet["cells"]:
         offsets[cell["node"]] = 0.0
-        for edge, lines, found, hue, place, far in guide_edges(cell, red, reddish, guides):
+        for edge, lines, found, hue, place, far in guide_edges(cell, red, stroke, reddish, guides):
             if not lines:
                 return None, f"the {edge} edge of {cell['node']} is too short to check its red guide"
             if found < lines * (1 - GUIDE_SLACK):
@@ -311,15 +317,97 @@ def registered_cut(sheet, image):
     return out, None
 
 
+def open_sheet(path):
+    with Image.open(path) as source:
+        if "A" not in source.getbands() and "transparency" not in source.info:
+            return source.convert("RGB")
+        layer = source.convert("RGBA")
+        page = Image.new("RGB", source.size, "white")
+        page.paste(layer, mask=layer.getchannel("A"))
+        return page
+
+
+def guide_boxes(pixels):
+    """Locate complete red rectangular outlines and the inner edges of their strokes."""
+    r, g, b = pixels.transpose(2, 0, 1)
+    red = guide_red(r, g, b)
+    components, _ = ndimage.label(red)
+    boxes = {}
+    for index, (rows, cols) in enumerate(ndimage.find_objects(components), 1):
+        height, width = rows.stop - rows.start, cols.stop - cols.start
+        if min(height, width) < 2 * BORDER + 32:
+            continue
+        outline = components[rows, cols] == index
+        strokes = []
+        for edge in (outline, outline[::-1], outline.T, outline.T[::-1]):
+            edge_width = min(2 * BORDER + 2, edge.shape[0] // 4)
+            inner = np.flatnonzero(edge[:edge_width].mean(axis=1) >= .85)
+            if not len(inner):
+                break
+            strokes.append(int(inner[-1]) + 1)
+        if len(strokes) != 4:
+            continue
+        top, bottom, left, right = strokes
+        if outline[top:height - bottom, left:width - right].mean() > .03:
+            continue
+        box = (cols.start, rows.start, cols.stop, rows.stop)
+        boxes[box] = (cols.start + left + 2, rows.start + top + 2,
+                      cols.stop - right - 2, rows.stop - bottom - 2)
+    return boxes
+
+
+def recover_registration(sheet, raw, template):
+    """Fit artwork from unambiguous returned guide interiors onto the original stencil."""
+    image = open_sheet(raw)
+    reference = open_sheet(template)
+    if image.size != reference.size or reference.size != tuple(sheet["size"]):
+        raise ValueError("Guide recovery requires the original canvas size")
+
+    pixels = np.asarray(image)
+    cells = sheet["cells"]
+    boxes = guide_boxes(pixels)
+    pairs = match(cells, list(boxes)) if len(boxes) == len(cells) else None
+    if pairs is None:
+        raise ValueError(f"Expected {len(cells)} unambiguous red outlines, found {len(boxes)}")
+    outside = pixels.sum(axis=2) < 570
+    page = Image.new("RGB", reference.size, "white")
+    for cell, box in zip(cells, pairs):
+        left, top, right, bottom = box
+        x, y, ex, ey = outer(cell)
+        # A modest change in aspect can result from a redrawn guide. Larger
+        # changes or shifts can indicate a rearranged page or a red object.
+        aspect_change = abs(math.log((right - left) * (ey - y) / ((bottom - top) * (ex - x))))
+        edge_drift = max(abs(a - b) for a, b in zip(box, (x, y, ex, ey)))
+        if aspect_change > .30 or edge_drift > .08 * max(reference.size):
+            raise ValueError(f"Returned guide diverges from the fixed layout for {cell['node']}")
+        # Include the antialiased outer fringe in the area assigned to the outline.
+        outside[max(0, top - 2):bottom + 2, max(0, left - 2):right + 2] = False
+        art = image.crop(boxes[box])
+        if not cell["picture"]:
+            if np.count_nonzero(np.asarray(art).sum(axis=2) < 570) > 64:
+                raise ValueError(f"Returned ink fills the blank cell {cell['node']}")
+            continue
+        # Fit once, directly into the output region. Full-frame guides may
+        # enclose art extending into the reserved overlay lettering strip.
+        ox, oy, w, h = cell["output"]
+        pad = BORDER + 3
+        fitted, _ = panel_canvas(art, (w - 2 * pad, h - 2 * pad))
+        page.paste(fitted, (ox + pad, oy + pad))
+
+    if np.count_nonzero(outside) > 64:
+        raise ValueError("Returned ink crosses the red guides; cropping would discard artwork")
+    stencil = (np.asarray(reference) == (255, 0, 0)).all(axis=2)
+    page.paste(reference, mask=Image.fromarray(stencil))
+    return page
+
+
 def cut(sheet, picture_path):
     """Return ({picture id: (image, entry)}, None) or (None, refusal message). Writes nothing."""
     registered = sheet.get("registration") == REGISTRATION
-    with Image.open(picture_path) as source:
-        if registered and ("A" in source.getbands() or "transparency" in source.info):
-            layer = source.convert("RGBA")
-            im = Image.new("RGB", source.size, "white")
-            im.paste(layer, mask=layer.getchannel("A"))
-        else:
+    if registered:
+        im = open_sheet(picture_path)
+    else:
+        with Image.open(picture_path) as source:
             im = source.convert("RGB")
     if registered:
         return registered_cut(sheet, im)

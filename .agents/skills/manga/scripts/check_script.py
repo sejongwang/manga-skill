@@ -7,6 +7,7 @@ from pathlib import Path
 from comic_lib import (SKILL, STRINGS, event_nodes, event_scope_problem, linked_events, load_json, load_strings,
                        needs_text, sha256_file, text_scope_problem)
 from lettering import limits, scaled
+from frame_tree import event_page_depths, scene_problems, scene_rows
 from scaffold_script import WRITING_MODE, cover_owners, scaffold, writer_slots
 
 SCHEMA = SKILL / "assets" / "script.schema.json"
@@ -34,8 +35,8 @@ def items(doc, key):
 
 def beats_of(script):
     for e, event in items(script, "events"):
-        for i, beat in enumerate(event.get("beats") or []):
-            yield e, f"events.{e}.beats[{i}]", beat
+        for path, beat in scene_rows(event.get("beats") or [], f"events.{e}"):
+            yield e, path, beat
 
 
 def sentences(script):
@@ -206,12 +207,13 @@ def check_stages(script, ctx):
 
 def check_beats(script, ctx):
     bad = []
+    depths = event_page_depths(ctx.plan)
+
     for e, event in items(script, "events"):
         if event.get("face") is None:
             bad.append(f"events.{e}.face: missing")
         beats = event.get("beats") or []
-        if len(beats) not in (0, 2, 3):
-            bad.append(f"events.{e}.beats: use two or three ordered scenes for a split, or no expansion")
+        bad.extend(scene_problems(beats, f"events.{e}", depths.get(e, 0), event_face=True))
         featured = event.get("featuredBeat")
         if featured is not None and (featured > len(beats) or beats[featured - 1]["kind"] == "text"):
             bad.append(f"events.{e}.featuredBeat: choose an illustrated beat in the split")
@@ -321,23 +323,25 @@ def visual_event(script, event_id, event, ctx):
     stage = script["stages"].get(event["route"], {})
     if face:
         failures += visual_problems(face, f"{at}.face", stage, change, ctx.limits, talking=bool(face.get("lines")))
-    beats = event.get("beats") or []
-    pictures = sum(beat["kind"] != "text" for beat in beats)
-    if beats and pictures < 2:
-        failures.append(f"{at}.beats: a split needs at least two illustrated scenes")
-    previous = {normalized(face["pic"])} if face else set()
-    for index, beat in enumerate(beats):
-        key = f"{at}.beats[{index}]"
-        if beat["kind"] == "text":
-            failures += text_exception(beat, key, ctx)
-        elif beat.get("use") == "face":
-            failures.append(f"{key}: write a new evidence-backed detail scene instead of reusing the closed face")
-        else:
-            picture = normalized(beat.get("pic", ""))
-            if picture in previous:
-                failures.append(f"{key}.pic: the detail scene repeats another drawing")
-            previous.add(picture)
-            failures += visual_problems(beat, key, stage, change, ctx.limits, talking=beat["kind"] == "talk")
+    def scenes(beats, parent, path):
+        if beats and sum(beat["kind"] != "text" for beat in beats) < 2:
+            failures.append(f"{path}.beats: a split needs at least two illustrated scenes")
+        previous = {normalized(parent["pic"])} if "pic" in parent else set()
+        for index, beat in enumerate(beats):
+            key = f"{path}.beats[{index}]"
+            if beat["kind"] == "text":
+                failures.extend(text_exception(beat, key, ctx))
+            elif beat.get("use") == "face":
+                failures.append(f"{key}: write a new evidence-backed detail scene instead of reusing the closed face")
+            else:
+                drawing = normalized(beat.get("pic", ""))
+                if drawing in previous:
+                    failures.append(f"{key}.pic: the detail scene repeats another drawing")
+                previous.add(drawing)
+                failures.extend(visual_problems(beat, key, stage, change, ctx.limits, talking=beat["kind"] == "talk"))
+            scenes(beat.get("beats", []), beat, key)
+
+    scenes(event.get("beats") or [], face, at)
     return failures
 
 
@@ -413,7 +417,7 @@ def check(script, plan, metro, sha, strings=STRINGS, strict=False, routes=None):
         results.append({"number": number, "name": name, "ok": ok, "count": len(bad), "failures": bad[:SHOWN]})
     events = {key: value for key, value in items(script, "events") if isinstance(value, dict)}
     stats = {"events": len(events), "faces": sum(1 for v in events.values() if v.get("face") is not None),
-             "beats": sum(len(v.get("beats") or []) for v in events.values()),
+             "beats": sum(1 for _ in beats_of({"events": events})) if results[0]["ok"] else None,
              "texts": {"written": len(dict(items(script, "texts"))), "needed": len(ctx.needs)}}
     return {"ok": all(r["ok"] for r in results), "checks": results, "stats": stats}
 

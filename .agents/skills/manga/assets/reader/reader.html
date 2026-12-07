@@ -10,7 +10,7 @@
 <svg id="stage" role="group" data-ui-label="stage"></svg>
 <div id="txt"></div>
 <div id="panel-corners"></div>
-<div class="title" id="title"></div>
+<nav class="crumbs" id="crumbs" data-ui-label="crumbs"></nav>
 <div class="msg" id="msg" role="status"></div>
 <nav class="hud" id="hud" data-ui-label="toolbar">
   <div class="depth" id="depth" data-ui-label="depth"></div>
@@ -26,14 +26,30 @@
   </div>
   <span class="sep"></span>
   <button id="path" aria-pressed="false"><span data-ui="path"></span><kbd>P</kbd></button>
+  <button id="focus-mode" data-ui-title="focusMode"><span data-ui="focus"></span><kbd>R</kbd></button>
+  <button id="metro" data-ui-title="metroTitle"><span data-ui="metro"></span></button>
   <button id="fs"><span data-ui="fullscreen"></span><kbd>F</kbd></button>
   <button id="reset"><span data-ui="reset"></span></button>
 </nav>
 <svg id="mini" class="mini" tabindex="-1" data-ui-label="minimap"></svg>
+<section id="focus" class="focus" hidden role="dialog" aria-modal="true" data-ui-label="focusMode">
+  <header class="focus-bar">
+    <button id="focus-prev" data-ui-label="prev">‹</button>
+    <span id="focus-count" class="focus-count"></span>
+    <button id="focus-next" data-ui-label="next">›</button>
+    <button id="focus-close" class="focus-close"><span data-ui="closeFocus"></span><kbd>Esc</kbd></button>
+  </header>
+  <div id="focus-body" class="focus-body"></div>
+</section>
 <dialog id="source-dialog" aria-labelledby="source-title">
   <form method="dialog"><button data-ui="closeDetails"></button></form>
   <h2 id="source-title"></h2>
   <div id="source-body"></div>
+</dialog>
+<dialog id="metro-dialog" aria-labelledby="metro-title">
+  <form method="dialog"><button data-ui="closeDetails"></button></form>
+  <h2 id="metro-title" data-ui="metroTitle"></h2>
+  <div id="metro-body"></div>
 </dialog>
 <script>window.COMIC_DATA = {{data}};</script>
 <script>{{js}}</script>

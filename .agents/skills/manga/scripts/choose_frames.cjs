@@ -1,11 +1,17 @@
 #!/usr/bin/env node
 'use strict';
-// Picks one fixed frame for every cell of the comic, at build time.
+// Picks one fixed frame for every cell of the comic that has children, at build time.
 //
-// Every ranking number comes from the cut layout dictionary in assets/cutdict, which is used for its
-// original ranking and geometry: `innerOptions` and the seed list supply candidates, `dist` compares size-grade order,
-// `shapePen` + `nbPen` (in a cell) or the seed's own `score` (on the page) break ties.
-// This file only decides what to ask the dictionary and lays the answer out the way the reader does.
+// Every opened cell gets its own page: its children tile a fresh page of the dictionary's size (276 x 400),
+// never the shrunken rectangle the cell occupies on its parent's page. The reader shows one such page at a
+// time, so a frame is always a page frame and every split the dictionary allows on a page is legal here.
+//
+// Every ranking number comes from the cut layout dictionary in assets/cutdict: `innerOptions` and the seed
+// list supply candidates, `classify` names the emphasis a frame gives (one of `TYPES`), `dist` compares
+// size-grade order, and `shapePen` or the seed's own `score` break ties. Two rules sit above the dictionary:
+//   1. a more important child never gets less area than a less important sibling, whenever any candidate
+//      allows it (strict area-importance monotonicity), and
+//   2. a node that names an `emphasisType` gets a frame of that type, whenever any candidate allows it.
 // See references/illustration.md.
 
 const fs = require('fs');
@@ -14,21 +20,22 @@ const vm = require('vm');
 
 const DICT_DIR = path.join(__dirname, '..', 'assets', 'cutdict');
 const SCHEMA = 'manga/metro-comic-frames/v1';
+const PAGE_MODE = 'independent';
 const GRADE = { small: 0, medium: 1, large: 2 };
-
-// Gutter between the cells of a node `depth` levels below the page, in the units where that node
-// is as large as a page: the dictionary's page gutter for the page, its in-cell gutter below.
-const gapFor = (L, depth) => (depth === 0 ? L.PG[0] : L.gapAt(depth));
+// Area weights a grade stands for, used only to name the emphasis the grades ask for.
+const WEIGHT = [1, 2, 4];
+const MAX_DEPTH = 5;
+const EPS = 1e-6;
 
 function loadDictionary(dir = DICT_DIR) {
   const src = fs.readFileSync(path.join(dir, 'layout-logic.js'), 'utf8');
   const ctx = vm.createContext({ module: { exports: {} } });
   vm.runInContext(src, ctx, { filename: 'layout-logic.js' });
   const L = ctx.module.exports;
-  // The ratio table and the in-cell limits are not exported, so read them from the same scope.
-  const K = vm.runInContext('({RAT, IN_MINW, IN_MINH, AMIN, AMAX})', ctx);
+  // The ratio table is not exported, so read it from the same scope.
+  const K = vm.runInContext('({RAT})', ctx);
   const seeds = JSON.parse(fs.readFileSync(path.join(dir, 'seeds.json'), 'utf8')).map((code) => L.build(code));
-  return { L, K, seeds, built: new Map() };
+  return { L, K, seeds, types: new Set(L.TYPES.map((t) => t.id)), built: new Map() };
 }
 
 // "r5(LLc2(Lr0(LL)))" -> {dir, ri, kids:[tpl|null]}; null is a leaf.
@@ -52,6 +59,18 @@ function parseCode(code, RAT) {
   const tpl = node();
   if (i !== code.length) throw new Error(`trailing text in frame code "${code}"`);
   return tpl;
+}
+
+// The dictionary's reading-order grammar, read off layout-logic.js gen(): a split never nests the same
+// direction (`d === last`), and inside a column split only the last cell may hold stacked rows.
+function nestingViolations(tpl, parentDir = null, out = []) {
+  if (!tpl) return out;
+  if (tpl.dir === parentDir) out.push('same-direction');
+  tpl.kids.forEach((kid, i) => {
+    if (kid && tpl.dir === 'c' && i < tpl.kids.length - 1) out.push('stacked-rows-not-last');
+    nestingViolations(kid, tpl.dir, out);
+  });
+  return out;
 }
 
 // Leaf index ranges covered by each split of the frame, as "first-last" strings.
@@ -84,8 +103,17 @@ function cutCells(R, tpl, gap, RAT, out = []) {
   return out;
 }
 const vis = (c) => ({ x: c.x + c.eg[0] / 2, y: c.y + c.eg[1] / 2, w: c.w - (c.eg[0] + c.eg[2]) / 2, h: c.h - (c.eg[1] + c.eg[3]) / 2 });
+const pageRect = (L) => ({ x: 0, y: 0, w: L.PW, h: L.PH, eg: [0, 0, 0, 0] });
+// Every page uses the dictionary's page gutter.
+const pageGap = (L) => L.PG[0];
 
-// Frames for a cell whose children come in groups: `innerOptions` once for the groups, then once more
+// The drawn boxes of a frame's cells on a fresh page, in reading order.
+function pageCells(dict, code) {
+  const { L, K } = dict;
+  return cutCells(pageRect(L), code === 'L' ? null : parseCode(code, K.RAT), pageGap(L), K.RAT).map(vis);
+}
+
+// Frames for a page whose children come in groups: `innerOptions` once for the groups, then once more
 // inside each group of two or more. This is the dictionary's own nesting, a split inside a cell of a split.
 // It keeps the dictionary's reading-order rules: a split never nests the same direction, and inside a row
 // only the last cell may be split again.
@@ -96,105 +124,140 @@ function nestedOptions(L, K, bands, W, H, gap) {
     if (outer.rc.length !== bands.length) continue;
     const where = [];   // for each leaf of the outer frame: its parent's direction and whether it is the last child
     (function walk(t, dir, last) { if (!t) { where.push({ dir, last }); return; } t.kids.forEach((kid, i) => walk(kid, t.dir, i === t.kids.length - 1)); })(parseCode(outer.t, K.RAT), null, true);
-    let partial = [{ inner: [], rc: [] }];
+    let partial = [{ inner: [] }];
     for (let i = 0; i < bands.length && partial.length; i++) {
-      const [x, y, w, h] = outer.rc[i], m = bands[i].length;
+      const [, , w, h] = outer.rc[i], m = bands[i].length;
       let fills;
-      if (m === 1) fills = [{ t: 'L', rc: [[0, 0, w, h]] }];
+      if (m === 1) fills = ['L'];
       else if (where[i].dir === 'c' && !where[i].last) fills = [];
-      else fills = L.innerOptions(w, h, gap).filter((o) => o.rc.length === m && o.t[0] !== where[i].dir);
+      else fills = L.innerOptions(w, h, gap).filter((o) => o.rc.length === m && o.t[0] !== where[i].dir).map((o) => o.t);
       const next = [];
       for (const p of partial) for (const f of fills) {
         if (next.length >= LIMIT) break;
-        next.push({ inner: p.inner.concat(f.t), rc: p.rc.concat(f.rc.map((q) => [q[0] + x, q[1] + y, q[2], q[3]])) });
+        next.push({ inner: p.inner.concat(f) });
       }
       partial = next;
     }
-    for (const p of partial) { let n = 0; out.push({ code: outer.t.replace(/L/g, () => p.inner[n++]), outer: outer.t, inner: p.inner, rc: p.rc }); }
+    for (const p of partial) { let n = 0; out.push({ code: outer.t.replace(/L/g, () => p.inner[n++]), outer: outer.t, inner: p.inner }); }
   }
   return out;
 }
 
-function plainFrame(k, box) {
-  const dir = box.h >= box.w ? 'r' : 'c';
-  return `${dir}${{ 2: 0, 3: 5, 4: 9 }[k]}(${'L'.repeat(k)})`;
+const plainFrame = (k) => `r${{ 2: 0, 3: 5, 4: 9 }[k]}(${'L'.repeat(k)})`;
+
+// Pairs (i, j) where child i is graded above child j but drawn smaller.
+function inversions(areas, grades) {
+  let n = 0;
+  for (let i = 0; i < grades.length; i++) for (let j = 0; j < grades.length; j++) {
+    if (grades[i] > grades[j] && areas[i] < areas[j] - EPS) n++;
+  }
+  return n;
 }
 
-// Picks the frame for one cell.
+// The emphasis a frame gives: the dictionary's classification of its cells' shares of the page,
+// and the size class (0 small, 1 medium, 2 large) of each cell, as the dictionary grades a page.
+function emphasisOf(L, cells) {
+  const areas = cells.map((c) => c.w * c.h), tot = areas.reduce((a, b) => a + b, 0);
+  const sh = areas.map((a) => a / tot);
+  const sig = areas.map((a) => { const u = (12 * a) / (L.PW * L.PH); return u < 1.6 ? 0 : u < 3.4 ? 1 : 2; }).join('');
+  const f = areas.length > 1 ? L.classify(sh) : { type: 'flat', marks: [] };
+  return { areas, type: f.type, marks: [...f.marks], sig };
+}
+
+// The emphasis type the children's grades ask for, by the dictionary's own classifier.
+const inferredType = (L, grades) => (grades.length > 1 ? L.classify(grades.map((g) => WEIGHT[g])).type : null);
+
+// Picks the frame for one page.
 //   bands       the children's size grades in reading order (0 small, 1 medium, 2 large), grouped as the plan grouped them
 //   bandGrades  one grade per group
-//   box         the cell's drawn box in page units {x, y, w, h}
-//   others      the drawn boxes of every other cell visible while this one is open
-function chooseFrame(dict, bands, bandGrades, box, depth, others) {
+//   requested   an emphasis type id from L.TYPES the node asks for, or null
+function chooseFrame(dict, bands, bandGrades, requested = null) {
   const { L, K, seeds, built } = dict;
   const target = bands.flat(), k = target.length;
   if (k === 0) return null;
-  if (k === 1) return { frame: 'L', gap: 0, how: { source: 'single' } };
+  const gap = pageGap(L);
+  if (k === 1) {
+    const e = emphasisOf(L, pageCells(dict, 'L'));
+    return { frame: 'L', gap, type: e.type, marks: e.marks, sig: e.sig,
+      how: { source: 'single', dist: 0, cost: 0, monoOk: true, inversions: 0, typeMatch: requested ? requested === 'flat' : null } };
+  }
+  if (k > 8 && !(bands.length > 1 && bands.length <= 4 && bands.every((b) => b.length <= 4))) {
+    return { frame: null, how: { source: 'none', reason: `${k} cells; the dictionary covers 2 to 8, or up to 4 groups of up to 4` } };
+  }
 
-  // The reader zooms until the opened cell fills the view, so the dictionary is asked about a
-  // cell of the same shape scaled to the area of its page. `gap / s` is the gutter on the page.
-  const s = Math.sqrt((L.PW * L.PH) / (box.w * box.h));
-  const W = box.w * s, H = box.h * s, gap = gapFor(L, depth);
-  const onPage = depth === 0;
+  const W = L.PW, H = L.PH;
   const grouped = bands.length > 1 && bands.some((b) => b.length > 1);
-
+  const inferred = inferredType(L, target);
   const builtOf = (code) => { let b = built.get(code); if (!b) { b = L.build(code); built.set(code, b); } return b; };
   const sigOf = (code) => [...builtOf(code).sig].map(Number);
   // Where the emphasis sits. The dictionary marks a frame's emphasized cells (`classify`); the plan's are
   // the cells of the highest grade when grades differ. Counts the cells marked on one side only.
-  const offMark = (b, want) => {
+  const offMark = (marks, want) => {
     const top = Math.max(...want), wanted = top > Math.min(...want) ? want.map((v, i) => (v === top ? i : -1)).filter((i) => i >= 0) : [];
-    return wanted.filter((i) => !b.marks.includes(i)).length + [...b.marks].filter((i) => !wanted.includes(i)).length;
+    return wanted.filter((i) => !marks.includes(i)).length + marks.filter((i) => !wanted.includes(i)).length;
   };
   // The dictionary grades a cell against the whole page (small under 13%, large from 28%).
   // With 2 to 4 cells nothing is small on that scale, so both orders are lowered to start at 0.
   const lowered = (a) => { const m = Math.min(...a); return a.map((v) => v - m); };
   const gradeDist = (sig, want) => (want.length <= 4 ? L.dist(lowered(sig), lowered(want)) : L.dist(sig, want));
-  const inCell = (rc, code) => L.shapePen(rc, code) + L.nbPen(box, rc.map((q) => q.map((v) => v / s)), others);
+  // Everything the ranking needs about one candidate, measured on the geometry the reader draws.
+  const measure = (code, i) => {
+    const e = emphasisOf(L, pageCells(dict, code));
+    return {
+      code, i, e,
+      inv: inversions(e.areas, target),
+      typeMiss: requested ? Number(e.type !== requested) : 0,
+      inferredMiss: inferred ? Number(e.type !== inferred) : 0,
+    };
+  };
   const first = (ranked, keys) => ranked.sort((a, b) => keys.reduce((d, key) => d || a[key] - b[key], 0) || a.i - b.i)[0];
-  const done = (best, how) => ({ frame: best.code, gap: gap / s, how: { ...how, dist: best.dist, cost: Math.round(best.cost * 1000) / 1000 } });
+  // A frame that inverts importance is only taken when no candidate keeps it.
+  const keep = (ranked) => { const mono = ranked.filter((c) => c.inv === 0); return mono.length ? mono : ranked; };
+  const done = (best, how) => ({
+    frame: best.code, gap, type: best.e.type, marks: best.e.marks, sig: best.e.sig,
+    how: { ...how, dist: best.dist, cost: Math.round(best.cost * 1000) / 1000, monoOk: best.inv === 0, inversions: best.inv,
+      typeMatch: requested ? best.e.type === requested : null, inferredType: inferred },
+  });
 
-  // Hierarchy first: the groups share the cell by their own grades, then each group shares its
-  // rectangle among its members. Below the page this is the only way the dictionary splits a cell.
+  // Hierarchy first: the groups share the page by their own grades, then each group shares its
+  // rectangle among its members.
   if (grouped && bands.length <= 4 && bands.every((b) => b.length <= 4)) {
     const pool = nestedOptions(L, K, bands, W, H, gap);
     if (pool.length) {
-      const best = first(pool.map((c, i) => {
+      const ranked = keep(pool.map((c, i) => {
+        const m = measure(c.code, i);
         const groups = gradeDist(sigOf(c.outer), bandGrades);
         const inside = bands.reduce((d, b, j) => d + (b.length > 1 ? gradeDist(sigOf(c.inner[j]), b) : 0), 0);
-        const marks = offMark(builtOf(c.outer), bandGrades) + bands.reduce((d, b, j) => d + (b.length > 1 ? offMark(builtOf(c.inner[j]), b) : 0), 0);
-        return { code: c.code, groups, inside, marks, dist: groups + inside, cost: inCell(c.rc, c.code), i };
-      }), ['groups', 'inside', 'marks', 'cost']);
-      return done(best, { source: 'nested', pool: pool.length, hierarchy: 'kept' });
+        const marks = offMark([...builtOf(c.outer).marks], bandGrades) + bands.reduce((d, b, j) => d + (b.length > 1 ? offMark([...builtOf(c.inner[j]).marks], b) : 0), 0);
+        return { ...m, groups, inside, marks, dist: groups + inside, cost: L.shapePen(pageCells(dict, c.code).map((q) => [q.x, q.y, q.w, q.h]), c.code) };
+      }));
+      return done(first(ranked, ['inv', 'typeMiss', 'groups', 'inside', 'inferredMiss', 'marks', 'cost']), { source: 'nested', pool: pool.length, hierarchy: 'kept' });
     }
+    if (k > 8) return { frame: null, how: { source: 'none', reason: `${k} cells in groups that no nested split fits` } };
   }
 
   const how = {};
   let pool;
   if (k <= 4) {
     how.source = 'inner';
-    pool = L.innerOptions(W, H, gap).filter((o) => o.rc.length === k).map((o) => ({ code: o.t, rc: o.rc }));
-    if (!pool.length) return { frame: plainFrame(k, box), gap: gap / s, how: { source: 'plain', reason: 'the dictionary has no split of this cell' } };
-  } else if (k <= 8) {
-    how.source = 'seeds';
-    pool = seeds.filter((b) => b.n === k).map((b) => ({ code: b.tree, seed: b, rc: onPage ? null : L.cellsOf(b.tree, W, H, gap) }));
-    if (!onPage) {
-      const fits = pool.filter((c) => c.rc.every((q) => q[2] >= K.IN_MINW && q[3] >= K.IN_MINH && q[2] / q[3] >= K.AMIN && q[2] / q[3] <= K.AMAX));
-      how.limits = fits.length ? 'kept' : 'relaxed';
-      if (fits.length) pool = fits;
-    }
+    pool = L.innerOptions(W, H, gap).filter((o) => o.rc.length === k).map((o) => ({ code: o.t }));
+    if (!pool.length) { how.source = 'plain'; how.reason = 'the dictionary has no split of this page'; pool = [{ code: plainFrame(k) }]; }
   } else {
-    return { frame: null, how: { source: 'none', reason: `${k} cells; the dictionary covers 2 to 8, or up to 4 groups of up to 4` } };
+    how.source = 'seeds';
+    pool = seeds.filter((b) => b.n === k).map((b) => ({ code: b.tree, seed: b }));
   }
 
   // The groups could not be nested (too many, or no nested split fits): keep them together if any frame can.
   let at = 0;
   const together = bands.map((b) => { const r = [at, at + b.length - 1]; at += b.length; return r; }).filter((r) => r[1] > r[0]).map((r) => r.join('-'));
-  const best = first(pool.map((c, i) => {
+  const ranked = keep(pool.map((c, i) => {
+    const m = measure(c.code, i);
     const { ranges } = subtreeRanges(parseCode(c.code, K.RAT));
     const b = c.seed || builtOf(c.code);
-    return { code: c.code, split: together.some((r) => !ranges.has(r)) ? 1 : 0, dist: gradeDist([...b.sig].map(Number), target), marks: offMark(b, target), cost: c.seed && onPage ? c.seed.score : inCell(c.rc, c.code), i };
-  }), ['split', 'dist', 'marks', 'cost']);
+    const cost = c.seed ? c.seed.score : L.shapePen(pageCells(dict, c.code).map((q) => [q.x, q.y, q.w, q.h]), c.code);
+    return { ...m, split: together.some((r) => !ranges.has(r)) ? 1 : 0, dist: gradeDist([...b.sig].map(Number), target), marks: offMark(m.e.marks, target), cost };
+  }));
+  const best = first(ranked, ['inv', 'typeMiss', 'split', 'dist', 'inferredMiss', 'marks', 'cost']);
   how.pool = pool.length;
   if (grouped) how.hierarchy = best.split ? 'relaxed' : 'kept';
   return done(best, how);
@@ -202,42 +265,54 @@ function chooseFrame(dict, bands, bandGrades, box, depth, others) {
 
 const round = (v) => Math.round(v * 1e4) / 1e4;
 
-// tree: {root: {id, grade, bands: [[node, ...], ...], bandGrades?: [grade, ...]}}. Returns the frames file.
+// tree: {root: {id, grade, emphasisType?, bands: [[node, ...], ...], bandGrades?: [grade, ...]}}. Returns the frames file.
+// Each node's box is its rectangle on its parent's page; the root's is the page itself.
 function chooseAll(tree, dict = loadDictionary()) {
-  const { L, K } = dict;
+  const { L } = dict;
   const nodes = {}, warnings = [];
-  (function visit(n, R, depth, others, parent) {
+  const grade = (g) => GRADE[g] ?? 1;
+  (function visit(n, box, depth, parent) {
     if (nodes[n.id]) throw new Error(`duplicate node id ${n.id}`);
-    const box = vis(R);
-    const grade = (g) => GRADE[g] ?? 1;
+    if (depth > MAX_DEPTH) warnings.push({ id: n.id, note: `depth ${depth} is below the deepest level the reader opens (${MAX_DEPTH})` });
+    let requested = null;
+    if (n.emphasisType != null) {
+      if (dict.types.has(n.emphasisType)) requested = n.emphasisType;
+      else warnings.push({ id: n.id, note: `unknown emphasisType "${n.emphasisType}"; the dictionary names ${[...dict.types].join(', ')}` });
+    }
     const kept = (n.bands || []).map((b, i) => ({ b, g: (n.bandGrades || [])[i] })).filter((x) => x.b.length);
     const bands = kept.map((x) => x.b);
     const kids = bands.flat();
+    const rec = {
+      depth, parent, box: [box.x, box.y, box.w, box.h].map(round), ar: round(box.w / box.h),
+      pageMode: PAGE_MODE, grade: Object.keys(GRADE).find((g) => GRADE[g] === grade(n.grade)), requestedType: requested, kids: [],
+    };
+    nodes[n.id] = rec;
+    if (!kids.length) return;
     // a group's own grade comes from the plan; without one it is its largest member's
     const bandGrades = kept.map((x) => (x.g != null ? grade(x.g) : Math.max(...x.b.map((c) => grade(c.grade)))));
-    const pick = chooseFrame(dict, bands.map((b) => b.map((c) => grade(c.grade))), bandGrades, box, depth, others);
-    const rec = { depth, parent, box: [box.x, box.y, box.w, box.h].map(round), ar: round(box.w / box.h) };
-    if (pick) { rec.frame = pick.frame; if (pick.frame) rec.gap = round(pick.gap); rec.how = pick.how; }
-    nodes[n.id] = rec;
-    if (!pick) return;
-    if (pick.how.source === 'plain' || pick.how.hierarchy === 'relaxed' || pick.how.limits === 'relaxed') {
-      warnings.push({ id: n.id, note: pick.how.source === 'plain' ? pick.how.reason : pick.how.hierarchy === 'relaxed' ? 'no frame keeps every group together' : 'no frame keeps every cell inside the in-cell limits' });
-    }
+    const pick = chooseFrame(dict, bands.map((b) => b.map((c) => grade(c.grade))), bandGrades, requested);
+    rec.frame = pick.frame;
+    rec.how = pick.how;
     if (!pick.frame) {
       warnings.push({ id: n.id, note: pick.how.reason, unframed: true });
       return;
     }
-    const cells = cutCells(R, parseCode(pick.frame, K.RAT), pick.gap, K.RAT);
+    Object.assign(rec, { gap: round(pick.gap), emphasisType: pick.type, marks: pick.marks, sig: pick.sig });
+    if (pick.how.source === 'plain') warnings.push({ id: n.id, note: pick.how.reason });
+    if (pick.how.hierarchy === 'relaxed') warnings.push({ id: n.id, note: 'no frame keeps every group together' });
+    if (!pick.how.monoOk) warnings.push({ id: n.id, note: `no frame gives every more important child at least the area of a less important one (${pick.how.inversions} inversions)` });
+    if (pick.how.typeMatch === false) warnings.push({ id: n.id, note: `no frame gives the requested emphasis "${requested}"; chose "${pick.type}"` });
+    const cells = pageCells(dict, pick.frame);
     rec.kids = kids.map((kid) => kid.id);   // the frame's leaves in reading order
-    kids.forEach((kid, i) => visit(kid, cells[i], depth + 1, others.concat(cells.filter((_, j) => j !== i).map(vis)), n.id));
-  })(tree.root, { x: 0, y: 0, w: L.PW, h: L.PH, eg: [0, 0, 0, 0] }, 0, [], null);
-  return { schema: SCHEMA, page: { w: L.PW, h: L.PH }, nodes, warnings };
+    kids.forEach((kid, i) => visit(kid, cells[i], depth + 1, n.id));
+  })(tree.root, vis(pageRect(L)), 0, null);
+  return { schema: SCHEMA, pageMode: PAGE_MODE, page: { w: L.PW, h: L.PH }, nodes, warnings };
 }
 
 function main(argv) {
   const arg = (name) => { const i = argv.indexOf(name); return i < 0 ? null : argv[i + 1]; };
   if (argv.includes('--help')) {
-    console.log('usage: choose_frames.cjs [--in tree.json] [--out frames.json] [--strict]\n  tree.json: {"root": {"id", "grade", "bands": [[node, ...], ...], "bandGrades": [grade, ...]}}; stdin and stdout when omitted.\n  --strict exits 2 when a cell could not be framed.');
+    console.log('usage: choose_frames.cjs [--in tree.json] [--out frames.json] [--strict]\n  tree.json: {"root": {"id", "grade", "emphasisType"?, "bands": [[node, ...], ...], "bandGrades": [grade, ...]}}; stdin and stdout when omitted.\n  Every node with children gets its own 276 x 400 page.\n  --strict exits 2 when a cell could not be framed.');
     return 0;
   }
   const tree = JSON.parse(fs.readFileSync(arg('--in') || 0, 'utf8'));
@@ -248,5 +323,5 @@ function main(argv) {
   return argv.includes('--strict') && result.warnings.some((w) => w.unframed) ? 2 : 0;
 }
 
-module.exports = { SCHEMA, loadDictionary, parseCode, subtreeRanges, cutCells, vis, gapFor, chooseFrame, chooseAll };
+module.exports = { SCHEMA, PAGE_MODE, loadDictionary, parseCode, nestingViolations, subtreeRanges, cutCells, vis, pageCells, inversions, emphasisOf, chooseFrame, chooseAll };
 if (require.main === module) process.exitCode = main(process.argv.slice(2));

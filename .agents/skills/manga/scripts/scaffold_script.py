@@ -39,6 +39,9 @@ support a sequence. Read the preceding face, the entire expansion in place of th
 the following face as one story. Start where the preceding cut leaves the reader, show the
 key observed action, and end with the outcome needed for the next cut. When one beat carries
 the main change, set `featuredBeat` to its one-based position so the cut dictionary can give it weight.
+An illustrated beat can open another two or three scenes when they answer a more specific question.
+Count page depth from the root at zero and stop by depth five. Give a beat a stable sibling `id`
+when referring to it by name. A beat may specify its `question`, `grade`, and requested `emphasisType`.
 
 `beats` accepts:
 
@@ -95,6 +98,7 @@ def scaffold(plan, metro, plan_sha, metro_sha, strings, lang):
                      "change": None, "face": None, "beats": []}
     return {
         "schema": SCRIPT_SCHEMA,
+        **{key: metro[key] for key in ("mode", "depthProfile", "leafGrain", "questions") if key in metro},
         "input": {"plan": {"sha256": plan_sha}, "metro": {"sha256": metro_sha}},
         "lang": lang,
         "writing": WRITING_MODE,

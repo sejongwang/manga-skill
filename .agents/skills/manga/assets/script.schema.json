@@ -275,6 +275,52 @@
       "additionalProperties": {
         "$ref": "#/definitions/cover"
       }
+    },
+    "mode": {
+      "enum": [
+        "history",
+        "design"
+      ]
+    },
+    "depthProfile": {
+      "enum": [
+        "shallow",
+        "asymmetric",
+        "deep"
+      ]
+    },
+    "leafGrain": {
+      "type": "string",
+      "minLength": 1
+    },
+    "questions": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "question",
+          "cut"
+        ],
+        "properties": {
+          "question": {
+            "type": "string",
+            "minLength": 1
+          },
+          "cut": {
+            "type": "string",
+            "minLength": 1
+          },
+          "facts": {
+            "$ref": "#/definitions/facts"
+          },
+          "unknown": {
+            "type": [
+              "string",
+              "null"
+            ]
+          }
+        }
+      }
     }
   },
   "definitions": {
@@ -305,6 +351,43 @@
       }
     },
     "beat": {
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]*$"
+        },
+        "question": {
+          "type": "string",
+          "minLength": 1
+        },
+        "grade": {
+          "enum": [
+            "small",
+            "medium",
+            "large"
+          ]
+        },
+        "emphasisType": {
+          "enum": [
+            "gi",
+            "seung",
+            "jeon",
+            "gyeol",
+            "ends",
+            "up",
+            "down",
+            "alt",
+            "flat",
+            "multi"
+          ]
+        },
+        "beats": {
+          "type": "array",
+          "items": {
+            "$ref": "#/definitions/beat"
+          }
+        }
+      },
       "oneOf": [
         {
           "type": "object",
@@ -335,6 +418,9 @@
               "type": "string",
               "minLength": 1
             }
+          },
+          "patternProperties": {
+            "^(id|question|grade|emphasisType|beats)$": {}
           }
         },
         {
@@ -382,6 +468,9 @@
             "tag": [
               "facts"
             ]
+          },
+          "patternProperties": {
+            "^(id|question|grade|emphasisType|beats)$": {}
           }
         },
         {
@@ -410,6 +499,9 @@
               "type": "string",
               "minLength": 1
             }
+          },
+          "patternProperties": {
+            "^(id|question|grade|emphasisType|beats)$": {}
           }
         },
         {
@@ -448,6 +540,9 @@
             "marks": {
               "$ref": "#/definitions/marks"
             }
+          },
+          "patternProperties": {
+            "^(id|question|grade|emphasisType|beats)$": {}
           }
         }
       ]

@@ -1,5 +1,56 @@
 """Connect the storyboard's plot and evidence to the cut dictionary."""
 
+MAX_DEPTH = 5
+
+
+def scene_key(beat, index):
+    return beat.get("id") or f"beat{index}"
+
+
+def scene_rows(beats, at):
+    """Walk every authored beat, reporting its location in the script."""
+    for index, beat in enumerate(beats):
+        path = f"{at}.beats[{index}]"
+        yield path, beat
+        yield from scene_rows(beat.get("beats", []), path)
+
+
+def scene_problems(beats, path, parent_depth, *, event_face=False, legacy=False):
+    if len(beats) not in (0, 2, 3) and not (legacy and event_face and len(beats) == 1):
+        yield f"{path}.beats: use two or three ordered scenes for a split, or no expansion"
+    if beats and parent_depth >= MAX_DEPTH:
+        yield f"{path}.beats: page depth exceeds maximum {MAX_DEPTH}"
+        return
+    seen = {"face"} if event_face else set()
+    for index, beat in enumerate(beats):
+        key = scene_key(beat, index)
+        if key in seen:
+            yield f"{path}.beats[{index}].id: duplicate scene ID {key!r}"
+        seen.add(key)
+        yield from scene_problems(beat.get("beats") or [], f"{path}.beats[{index}]", parent_depth + 1)
+
+
+def child_bands(node, nodes):
+    for child_id in node["children"]:
+        child = nodes[child_id]
+        members = child["children"] if child["kind"] == "group" and child["children"] else [child_id]
+        yield child["grade"], members
+
+
+def event_page_depths(plan):
+    """Depth in the published tree, where a placement group occupies a band on its parent's page."""
+    result = {}
+    pending = [(plan["root"], 0)]
+    while pending:
+        node_id, depth = pending.pop()
+        node = plan["nodes"][node_id]
+        if node["kind"] == "event":
+            result[node["event"]] = depth
+        else:
+            pending.extend((kid, depth + 1) for _, members in child_bands(node, plan["nodes"]) for kid in members)
+    return result
+
+
 def cell(node_id, grade, *, kind="structure", picture=None, letters=None, reuse=None):
     return {"id": node_id, "grade": grade, "kind": kind, "picture": picture,
             "letters": letters or [], "reuse": reuse}
@@ -27,7 +78,7 @@ def picture(asset, route, row, stage, avoid=()):
     }
 
 
-def event_cell(node, nodes, script):
+def event_cell(node, nodes, script, route_info):
     event_id = node["event"]
     event = script["events"][event_id]
     route = event["route"]
@@ -56,46 +107,65 @@ def event_cell(node, nodes, script):
     parts = {nodes[key]["part"]: nodes[key] for key in node["children"]}
     story_grade = parts.get("story", {}).get("grade", "medium")
     featured = event.get("featuredBeat")
-    scenes = event["beats"]
-    beats = []
-    for i, beat in enumerate(scenes if len(scenes) >= 2 else []):
-        name = f"beat{i}"
-        visual = picture(f"{event_id}/{name}", route, beat, stage, event.get("avoid", ())) if "pic" in beat else None
-        tag = beat.get("tag") or (lead_tag if i == 0 else None)
+    def scene(beat, node_id, asset, grade, initial_tag=None):
+        visual = picture(asset, route, beat, stage, event.get("avoid", ())) if "pic" in beat else None
+        tag = beat.get("tag") or initial_tag
         dialogue, caption = beat.get("lines", []), beat.get("cap")
         lettering = [tag, caption, *(line["say"] for line in dialogue)]
         if beat["kind"] == "text":
             lettering += [beat["text"], beat.get("why")]
-        grade = "large" if featured == i + 1 else "medium" if featured else story_grade
-        beat_cell = cell(f"{node['id']}/{name}", grade, kind=beat["kind"], picture=visual,
-                         letters=lettering)
+        beat_cell = cell(node_id, beat.get("grade", grade), kind=beat["kind"], picture=visual, letters=lettering)
+        beat_cell.update(route_info)
+        for field in ("question", "emphasisType"):
+            if field in beat:
+                beat_cell[field] = beat[field]
         beat_cell.update(dialogue=dialogue, tag=tag, caption=caption, text=beat.get("text"), why=beat.get("why"))
         beat_cell["facts"] = beat.get("facts", [])
-        beats.append(beat_cell)
+        children = []
+        for idx, child in enumerate(beat.get("beats", [])):
+            key = scene_key(child, idx)
+            children.append(scene(child, f"{node_id}/{key}", f"{asset}/{key}", "medium"))
+        if children:
+            beat_cell["bands"] = [children]
+        return beat_cell
+
+    beats = []
+    for i, beat in enumerate(event["beats"] if len(event["beats"]) >= 2 else []):
+        name = scene_key(beat, i)
+        grade = "large" if featured == i + 1 else "medium" if featured else story_grade
+        beats.append(scene(beat, f"{node['id']}/{name}", f"{event_id}/{name}", grade, lead_tag if i == 0 else None))
 
     unknown = text_of(parts.get("unknown") or node, "unknown", script)
     cards = (parts.get("evidence") or node)["cards"]
     details = {"unknown": unknown, "cards": cards}
     out["details"] = details
-    return dict(out, bands=[beats], bandGrades=[story_grade])
+    return dict(out, **route_info, bands=[beats], bandGrades=[story_grade])
 
 
-def frame_tree(plan, script):
+def frame_tree(plan, script, metro=None):
     nodes = plan["nodes"]
+    routes = {route["id"]: route for route in (metro or {}).get("routes", [])}
 
-    def visit(node_id):
+    def visit(node_id, depth=0):
         node = nodes[node_id]
+        route = routes.get(node.get("route"), {})
+        legs = route.get("legs", [])
+        if node.get("event"):
+            legs = [leg for leg in legs if node["event"] in (leg["from"], leg["to"])]
+        route_info = {"routeQuestion": route.get("question"), "legs": legs, "route": node.get("route")}
         if node["kind"] == "event":
             event = script["events"].get(node["event"], {})
             if event.get("face"):
-                return event_cell(node, nodes, script)
-            return cell(node_id, node["grade"], kind="event")
+                problem = next(scene_problems(event["beats"], f"events.{node['event']}", depth,
+                                              event_face=True, legacy=True), None)
+                if problem:
+                    raise ValueError(problem)
+                return event_cell(node, nodes, script, route_info)
+            return dict(cell(node_id, node["grade"], kind="event"), **route_info)
         bands, grades = [], []
-        for child_id in node["children"]:
-            child = nodes[child_id]
-            member_ids = child["children"] if child["kind"] == "group" and child["children"] else [child_id]
-            bands.append([visit(member) for member in member_ids])
-            grades.append(child["grade"])
+        for grade, member_ids in child_bands(node, nodes):
+            bands.append([visit(member, depth + 1) for member in member_ids])
+            grades.append(grade)
         cover = script.get("covers", {}).get(node_id)
         art = None
         if cover and "pic" in cover:
@@ -108,7 +178,7 @@ def frame_tree(plan, script):
         result["head"] = text_of(node, "head", script)
         # A cover's drawing replaces the body text; its title is still lettered above the drawing.
         result["letters"] = [result["head"]] if cover else [result["head"], text_of(node, "body", script)]
-        result.update(bands=bands, bandGrades=grades, goto=node.get("goto"))
+        result.update(route_info, bands=bands, bandGrades=grades, goto=node.get("goto"))
         return result
 
     return visit(plan["root"])
@@ -130,7 +200,8 @@ def panel_entries(by_id, nodes):
         asset = node["picture"]["id"] if node["picture"] else node["reuse"]
         art = assets.get(asset, {})
         entry = {key: node[key] for key in ("kind", "letters", "head", "tag", "caption", "dialogue",
-                                             "text", "why", "details", "facts", "goto") if node.get(key)}
+                                             "text", "why", "details", "facts", "goto", "grade", "question",
+                                             "route", "routeQuestion", "legs", "emphasisType") if key in node}
         if asset:
             entry.update(asset=asset, marks=art.get("marks", []), labels=art.get("labels", []))
         if node["reuse"]:

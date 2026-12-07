@@ -25,8 +25,12 @@ Use `--full-frame-guides` with code-set lettering when the model needs the compl
 
 ## Review the composed reader
 
-Use the intended viewport at the default page-fit zoom and open a representative split at its normal reading zoom. Check that the main subject and its state are easy to see, the lettering can be read, and the white space separates elements without pushing the action into a small strip. Check code-set lettering and speech leaders in the final reader. Run `check_reader.py --edition "$edition" --screenshots "$edition/review"` first: it measures the page-fit view and every opened cut, fails clipped cells, mixed sizes within a role, more than two families and reading text under 12 px, and saves a screenshot of each view for this review. Judge each composition by its own rectangle. A tall cell can stack a sequence or show a close-up. A shallow cell can place the same objects side by side.
-
-Before replacing a generated sheet, keep the first return and compare it beside the candidate reader. Match the displayed width of the panel grid and keep both images proportional. Use the first raw sheet as the reference if registration failed. Compare the overview and each changed split page. Look for smaller subjects, newly empty bands, and smaller or weaker lettering. Keep the comparison and record which panels pass or need work. Lay out the subject and lettering for each native art rectangle before drawing a correction.
-
-If a correction makes a scene harder to read, revise its composition before using it in the illustrated edition. Report registration and composition as separate results. If no registered, readable version is available, deliver the readable script draft and identify the missing or provisional art. For a one-call draft, review the first return, report any substantive issues, and link it alongside the assembled page.
+1. Build the selected scope with `--require-art --rebuild-frames`. Run both deterministic gates first:
+   - `python3 "$skill/scripts/check_invariants.py" --edition "$edition"` (verifies Metro 100% coverage, dedicated replacement, legal `cutdict` Z-order, and size-importance monotonicity).
+   - `python3 "$skill/scripts/check_reader.py" --edition "$edition" --min-px 16 --viewport 1280x800 --viewport 1440x900 --viewport 1920x1080 --viewport 390x844 --viewport 320x568 --screenshots "$edition/review"` (clicks every openable cut at every viewport, checks `Escape` round-trip, zero parent/neighbor bleed, zero HUD overlap, zero clipping, desktop `>= 16px`, and mobile focused-cut `>= 16px`).
+2. Inspect the rendered screenshots at overview and every opened level:
+   - **Z-order eye flow**: verify the eye naturally travels `1 → 2 → ... → N` without hesitating or backtracking.
+   - **Size-importance match**: verify the largest cut on each page is genuinely the most important concept for understanding.
+   - **Caption-covered check**: confirm prop states, transitions, and before/after contrasts read visually without relying on captions or decorative stick figures.
+   - **Visual hygiene**: check for clipped ink, blurry raster artifacts, leftover model borders/numbers, seams, and wasted empty bands. On recovered sheets (`--recover-guides`), compare against the raw return at matched display width.
+3. Fix only the failing sheet or script beat. Regenerate affected jobs, re-ingest (ingest rejects parent-cloned child art and washed-out non-red guides), rebuild with `--rebuild-frames`, and re-run both gates until all checks pass. Keep both raw and replacement returns for comparison.

@@ -9,8 +9,8 @@ from comic_lib import instant
 
 SAFE_ID = re.compile(r"[A-Za-z0-9][A-Za-z0-9._:/-]*")
 ROUTE_ID = re.compile(r"[A-Za-z0-9][A-Za-z0-9._-]*")
-# A locator that looks like a commit: 7 to 64 hex digits, an optional `git:` prefix and an optional `:path`.
-COMMIT_LOCATOR = re.compile(r"(?:git:)?([0-9A-Fa-f]{7,64})(?::(.+))?")
+# Snapshot sources may also point to HEAD, which is pinned to a commit during compilation.
+COMMIT_LOCATOR = re.compile(r"(?:git:)?(HEAD|[0-9A-Fa-f]{7,64})(?::(.+))?")
 LINE_RANGE = re.compile(r"(.+)#L(\d+)(?:-L(\d+))?")
 
 
@@ -74,10 +74,12 @@ class GitSources:
     """Checks commit locators against a Git index and, when given, the repository the index was read from."""
 
     def __init__(self, git_index, repository):
-        self.records = {entry["locator"].lower(): entry for entry in git_index["records"]}
+        self.indexed = git_index is not None
+        self.records = {entry["locator"].lower(): entry for entry in (git_index or {}).get("records", [])}
         self.repository = repository
+        self.snapshot_head = None
         self.problem = None
-        if repository is not None and git_index.get("head"):
+        if repository is not None and git_index and git_index.get("head"):
             try:
                 self.git("cat-file", "-e", f"{git_index['head']}^{{commit}}")
             except OSError as error:
@@ -92,6 +94,19 @@ class GitSources:
 
     def resolve(self, prefix):
         """(full commit ID, None) or (None, why not) for a full or abbreviated ID."""
+        if prefix == "HEAD" or not self.indexed:
+            try:
+                if prefix == "HEAD" and self.snapshot_head:
+                    sha = self.snapshot_head
+                else:
+                    sha = self.git("rev-parse", "--verify", f"{prefix}^{{commit}}").decode().strip()
+                    if prefix == "HEAD":
+                        self.snapshot_head = sha
+            except (OSError, subprocess.CalledProcessError):
+                return None, f"cannot resolve commit {prefix} in --repository"
+            if not self.indexed:
+                return sha, None
+            prefix = sha
         prefix = prefix.lower()
         if prefix in self.records:
             return prefix, None
@@ -102,7 +117,7 @@ class GitSources:
             return None, f"{prefix} matches {len(matches)} commits in the Git index; give more digits"
         return None, f"is outside the Git index: {prefix}"
 
-    def path_problem(self, sha, target):
+    def path_problem(self, sha, target, excerpt):
         """None when the commit has the file and the line range, else why not."""
         lines = LINE_RANGE.fullmatch(target)
         path = lines[1] if lines else target
@@ -119,30 +134,33 @@ class GitSources:
         if lines:
             first, last = int(lines[2]), int(lines[3] or lines[2])
             try:
-                count = len(self.git("cat-file", "-p", f"{sha}:{path}").splitlines())
+                content = self.git("cat-file", "-p", f"{sha}:{path}").split(b"\n")
             except (OSError, subprocess.CalledProcessError):
                 return f"names {path}, which could not be read at commit {sha[:12]}"
+            if content[-1] == b"":
+                content.pop()
+            count = len(content)
             if not 1 <= first <= last <= count:
                 return f"names lines {first}-{last} of {path}, which has {count} lines at commit {sha[:12]}"
+            cited = b"\n".join(content[first - 1:last]).decode("utf-8", "replace")
+            if not excerpt or excerpt not in flat(cited):
+                return f"excerpt does not appear in the cited lines {first}-{last} of {path} at commit {sha[:12]}"
         return None
 
-    def excerpt_found(self, sha, target, excerpt, truncated):
+    def excerpt_found(self, sha, target, wanted):
         """Whether the excerpt appears in the commit message, its diff or the named file. Diff and file need the
         repository."""
-        wanted = flat(excerpt)
-        if truncated:
-            wanted = flat(wanted.rstrip(".…"))
-        entry = self.records[sha]
+        entry = self.records.get(sha, {})
         texts = [entry.get("subject", "") + "\n" + entry.get("body", "")]
         if self.repository is not None and not self.problem:
             try:
-                texts.append(self.git("show", "--format=", "--no-color", "--no-ext-diff", "--no-textconv", sha).decode("utf-8", "replace"))
+                texts.append(self.git("show", "--format=%B", "--no-color", "--no-ext-diff", "--no-textconv", sha).decode("utf-8", "replace"))
                 if target:
                     path = (LINE_RANGE.fullmatch(target) or [None, target])[1]
                     texts.append(self.git("cat-file", "-p", f"{sha}:{path}").decode("utf-8", "replace"))
             except (OSError, subprocess.CalledProcessError):
                 pass
-        return any(wanted in flat(text) for text in texts)
+        return bool(wanted) and any(wanted in flat(text) for text in texts)
 
 
 def check_url(src, at, problems):
@@ -159,15 +177,15 @@ def check_url(src, at, problems):
 
 
 def catalog(draft, git_index, repository=None, problems=None, warnings=None):
-    """Compile the sources. Collects every source problem in problems and excerpt mismatches in warnings.
+    """Collect source errors, including mismatched line citations, and warnings for unranged excerpts.
 
     With a Git index, every locator that looks like a commit ID is checked whatever its kind. An abbreviated ID
     becomes the full ID when exactly one indexed commit has it; a `:path` must exist in that commit and a
-    `:path#Lm-Ln` line range must fit the file. Only those sources are marked `verified`."""
+    `:path#Lm-Ln` line range must contain the excerpt. A snapshot can instead resolve against the repository."""
     problems = [] if problems is None else problems
     warnings = [] if warnings is None else warnings
     rows = identified(draft.get("sources"), "sources")
-    git = GitSources(git_index, repository) if git_index is not None else None
+    git = GitSources(git_index, repository) if git_index is not None or repository is not None else None
     if git is not None and git.problem:
         problems.append(git.problem)
     sources = {}
@@ -182,25 +200,36 @@ def catalog(draft, git_index, repository=None, problems=None, warnings=None):
             problems.append(str(error))
             continue
         check_url(src, at, problems)
-        if git is None:
-            continue
         commit = COMMIT_LOCATOR.fullmatch(src["locator"].strip())
+        ranged = commit and commit[2] and LINE_RANGE.fullmatch(commit[2])
+        if git is None:
+            if ranged:
+                problems.append(f"{at}.locator needs --repository to verify the cited lines")
+            continue
         if commit is None:
             if src["kind"] == "git":
                 problems.append(f"{at}.locator must be a commit ID, optionally followed by :path")
+            continue
+        if commit[1] == "HEAD" and (draft.get("mode") != "design" or repository is None):
+            problems.append(f"{at}.locator HEAD requires design mode and --repository")
             continue
         sha, why = git.resolve(commit[1])
         if sha is None:
             problems.append(f"{at}.locator {why}")
             continue
         target = commit[2]
-        why = git.path_problem(sha, target) if target else None
+        excerpt = flat(src["excerpt"])
+        if src.get("excerptTruncated") is True:
+            excerpt = flat(excerpt.rstrip(".…"))
+        why = git.path_problem(sha, target, excerpt) if target else None
         if why:
+            if ranged:
+                src["verified"] = False
             problems.append(f"{at}.locator {why}")
             continue
         src["locator"] = f"{sha}:{target}" if target else sha
         src["verified"] = True
-        if not git.excerpt_found(sha, target, src["excerpt"], src.get("excerptTruncated") is True):
+        if not ranged and not git.excerpt_found(sha, target, excerpt):
             where = "message, diff or file" if repository is not None and not git.problem else "message (pass a valid prepare --repository to check the diff)"
             warnings.append(f"{at}.excerpt does not appear in commit {sha[:12]}'s {where}")
     return sources
@@ -274,7 +303,7 @@ def compile_routes(draft, events, sources):
 
 def compile_metro(draft, git_index=None, repository=None, warnings=None):
     """Compile the draft. Every source problem is reported in one ValueError, together with the first problem
-    found in the rest of the draft. Excerpt mismatches go to warnings."""
+    found in the rest of the draft. Unranged excerpt mismatches go to warnings."""
     record(draft, "The metro draft")
     if git_index is not None:
         record(git_index, "The Git index")
@@ -282,6 +311,21 @@ def compile_metro(draft, git_index=None, repository=None, warnings=None):
     sources = catalog(draft, git_index, repository, problems, warnings)
     try:
         name = word(draft.get("repository"), "repository")
+        mode = draft.get("mode", "history")
+        require(mode in ("history", "design"), "mode must be history or design")
+        if "depthProfile" in draft:
+            require(draft["depthProfile"] in ("shallow", "asymmetric", "deep"),
+                    "depthProfile must be shallow, asymmetric or deep")
+        if "leafGrain" in draft:
+            word(draft["leafGrain"], "leafGrain")
+        if "questions" in draft:
+            for idx, mapping in enumerate(items(draft["questions"], "questions")):
+                at = f"questions[{idx}]"
+                record(mapping, at)
+                word(mapping.get("question"), f"{at}.question")
+                word(mapping.get("cut"), f"{at}.cut")
+                for fact in items(mapping.get("facts", []), f"{at}.facts"):
+                    word(fact, f"{at}.facts")
         claims = compile_claims(draft, sources)
         events = compile_events(draft, sources, claims)
         routes = compile_routes(draft, events, sources)
@@ -300,8 +344,9 @@ def compile_metro(draft, git_index=None, repository=None, warnings=None):
             transfers[key] = {"routes": memberships, "evidence": event["evidence"]}
     entry = draft.get("entry", routes[0]["stops"][0])
     require(isinstance(entry, str) and entry in events, "entry must name a station")
-    metro = dict(schemaVersion=1, repository=repository, entry=entry, events=events,
+    metro = dict(schemaVersion=1, mode=mode, repository=repository, entry=entry, events=events,
                  routes=routes, transfers=transfers, sources=sources)
+    metro.update(select(draft, ("depthProfile", "leafGrain", "questions", "unknowns")))
     if claims:
         metro["claims"] = claims
     if git_index is not None:

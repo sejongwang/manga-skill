@@ -4,7 +4,16 @@ Open the generated brief for each route. It supplies the cuts, facts, and text b
 
 ## Make the stage first
 
-Give the route three to six concrete props. For each prop, write an `id`, a plain `name`, an invariant `look`, and a `states` map. Use nouns that only suggest one picture. Define how the reader can see each relevant state. A round toggle has its handle on the right when on and on the left when off. A barrier arm lifts for passage and runs horizontally when blocked. Keep silhouettes, positions, and object counts consistent across cuts. List anonymous dialogue figures in fixed left-to-right order in `cast`: at most two objects of the form `{"id": "A", "look": "Round bare head."}`, or an empty list when no figure appears.
+Give the route three to six concrete props. For each prop, write an `id`, a plain `name`, an invariant `look`, and a `states` map. Use nouns that only suggest one picture. Define how the reader can see each relevant state. A round toggle has its handle on the right when on and on the left when off. A barrier arm lifts for passage and runs horizontally when blocked. Keep silhouettes, positions, and object counts consistent across cuts, and use one accent color exclusively for the single protagonist object or mechanism (never scatter accent orange on random decorations). Ban decorative stick-figure bystanders who merely point or stroke their chin beside diagrams; keep `cast` empty unless a real actor performs an action or speaks verified dialogue. List anonymous dialogue figures in fixed left-to-right order in `cast`: at most two objects of the form `{"id": "A", "look": "Round bare head."}`, or an empty list when no figure appears.
+
+## Size, emphasis, and recursive depth (0–5)
+
+- **Size reflects importance for understanding.** Give each cut an explicit `grade` (`small`, `medium`, `large`) and give each page or opened split an `emphasisType` from the cut layout dictionary:
+  - `gi` (opening emphasis), `seung` (early-middle), `jeon` (late-middle turn), `gyeol` (climax at end), `ends` (before-and-after bookends), `up` (building), `down` (aftermath), `alt` (back-and-forth contrast), `multi` (two peaks), `flat` (equal steps only when truly equal).
+  - Never default a before/after or causal story to a flat equal 2×2 grid.
+- **Recursive `beats` up to depth 5.** Any beat may contain nested `beats` (with optional stable `id`, `question`, `grade`, `emphasisType`) when opening it answers a genuinely new question (condition, exception, mechanism, proof boundary). Stop a branch once its `leafGrain` is reached; do not pad shallow stories to 5 levels, and never exceed depth 5.
+- **Dedicated child replacement.** Opening a cut replaces the entire stage with a fresh 276 × 400 page of new dedicated child cuts. Never repeat the parent’s drawing or include a filler close-up of the same scene.
+- **Trace one concrete example.** When explaining a rule, counter, or discrepancy (e.g. why a count is 0), trace one named concrete artifact end-to-end so the reader can verify the outcome visually.
 
 ## Turn each event into a visible change
 

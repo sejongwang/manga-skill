@@ -366,6 +366,7 @@ class PipelineTest(unittest.TestCase):
                 source["locator"] = locator
                 self.assertIn(message, self.prepare("--git-index", index, "--repository", repository, status=2))
         source["locator"] = f"{head}:export.py#L1-L2"
+        source["excerpt"] = "return 'temporary file'"
         self.prepare("--git-index", index, "--repository", repository)
         source["locator"] = f"{head}:export.py"
         self.assertIn("no repository is available to check it", self.prepare("--git-index", index, status=2))
