@@ -286,5 +286,20 @@ class ReaderCheckTest(unittest.TestCase):
         self.assertTrue(any("does not fit" in line for line in report["problems"]), report["problems"])
 
 
+class ManifestPathTest(unittest.TestCase):
+    def test_windows_separator_in_an_old_manifest_still_loads(self):
+        from PIL import Image
+        import build_reader
+
+        with tempfile.TemporaryDirectory() as tmp:
+            art = Path(tmp)
+            (art / "art").mkdir()
+            Image.new("RGB", (4, 4), "white").save(art / "art" / "a.png")
+            manifest = {"pictures": {"a": {"file": "art\\a.png", "cleanPaper": True}}}
+            loaded = build_reader.load_art(art, manifest, "a", False)
+            self.assertIsNotNone(loaded)
+            self.assertEqual(loaded[0].size, (4, 4))
+
+
 if __name__ == "__main__":
     unittest.main()

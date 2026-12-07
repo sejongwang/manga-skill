@@ -7,9 +7,15 @@
     "selection": "The commits and release notes that change how Session.send resolves proxies and handles the Proxy-Authorization header."
   },
   "coverage": {
-    "sourceTypes": ["commit message", "commit diff", "file at a commit", "release notes in HISTORY.md"],
+    "sourceTypes": [
+      "commit message",
+      "commit diff",
+      "file at a commit",
+      "release notes in HISTORY.md"
+    ],
     "examined": "All 74 commits between v2.25.1 and v2.27.0 were indexed; the commits touching requests/sessions.py and the 2.26.0 and 2.27.0 release notes were read in depth.",
-    "gap": "Only Git records are cited. The pull requests and issues behind #5677, #5681 and #5924 were not read, so who reported the regression and when is left open. The 2.27.1 release and later proxy changes fall outside the range."
+    "gap": "Only Git records are cited. The pull requests and issues behind #5677, #5681 and #5924 were not read, so who reported the regression and when is left open. The 2.27.1 release and later proxy changes fall outside the range.",
+    "dates": "Code commits are dated by author time; the two release commits by commit time, when each version was cut."
   },
   "events": {
     "send-rebuilds-proxies": {
@@ -18,51 +24,75 @@
       "summary": "A contributor changed Session.send to rebuild its proxy settings for each request, so environment proxies applied to prepared requests too.",
       "detail": "Session.send had used the session's proxies as they were. The change routes them through rebuild_proxies, the method redirects already used. Five new tests send through an unreachable proxy set in the environment and expect a ProxyError.",
       "time": "2020-12-08T18:37:18+01:00",
-      "evidence": ["cause-message", "cause-line", "cause-tests"]
+      "evidence": [
+        "cause-message",
+        "cause-before",
+        "cause-line",
+        "cause-tests"
+      ]
     },
     "merged-5681": {
       "title": "Proxy change merged",
       "label": "Merged",
       "summary": "The change entered the main line as pull request #5681.",
       "time": "2021-01-24T16:59:46-06:00",
-      "evidence": ["cause-merge"]
+      "evidence": [
+        "cause-merge"
+      ]
     },
     "shipped-2-26": {
       "title": "Requests 2.26.0",
       "label": "2.26.0",
       "summary": "The 2.26.0 release notes say Session.send now resolves proxy configurations the same way Session.request does.",
       "time": "2021-07-13T07:52:02-07:00",
-      "evidence": ["notes-2-26", "release-2-26"]
+      "evidence": [
+        "notes-2-26",
+        "release-2-26"
+      ]
     },
     "header-stripped": {
       "title": "Header removed on send",
       "label": "Header lost",
       "summary": "rebuild_proxies deletes any Proxy-Authorization header before it re-reads credentials from the proxy URL, and in 2.26.0 every Session.send call runs it.",
       "detail": "A header set by the caller, such as a bearer token for the proxy, is removed. The header comes back only when the proxy URL itself carries a user name and password. The 2.27.0 notes later describe this as a regression in 2.26.0.",
-      "evidence": ["strip-code", "send-call", "notes-2-27"],
+      "evidence": [
+        "strip-code",
+        "send-call",
+        "notes-2-27"
+      ],
       "unknown": "The Git records do not show who first reported the missing header or when."
     },
     "resolve-proxies-fix": {
       "title": "Resolve without stripping",
       "label": "Fix",
-      "summary": "A maintainer moved the proxy lookup into a new resolve_proxies function, and Session.send calls it instead of rebuild_proxies.",
+      "summary": "Commit #5924 moved the proxy lookup into a new resolve_proxies function, and Session.send calls it instead of rebuild_proxies.",
       "detail": "resolve_proxies holds the environment lookup that rebuild_proxies used to do inline. Redirects still go through rebuild_proxies and its header handling; Session.send no longer touches the header.",
       "time": "2021-11-24T11:21:01-08:00",
-      "evidence": ["fix-message", "fix-send", "fix-util"]
+      "evidence": [
+        "fix-message",
+        "fix-send",
+        "fix-util",
+        "fix-redirect"
+      ]
     },
     "preserved-test": {
       "title": "Header kept in test",
       "label": "Test",
       "summary": "The same commit adds a test that sets Proxy-Authorization on a session, sends a request, and checks that the server received the header unchanged.",
       "time": "2021-11-24T11:21:01-08:00",
-      "evidence": ["fix-test"]
+      "evidence": [
+        "fix-test"
+      ]
     },
     "shipped-2-27": {
       "title": "Requests 2.27.0",
       "label": "2.27.0",
       "summary": "The 2.27.0 release notes list the fix for the 2.26.0 regression that stripped Proxy-Authorization from Session.send.",
       "time": "2022-01-03T07:59:10-07:00",
-      "evidence": ["notes-2-27", "release-2-27"]
+      "evidence": [
+        "notes-2-27",
+        "release-2-27"
+      ]
     }
   },
   "routes": [
@@ -70,23 +100,77 @@
       "id": "regression",
       "title": "How the header went missing",
       "question": "How did a proxy fix in 2.26.0 start removing the Proxy-Authorization header?",
-      "stops": ["send-rebuilds-proxies", "merged-5681", "shipped-2-26", "header-stripped"],
+      "stops": [
+        "send-rebuilds-proxies",
+        "merged-5681",
+        "shipped-2-26",
+        "header-stripped"
+      ],
       "legs": [
-        {"from": "send-rebuilds-proxies", "to": "merged-5681", "kind": "merge_commit", "evidence": ["cause-merge"]},
-        {"from": "merged-5681", "to": "shipped-2-26", "kind": "published_in", "evidence": ["notes-2-26"]},
-        {"from": "shipped-2-26", "to": "header-stripped", "kind": "same_surface", "evidence": ["send-call", "strip-code"],
-         "question": "What else does rebuild_proxies do to the request?"}
+        {
+          "from": "send-rebuilds-proxies",
+          "to": "merged-5681",
+          "kind": "merge_commit",
+          "evidence": [
+            "cause-merge"
+          ]
+        },
+        {
+          "from": "merged-5681",
+          "to": "shipped-2-26",
+          "kind": "published_in",
+          "evidence": [
+            "notes-2-26"
+          ]
+        },
+        {
+          "from": "shipped-2-26",
+          "to": "header-stripped",
+          "kind": "same_surface",
+          "evidence": [
+            "send-call",
+            "strip-code"
+          ],
+          "question": "What else does rebuild_proxies do to the request?"
+        }
       ]
     },
     {
       "id": "repair",
       "title": "How the header came back",
       "question": "How was Proxy-Authorization kept on Session.send, tested, and released in 2.27.0?",
-      "stops": ["header-stripped", "resolve-proxies-fix", "preserved-test", "shipped-2-27"],
+      "stops": [
+        "header-stripped",
+        "resolve-proxies-fix",
+        "preserved-test",
+        "shipped-2-27"
+      ],
       "legs": [
-        {"from": "header-stripped", "to": "resolve-proxies-fix", "kind": "fixes", "evidence": ["fix-message", "notes-2-27"]},
-        {"from": "resolve-proxies-fix", "to": "preserved-test", "kind": "tested_by", "evidence": ["fix-test"]},
-        {"from": "preserved-test", "to": "shipped-2-27", "kind": "published_in", "evidence": ["notes-2-27"]}
+        {
+          "from": "header-stripped",
+          "to": "resolve-proxies-fix",
+          "kind": "fixes",
+          "evidence": [
+            "fix-message",
+            "notes-2-27"
+          ]
+        },
+        {
+          "from": "resolve-proxies-fix",
+          "to": "preserved-test",
+          "kind": "tested_by",
+          "evidence": [
+            "fix-test"
+          ]
+        },
+        {
+          "from": "preserved-test",
+          "to": "shipped-2-27",
+          "kind": "published_in",
+          "evidence": [
+            "notes-2-27"
+          ]
+        }
       ]
     }
   ],
@@ -137,9 +221,10 @@
     "strip-code": {
       "kind": "git",
       "label": "rebuild_proxies in 2.26.0",
-      "locator": "a1a6a549a0143d9b32717dbe3d75cd543ae5a4f6:requests/sessions.py#L301-L302",
+      "locator": "a1a6a549a0143d9b32717dbe3d75cd543ae5a4f6:requests/sessions.py#L301-L310",
       "excerpt": "if 'Proxy-Authorization' in headers: del headers['Proxy-Authorization']",
-      "url": "https://github.com/psf/requests/blob/v2.26.0/requests/sessions.py#L301-L302"
+      "url": "https://github.com/psf/requests/blob/v2.26.0/requests/sessions.py#L301-L310",
+      "excerptTruncated": true
     },
     "send-call": {
       "kind": "git",
@@ -191,6 +276,20 @@
       "locator": "0192aac24123735b3eaf9b08df46429bb770c283:HISTORY.md#L41-L42",
       "excerpt": "- Fixed regression in Requests 2.26.0 where `Proxy-Authorization` was incorrectly stripped from all requests sent with `Session.send`. (#5924)",
       "url": "https://github.com/psf/requests/blob/v2.27.0/HISTORY.md#L41-L42"
+    },
+    "cause-before": {
+      "kind": "git",
+      "label": "Session.send before 60ea7f0c",
+      "locator": "60ea7f0c2def461a9ddc20e7af0fc90b68dbe0de",
+      "excerpt": "kwargs.setdefault('proxies', self.proxies)",
+      "url": "https://github.com/psf/requests/commit/60ea7f0c2def461a9ddc20e7af0fc90b68dbe0de"
+    },
+    "fix-redirect": {
+      "kind": "git",
+      "label": "Redirects after 99b3b492",
+      "locator": "99b3b492418d0751ca960178d274f89805095e4c:requests/sessions.py#L214-L214",
+      "excerpt": "proxies = self.rebuild_proxies(prepared_request, proxies)",
+      "url": "https://github.com/psf/requests/blob/99b3b492418d0751ca960178d274f89805095e4c/requests/sessions.py#L214"
     }
   }
 }

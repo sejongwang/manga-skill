@@ -50,7 +50,7 @@
       ],
       "beats": [
         {
-          "cap": "The claw removes the badge before anything else.",
+          "cap": "The claw drops the badge, then checks the URL.",
           "facts": [
             "event:header-stripped",
             "source:strip-code"
@@ -92,16 +92,16 @@
               "who": "B"
             }
           ],
-          "pic": "Figure A holds up a bare envelope at the closed proxy gate. Figure B points back at the badge lying in the machine's tray.",
+          "pic": "Figure A holds up a bare envelope beside the sorting machine's exit slot. Figure B points at the badge lying in the machine's tray.",
           "visual": {
             "accent": "The bare top edge of the envelope.",
             "kind": "dialogue",
             "props": [
               "envelope",
               "badge",
-              "gate"
+              "sorter"
             ],
-            "readWithoutCaption": "One figure holds an envelope with no badge at a shut gate; the other points at the badge in the tray."
+            "readWithoutCaption": "One figure holds an envelope with no badge; the other points at the badge in the tray."
           }
         }
       ],
@@ -116,17 +116,16 @@
         "labels": [
           "key badge"
         ],
-        "pic": "An envelope with an orange key badge enters the left slot of the sorting machine. The claw is down. The same envelope comes out of the right slot bare, and the orange badge lies in the tray below. Ahead, the proxy gate's arm stays closed.",
+        "pic": "An envelope with an orange key badge enters the left slot of the sorting machine. The claw is down. The same envelope comes out of the right slot bare, and the orange badge lies in the tray below.",
         "visual": {
           "accent": "The orange badge in the tray.",
           "kind": "before-after",
           "props": [
             "envelope",
             "badge",
-            "sorter",
-            "gate"
+            "sorter"
           ],
-          "readWithoutCaption": "The badge goes in on the envelope and ends up in the tray, and the gate ahead stays shut."
+          "readWithoutCaption": "The badge goes in on the envelope and ends up in the tray."
         }
       },
       "featuredBeat": 1,
@@ -231,7 +230,8 @@
           "cap": "Redirects still go through rebuild_proxies.",
           "facts": [
             "event:resolve-proxies-fix",
-            "source:fix-send"
+            "source:fix-send",
+            "source:fix-redirect"
           ],
           "kind": "pic",
           "pic": "Two belts side by side: the send belt runs under the blue booth with a badged envelope; the redirect belt still feeds the grey machine with its claw.",
@@ -291,7 +291,7 @@
           "cap": "Before, send kept the session's proxies as set.",
           "facts": [
             "event:send-rebuilds-proxies",
-            "source:cause-message"
+            "source:cause-before"
           ],
           "kind": "pic",
           "pic": "Close-up of the old route: an envelope rides straight past the grey machine and the signpost, whose arrow it never follows.",
@@ -425,10 +425,10 @@
   },
   "input": {
     "metro": {
-      "sha256": "97c1407c8343bdab04ed8ddd3f87b9ae3fa52364f4ebde2ae67d79bfcc5ce33f"
+      "sha256": "131ef760ad11e8bf3fec8e172f4259d32bacbc76d95350cf28a529cc2546d797"
     },
     "plan": {
-      "sha256": "658f4142236073408762e745bc33c08b847b4ad52478c9bc0b2c82ac4859b017"
+      "sha256": "1d806640729ef1bb33a849dae9a511c7276d07b6d9f7899262e5b25de6b8fd74"
     }
   },
   "lang": "en",
