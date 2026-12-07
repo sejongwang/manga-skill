@@ -177,7 +177,7 @@ Story fields (cite the id in brackets):
 
 - title [`event:resolve-proxies-fix`]: Resolve without stripping
 - label [`event:resolve-proxies-fix`]: Fix
-- summary [`event:resolve-proxies-fix`]: Commit #5924 moved the proxy lookup into a new resolve_proxies function, and Session.send calls it instead of rebuild_proxies.
+- summary [`event:resolve-proxies-fix`]: Commit 99b3b492 (#5924) moved the proxy lookup into a new resolve_proxies function, and Session.send calls it instead of rebuild_proxies.
 - detail [`event:resolve-proxies-fix`]: resolve_proxies holds the environment lookup that rebuild_proxies used to do inline. Redirects still go through rebuild_proxies and its header handling; Session.send no longer touches the header.
 - unknown [`unknown:resolve-proxies-fix`]: (none)
 
@@ -189,7 +189,7 @@ Other facts housed in this event:
   excerpt: if 'proxies' not in kwargs: kwargs['proxies'] = resolve_proxies( request, self.proxies, self.trust_env )
 - `source:fix-util` source, kind git, label "resolve_proxies in 99b3b492", locator 99b3b492418d0751ca960178d274f89805095e4c:requests/utils.py#L833-L858, url https://github.com/psf/requests/blob/99b3b492418d0751ca960178d274f89805095e4c/requests/utils.py#L833-L858
   excerpt: def resolve_proxies(request, proxies, trust_env=True):
-- `source:fix-redirect` source, kind git, label "Redirects after 99b3b492", locator 99b3b492418d0751ca960178d274f89805095e4c:requests/sessions.py#L214-L214, url https://github.com/psf/requests/blob/99b3b492418d0751ca960178d274f89805095e4c/requests/sessions.py#L214
+- `source:fix-redirect` source, kind git, label "Redirects after 99b3b492", locator 99b3b492418d0751ca960178d274f89805095e4c:requests/sessions.py#L215-L215, url https://github.com/psf/requests/blob/99b3b492418d0751ca960178d274f89805095e4c/requests/sessions.py#L215
   excerpt: proxies = self.rebuild_proxies(prepared_request, proxies)
 
 Legs that touch this event (citable here):

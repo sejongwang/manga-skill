@@ -50,7 +50,7 @@
       ],
       "beats": [
         {
-          "cap": "The claw drops the badge, then checks the URL.",
+          "cap": "Badge dropped, then the proxy URL is read.",
           "facts": [
             "event:header-stripped",
             "source:strip-code"
@@ -425,10 +425,10 @@
   },
   "input": {
     "metro": {
-      "sha256": "131ef760ad11e8bf3fec8e172f4259d32bacbc76d95350cf28a529cc2546d797"
+      "sha256": "f9e2fb050b00c8118e27c24d89b5204a92a6d4b2f29acad749c1c491639e9510"
     },
     "plan": {
-      "sha256": "1d806640729ef1bb33a849dae9a511c7276d07b6d9f7899262e5b25de6b8fd74"
+      "sha256": "41cb1d2c8be13bf2f3284e30bf77cb03c9c2b944ba374a24482d7cf9bd54a73b"
     }
   },
   "lang": "en",

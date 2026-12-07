@@ -313,7 +313,7 @@
     },
     "cut:event:header-stripped/beat0": {
       "asset": "header-stripped/beat0",
-      "caption": "The claw drops the badge, then checks the URL.",
+      "caption": "Badge dropped, then the proxy URL is read.",
       "facts": [
         "event:header-stripped",
         "source:strip-code"
@@ -322,7 +322,7 @@
       "labels": [],
       "letters": [
         null,
-        "The claw drops the badge, then checks the URL."
+        "Badge dropped, then the proxy URL is read."
       ],
       "marks": []
     },
@@ -465,9 +465,9 @@
               "source:fix-redirect"
             ],
             "id": "card:fix-redirect",
-            "locator": "99b3b492418d0751ca960178d274f89805095e4c:requests/sessions.py#L214-L214",
+            "locator": "99b3b492418d0751ca960178d274f89805095e4c:requests/sessions.py#L215-L215",
             "source": "fix-redirect",
-            "url": "https://github.com/psf/requests/blob/99b3b492418d0751ca960178d274f89805095e4c/requests/sessions.py#L214"
+            "url": "https://github.com/psf/requests/blob/99b3b492418d0751ca960178d274f89805095e4c/requests/sessions.py#L215"
           }
         ],
         "unknown": null
@@ -746,9 +746,9 @@
     "header-stripped/beat0": {
       "area": [
         53,
-        729,
+        661,
         586,
-        359
+        424
       ],
       "node": "cut:event:header-stripped/beat0",
       "sheet": "cut_event_header-stripped-7ad29798"
