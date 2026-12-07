@@ -1,6 +1,8 @@
-"""Check the four independent-page invariants in a published manga edition."""
+"""Check independent-page invariants and panel ink coverage in a published manga edition."""
 
 import argparse
+import base64
+import io
 import json
 import math
 import os
@@ -258,6 +260,57 @@ def clone_mae(first, second):
     return None
 
 
+def panel_pngs(edition, frames, manifest, data):
+    """Measure each crop once, falling back to the embedded PNG for panels missing their crop."""
+    art = (edition / "illustration").resolve()
+    pictures = manifest.get("pictures", {})
+    sources, available = {}, set()
+    for asset, entry in pictures.items():
+        path = (art / entry["file"].replace("\\", "/")).resolve()
+        require(path.is_relative_to(art), asset, "artwork path escapes edition")
+        if path.is_file():
+            sources[str(path.relative_to(edition.resolve()))] = path
+            available.add(asset)
+    if not pictures:
+        for path in sorted((art / "art").glob("*.png")):
+            sources[str(path.relative_to(edition.resolve()))] = path
+    covered_images = set()
+    pending = [data["root"]]
+    while pending:
+        node = pending.pop()
+        panel = frames.get("panels", {}).get(node["id"], {})
+        if panel.get("asset") in available:
+            covered_images.add(node.get("cell", {}).get("pic"))
+        pending.extend(reader_children(node))
+    for key, image in data.get("images", {}).items():
+        src = image["src"]
+        if key not in covered_images and src.startswith("data:image/png;base64,"):
+            sources[f"reader.images.{key}"] = src
+    return sources
+
+
+def dead_band(path, source):
+    from PIL import Image
+    from cut_art import ink_fill
+
+    try:
+        if isinstance(source, str):
+            source = io.BytesIO(base64.b64decode(source.split(",", 1)[1], validate=True))
+        with Image.open(source) as image:
+            require(image.format == "PNG", path, "expected a PNG picture")
+            fill = ink_fill(image)
+    except (OSError, ValueError) as error:
+        raise Violation(path, f"dead-band check could not read panel: {error}") from error
+    require(fill["widthFill"] and fill["heightFill"], path, "dead-band: blank panel has no visible ink")
+    axis = fill["longAxis"]
+    if axis:
+        share = fill["longAxisFill"]
+        reason = f"dead-band: ink spans {share:.1%} of panel {axis} (aspect {fill['ar']:g})"
+        require(share >= .30, path, f"{reason}, below 30%")
+        if share <= .48:
+            return {"invariant": "DeadBand", "path": path, "reason": f"{reason}, in the 30–48% warning range"}
+
+
 def dedicated(edition, frames, data, manifest):
     records = frames["nodes"]
     panels = frames.get("panels", {})
@@ -417,8 +470,8 @@ def main():
     parser.add_argument("--json", action="store_true")
     args = parser.parse_args()
     edition = args.edition
-    failures = []
-    result = {"failures": failures}
+    failures, warnings = [], []
+    result = {"failures": failures, "warnings": warnings}
 
     def check(name, func, *params):
         try:
@@ -438,6 +491,11 @@ def main():
         check("DedicatedReplacement", dedicated, edition, frames, data, manifest)
         check("ZOrderPreserved", z_order, frames, data)
         check("SizeMatchesImportance", size_importance, frames, data, script)
+        sources = check("DeadBand", panel_pngs, edition, frames, manifest, data) or {}
+        for path, source in sources.items():
+            warning = check("DeadBand", dead_band, path, source)
+            if warning:
+                warnings.append(warning)
     if args.check_tla:
         result["tlc"] = check("TLC", check_tla)
     result["ok"] = not failures
@@ -446,10 +504,12 @@ def main():
     else:
         for error in failures:
             print("{invariant} [{path}] {reason}".format(**error))
+        for warning in warnings:
+            print("WARN {invariant} [{path}] {reason}".format(**warning))
         if result.get("tlc"):
             print("TLC passed ({distinct} distinct states, {queued} queued)".format(**result["tlc"]))
         if not failures:
-            print("All four edition invariants passed.")
+            print("Edition invariants passed.")
     return int(bool(failures))
 
 

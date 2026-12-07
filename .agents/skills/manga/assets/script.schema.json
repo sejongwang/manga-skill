@@ -242,6 +242,9 @@
                   },
                   "dramatized": {
                     "type": "boolean"
+                  },
+                  "preferShape": {
+                    "$ref": "#/definitions/preferShape"
                   }
                 }
               }
@@ -386,6 +389,9 @@
           "items": {
             "$ref": "#/definitions/beat"
           }
+        },
+        "preferShape": {
+          "$ref": "#/definitions/preferShape"
         }
       },
       "oneOf": [
@@ -420,7 +426,7 @@
             }
           },
           "patternProperties": {
-            "^(id|question|grade|emphasisType|beats)$": {}
+            "^(id|question|grade|emphasisType|preferShape|beats)$": {}
           }
         },
         {
@@ -470,7 +476,7 @@
             ]
           },
           "patternProperties": {
-            "^(id|question|grade|emphasisType|beats)$": {}
+            "^(id|question|grade|emphasisType|preferShape|beats)$": {}
           }
         },
         {
@@ -501,7 +507,7 @@
             }
           },
           "patternProperties": {
-            "^(id|question|grade|emphasisType|beats)$": {}
+            "^(id|question|grade|emphasisType|preferShape|beats)$": {}
           }
         },
         {
@@ -542,7 +548,7 @@
             }
           },
           "patternProperties": {
-            "^(id|question|grade|emphasisType|beats)$": {}
+            "^(id|question|grade|emphasisType|preferShape|beats)$": {}
           }
         }
       ]
@@ -644,6 +650,9 @@
         },
         "facts": {
           "$ref": "#/definitions/facts"
+        },
+        "preferShape": {
+          "$ref": "#/definitions/preferShape"
         }
       },
       "oneOf": [
@@ -684,6 +693,14 @@
           }
         }
       }
+    },
+    "preferShape": {
+      "enum": [
+        "wide",
+        "tall",
+        "square",
+        "any"
+      ]
     }
   }
 }

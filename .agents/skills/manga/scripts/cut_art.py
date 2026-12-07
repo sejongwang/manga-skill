@@ -317,14 +317,30 @@ def registered_cut(sheet, image):
     return out, None
 
 
+def on_white(source):
+    if "A" not in source.getbands() and "transparency" not in source.info:
+        return source.convert("RGB")
+    layer = source.convert("RGBA")
+    page = Image.new("RGB", source.size, "white")
+    page.paste(layer, mask=layer.getchannel("A"))
+    return page
+
+
 def open_sheet(path):
     with Image.open(path) as source:
-        if "A" not in source.getbands() and "transparency" not in source.info:
-            return source.convert("RGB")
-        layer = source.convert("RGBA")
-        page = Image.new("RGB", source.size, "white")
-        page.paste(layer, mask=layer.getchannel("A"))
-        return page
+        return on_white(source)
+
+
+def ink_fill(image):
+    """Measure the bounding box of visible ink on the cropped panel's white paper."""
+    mask = (np.asarray(on_white(image)) < 232).any(axis=2)
+    left, top, right, bottom = Image.fromarray(mask).getbbox() or (0, 0, 0, 0)
+    width_fill = round((right - left) / image.width, 4)
+    height_fill = round((bottom - top) / image.height, 4)
+    ar = image.width / image.height
+    axis = "height" if ar <= 0.67 else "width" if ar >= 1.5 else None
+    return {"widthFill": width_fill, "heightFill": height_fill, "ar": round(ar, 4), "longAxis": axis,
+            "longAxisFill": {"height": height_fill, "width": width_fill}.get(axis)}
 
 
 def guide_boxes(pixels):

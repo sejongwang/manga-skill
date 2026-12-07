@@ -1,8 +1,10 @@
 # Illustrating fixed cuts
 
-Start with the finished metro and script. Use Node.js and a Python environment with [illustration requirements](../requirements-art.txt).
+Start with the finished metro and script. Use Node.js and a Python environment with [illustration requirements](../requirements-art.txt). Follow the locked order: **beats (`grade` + `preferShape`) → `artwork.py geometry` (`panel-geometry.json`, pure art `art_ar` & `tall`/`square`/`wide` bucket) → axis-tailored `pic` directions → `artwork.py prepare` sheets → ImageGen**.
 
 ```sh
+python3 "$skill/scripts/artwork.py" geometry --edition "$edition" --out "$edition/illustration"
+# Tailor script.parts pic directions to each cut's tall/square/wide bucket and re-run finish, then:
 python3 "$skill/scripts/artwork.py" prepare --edition "$edition" --out "$edition/illustration"
 ```
 

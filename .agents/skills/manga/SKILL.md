@@ -33,21 +33,22 @@ python3 "$skill/scripts/manga.py" prepare --draft "$edition/metro-draft.json" --
 
 Pass `--git-index "$edition/git-index.json"` and `--repository <checkout>` for Git-backed editions (`--repository <checkout>` also verifies `HEAD:path#Lfirst-Llast` in `design` mode), and `--lang ko` for a Korean reader (60% character budget per line).
 
-4. Write route fragments under `script.parts/` using the generated briefs and [Writing the script](references/script.md):
-   - Assign explicit `grade` (`small`, `medium`, `large`) and page/split `emphasisType` (`gi`, `seung`, `jeon`, `gyeol`, `ends`, `up`, `down`, `alt`, `flat`, `multi`) so cut area reflects importance for understanding. Avoid flat equal grids unless every beat truly carries equal weight.
-   - Nest recursive `beats` up to depth 5 where a branch introduces a new causal question, exception, or mechanism. Never repeat the parent’s drawing or conclusion.
-   - Ban decorative bystanders (repetitive stick figures staring at boxes). Draw concrete recurring props, state changes, and before/after contrasts that read even with captions covered.
+4. Write route fragments under `script.parts/` using the generated briefs and [Writing the script](references/script.md) in two explicit passes:
+   - **Pass 1 (structure & shape intent)**: assign `grade` (`small`, `medium`, `large`), `emphasisType` (`gi`, `seung`, `jeon`, `gyeol`, `ends`, `up`, `down`, `alt`, `flat`, `multi`), and optional `preferShape` (`wide`, `tall`, `square`, `any`) on beats/faces/covers so cut area reflects importance and soft aspect matches the scene. Nest recursive `beats` up to depth 5 where a branch introduces a new causal question, exception, or mechanism. Never repeat the parent’s drawing or conclusion.
+   - **Pass 2 (geometry-aware blocking)**: run `finish` and `artwork.py geometry` to lock `frames.json` and each cut’s pure art rectangle (`aw`, `ah`, `art_ar`, `bucket`: `tall < 0.7`, `square`, `wide > 1.4`). Then refine each cut’s `pic` direction to stage along its actual axis (`tall` = vertical flow/hierarchy, `wide` = horizontal contrast/flow, `square` = centered balanced action), re-run `finish`, and ban decorative bystanders.
 5. Run `finish` to validate citations, depth limit (≤ 5), unique IDs, and merge `script.json`:
 
 ```sh
 python3 "$skill/scripts/manga.py" finish --out "$edition"
 ```
 
-## 3. Draft gate, then illustrate dedicated cuts
+## 3. Draft gate, panel-geometry, then illustrate dedicated cuts
 
-Before generating images, build and inspect the text/layout draft so structural bugs fail cheaply:
+Before generating images, inspect pure art geometry and pass the structural draft gate so layout or framing bugs fail cheaply:
 
 ```sh
+python3 "$skill/scripts/artwork.py" geometry --edition "$edition" --out "$edition/illustration"
+# Refine script.parts pic directions for each tall/square/wide bucket, re-run finish, then prepare sheets:
 python3 "$skill/scripts/artwork.py" prepare --edition "$edition" --out "$edition/illustration"
 python3 "$skill/scripts/build_reader.py" --edition "$edition" --rebuild-frames
 python3 "$skill/scripts/check_invariants.py" --edition "$edition"

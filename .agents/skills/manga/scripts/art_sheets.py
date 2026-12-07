@@ -13,6 +13,11 @@ REGISTRATION = "red-frames/v1"
 # The reader's base lettering size in page units (reader.js CONFIG.font) and its role multiples (reader.css).
 READER_FONT = 12.5
 ROLE_SIZES = {"caption and dialogue": 1, "panel head": 1.2, "date tag": .8}
+STAGING = {
+    "tall": "Use vertical staging. Stack the sequence or visual hierarchy top-to-bottom to fill the tall axis.",
+    "wide": "Use horizontal staging. Spread the contrast or flow left-to-right across the full width.",
+    "square": "Use a balanced focal composition that fills the square art area evenly.",
+}
 STYLE = """[Drawing style]
 - Draw an explanatory black-and-white science webcomic. People have round heads, line bodies and line limbs, with blank faces. Show reactions through posture and gesture.
 - Use fine, slightly irregular black pen lines on pure white. Omit shading, gradients, textures and background decoration.
@@ -131,6 +136,17 @@ def area_for(rect, letters, talk=False, head=False, font=None):
     return [x, y + band, w, h - band]
 
 
+def art_geometry(box, letters, talk=False, *, integrated=False):
+    """Measure the art region in the frame's own units, before rasterizing the sheet."""
+    if integrated:
+        letters = ()
+    band = lettering_band(*box[2:], letters, talk)
+    _, _, aw, ah = area_for(box, letters, talk)
+    art_ar = aw / ah
+    bucket = "tall" if art_ar < 0.7 else "wide" if art_ar > 1.4 else "square"
+    return {"band": band, "aw": aw, "ah": ah, "art_ar": art_ar, "bucket": bucket}
+
+
 def sheet_geometry(frames, parent):
     nodes = frames["nodes"]
     page = frames.get("page") or {"w": 276, "h": 400}
@@ -221,7 +237,10 @@ def draw_sheet(name, parent, frames, by_id, selected, stages, reference, *, inte
         speakers = sorted(art["speakers"], key=lambda who: (
             ("A", "B").index(who) if who in ("A", "B") else 2 + cast.index(who)
         ))
-        notes = [f"{number}. Stage {stage_number}. {art['direction']}"]
+        geometry = art_geometry(frames["nodes"][node_id]["box"], node["letters"], art["kind"] == "talk",
+                                integrated=integrated)
+        bucket = geometry["bucket"]
+        notes = [f"{number}. Stage {stage_number}. {art['direction']}", f"Art region ({bucket}). {STAGING[bucket]}"]
         if visual.get("kind"):
             notes.append(f"Composition: {visual['kind']}.")
         if named_props:

@@ -51,9 +51,9 @@ def event_page_depths(plan):
     return result
 
 
-def cell(node_id, grade, *, kind="structure", picture=None, letters=None, reuse=None):
+def cell(node_id, grade, *, kind="structure", picture=None, letters=None, reuse=None, prefer_shape="any"):
     return {"id": node_id, "grade": grade, "kind": kind, "picture": picture,
-            "letters": letters or [], "reuse": reuse}
+            "letters": letters or [], "reuse": reuse, "preferShape": prefer_shape}
 
 
 def text_of(node, slot, script):
@@ -99,7 +99,8 @@ def event_cell(node, nodes, script, route_info):
     if script.get("writing") != "visual-first":
         letters += [head]
     out = cell(node["id"], node["grade"], kind=face_kind,
-               picture=picture(face_asset, route, face, stage, event.get("avoid", ())), letters=letters)
+               picture=picture(face_asset, route, face, stage, event.get("avoid", ())), letters=letters,
+               prefer_shape=face.get("preferShape", "any"))
     out["head"] = head
     out["dialogue"] = face.get("lines", [])
     out["tag"] = face_tag
@@ -114,7 +115,8 @@ def event_cell(node, nodes, script, route_info):
         lettering = [tag, caption, *(line["say"] for line in dialogue)]
         if beat["kind"] == "text":
             lettering += [beat["text"], beat.get("why")]
-        beat_cell = cell(node_id, beat.get("grade", grade), kind=beat["kind"], picture=visual, letters=lettering)
+        beat_cell = cell(node_id, beat.get("grade", grade), kind=beat["kind"], picture=visual, letters=lettering,
+                         prefer_shape=beat.get("preferShape", "any"))
         beat_cell.update(route_info)
         for field in ("question", "emphasisType"):
             if field in beat:
@@ -174,7 +176,7 @@ def frame_tree(plan, script, metro=None):
                                   for item in event.get("avoid", []))
             art = picture(f"{node_id}/cover", route, cover, script["stages"][route], avoid)
         result = cell(node_id, node["grade"], kind=node["kind"], picture=art,
-                      reuse=cover.get("use") if cover else None)
+                      reuse=(cover or {}).get("use"), prefer_shape=(cover or {}).get("preferShape", "any"))
         result["head"] = text_of(node, "head", script)
         # A cover's drawing replaces the body text; its title is still lettered above the drawing.
         result["letters"] = [result["head"]] if cover else [result["head"], text_of(node, "body", script)]
@@ -201,7 +203,7 @@ def panel_entries(by_id, nodes):
         art = assets.get(asset, {})
         entry = {key: node[key] for key in ("kind", "letters", "head", "tag", "caption", "dialogue",
                                              "text", "why", "details", "facts", "goto", "grade", "question",
-                                             "route", "routeQuestion", "legs", "emphasisType") if key in node}
+                                             "route", "routeQuestion", "legs", "emphasisType", "preferShape") if key in node}
         if asset:
             entry.update(asset=asset, marks=art.get("marks", []), labels=art.get("labels", []))
         if node["reuse"]:

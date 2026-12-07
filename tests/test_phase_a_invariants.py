@@ -143,7 +143,11 @@ class EditionGateTests(unittest.TestCase):
         self.save("illustration/art/manifest.json", {"pictures": {
             "station/face": {"file": "art/parent.png"}, "station/history": {"file": "art/child.png"}}})
         self.assert_failure("DedicatedReplacement", "32×32 grayscale MAE")
-        child.transpose(Image.Transpose.FLIP_LEFT_RIGHT).save(art / "child.png")
+        distinct = Image.new("RGB", (150, 280), "white")
+        d = ImageDraw.Draw(distinct)
+        d.rectangle((25, 24, 125, 256), outline="black", width=4)
+        d.ellipse((45, 70, 105, 210), fill="black")
+        distinct.save(art / "child.png")
         result = self.run_gate()
         self.assertTrue(result["ok"], result)
 

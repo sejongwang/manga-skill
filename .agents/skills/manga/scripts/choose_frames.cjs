@@ -12,6 +12,8 @@
 //   1. a more important child never gets less area than a less important sibling, whenever any candidate
 //      allows it (strict area-importance monotonicity), and
 //   2. a node that names an `emphasisType` gets a frame of that type, whenever any candidate allows it.
+// One wish sits below the dictionary's rules and above its tie-break: a child's `preferShape` (wide, tall or
+// square art). It only orders the dictionary's own candidates that tie on every rule above.
 // See references/illustration.md.
 
 const fs = require('fs');
@@ -26,6 +28,14 @@ const GRADE = { small: 0, medium: 1, large: 2 };
 const WEIGHT = [1, 2, 4];
 const MAX_DEPTH = 5;
 const EPS = 1e-6;
+const SHAPES = new Set(['wide', 'tall', 'square', 'any']);
+// Art aspect (width over height) below which art reads as tall and above which it reads as wide.
+const TALL_AR = 0.7;
+const WIDE_AR = 1.4;
+// A wide (East Asian) character's width in average Latin letters, lettering.py WIDE.
+const WIDE_LETTER = 1 / 0.6;
+// Approximates unicodedata.east_asian_width in "WF" for the scripts the comic letters.
+const WIDE_CHAR = /[\u1100-\u115F\u2E80-\u303E\u3041-\u33FF\u3400-\u4DBF\u4E00-\u9FFF\uA000-\uA4CF\uA960-\uA97F\uAC00-\uD7A3\uF900-\uFAFF\uFE10-\uFE19\uFE30-\uFE6F\uFF00-\uFF60\uFFE0-\uFFE6\u{1F300}-\u{1F64F}\u{1F900}-\u{1F9FF}\u{20000}-\u{3FFFD}]/u;
 
 function loadDictionary(dir = DICT_DIR) {
   const src = fs.readFileSync(path.join(dir, 'layout-logic.js'), 'utf8');
@@ -167,19 +177,66 @@ function emphasisOf(L, cells) {
 // The emphasis type the children's grades ask for, by the dictionary's own classifier.
 const inferredType = (L, grades) => (grades.length > 1 ? L.classify(grades.map((g) => WEIGHT[g])).type : null);
 
+// Python's str.splitlines: the same breaks, and no empty line after a final break.
+function splitLines(text) {
+  const lines = text.split(/\r\n|[\n\r\v\f\x1c-\x1e\x85\u2028\u2029]/);
+  if (lines[lines.length - 1] === '') lines.pop();
+  return lines;
+}
+
+// lettering.wrapped_rows for one paragraph: rows it needs at perRow Latin letters, breaking at spaces and inside long words.
+function paragraphRows(paragraph, perRow) {
+  let rows = 1, line = 0;
+  for (const word of paragraph.split(' ')) {
+    let width = 0;
+    for (const ch of word) width += WIDE_CHAR.test(ch) ? WIDE_LETTER : 1;
+    let need = width + (line ? 1 : 0);
+    if (line && line + need > perRow) { rows++; line = 0; need = width; }
+    while (need > perRow) { rows++; need -= perRow; }
+    line += need;
+  }
+  return rows;
+}
+
+// art_sheets.lettering_band: the share of a w x h cell's height the lettering strip takes off its top.
+function letteringShare(w, h, letters) {
+  const lines = (letters || []).filter(Boolean);
+  if (!lines.length) return 0;
+  const perRow = Math.max(8, Math.round(w / (h * 0.039)));
+  const rows = lines.reduce((n, line) => n + splitLines(line).reduce((m, p) => m + paragraphRows(p, perRow), 0), 0);
+  return Math.min(0.58, Math.max(0.21, 0.10 + rows * 0.105));
+}
+
+// Width over height of the art a w x h cell keeps under its lettering strip.
+const artAspect = (w, h, letters) => w / (h * (1 - letteringShare(w, h, letters)));
+const round3 = (v) => Math.round(v * 1000) / 1000;
+const shapeBucket = (ar) => (ar < TALL_AR ? 'tall' : ar > WIDE_AR ? 'wide' : 'square');
+
+// How far art of aspect `ar` falls outside the shape a child prefers, on a log scale; 0 inside it.
+function shapePenalty(prefer, ar) {
+  if (prefer === 'tall') return ar < TALL_AR ? 0 : Math.log(ar / TALL_AR);
+  if (prefer === 'wide') return ar > WIDE_AR ? 0 : Math.log(WIDE_AR / ar);
+  if (prefer === 'square') return ar >= TALL_AR && ar <= WIDE_AR ? 0 : Math.min(Math.abs(Math.log(ar / TALL_AR)), Math.abs(Math.log(ar / WIDE_AR)));
+  return 0;
+}
+
 // Picks the frame for one page.
 //   bands       the children's size grades in reading order (0 small, 1 medium, 2 large), grouped as the plan grouped them
 //   bandGrades  one grade per group
 //   requested   an emphasis type id from L.TYPES the node asks for, or null
-function chooseFrame(dict, bands, bandGrades, requested = null) {
+//   wants       one {shape, letters} per child in reading order: its preferShape and the lettering over its art
+function chooseFrame(dict, bands, bandGrades, requested = null, wants = []) {
   const { L, K, seeds, built } = dict;
   const target = bands.flat(), k = target.length;
   if (k === 0) return null;
   const gap = pageGap(L);
+  const shapeOff = wants.some((want) => want.shape !== 'any')
+    ? (cells) => cells.reduce((s, c, i) => s + (wants[i] ? shapePenalty(wants[i].shape, artAspect(c.w, c.h, wants[i].letters)) : 0), 0)
+    : () => 0;
   if (k === 1) {
-    const e = emphasisOf(L, pageCells(dict, 'L'));
+    const cells = pageCells(dict, 'L'), e = emphasisOf(L, cells);
     return { frame: 'L', gap, type: e.type, marks: e.marks, sig: e.sig,
-      how: { source: 'single', dist: 0, cost: 0, monoOk: true, inversions: 0, typeMatch: requested ? requested === 'flat' : null } };
+      how: { source: 'single', dist: 0, cost: 0, shapePenalty: round3(shapeOff(cells)), monoOk: true, inversions: 0, typeMatch: requested ? requested === 'flat' : null } };
   }
   if (k > 8 && !(bands.length > 1 && bands.length <= 4 && bands.every((b) => b.length <= 4))) {
     return { frame: null, how: { source: 'none', reason: `${k} cells; the dictionary covers 2 to 8, or up to 4 groups of up to 4` } };
@@ -202,12 +259,13 @@ function chooseFrame(dict, bands, bandGrades, requested = null) {
   const gradeDist = (sig, want) => (want.length <= 4 ? L.dist(lowered(sig), lowered(want)) : L.dist(sig, want));
   // Everything the ranking needs about one candidate, measured on the geometry the reader draws.
   const measure = (code, i) => {
-    const e = emphasisOf(L, pageCells(dict, code));
+    const cells = pageCells(dict, code), e = emphasisOf(L, cells);
     return {
       code, i, e,
       inv: inversions(e.areas, target),
       typeMiss: requested ? Number(e.type !== requested) : 0,
       inferredMiss: inferred ? Number(e.type !== inferred) : 0,
+      shape: shapeOff(cells),
     };
   };
   const first = (ranked, keys) => ranked.sort((a, b) => keys.reduce((d, key) => d || a[key] - b[key], 0) || a.i - b.i)[0];
@@ -215,7 +273,7 @@ function chooseFrame(dict, bands, bandGrades, requested = null) {
   const keep = (ranked) => { const mono = ranked.filter((c) => c.inv === 0); return mono.length ? mono : ranked; };
   const done = (best, how) => ({
     frame: best.code, gap, type: best.e.type, marks: best.e.marks, sig: best.e.sig,
-    how: { ...how, dist: best.dist, cost: Math.round(best.cost * 1000) / 1000, monoOk: best.inv === 0, inversions: best.inv,
+    how: { ...how, dist: best.dist, cost: round3(best.cost), shapePenalty: round3(best.shape), monoOk: best.inv === 0, inversions: best.inv,
       typeMatch: requested ? best.e.type === requested : null, inferredType: inferred },
   });
 
@@ -231,7 +289,7 @@ function chooseFrame(dict, bands, bandGrades, requested = null) {
         const marks = offMark([...builtOf(c.outer).marks], bandGrades) + bands.reduce((d, b, j) => d + (b.length > 1 ? offMark([...builtOf(c.inner[j]).marks], b) : 0), 0);
         return { ...m, groups, inside, marks, dist: groups + inside, cost: L.shapePen(pageCells(dict, c.code).map((q) => [q.x, q.y, q.w, q.h]), c.code) };
       }));
-      return done(first(ranked, ['inv', 'typeMiss', 'groups', 'inside', 'inferredMiss', 'marks', 'cost']), { source: 'nested', pool: pool.length, hierarchy: 'kept' });
+      return done(first(ranked, ['inv', 'typeMiss', 'groups', 'inside', 'inferredMiss', 'marks', 'shape', 'cost']), { source: 'nested', pool: pool.length, hierarchy: 'kept' });
     }
     if (k > 8) return { frame: null, how: { source: 'none', reason: `${k} cells in groups that no nested split fits` } };
   }
@@ -257,7 +315,7 @@ function chooseFrame(dict, bands, bandGrades, requested = null) {
     const cost = c.seed ? c.seed.score : L.shapePen(pageCells(dict, c.code).map((q) => [q.x, q.y, q.w, q.h]), c.code);
     return { ...m, split: together.some((r) => !ranges.has(r)) ? 1 : 0, dist: gradeDist([...b.sig].map(Number), target), marks: offMark(m.e.marks, target), cost };
   }));
-  const best = first(ranked, ['inv', 'typeMiss', 'split', 'dist', 'inferredMiss', 'marks', 'cost']);
+  const best = first(ranked, ['inv', 'typeMiss', 'split', 'dist', 'inferredMiss', 'marks', 'shape', 'cost']);
   how.pool = pool.length;
   if (grouped) how.hierarchy = best.split ? 'relaxed' : 'kept';
   return done(best, how);
@@ -265,12 +323,13 @@ function chooseFrame(dict, bands, bandGrades, requested = null) {
 
 const round = (v) => Math.round(v * 1e4) / 1e4;
 
-// tree: {root: {id, grade, emphasisType?, bands: [[node, ...], ...], bandGrades?: [grade, ...]}}. Returns the frames file.
-// Each node's box is its rectangle on its parent's page; the root's is the page itself.
+// tree: {root: {id, grade, emphasisType?, preferShape?, letters?, bands: [[node, ...], ...], bandGrades?: [grade, ...]}}.
+// Returns the frames file. Each node's box is its rectangle on its parent's page; the root's is the page itself.
 function chooseAll(tree, dict = loadDictionary()) {
   const { L } = dict;
   const nodes = {}, warnings = [];
   const grade = (g) => GRADE[g] ?? 1;
+  const shapeOf = (n) => (SHAPES.has(n.preferShape) ? n.preferShape : 'any');
   (function visit(n, box, depth, parent) {
     if (nodes[n.id]) throw new Error(`duplicate node id ${n.id}`);
     if (depth > MAX_DEPTH) warnings.push({ id: n.id, note: `depth ${depth} is below the deepest level the reader opens (${MAX_DEPTH})` });
@@ -279,18 +338,24 @@ function chooseAll(tree, dict = loadDictionary()) {
       if (dict.types.has(n.emphasisType)) requested = n.emphasisType;
       else warnings.push({ id: n.id, note: `unknown emphasisType "${n.emphasisType}"; the dictionary names ${[...dict.types].join(', ')}` });
     }
+    if (n.preferShape != null && !SHAPES.has(n.preferShape)) {
+      warnings.push({ id: n.id, note: `unknown preferShape "${n.preferShape}"; expected ${[...SHAPES].join(', ')}; treated as any` });
+    }
     const kept = (n.bands || []).map((b, i) => ({ b, g: (n.bandGrades || [])[i] })).filter((x) => x.b.length);
     const bands = kept.map((x) => x.b);
     const kids = bands.flat();
+    const artAr = artAspect(box.w, box.h, n.letters);
     const rec = {
       depth, parent, box: [box.x, box.y, box.w, box.h].map(round), ar: round(box.w / box.h),
+      ...(n.preferShape != null && { preferShape: shapeOf(n) }), artAr: round3(artAr), shapeBucket: shapeBucket(artAr),
       pageMode: PAGE_MODE, grade: Object.keys(GRADE).find((g) => GRADE[g] === grade(n.grade)), requestedType: requested, kids: [],
     };
     nodes[n.id] = rec;
     if (!kids.length) return;
     // a group's own grade comes from the plan; without one it is its largest member's
     const bandGrades = kept.map((x) => (x.g != null ? grade(x.g) : Math.max(...x.b.map((c) => grade(c.grade)))));
-    const pick = chooseFrame(dict, bands.map((b) => b.map((c) => grade(c.grade))), bandGrades, requested);
+    const wants = kids.map((kid) => ({ shape: shapeOf(kid), letters: kid.letters }));
+    const pick = chooseFrame(dict, bands.map((b) => b.map((c) => grade(c.grade))), bandGrades, requested, wants);
     rec.frame = pick.frame;
     rec.how = pick.how;
     if (!pick.frame) {
@@ -312,7 +377,7 @@ function chooseAll(tree, dict = loadDictionary()) {
 function main(argv) {
   const arg = (name) => { const i = argv.indexOf(name); return i < 0 ? null : argv[i + 1]; };
   if (argv.includes('--help')) {
-    console.log('usage: choose_frames.cjs [--in tree.json] [--out frames.json] [--strict]\n  tree.json: {"root": {"id", "grade", "emphasisType"?, "bands": [[node, ...], ...], "bandGrades": [grade, ...]}}; stdin and stdout when omitted.\n  Every node with children gets its own 276 x 400 page.\n  --strict exits 2 when a cell could not be framed.');
+    console.log('usage: choose_frames.cjs [--in tree.json] [--out frames.json] [--strict]\n  tree.json: {"root": {"id", "grade", "emphasisType"?, "preferShape"?, "letters"?, "bands": [[node, ...], ...], "bandGrades": [grade, ...]}}; stdin and stdout when omitted.\n  Every node with children gets its own 276 x 400 page.\n  preferShape (wide, tall, square or any) only orders frames that tie on every dictionary rule.\n  --strict exits 2 when a cell could not be framed.');
     return 0;
   }
   const tree = JSON.parse(fs.readFileSync(arg('--in') || 0, 'utf8'));
@@ -323,5 +388,5 @@ function main(argv) {
   return argv.includes('--strict') && result.warnings.some((w) => w.unframed) ? 2 : 0;
 }
 
-module.exports = { SCHEMA, PAGE_MODE, loadDictionary, parseCode, nestingViolations, subtreeRanges, cutCells, vis, pageCells, inversions, emphasisOf, chooseFrame, chooseAll };
+module.exports = { SCHEMA, PAGE_MODE, loadDictionary, parseCode, nestingViolations, subtreeRanges, cutCells, vis, pageCells, inversions, emphasisOf, artAspect, shapeBucket, shapePenalty, chooseFrame, chooseAll };
 if (require.main === module) process.exitCode = main(process.argv.slice(2));

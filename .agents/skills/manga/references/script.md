@@ -8,9 +8,15 @@ Give the route three to six concrete props. For each prop, write an `id`, a plai
 
 ## Size, emphasis, and recursive depth (0–5)
 
-- **Size reflects importance for understanding.** Give each cut an explicit `grade` (`small`, `medium`, `large`) and give each page or opened split an `emphasisType` from the cut layout dictionary:
-  - `gi` (opening emphasis), `seung` (early-middle), `jeon` (late-middle turn), `gyeol` (climax at end), `ends` (before-and-after bookends), `up` (building), `down` (aftermath), `alt` (back-and-forth contrast), `multi` (two peaks), `flat` (equal steps only when truly equal).
-  - Never default a before/after or causal story to a flat equal 2×2 grid.
+- **Size reflects importance for understanding, and blocking follows actual art geometry.**
+  1. Give each cut an explicit `grade` (`small`, `medium`, `large`), optional `preferShape` (`wide`, `tall`, `square`, `any`), and give each page or opened split an `emphasisType` from the cut layout dictionary:
+     - `gi` (opening emphasis), `seung` (early-middle), `jeon` (late-middle turn), `gyeol` (climax at end), `ends` (before-and-after bookends), `up` (building), `down` (aftermath), `alt` (back-and-forth contrast), `multi` (two peaks), `flat` (equal steps only when truly equal).
+     - Never default a before/after or causal story to a flat equal 2×2 grid.
+  2. Run `artwork.py geometry` before generating sheets to inspect each cut’s pure art rectangle (`aw`, `ah`, `art_ar`, `bucket`: `tall < 0.7` / `square` / `wide > 1.4`).
+  3. Tailor every `pic` direction to its actual bucket so ink fills the long axis cleanly (no dead white bands):
+     - `tall` (`art_ar < 0.7`): stack vertical progression, call hierarchy, or top-to-bottom before/after along the vertical axis.
+     - `wide` (`art_ar > 1.4`): lay out side-by-side comparison, timeline, or left-to-right pipeline flow across the horizontal axis.
+     - `square`: center one balanced focal mechanism with clean breathing room.
 - **Recursive `beats` up to depth 5.** Any beat may contain nested `beats` (with optional stable `id`, `question`, `grade`, `emphasisType`) when opening it answers a genuinely new question (condition, exception, mechanism, proof boundary). Stop a branch once its `leafGrain` is reached; do not pad shallow stories to 5 levels, and never exceed depth 5.
 - **Dedicated child replacement.** Opening a cut replaces the entire stage with a fresh 276 × 400 page of new dedicated child cuts. Never repeat the parent’s drawing or include a filler close-up of the same scene.
 - **Trace one concrete example.** When explaining a rule, counter, or discrepancy (e.g. why a count is 0), trace one named concrete artifact end-to-end so the reader can verify the outcome visually.

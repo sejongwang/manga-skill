@@ -45,11 +45,56 @@ def inputs(edition):
     return script, plan, sha256_file(script_path)
 
 
+def plan_frames(edition, plan, script):
+    tree = frame_tree(plan, script, load_json(edition / "development-metro.json"))
+    frames = choose_frames(tree)
+    by_id = {node["id"]: node for node in walk(tree)}
+    frames["panels"] = panel_entries(by_id, frames["nodes"])
+    return frames, by_id
+
+
+def write_geometry(frames, out):
+    from art_sheets import art_geometry
+
+    integrated = frames.get("lettering") == "integrated"
+    rows = []
+    for node, panel in sorted(frames["panels"].items()):
+        box = frames["nodes"][node]["box"]
+        area = art_geometry(box, panel.get("letters", []), panel.get("kind") == "talk", integrated=integrated)
+        rows.append({"node": node, "asset": panel.get("asset"), "box": box, **area,
+                     "preferShape": panel.get("preferShape", "any")})
+    out.mkdir(parents=True, exist_ok=True)
+    write_json_atomically(out / "panel-geometry.json", rows)
+    for row in rows:
+        print("{node}  {aw:g} × {ah:g}  {art_ar:.2f}  {bucket}  prefer={preferShape}".format(**row))
+
+
+def geometry(args):
+    frames = {}
+    for path in (args.out / "frames.json", args.edition / "illustration/frames.json"):
+        if path.is_file():
+            frames = load_json(path)
+            break
+    # Prepared sheets and returns refer to their saved frames. Refresh only a pre-export layout.
+    if not frames or ("layoutFingerprint" in frames and not (path.parent / INDEX).is_file()):
+        script, plan, script_sha = inputs(args.edition)
+        fingerprint = layout_fingerprint(script_sha, script["input"]["plan"]["sha256"])
+        if frames.get("layoutFingerprint") != fingerprint:
+            lettering = frames.get("lettering", "overlay")
+            frames, _ = plan_frames(args.edition, plan, script)
+            frames.update(layoutFingerprint=fingerprint, lettering=lettering)
+            args.out.mkdir(parents=True, exist_ok=True)
+            write_json_atomically(args.out / "frames.json", frames)
+    write_geometry(frames, args.out)
+    return 0
+
+
 def prepare(args):
     from art_sheets import REGISTRATION, draw_sheet
 
     script, plan, script_sha = inputs(args.edition)
     fingerprint = layout_fingerprint(script_sha, script["input"]["plan"]["sha256"])
+    sheet_sha = sha256_file(Path(__file__).with_name("art_sheets.py"))
     routes = set(args.route)
     known_routes = {home["route"] for home in plan["homes"].values()}
     if routes - known_routes:
@@ -65,16 +110,16 @@ def prepare(args):
                 existing.get("fullFrameGuides", False)) != (
                     script_sha, sorted(routes), sorted(parents), args.lettering, REGISTRATION, args.full_frame_guides):
             raise ValueError("This output folder already holds a different illustration run. Choose a new folder.")
-        if not getattr(args, "rebuild_frames", False) and existing.get("layoutFingerprint") == fingerprint:
+        if (not getattr(args, "rebuild_frames", False) and existing.get("layoutFingerprint") == fingerprint
+                and existing.get("artSheetsSha256") == sheet_sha):
             cached = load_json(frames_path) if frames_path.is_file() else {}
             if cached.get("layoutFingerprint") == fingerprint and "pictures" in cached:
                 print(f"Using existing image jobs: {index_path}")
+                write_geometry(cached, out)
                 return 0
 
-    tree = frame_tree(plan, script, load_json(args.edition / "development-metro.json"))
-    frames = choose_frames(tree)
+    frames, by_id = plan_frames(args.edition, plan, script)
     frames["layoutFingerprint"] = fingerprint
-    by_id = {node["id"]: node for node in walk(tree)}
     if parents - frames["nodes"].keys():
         raise ValueError(f"Unknown frame parents: {', '.join(sorted(parents - frames['nodes'].keys()))}")
     groups, unframed = {}, []
@@ -115,11 +160,12 @@ def prepare(args):
 
     frames["lettering"] = args.lettering
     frames["pictures"] = pictures
-    frames["panels"] = panel_entries(by_id, frames["nodes"])
     out.mkdir(parents=True, exist_ok=True)
     write_json_atomically(frames_path, frames)
+    write_geometry(frames, out)
     write_json_atomically(index_path, {
         "layoutFingerprint": fingerprint, "scriptSha256": script_sha, "routes": sorted(routes),
+        "artSheetsSha256": sheet_sha,
         "parents": sorted(parents), "registration": REGISTRATION, "fullFrameGuides": args.full_frame_guides,
         "jobs": jobs, "unframed": unframed, "lettering": args.lettering,
     })
@@ -233,7 +279,7 @@ def ingest(args):
 
 def ingest_job(args):
     from art_sheets import REGISTRATION
-    from cut_art import cut, recover_registration, registered_cut
+    from cut_art import cut, ink_fill, recover_registration, registered_cut
 
     out = args.out
     index = load_json(out / INDEX)
@@ -295,7 +341,8 @@ def ingest_job(args):
         if cell.get("band"):
             entry["band"] = cell["band"]
         entry.update(file=file.relative_to(out).as_posix(), original=raw.relative_to(out).as_posix(),
-                     expectedAspect=round(expected_aspect, 4), speakers=cell["speakers"], warnings=warnings)
+                     expectedAspect=round(expected_aspect, 4), speakers=cell["speakers"], warnings=warnings,
+                     inkFill=ink_fill(picture))
         pictures[picture_id] = entry
         for warning in warnings:
             print(f"Warning: {picture_id}: {warning}")
@@ -313,6 +360,9 @@ def ingest_job(args):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     commands = parser.add_subparsers(dest="command", required=True)
+    measure = commands.add_parser("geometry", help="Export panel art regions in frame coordinates")
+    measure.add_argument("--edition", required=True, type=Path)
+    measure.add_argument("--out", required=True, type=Path)
     first = commands.add_parser("prepare", help="Choose fixed frames and produce image jobs")
     first.add_argument("--edition", required=True, type=Path)
     first.add_argument("--out", required=True, type=Path)
@@ -331,7 +381,7 @@ def main():
                        help="Fit identifiable panel interiors into the original stencil after a raw check fails")
     args = parser.parse_args()
     try:
-        return prepare(args) if args.command == "prepare" else ingest(args)
+        return {"geometry": geometry, "prepare": prepare, "ingest": ingest}[args.command](args)
     except (ValueError, OSError, KeyError, ImportError) as error:
         print(f"illustration: {error}", file=sys.stderr)
         return 2
