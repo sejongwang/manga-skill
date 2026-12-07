@@ -201,7 +201,8 @@ def main():
     first.add_argument("--out", required=True, type=Path)
     first.add_argument("--route", action="append", default=[], help="Illustrate a selected home route")
     first.add_argument("--parent", action="append", default=[], help="Keep the selected existing parent frame as one sheet")
-    first.add_argument("--lettering", choices=("integrated", "overlay"), default="integrated")
+    first.add_argument("--lettering", choices=("integrated", "overlay"), default="overlay",
+                       help="overlay (default): the reader letters from the script; integrated: ImageGen draws the copy")
     first.add_argument("--full-frame-guides", action="store_true",
                        help="Mark the whole panel, including its code-lettering strip")
     final = commands.add_parser("ingest", help="Import and crop an ImageGen return")

@@ -6,15 +6,15 @@ from pathlib import Path
 
 from comic_lib import (SKILL, STRINGS, event_nodes, event_scope_problem, linked_events, load_json, load_strings,
                        needs_text, sha256_file, text_scope_problem)
-from scaffold_script import VISUAL_CAP, WRITING_MODE, cover_owners, scaffold, writer_slots
+from lettering import limits, scaled
+from scaffold_script import WRITING_MODE, cover_owners, scaffold, writer_slots
 
 SCHEMA = SKILL / "assets" / "script.schema.json"
 NAMES = ["shape", "code-owned", "citations", "scope", "length", "dramatized", "texts", "stages", "beats",
          "text-share", "visual-first"]
 CODE_FIELDS = ("route", "lead", "avoid")
-TEXT_BEAT, TEXT_BEAT_LINES, CAP, SAY, SAY_LINES, SPEAKERS, LABELS, LABEL, PIC = 70, 4, 64, 30, 3, 2, 4, 14, 400
-TAG = 12
-VISUAL_SAY = 26
+# Lettering lengths (caption, say, tag, textBeat) come from lettering.limits for the script's language.
+TEXT_BEAT_LINES, SAY_LINES, SPEAKERS, LABELS, LABEL, PIC = 4, 3, 2, 4, 14, 400
 DIRECTION = 650
 EXCEPTION_TEXT = 160
 ANNOTATION = 160
@@ -137,12 +137,12 @@ def picture(key, pic, limit=PIC):
 
 
 def check_length(script, ctx):
-    bad = []
+    bad, cap = [], ctx.limits
     for key, entry in items(script, "texts"):
         nid, _, slot = key.rpartition("#")
         node = ctx.plan["nodes"].get(nid)
         if node and slot in node.get("budget", {}):
-            bad += over(f"texts.{key}", entry.get("text"), node["budget"][slot])
+            bad += over(f"texts.{key}", entry.get("text"), scaled(node["budget"][slot], ctx.lang))
     direction_limit = DIRECTION if ctx.visual_first else PIC
     for nid, cover in items(script, "covers"):
         bad += picture(f"covers.{nid}", cover, direction_limit)
@@ -153,7 +153,7 @@ def check_length(script, ctx):
         kind = beat.get("kind")
         if kind == "text":
             text = beat.get("text") or ""
-            bad += over(f"{at}.text", text, TEXT_BEAT)
+            bad += over(f"{at}.text", text, cap["textBeat"])
             lines = len(text.split("\n"))
             bad += [f"{at}.text: {lines} lines, over {TEXT_BEAT_LINES}"] if lines > TEXT_BEAT_LINES else []
         elif kind == "talk":
@@ -162,13 +162,13 @@ def check_length(script, ctx):
             bad += [f"{at}.lines: {len(lines)} lines, over {SAY_LINES}"] if len(lines) > SAY_LINES else []
             bad += [f"{at}.lines: {len(speakers)} speakers, over {SPEAKERS}"] if len(speakers) > SPEAKERS else []
             for j, line in enumerate(lines):
-                bad += over(f"{at}.lines[{j}].say", line.get("say"), SAY)
+                bad += over(f"{at}.lines[{j}].say", line.get("say"), cap["say"])
             bad += over(f"{at}.pic", beat.get("pic"), direction_limit)
-            bad += over(f"{at}.cap", beat.get("cap"), CAP)
+            bad += over(f"{at}.cap", beat.get("cap"), cap["caption"])
         elif kind == "pic":
-            bad += over(f"{at}.cap", beat.get("cap"), CAP)
+            bad += over(f"{at}.cap", beat.get("cap"), cap["caption"])
             bad += picture(at, beat, direction_limit) if "pic" in beat else []
-        bad += over(f"{at}.tag", beat.get("tag"), TAG)
+        bad += over(f"{at}.tag", beat.get("tag"), cap["tag"])
     return bad
 
 
@@ -237,9 +237,9 @@ def normalized(text):
     return "".join(ch.casefold() for ch in text if ch.isalnum())
 
 
-def caption_problems(row, visual, change, at):
+def caption_problems(row, visual, change, at, cap):
     caption = row.get("cap") or ""
-    failures = over(f"{at}.cap", caption, VISUAL_CAP)
+    failures = over(f"{at}.cap", caption, cap["caption"])
     if len(caption.splitlines()) > 2:
         failures.append(f"{at}.cap: use at most two lines")
     prose = normalized(caption)
@@ -253,10 +253,10 @@ def caption_problems(row, visual, change, at):
     return failures
 
 
-def visual_problems(row, at, stage, change, *, talking=False):
+def visual_problems(row, at, stage, change, cap, *, talking=False):
     visual = row.get("visual") or {}
     if not visual:
-        return caption_problems(row, {}, change, at)
+        return caption_problems(row, {}, change, at, cap)
     names = {prop["id"] for prop in stage.get("props", [])}
     failures = [f"{at}.visual.props: no prop {name!r} on this stage"
                 for name in visual.get("props", []) if name not in names]
@@ -269,18 +269,18 @@ def visual_problems(row, at, stage, change, *, talking=False):
     if cue and cue == normalized(change or ""):
         failures.append(f"{at}.visual.readWithoutCaption: name what is physically visible instead of repeating the change")
     if talking:
-        failures += dialogue_problems(row, at)
+        failures += dialogue_problems(row, at, cap)
         if row.get("marks") or row.get("labels"):
             failures.append(f"{at}: dialogue pictures do not carry part labels")
-    failures += caption_problems(row, visual, change, at)
+    failures += caption_problems(row, visual, change, at, cap)
     return failures
 
 
-def dialogue_problems(row, at):
+def dialogue_problems(row, at, cap):
     lines = row.get("lines") or []
     failures = [] if len(lines) <= 2 else [f"{at}.lines: use one or two brief utterances"]
     for j, line in enumerate(lines):
-        failures += over(f"{at}.lines[{j}].say", line.get("say"), VISUAL_SAY)
+        failures += over(f"{at}.lines[{j}].say", line.get("say"), cap["say"])
     return failures
 
 
@@ -320,7 +320,7 @@ def visual_event(script, event_id, event, ctx):
     face = event.get("face") or {}
     stage = script["stages"].get(event["route"], {})
     if face:
-        failures += visual_problems(face, f"{at}.face", stage, change, talking=bool(face.get("lines")))
+        failures += visual_problems(face, f"{at}.face", stage, change, ctx.limits, talking=bool(face.get("lines")))
     beats = event.get("beats") or []
     pictures = sum(beat["kind"] != "text" for beat in beats)
     if beats and pictures < 2:
@@ -337,7 +337,7 @@ def visual_event(script, event_id, event, ctx):
             if picture in previous:
                 failures.append(f"{key}.pic: the detail scene repeats another drawing")
             previous.add(picture)
-            failures += visual_problems(beat, key, stage, change, talking=beat["kind"] == "talk")
+            failures += visual_problems(beat, key, stage, change, ctx.limits, talking=beat["kind"] == "talk")
     return failures
 
 
@@ -356,7 +356,7 @@ def visual_covers(script, ctx, owners):
             failures.append(f"covers.{nid}.use: write a distinct route or chapter overview")
         else:
             stage = script["stages"].get(cover["route"], {})
-            failures += visual_problems(cover, f"covers.{nid}", stage, None)
+            failures += visual_problems(cover, f"covers.{nid}", stage, None, ctx.limits)
     return failures
 
 
@@ -398,7 +398,8 @@ def check(script, plan, metro, sha, strings=STRINGS, strict=False, routes=None):
     `routes` limits rules 8 and 9 to those home routes, so one route can be checked while others are unwritten.
     """
     visual_first = isinstance(script, dict) and script.get("writing") == WRITING_MODE
-    ctx = Context(plan, metro, sha, strings, routes, visual_first)
+    lang = script.get("lang") if isinstance(script, dict) else None
+    ctx = Context(plan, metro, sha, strings, routes, visual_first, lang)
     results = []
     for number, (name, fn) in enumerate(zip(NAMES, CHECKS), 1):
         try:
@@ -417,8 +418,9 @@ def check(script, plan, metro, sha, strings=STRINGS, strict=False, routes=None):
 
 
 class Context:
-    def __init__(self, plan, metro, sha, strings, routes=None, visual_first=False):
+    def __init__(self, plan, metro, sha, strings, routes=None, visual_first=False, lang=None):
         self.plan, self.metro, self.sha, self.strings, self.routes = plan, metro, sha, strings, routes
+        self.lang, self.limits = lang, limits(lang)
         self.needs = needs_text(plan)
         self.visual_first = visual_first
         self.event_nodes = event_nodes(plan)

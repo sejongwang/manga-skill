@@ -1,0 +1,232 @@
+"""One lettering system: shared budgets, fixed role sizes, overlay by default, and the reader check."""
+
+import json
+import re
+import shutil
+import sys
+import tempfile
+import unittest
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[1]
+SKILL = ROOT / ".agents" / "skills" / "manga"
+sys.path.insert(0, str(SKILL / "scripts"))
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+
+import check_reader
+import test_pipeline
+from lettering import KO_SCALE, LIMITS, limits, scaled, text_width, wrapped_rows
+from scaffold_script import limits_text
+
+EN = ("The exporter wrote a whole new page before it touched the old one, "
+      "so an interruption left the earlier file safe in the tray for the next run")
+KO = "내보내기는 예전 파일을 건드리기 전에 새 페이지를 끝까지 썼고 중간에 끊겨도 이전 파일은 그대로 남았다 다음 실행도 같은 파일을 읽었다"
+CAST = [{"id": "A", "look": "A tall figure in a grey coat."}, {"id": "B", "look": "A short figure with round glasses."}]
+
+
+def full_parts(out, lang, caption=None):
+    """Rewrite the pipeline test's parts with captions, a tag and a two-line dialogue at the lang's budgets."""
+    cap = limits(lang)
+    base = KO if lang == "ko" else EN
+    size = caption or cap["caption"]
+    for part in (out / "script.parts").glob("*.json"):
+        doc = json.loads(part.read_text(encoding="utf-8"))
+        for stage in doc["stages"].values():
+            stage["cast"] = CAST
+        if lang == "ko":
+            for key, entry in doc.get("texts", {}).items():
+                entry["text"] = "내보내기 저장" if key.endswith("#head") else "변경 하나가 내보내는 동안 기존 파일을 지켰다."
+        for event in doc["events"].values():
+            facts = event["face"]["facts"]
+            event["face"]["cap"] = base[:size].rstrip()
+            first, second = event["beats"]
+            first["cap"] = base[7:7 + size].rstrip()
+            first["tag"] = base[3:3 + cap["tag"]].rstrip()
+            event["beats"][1] = {
+                "kind": "talk", "pic": second["pic"], "dramatized": True, "facts": facts,
+                "cap": base[11:11 + size].rstrip(),
+                "visual": {"kind": "dialogue", "props": ["page"], "accent": "The tray edge.",
+                           "readWithoutCaption": "Two figures point at the tray."},
+                "lines": [{"who": "A", "say": base[2:2 + cap["say"]].rstrip(), "facts": facts},
+                          {"who": "B", "say": base[20:20 + cap["say"]].rstrip(), "facts": facts}]}
+        part.write_text(json.dumps(doc, ensure_ascii=False), encoding="utf-8", newline="\n")
+
+
+class Edition:
+    """The pipeline test's edition, written by its helpers into a temporary folder."""
+
+    def __init__(self, case):
+        self.pipe = test_pipeline.PipelineTest("test_reader_embeds_art_keeps_frames_and_preserves_sources")
+        self.pipe.setUp()
+        case.addCleanup(self.pipe.doCleanups)
+        self.out, self.run = self.pipe.out, self.pipe.run_tool
+
+    def script(self, lang, caption=None, status=0):
+        self.pipe.prepare("--lang", lang)
+        self.pipe.write_parts()
+        full_parts(self.out, lang, caption)
+        return self.run("manga.py", "finish", "--out", self.out, status=status)
+
+    def illustrate(self, *args):
+        """Prepare the sheets and ingest a plain drawing into every picture area."""
+        from PIL import Image, ImageDraw
+        art = self.out / "illustration"
+        self.run("artwork.py", "prepare", "--edition", self.out, "--out", art, *args)
+        for job in json.loads((art / "image-jobs.json").read_text(encoding="utf-8"))["jobs"]:
+            layout = json.loads((art / job["layout"]).read_text(encoding="utf-8"))
+            with Image.open(art / job["reference"]) as ref:
+                page = ref.convert("RGB")
+            draw = ImageDraw.Draw(page)
+            for cell in layout["cells"]:
+                if "area" in cell:
+                    x, y, w, h = cell["area"]
+                    draw.rectangle((x, y, x + w - 1, y + h - 1), fill="white")
+                    draw.ellipse((x + w * .3, y + h * .3, x + w * .7, y + h * .7), outline="black", width=6)
+            raw = self.pipe.root / f"{job['id']}.png"
+            page.save(raw)
+            self.run("artwork.py", "ingest", "--out", art, "--job", job["id"], "--image", raw)
+        return art
+
+
+class BudgetTest(unittest.TestCase):
+    def test_korean_budget_is_a_share_of_the_english_one(self):
+        self.assertEqual(limits("en"), LIMITS)
+        self.assertEqual(limits("ko")["caption"], round(LIMITS["caption"] * KO_SCALE))
+        self.assertEqual(scaled(0, "ko"), 0)
+        self.assertEqual(scaled(64, "fr"), 64)
+
+    def test_the_brief_states_the_shared_numbers(self):
+        for lang in ("en", "ko"):
+            cap = limits(lang)
+            text = limits_text(lang)
+            self.assertIn(f"Caption: at most {cap['caption']} code points in two lines", text)
+            self.assertIn(f"up to two lines of {cap['say']} each", text)
+            self.assertIn(f"is at most {cap['tag']} code points", text)
+            self.assertNotIn("{caption}", text)
+
+    def test_wide_text_takes_more_rows(self):
+        self.assertAlmostEqual(text_width("가나"), 2 / KO_SCALE)
+        self.assertGreater(wrapped_rows(KO[:30], 20), wrapped_rows(EN[:30], 20))
+
+    def test_finish_holds_a_korean_script_to_the_korean_budget(self):
+        edition = Edition(self)
+        edition.script("ko")
+        brief = (edition.out / "briefs" / "export.md").read_text(encoding="utf-8")
+        self.assertIn(f"Caption: at most {limits('ko')['caption']} code points", brief)
+        failure = Edition(self).script("ko", caption=LIMITS["caption"], status=1)
+        self.assertIn(f"over {limits('ko')['caption']}", failure)
+
+    def test_an_english_script_may_use_the_english_budget(self):
+        Edition(self).script("en")
+
+
+class LetteringModeTest(unittest.TestCase):
+    def test_overlay_is_the_default(self):
+        edition = Edition(self)
+        edition.script("en")
+        art = edition.out / "illustration"
+        edition.run("artwork.py", "prepare", "--edition", edition.out, "--out", art)
+        self.assertEqual(json.loads((art / "frames.json").read_text(encoding="utf-8"))["lettering"], "overlay")
+        prompts = list(art.glob("**/*.prompt.txt"))
+        self.assertTrue(prompts)
+        for prompt in prompts:
+            self.assertNotIn("measured as font size", prompt.read_text(encoding="utf-8"))
+
+    def test_integrated_prompt_names_one_size_per_role(self):
+        edition = Edition(self)
+        edition.script("en")
+        art = edition.out / "illustration"
+        edition.run("artwork.py", "prepare", "--edition", edition.out, "--out", art, "--lettering", "integrated")
+        prompts = [p.read_text(encoding="utf-8") for p in art.glob("**/*.prompt.txt")]
+        self.assertTrue(prompts)
+        for prompt in prompts:
+            sizes = re.search(r"caption and dialogue (\d+) px, panel head (\d+) px, date tag (\d+) px", prompt)
+            self.assertIsNotNone(sizes, prompt[-600:])
+            body, head, tag = map(int, sizes.groups())
+            self.assertLess(tag, body)
+            self.assertLess(body, head)
+
+    def test_reader_has_no_fit_scaling_and_roles_live_in_css_variables(self):
+        js = (SKILL / "assets" / "reader" / "reader.js").read_text(encoding="utf-8")
+        css = (SKILL / "assets" / "reader" / "reader.css").read_text(encoding="utf-8")
+        self.assertNotRegex(js, r"SHRINK|GROW|f \*= \.92")
+        for role in ("sheet", "title", "head", "cap", "say", "tag", "body", "label"):
+            self.assertRegex(css, rf"--{role}-size:[\d.]+")
+        self.assertIn(':root[data-lettering="overlay"]{--letter-font:Gaegu', css)
+        sized = re.findall(r"font-size:([^;}]+)", css.split("/* chrome */")[0])
+        self.assertTrue(sized)
+        for value in sized:
+            self.assertRegex(value, r"^calc\(var\(--b\)\*var\(--[a-z]+-size\)\)$")
+
+
+def leaf(cell_id, sizes, clipped=False, overflow=()):
+    return {"id": cell_id, "visible": True, "clipped": clipped, "overflow": list(overflow), "sizes": sizes}
+
+
+def view(leaves, fonts=("Gaegu", "system-ui"), open_id=None, header_overflow=False):
+    return {"viewport": [1280, 800], "open": open_id, "state": {
+        "leaves": leaves, "errors": [], "fonts": list(fonts), "bodyRoles": ["title", "head", "cap", "say", "body"],
+        "header": {"overflow": header_overflow, "sizes": {"sheet": [21.8], "body": [13.6]}}}}
+
+
+class EvaluateTest(unittest.TestCase):
+    def test_consistent_page_passes(self):
+        problems, _ = check_reader.evaluate([view([leaf("a", {"cap": [13.6], "tag": [10.9]}),
+                                                   leaf("b", {"cap": [13.6], "say": [13.6]})])])
+        self.assertEqual(problems, [])
+
+    def test_each_rule_reports(self):
+        cases = {
+            "role cap is 12.5 px in b but 13.6 px in a": [view([leaf("a", {"cap": [13.6]}), leaf("b", {"cap": [12.5]})])],
+            "3 font families": [view([leaf("a", {"cap": [13.6]})], fonts=("Gaegu", "Arial", "system-ui"))],
+            "smallest reading text is 11.0 px in a, under 12 px": [view([leaf("a", {"say": [11.0]})])],
+            "a does not fit": [view([leaf("a", {"cap": [13.6]}, clipped=True)], open_id="p")],
+            "header overflows": [view([], header_overflow=True)],
+        }
+        for expected, views in cases.items():
+            with self.subTest(expected):
+                problems, _ = check_reader.evaluate(views)
+                self.assertTrue(any(expected in line for line in problems), problems)
+
+    def test_opened_views_do_not_compare_sizes(self):
+        problems, _ = check_reader.evaluate([view([leaf("a", {"cap": [35.0]}), leaf("b", {"cap": [13.6]})],
+                                                  open_id="a")])
+        self.assertEqual(problems, [])
+
+
+BROWSER = check_reader.find_browser()
+
+
+@unittest.skipUnless(BROWSER and shutil.which("node"), "needs Node.js and a Chromium browser")
+class ReaderCheckTest(unittest.TestCase):
+    def build(self, lang):
+        edition = Edition(self)
+        edition.script(lang)
+        edition.illustrate()
+        edition.run("build_reader.py", "--edition", edition.out)
+        return edition
+
+    def test_full_korean_edition_fits_at_one_size(self):
+        edition = self.build("ko")
+        result = edition.run("check_reader.py", "--edition", edition.out, "--browser", BROWSER, "--json")
+        report = json.loads(result[result.index("{"):])
+        self.assertTrue(report["ok"], report["problems"])
+        fit = report["views"][0]
+        self.assertLessEqual(len(fit["fonts"]), 2)
+        self.assertGreaterEqual(fit["smallestBodyPx"], 12)
+
+    def test_overlong_text_is_clipped_and_fails_instead_of_shrinking(self):
+        edition = self.build("ko")
+        reader = edition.out / "reader" / "index.html"
+        html = reader.read_text(encoding="utf-8")
+        caption = json.dumps(KO[7:7 + limits("ko")["caption"]].rstrip(), ensure_ascii=False)
+        self.assertIn(caption, html)
+        overlong = json.dumps(" ".join([KO] * 6), ensure_ascii=False)
+        reader.write_text(html.replace(caption, overlong), encoding="utf-8", newline="\n")
+        result = edition.run("check_reader.py", "--edition", edition.out, "--browser", BROWSER, "--json", status=1)
+        report = json.loads(result[result.index("{"):])
+        self.assertTrue(any("does not fit" in line for line in report["problems"]), report["problems"])
+
+
+if __name__ == "__main__":
+    unittest.main()

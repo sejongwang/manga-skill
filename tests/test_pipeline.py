@@ -240,7 +240,8 @@ class PipelineTest(unittest.TestCase):
         self.run_tool("manga.py", "finish", "--out", self.out)
         art = self.out / "illustration"
         root = "cut:route:export"
-        self.run_tool("artwork.py", "prepare", "--edition", self.out, "--out", art, "--parent", root)
+        self.run_tool("artwork.py", "prepare", "--edition", self.out, "--out", art, "--parent", root,
+                      "--lettering", "integrated")
         frames = read(art / "frames.json")
         frame_bytes = (art / "frames.json").read_bytes()
         self.assertEqual(frames["lettering"], "integrated")

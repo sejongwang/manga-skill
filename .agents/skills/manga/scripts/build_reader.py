@@ -165,7 +165,7 @@ def reader_data(plan, metro, script, frames, manifest, art, root):
     left, top, width, height = records[root]["box"]
     routes = {route["id"]: route for route in metro["routes"]}
     images, sources, variants, missing = {}, {}, {}, set()
-    integrated = manifest.get("lettering", frames.get("lettering", "integrated")) == "integrated"
+    integrated = manifest.get("lettering", frames.get("lettering", "overlay")) == "integrated"
 
     def build(node_id, inherited=None, head_inherited=None):
         panel = panels[node_id]

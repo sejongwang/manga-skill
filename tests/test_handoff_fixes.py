@@ -218,10 +218,10 @@ class FaceCaptionBudgetTest(unittest.TestCase):
     """(b) The face caption the brief asks for never exceeds what check_script accepts."""
 
     def test_brief_budget_is_capped_at_the_visual_caption_limit(self):
-        import check_script
-        from scaffold_script import VISUAL_CAP, slot_line
-        self.assertIs(check_script.VISUAL_CAP, VISUAL_CAP)
-        for budget, expected in ((64, VISUAL_CAP), (40, 40)):
+        from lettering import limits
+        from scaffold_script import slot_line
+        cap = limits("en")["caption"]
+        for budget, expected in ((64, cap), (40, 40)):
             node = {"budget": {"head": 20, "body": budget},
                     "texts": [{"slot": "body", "needsText": "summary too long", "medium": "caption"}]}
             line = slot_line(node, "body", "e")

@@ -69,7 +69,7 @@ flowchart TD
 
 **Opening a panel reveals the next scenes.** The script defines what the closed panel shows, which scenes it opens into, and the facts each scene can depict. The script can nominate one of those scenes for more space. Reconstructed dialogue carries citations and is marked as dramatized in the script. [Script contract](.agents/skills/manga/references/script.md)
 
-**The frame coordinates are set before illustration.** ImageGen draws inside prepared sheets. The importer checks the registration guides, then crops accepted artwork into the fixed rectangles. The reader assembles the panels and can typeset captions and dialogue from the script with `--lettering overlay` at artwork preparation. [Illustration workflow](.agents/skills/manga/references/illustration.md)
+**The frame coordinates are set before illustration.** ImageGen draws inside prepared sheets. The importer checks the registration guides, then crops accepted artwork into the fixed rectangles. By default the reader typesets titles, captions, dialogue and tags from the script, one font size per role, and `check_reader.py` confirms they fit and stay readable; `--lettering integrated` has ImageGen draw the copy instead. [Illustration workflow](.agents/skills/manga/references/illustration.md)
 
 ## Files in an edition
 

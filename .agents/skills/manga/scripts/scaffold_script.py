@@ -7,11 +7,11 @@ from pathlib import Path
 from comic_lib import (SCRIPT_SCHEMA, STRINGS, avoid, event_nodes, facts_by_node, home_route, lead, leg_ends,
                        linked_events, load_json, load_strings, needs_text, preorder, reach_claims, route_by_id,
                        sha256_file, slug, text_owner, text_slot, write_json)
+from lettering import limits, scaled
 
 EXCERPT = 300
 KIND_ORDER = {kind: i for i, kind in enumerate(["event", "claim", "unknown", "transfer", "leg", "source", "observed"])}
 WRITING_MODE = "visual-first"
-VISUAL_CAP = 48  # a face or beat caption in visual-first mode; check_script enforces it
 COVER_KINDS = {"chapter", "route"}
 
 LIMITS = """\
@@ -57,12 +57,21 @@ the main change, set `featuredBeat` to its one-based position so the cut diction
 Read the captions and dialogue in order to check that the setup, change, and outcome are clear.
 Connectors such as "But" introduce concrete actions or observations. Existing storyboard captions
 and lines can carry forward when the records support them.
-Caption: at most 48 code points in two lines. Dialogue: up to two lines of 26 each. A short `tag`
-is at most 12 code points. The first beat inherits a time tag from its lead when available.
+Caption: at most {caption} code points in two lines. Dialogue: up to two lines of {say} each. A short `tag`
+is at most {tag} code points. The first beat inherits a time tag from its lead when available.
 Each authored claim or depiction must carry fact IDs. Cite only the brief's scoped facts. Keep
 the do-not-assert boundaries intact even if leaving the outcome unresolved makes the story less tidy.
 A `texts` entry is `{"text":"<text>","facts":["<fact id>"]}` and obeys the budget in the brief.
 """
+
+
+def limits_text(lang):
+    """The writing limits with the lettering budget for lang filled in."""
+    text = LIMITS
+    for name, count in limits(lang).items():
+        text = text.replace("{" + name + "}", str(count))
+    return text
+
 
 def cover_owners(plan, metro):
     """The writer responsible for each chapter and route illustration."""
@@ -107,18 +116,19 @@ def excerpt(value):
     return value if len(value) <= EXCERPT else value[:EXCERPT] + "…"
 
 
-def slot_line(node, name, event=None):
+def slot_line(node, name, event=None, lang="en"):
     t = text_slot(node, name)
     if t is None:
         return f"{name}: no slot"
-    if "needsText" in t and not node["budget"][name]:
+    budget = scaled(node["budget"][name], lang)
+    if "needsText" in t and not budget:
         return f"{name}: none wanted (budget 0; plan says {t['needsText']})"
     if "needsText" in t and event is not None and name == "body" and WRITING_MODE == "visual-first":
         # writer_slots drops an event body in this mode: a texts entry for it would never reach the page.
         return (f"{name}: needsText ({t['needsText']}), write it as the face caption "
-                f"`events[\"{event}\"].face.cap`, at most {min(node['budget'][name], VISUAL_CAP)} code points")
+                f"`events[\"{event}\"].face.cap`, at most {min(budget, limits(lang)['caption'])} code points")
     if "needsText" in t:
-        return f"{name}: needsText ({t['needsText']}), write `texts[\"{node['id']}#{name}\"]`"
+        return f"{name}: needsText ({t['needsText']}), write `texts[\"{node['id']}#{name}\"]`, at most {budget} code points"
     if "missing" in t:
         return f"{name}: missing ({t['missing']})"
     return f"{name}: \"{quote(t['text'])}\" [{', '.join(t['facts']) or 'shown, no fact of its own'}]"
@@ -203,9 +213,9 @@ class Brief:
                        f"tag \"{quote(step['tag'])}\", connector \"{step['connector']}\" (code letters these; "
                        f"do not repeat them)")
         out += [f"- node `{nid}`, time {quote(ev.get('time'))}, grade {node['grade']}, role {node['role']['value']} "
-                f"({node['role']['basis']}), budget head {node['budget']['head']} / body {node['budget']['body']}",
-                f"- planned face {slot_line(node, 'head')}",
-                f"- planned face {slot_line(node, 'body', e)}"]
+                f"({node['role']['basis']}), budget head {scaled(node['budget']['head'], self.lang)} / body {scaled(node['budget']['body'], self.lang)}",
+                f"- planned face {slot_line(node, 'head', lang=self.lang)}",
+                f"- planned face {slot_line(node, 'body', e, self.lang)}"]
         for part in node["children"]:
             child = self.node(part)
             shows = [t["slot"] for t in child["texts"]] + ([f"{len(child['cards'])} cards"] if child["cards"] else [])
@@ -236,7 +246,7 @@ class Brief:
         out = [f"### `{nid}` ({node['kind']}, grade {node['grade']}, role {node['role']['value']}, "
                f"depth {node['depth']})", ""]
         for slot, reason in slots:
-            out.append(f"- write `texts[\"{nid}#{slot}\"]`, at most {node['budget'][slot]} code points "
+            out.append(f"- write `texts[\"{nid}#{slot}\"]`, at most {scaled(node['budget'][slot], self.lang)} code points "
                        f"(plan says: {reason})")
         for slot in ("head", "body"):
             t = text_slot(node, slot)
@@ -281,7 +291,7 @@ class Brief:
                f"Write `script.parts/{slug(rid)}.json`. Every sentence is in language `{self.lang}`. "
                "Write the stage, each event's change, face and beats, the assigned covers, and the text slots. "
                "Fill in this skeleton:", "", "```json", self.skeleton(rid, mine, owned, covers), "```", "",
-               LIMITS, "", "## Route", "",
+               limits_text(self.lang), "", "## Route", "",
                f"- id `{rid}`, number {quote(route.get('number'))}, color {quote(route.get('color'))}",
                f"- title: {quote(route.get('title'))}",
                f"- question: {quote(route.get('question'))}",

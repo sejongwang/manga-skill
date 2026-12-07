@@ -1,14 +1,18 @@
 """Draw one ImageGen reference sheet from each selected parent frame."""
 
 import json
-import textwrap
 
 from PIL import Image, ImageDraw, ImageFont
+
+from lettering import wrapped_rows
 
 BORDER = 5
 MARGIN = 24
 EDIT_SIZE = (1024, 1536)
 REGISTRATION = "red-frames/v1"
+# The reader's base lettering size in page units (reader.js CONFIG.font) and its role multiples (reader.css).
+READER_FONT = 10.5
+ROLE_SIZES = {"caption and dialogue": 1, "panel head": 1.2, "date tag": .8}
 STYLE = """[Drawing style]
 - Draw an explanatory black-and-white science webcomic. People have round heads, line bodies and line limbs, with blank faces. Show reactions through posture and gesture.
 - Use fine, slightly irregular black pen lines on pure white. Omit shading, gradients, textures and background decoration.
@@ -41,7 +45,22 @@ LIMITS = """[Do not assert]
 Show only the visible observations described for each panel. Use the illustrations to represent recorded contrasts, changes, or chronology. Leave the cause, scale, duration, and resolution of an unverified outcome visually open. Omit evidence-free mechanisms, effect arrows, and success or failure marks that would settle an open question."""
 
 
-def artwork_prompt(size, layout, directions, routes, stages, boundaries, integrated):
+def letter_px(frames, parent, size):
+    """Font size in sheet px at which the reader would letter this parent's children, opened about as large as the page."""
+    page = frames.get("page") or {"w": 276, "h": 400}
+    _, _, pw, ph = frames["nodes"][parent]["box"]
+    width, height = size
+    scale = min((width - 2 * MARGIN) / pw, (height - 2 * MARGIN) / ph)
+    return READER_FONT * scale * min(pw / page["w"], ph / page["h"])
+
+
+def integrated_sizes(px):
+    sizes = ", ".join(f"{role} {round(px * k)} px" for role, k in ROLE_SIZES.items())
+    return (f"Letter every panel at the same sizes, measured as font size: {sizes}. "
+            "Use one regular font for all copy; do not enlarge or shrink copy to fill a panel.")
+
+
+def artwork_prompt(size, layout, directions, routes, stages, boundaries, integrated, px=None):
     stage_lines = []
     for index, route in enumerate(routes, 1):
         stage = stages[route]
@@ -71,7 +90,7 @@ def artwork_prompt(size, layout, directions, routes, stages, boundaries, integra
         INTEGRATED_DIALOGUE if integrated else DIALOGUE,
         "[Stage]\n" + "\n".join(stage_lines),
         "[Cell directions]\n" + "\n".join(directions),
-        INTEGRATED_LETTERING if integrated else LETTERING,
+        INTEGRATED_LETTERING + ("\n" + integrated_sizes(px) if px else "") if integrated else LETTERING,
         LIMITS + ("\n" + "\n".join(f"- {line}" for line in boundaries) if boundaries else ""),
     ])
 
@@ -80,8 +99,9 @@ def lettering_band(w, h, letters, talk=False):
     """Return the side and share of the frame reserved for code-set lettering."""
     if not any(letters):
         return "top", 0
-    rows = sum(len(textwrap.wrap(paragraph, width=max(8, round(w / (h * .039)))))
-               for line in letters if line for paragraph in line.splitlines())
+    # Rows at the frame's letters per row, counting a Hangul or other wide character as 1 / KO_SCALE letters.
+    per_row = max(8, round(w / (h * .039)))
+    rows = sum(wrapped_rows(paragraph, per_row) for line in letters if line for paragraph in line.splitlines())
     return "top", min(.58, max(.21, .10 + rows * .105))
 
 
@@ -195,6 +215,7 @@ def draw_sheet(name, parent, frames, by_id, selected, stages, reference, *, inte
         directions.append(" ".join(notes))
         cell.update(picture=art["id"], area=[ax, ay, aw, ah], output=output, kind=art["kind"], speakers=speakers)
     image.save(reference)
-    prompt = artwork_prompt(size, layout, directions, routes, stages, boundaries, integrated)
+    prompt = artwork_prompt(size, layout, directions, routes, stages, boundaries, integrated,
+                            letter_px(frames, parent, size) if integrated else None)
     return {"sheet": name, "node": parent, "size": size, "cells": cells, "registration": REGISTRATION,
             "lettering": "integrated" if integrated else "overlay"}, prompt

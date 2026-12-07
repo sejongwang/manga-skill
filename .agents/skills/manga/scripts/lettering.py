@@ -1,0 +1,55 @@
+"""The lettering budget in one place: the brief states it, check_script enforces it, check_reader measures it.
+
+The reader sets every role at one fixed size and never shrinks text to fit, so these counts are what keep a
+cell from overflowing. A Hangul syllable in the embedded Gaegu face is about 1.7 times as wide as an average
+Latin letter (14.5 px against 8.6 px at 20 px), so a Korean edition gets KO_SCALE of each English count.
+"""
+import unicodedata
+
+# English counts in code points. Captions take two lines, dialogue two lines per beat in visual-first mode.
+LIMITS = {"caption": 48, "say": 26, "tag": 12, "textBeat": 70}
+KO_SCALE = 0.6
+SCALES = {"ko": KO_SCALE}
+# Smallest body lettering, in screen px, at the default page-fit zoom in the reference viewport.
+MIN_BODY_PX = 12
+REFERENCE_VIEWPORT = (1280, 800)
+# Width of a wide (East Asian) character in units of an average Latin letter, for band estimates.
+WIDE = 1 / KO_SCALE
+
+
+def scale(lang):
+    return SCALES.get(lang, 1.0)
+
+
+def scaled(count, lang):
+    """A code-point budget for writing in lang; zero stays zero, any positive budget keeps at least one."""
+    return count if count <= 0 else max(1, round(count * scale(lang)))
+
+
+def limits(lang):
+    return {name: scaled(count, lang) for name, count in LIMITS.items()}
+
+
+def text_width(text):
+    """Width of text in average Latin letters."""
+    return sum(WIDE if unicodedata.east_asian_width(ch) in "WF" else 1 for ch in text)
+
+
+def wrapped_rows(text, per_row):
+    """Rows text needs at per_row Latin letters per row, breaking at spaces and inside long words."""
+    rows = 0
+    for paragraph in text.splitlines() or [""]:
+        line = 0.0
+        rows += 1
+        for word in paragraph.split(" "):
+            width = text_width(word)
+            need = width + (1 if line else 0)
+            if line and line + need > per_row:
+                rows += 1
+                line = 0.0
+                need = width
+            while need > per_row:
+                rows += 1
+                need -= per_row
+            line += need
+    return rows

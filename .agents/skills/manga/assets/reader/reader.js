@@ -221,10 +221,9 @@ const PX = 20; // layout px of the base size inside a cell box; the box is zoome
 // One type system. A cell's base size comes from its parent's box: the zoom the camera opens that parent at (camFor's
 // rule, over the parent's own children so a sibling opening never changes it). Siblings share one base, and every
 // opened parent letters its children at the same screen size as the page at its fit, CONFIG.font * sBase. Each role is a fixed
-// multiple of the base (reader.css): tag, chip and small labels .8 (never shrunk), body, caption, dialogue 1, head 1.2,
-// big head 1.5. A cell shrinks its own type only to fit, down to FLOOR; a cell of lettering alone may grow to 1.2.
-// What still does not fit at the floor loses lines from the end, with an ellipsis.
-const SHRINK = [1, .95, .9, .85, .8], GROW = [1.2, 1.1], LETTER_SHRINK = [...SHRINK, .75, .7, .65, .6];
+// multiple of the base with its own family (reader.css variables), so one role reads at one size in every cell.
+// A cell never shrinks or grows its type to fit: text that does not fit loses lines from the end, with an ellipsis,
+// and the cell reports clipped, which check_reader.py fails so the script gets shorter text.
 function openZoom(P) {
   if (!P || P.isPage || !P.t || !P.leaves) return sBase;
   const q = vis(P.t), {aw, ah} = avail(), fit = Math.min((aw - 36) / q.w, (ah - 36) / q.h);
@@ -233,7 +232,6 @@ function openZoom(P) {
   return z < sBase * 1.1 ? sBase : z > sClose * .91 ? sClose : z;
 }
 const fontWorld = n => CONFIG.font * sBase / openZoom(n.owner);
-const canGrow = n => { const d = n.node, c = d.cell || {}; return !c.pic && ['link', 'unknown', 'event', 'beat'].includes(d.kind) && c.beat !== 'talk'; };
 // A stop time is an ISO stamp; it shows as a short date in the page language. Other text is kept as written.
 const shortDate = (() => {
   let f = null; try { f = new Intl.DateTimeFormat(DATA.lang || 'ko', {month: 'short', day: 'numeric', timeZone: 'UTC'}); } catch (_) {}
@@ -379,17 +377,13 @@ function layoutCell(C, n, T, fw) {
   el.classList.toggle('has-chip', !!C.chip && !C.chip.hidden);
   C.body.querySelectorAll('.clamp, [hidden]').forEach(e => { e.classList.remove('clamp'); e.style.webkitLineClamp = ''; e.hidden = false; });
   const metro = C.body.querySelector('.metro');
-  let f = 1;
   const ok = () => {
     if (metro) { metro.classList.remove('stagger'); if (!metroOk(C)) metro.classList.add('stagger'); }
-    return (!n.talk || placeTalk(C, f)) && fits(C);
+    return (!n.talk || placeTalk(C, 1)) && fits(C);
   };
-  const steps = C.band ? LETTER_SHRINK : canGrow(n) ? GROW.concat(SHRINK) : SHRINK;
-  for (f of steps) {
-    el.style.fontSize = (PX * f).toFixed(2) + 'px';
-    if (ok()) { C.fit = f; C.clipped = false; return; }
-  }
-  C.fit = f; C.clipped = true; clip(C, ok);
+  el.style.fontSize = PX + 'px';
+  C.fit = 1; C.clipped = !ok();
+  if (C.clipped) clip(C, ok);
 }
 function paint(n, alpha, e) {
   let C = cells.get(n.id);
@@ -409,16 +403,19 @@ function paint(n, alpha, e) {
 // The sheet header (title, subtitle, dramatization note) rides the same zoom as the cells.
 const header = (() => {
   const el = h('div', 'cell sheet-head', null, txtEl), body = h('div', 'in', null, el);
+  el.style.setProperty('--b', PX + 'px');
   h('h1', null, DATA.title || '', body); if (DATA.subtitle) h('p', 'sub', DATA.subtitle, body);
   const talks = d => (d.cell && d.cell.beat === 'talk') || kidsOf(d).some(talks);
   if (talks(DATA.root)) h('p', 'note', STR.dramatized, body);
   return {el, body, key: ''};
 })();
 function paintHeader(e) {
-  const C = header, R = HEAD_RECT, K = PX / (CONFIG.font * 1.3);
+  // The header letters at the page's base like every cell at the page fit; a title too long for it overflows and is reported.
+  const C = header, R = HEAD_RECT, K = PX / CONFIG.font;
   if (C.key !== String(fontsReady)) {
     C.el.style.transform = 'none'; C.el.style.width = R.w * K + 'px'; C.el.style.height = R.h * K + 'px';
-    for (let f = 1; f > .4; f *= .92) { C.el.style.fontSize = PX * f + 'px'; if (C.body.scrollHeight <= C.body.clientHeight + 1) break; }
+    C.el.style.setProperty('--b', PX + 'px'); C.el.style.fontSize = PX + 'px';
+    C.overflow = !roomy(C.body);
     C.key = String(fontsReady);
   }
   C.el.style.transform = 'translate(' + ((R.x - e.x) * e.s).toFixed(2) + 'px,' + ((R.y - e.y) * e.s).toFixed(2) + 'px) scale(' + (e.s / K).toFixed(5) + ')';
@@ -772,8 +769,20 @@ let rt = 0; addEventListener('resize', () => { clearTimeout(rt); rt = setTimeout
 
 // ---------- state for tests and screenshots ----------
 // Lettering roles as reader.css sizes them; state() reports each in screen px so siblings can be compared.
-const ROLES = {tag: '.tag', chip: '.chip', small: '.meta, .time, .conn', title: '.head.big', head: '.head:not(.big), .letter .lead',
-  body: '.body, .cap, .letter p:not(.lead), .lab, .row, .routes li', say: '.say'};
+// BODY_ROLES are the reading text that check_reader.py holds to its minimum size; tags and labels are metadata.
+const ROLES = {title: '.head.big', head: '.head:not(.big), .letter .lead', cap: '.cap, .letter p:not(.lead)', say: '.say',
+  body: '.body, .lab, .row, .routes li', tag: '.tag', label: '.chip, .meta, .time, .conn'};
+const BODY_ROLES = ['title', 'head', 'cap', 'say', 'body'];
+// The families the lettering uses: the first name of each element's computed font-family, over all drawn text.
+function fontsUsed() {
+  const seen = new Set();
+  txtEl.querySelectorAll('.cell *').forEach(x => {
+    if (![...x.childNodes].some(t => t.nodeType === 3 && t.textContent.trim()) || x.closest('[hidden]')) return;
+    if (getComputedStyle(x.closest('.cell')).visibility === 'hidden') return;
+    seen.add(getComputedStyle(x).fontFamily.split(',')[0].trim().replace(/^["']|["']$/g, ''));
+  });
+  return [...seen].sort();
+}
 function state() {
   const leaves = leafList.map(n => {
     const C = cells.get(n.id), frame = rects.get(n.id)?.frame;
@@ -805,7 +814,12 @@ function state() {
       times: C ? [...C.el.querySelectorAll('.metro .time')].map(e => e.textContent) : [], tails, cap,
       visible: !!R && R.x < vw && R.y < vh && R.x + R.w > 0 && R.y + R.h > 0};
   });
+  const hb = header.el.getBoundingClientRect();
   return {focus: focus ? focus.node.id : null, leaves, errors: errors.slice(), cam: {...cam}, stops: {sAll, sBase, sClose}, stop: stopIdx,
+    header: {overflow: !!header.overflow, rect: {x: hb.x, y: hb.y, w: hb.width, h: hb.height},
+      sizes: Object.fromEntries([['sheet', 'h1'], ['body', '.sub'], ['label', '.note']].map(([role, sel]) => [role,
+        [...header.el.querySelectorAll(sel)].map(x => +(parseFloat(getComputedStyle(x).fontSize) * hb.width / header.el.offsetWidth).toFixed(2))]))},
+    fonts: fontsUsed(), bodyRoles: BODY_ROLES, lettering: DATA.lettering,
     showPath, pathD: pathEl.getAttribute('d') || '', msg: msgEl.textContent, fontsReady, fullscreen: !!document.fullscreenElement,
     viewport: {w: vw, h: vh}};
 }
