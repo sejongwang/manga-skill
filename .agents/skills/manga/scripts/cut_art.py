@@ -24,6 +24,11 @@ GUIDE_SLACK = 0.02
 GUIDE_HALO = 2       # pixels around a guide where blur, compression and the allowed shift leave red
 REDDISH = 64         # red above both green and blue by this much is a recoloured guide rather than paper or ink
 STRAY_RED = 24       # red this close to #FF0000 away from every guide is a stray guide mark, not drawn red
+# A guide's anti-aliased halo is pale pink: red at least PINK_RED, above the lower of green and blue by PINK_TINT and
+# above the higher by PINK_LIFT, green and blue at least PINK_FLOOR and within PINK_HUE of each other. Drawn red is
+# darker or more saturated, skin and orange keep green well above blue, and pale yellow has no red lift. Stored
+# returns leave such a 1px line 5px inside the crop, apart from the edge, where the guide's inner edge was (2026-12-08).
+PINK_RED, PINK_TINT, PINK_LIFT, PINK_FLOOR, PINK_HUE = 210, 14, 8, 130, 24
 
 
 def runs(mask, min_len):
@@ -93,31 +98,63 @@ def area_box(cell, box, region):
             round(x0 + (ax + aw - ox0) * sx), round(y0 + (ay + ah - oy0) * sy))
 
 
-def erase_edge(a, grey, reach):
+def erase_edge(a, grey, fringe, reach):
     """Erase border remnants along the top edge of `a` (callers pass flipped and transposed views for the other
-    edges): everything above the deepest grey row within reach, then on each column the grey run that starts at
+    edges): everything above the deepest grey row within reach, then on each column the fringe run that starts at
     the edge, up to reach deep, which is where a slightly tilted border crosses the crop edge for part of its length."""
     hit = [i for i in range(reach) if grey[i].mean() > REMNANT]
     if hit:
         a[:max(hit) + 1] = 255
-        grey[:max(hit) + 1] = False
-    run = np.cumprod(grey[:reach], axis=0).astype(bool)
+        grey[:max(hit) + 1] = fringe[:max(hit) + 1] = False
+    run = np.cumprod(fringe[:reach], axis=0).astype(bool)
     a[:reach][run] = 255
 
 
+def guide_halo(a):
+    """Pale pink pixels: a red guide's anti-aliased halo, never drawn red, skin or orange (see PINK_RED)."""
+    r, g, b = (a[..., i].astype(int) for i in range(3))
+    low = np.minimum(g, b)
+    return ((r >= PINK_RED) & (r - low >= PINK_TINT) & (r - np.maximum(g, b) >= PINK_LIFT) & (low >= PINK_FLOOR)
+            & (np.abs(g - b) <= PINK_HUE))
+
+
+def edge_reach(width, height):
+    """How deep from each edge a crop may hold a border or guide remnant."""
+    return min(max(10, round(min(width, height) * 0.03)), width, height)
+
+
+def edge_strip(shape, reach):
+    strip = np.zeros(shape[:2], dtype=bool)
+    strip[:reach] = strip[-reach:] = True
+    strip[:, :reach] = strip[:, -reach:] = True
+    return strip
+
+
+def clear_halo(a):
+    """`a` with the guide halo erased from its edge strip, where it shows as faint pink ticks and seams."""
+    a = np.array(a)
+    a[guide_halo(a) & edge_strip(a.shape, edge_reach(a.shape[1], a.shape[0]))] = 255
+    return a
+
+
 def clean(im, box):
-    """The area on pure white paper with border remnants along its edges erased. The crop keeps its size."""
+    """The area on pure white paper with border remnants and the guide halo along its edges erased. The crop keeps
+    its size."""
     x0, y0, x1, y1 = box
     a = np.asarray(im.crop(box)).astype(float)
     light = a[a.mean(axis=2) > 180]
     paper = np.median(light, axis=0) if len(light) else np.full(3, 255.0)
     a = np.clip(a * (255 / np.maximum(paper, 1)), 0, 255)
+    # A row counts as a border remnant by its mean; an edge run also takes faintly tinted fringe, and the halo's
+    # pale pink, which may sit apart from the edge, goes anywhere in the strip.
     grey = a.mean(axis=2) < REMNANT_GREY
-    reach = max(10, round(min(x1 - x0, y1 - y0) * 0.03))
-    reach = min(reach, a.shape[0], a.shape[1])
-    for view, mask in ((a, grey), (a[::-1], grey[::-1]), (a.transpose(1, 0, 2), grey.T),
-                       (a.transpose(1, 0, 2)[::-1], grey.T[::-1])):
-        erase_edge(view, mask, reach)
+    fringe = a.min(axis=2) < REMNANT_GREY
+    reach = edge_reach(x1 - x0, y1 - y0)
+    a = clear_halo(a)
+    for view, rows, mask in ((a, grey, fringe), (a[::-1], grey[::-1], fringe[::-1]),
+                             (a.transpose(1, 0, 2), grey.T, fringe.T),
+                             (a.transpose(1, 0, 2)[::-1], grey.T[::-1], fringe.T[::-1])):
+        erase_edge(view, rows, mask, reach)
     a[(a >= WHITE_SNAP).all(axis=2)] = 255
     return a.astype(np.uint8)
 
@@ -287,7 +324,7 @@ def registered_cut(sheet, image):
     if np.count_nonzero(dark & ~art) > 64:
         return None, "visible ink crossed a fixed art region or filled a blank panel"
     # Red and pink fringe only: orange and skin tones (green well above blue) beside a frame are art.
-    fringe = halo & (r - np.maximum(g, b) >= REDDISH // 2) & (np.abs(g - b) <= REDDISH // 2)
+    fringe = halo & ((r - np.maximum(g, b) >= REDDISH // 2) & (np.abs(g - b) <= REDDISH // 2) | guide_halo(pixels))
     pixels[guides | fringe] = 255
     pixels[(pixels >= WHITE_SNAP).all(axis=2)] = 255
     out = {}

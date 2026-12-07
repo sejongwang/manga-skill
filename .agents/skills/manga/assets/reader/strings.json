@@ -44,6 +44,7 @@
     "question": "Q. {q}",
     "routes": "Routes",
     "transfers": "Transfers",
+    "transfer": "Transfer",
     "coverage": "Coverage",
     "claims": "Claims",
     "unknowns": "Unknowns",

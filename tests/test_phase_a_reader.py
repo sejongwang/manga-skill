@@ -522,11 +522,13 @@ class RealClickGateTest(unittest.TestCase):
                         depth = nodes[badge["id"]]["depth"]
                         self.assertEqual(badge["text"], f"+{6 - depth}")
                         cut, pill = opens[badge["id"]]["rect"], badge["rect"]
-                        # inside the cut's bottom-right corner, clear of the cut's centre where reading numbers sit
+                        # inside the cut's top-right corner, clear of the cut's centre where reading numbers sit,
+                        # and clear of its lettering
                         self.assertGreaterEqual(pill["x"], cut["x"] + cut["w"] / 2)
-                        self.assertGreaterEqual(pill["y"], cut["y"] + cut["h"] / 2)
+                        self.assertGreaterEqual(pill["y"], cut["y"])
                         self.assertLessEqual(pill["x"] + pill["w"], cut["x"] + cut["w"])
-                        self.assertLessEqual(pill["y"] + pill["h"], cut["y"] + cut["h"])
+                        self.assertLessEqual(pill["y"] + pill["h"], cut["y"] + cut["h"] / 2)
+                        self.assertEqual(badge["covers"], [])
 
     def test_desktop_fits_sit_centred_and_move_only_to_clear_the_mini_map(self):
         for viewport in DESKTOP:
@@ -613,7 +615,7 @@ class RealClickGateTest(unittest.TestCase):
             self.assertTrue(any(line.startswith(f"{w}x{h}") and "the zoom stopped short" in line for line in problems), problems)
 
     def test_a_reader_that_drops_the_page_around_an_opened_cut_fails_the_gate(self):
-        problems = self.mutant("no-context.html", "  dim: .4,", "  dim: 0,", [(1440, 900)])
+        problems = self.mutant("no-context.html", "  dim: .18,", "  dim: 0,", [(1440, 900)])
         self.assertTrue(any("no dimmed cut stays around" in line for line in problems), problems)
 
     def test_a_reader_that_frames_every_cut_on_the_first_pages_stage_fails_the_gate(self):

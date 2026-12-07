@@ -30,6 +30,8 @@ body{margin:0;min-height:100vh;background:var(--desk);color:var(--ink);font:15px
 .panel-paper{fill:var(--paper)}
 .pn.mg{animation:flash .9s ease-out}
 @keyframes flash{from{fill:var(--flash)}}
+/* the opened cut's mat: paper ringed just outside its frame and lifted off the dimmed page */
+.focus-outline{fill:var(--paper);stroke:var(--accent);stroke-opacity:.7;stroke-width:1.5;vector-effect:non-scaling-stroke;filter:drop-shadow(0 3px 10px #0000002e)}
 .rp{stroke:var(--accent);stroke-width:1.6;vector-effect:non-scaling-stroke;fill:none;stroke-linecap:round;opacity:.85}
 .ah{fill:var(--accent);opacity:.85}
 .num circle{fill:var(--accent);opacity:.92}
@@ -41,7 +43,10 @@ body{margin:0;min-height:100vh;background:var(--desk);color:var(--ink);font:15px
 .cell p,.cell h1,.cell h2,.cell ul{margin:0}
 .cell .in{position:absolute;inset:0;padding:.55em .7em .6em;display:flex;flex-direction:column;gap:.35em;overflow:hidden}
 /* type roles: each element takes its role's family and calc(var(--b) * size) from the variables above */
-.cell.has-chip .in,.cell.has-badge .in{padding-bottom:calc(var(--b)*1.7)}
+.cell.has-chip .in{padding-bottom:calc(var(--b)*1.7)}
+/* a cut that opens keeps its top right for its "+N" badge: a strip over its lettering, the right end of its lettering
+   band, or the top of the lettering column beside its picture (reader.js drawCorner sizes the badge to fit) */
+.cell.has-badge .in{padding-top:calc(var(--b)*1.7)}
 .tag{flex:none;align-self:flex-start;max-width:100%;overflow:hidden;text-overflow:ellipsis;border:calc(var(--b)*.09) solid var(--ink);padding:0 .4em .05em;font-family:var(--tag-font);font-size:calc(var(--b)*var(--tag-size));line-height:1.25;white-space:nowrap}
 .cap{flex:none;font-family:var(--cap-font);font-size:calc(var(--b)*var(--cap-size));line-height:1.22;white-space:pre-line}
 .body{font-family:var(--body-font);font-weight:400;font-size:calc(var(--b)*var(--body-size));color:var(--body);line-height:1.3}
@@ -59,6 +64,8 @@ body{margin:0;min-height:100vh;background:var(--desk);color:var(--ink);font:15px
 .band{position:absolute;left:0;right:0;top:0;height:calc(var(--letter)*100%);padding:.45em .7em .2em;display:flex;flex-direction:column;gap:.2em;overflow:hidden}
 /* a wide cell letters beside its picture: the band is a left column of --letter of the width, full height */
 .side-left .band{right:auto;bottom:0;height:auto;width:calc(var(--letter)*100%);padding:.6em .4em .6em .7em;justify-content:center}
+.cell.lettered.has-badge:not(.side-left) .band{padding-right:calc(var(--b)*2.7)}
+.cell.lettered.has-badge.side-left .band{padding-top:calc(var(--b)*1.7)}
 .chip{position:absolute;right:calc(var(--b)*.35);bottom:calc(var(--b)*.3);background:var(--accent);color:#fff;font-family:var(--label-font-role);font-size:calc(var(--b)*var(--label-size));line-height:1.3;padding:0 .45em .05em;border-radius:.25em;letter-spacing:0;white-space:nowrap}
 .chip[hidden]{display:none}
 
@@ -104,7 +111,16 @@ body{margin:0;min-height:100vh;background:var(--desk);color:var(--ink);font:15px
 button.row{pointer-events:auto;cursor:pointer}
 button.row:hover{color:var(--accent)}
 .arrow{color:var(--accent);margin-right:.3em}
-.k-link .lead::after{content:" \2192";color:var(--accent)}
+/* a transfer: a dashed, tinted card; the route line, the stop it leads to and what waits there, centred on it */
+.k-link .in{padding:.9em 1.05em .85em;justify-content:safe center;align-items:center;text-align:center;gap:.3em}
+.cell.k-link.has-chip .in{padding-bottom:calc(var(--b)*1.9)}
+.k-link .transfer-card{position:absolute;inset:calc(var(--b)*.3);border:calc(var(--b)*.1) dashed var(--accent);border-radius:calc(var(--b)*.45);background:var(--tint);z-index:-1}
+.k-link .letter{flex:none}
+.transfer-head{font-family:var(--label-font-role);font-size:calc(var(--b)*var(--label-size));line-height:1.45;color:var(--soft);max-width:100%}
+.transfer-kind{font-weight:400}
+.transfer-arrow{color:var(--accent);margin:0 .3em}
+.transfer-route{background:var(--paper);color:var(--ink);border:calc(var(--b)*.07) solid var(--accent);border-radius:.7em;padding:0 .5em .05em;-webkit-box-decoration-break:clone;box-decoration-break:clone}
+.k-link .body{max-width:100%}
 
 /* sheet header */
 .sheet-head .in{justify-content:center;align-items:center;text-align:center;padding:0;gap:0}
@@ -171,7 +187,8 @@ button.crumb:hover{background:var(--tint)}
 .panel-corner{position:absolute;transform:translate(-100%,-100%);padding:2px 4px;background:#fffffff2;color:#625e57;font:11px/1.25 system-ui,sans-serif;white-space:nowrap;pointer-events:auto}
 .source-link{text-decoration:underline;text-underline-offset:2px}
 /* "+N": the levels inside a cut that opens, a pill in its corner; reading-order numbers are filled circles */
-.depth-badge{border:1.5px solid var(--ink);border-radius:999px;padding:1px 8px 2px;background:var(--paper);color:var(--ink);font:700 12px/1.25 system-ui,sans-serif;cursor:pointer;font-variant-numeric:tabular-nums;box-shadow:0 1px 2px #00000026}
+.depth-badge{border:.125em solid var(--ink);border-radius:999px;padding:.08em .67em .17em;background:var(--paper);color:var(--ink);font:700 12px/1.25 system-ui,sans-serif;cursor:pointer;font-variant-numeric:tabular-nums;box-shadow:0 1px 2px #00000026}
+.depth-badge.top{transform:translate(-100%,0)}
 .panel-corner:hover,.panel-corner:focus-visible{color:var(--ink);background:var(--paper)}
 .depth-badge:hover,.depth-badge:focus-visible{background:var(--tint)}
 .panel-corner:focus-visible{outline:1px solid var(--ink);outline-offset:1px}
@@ -200,7 +217,8 @@ button.crumb:hover{background:var(--tint)}
 .focus-body{max-width:640px;margin:0 auto;padding:14px 16px 40px}
 .fcard{display:flex;flex-direction:column;gap:10px;color:var(--ink);font-family:var(--comic);font-weight:700;line-height:1.35;word-break:keep-all;overflow-wrap:anywhere}
 .fcard p,.fcard h2,.fcard ul,.fcard ol{margin:0}
-.fcard .fart{display:block;width:100%;height:auto;border:3px solid var(--ink);background:var(--paper)}
+/* a tall cut's picture stops at 54% of the screen's height (reader.js narrows it to keep its aspect) */
+.fcard .fart{display:block;width:100%;height:auto;max-width:100%;max-height:54vh;margin:0 auto;object-fit:contain;border:3px solid var(--ink);background:var(--paper)}
 .fcard .tag{align-self:flex-start;border:2px solid var(--ink);padding:0 .4em;font-family:var(--tag-font);font-size:14px;line-height:1.3}
 .fcard .head{font-family:var(--head-font);font-size:22px;line-height:1.25}
 .fcard .cap{font-family:var(--cap-font);font-size:19px;white-space:pre-line}

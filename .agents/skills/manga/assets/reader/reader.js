@@ -14,11 +14,13 @@ const CONFIG = Object.assign({
   margin: 10, head: 54,        // sheet margin and header band above the page
   maxDepth: 5,                 // levels a cut can open below the page
   fill: .86,                   // an opened cut fills this share of the view along its tighter side
+  fillNarrow: .95,             // ...this share on a phone, where every pixel of the screen counts
   fillMax: .96,                // ...or up to this share on a desktop view, where its lettering would read under minPx
   minPx: 16,                   // the smallest lettering base an opened cut's fit gives on a desktop view
   closeZoom: 6,                // zoom stop 3 as a multiple of the opened cut's fit
   font: 12.5,                  // base lettering size in stage units, the same at every level
-  dim: .4,                     // opacity of the cuts outside the opened one
+  dim: .18,                    // opacity of the cuts outside the opened one
+  headDim: .12,                // opacity of the sheet header while a cut is open
   miniBreak: 1000,             // the mini-map shows above this viewport width
   narrow: 480,                 // at or under this width a tapped cut opens in focused reading
   wide: 760,                   // above this width the status line shares the top bar with the breadcrumb
@@ -128,6 +130,8 @@ const narrow = () => vw <= CONFIG.narrow;
 const gStatic = mkEl('g', null, svg), gPan = mkEl('g', null, svg), pathEl = mkEl('path', 'rp', svg), headEl = mkEl('path', 'ah', svg), gNum = mkEl('g', 'nums', svg);
 const sheetEl = mkEl('rect', 'sheet', gStatic);
 setRect(sheetEl, 0, 0, PW, PH);
+// The opened cut's mat: paper a few px out from its frame, ringed and lifted, under the cuts it splits into.
+const matEl = mkEl('rect', 'focus-outline', gStatic);
 const MINI_W = 128, MINI_H = 200; // the mini-map's largest box in px
 {
   const ar = (PW + 16) / (PH + 16), w = Math.min(MINI_W, MINI_H * ar);
@@ -337,7 +341,18 @@ const DRAW = {
     if (c.beat === 'talk') { b.parentNode.classList.add('script'); if (c.cap) h('p', 'cap', c.cap, b); (c.lines || []).forEach(l => h('p', 'say who' + l.who, l.say, b)); n.talk = null; }
     else addLettering(b, c.beat === 'text' ? c.text : c.cap);
   },
-  link: (b, c) => { const L = h('div', 'letter', null, b); h('p', 'lead', c.head, L); },
+  // A transfer on a dashed card: the route it changes onto, the stop it leads to, then what waits there. The route
+  // line, the summary and the question are extras that give way when the cut is small.
+  link: (b, c) => {
+    h('div', 'transfer-card', null, b).setAttribute('aria-hidden', 'true');
+    if (c.linkRoute) {
+      const t = h('p', 'transfer-head extra', null, b);
+      h('span', 'transfer-kind', UI[c.linkKind] || '', t); h('span', 'transfer-arrow', '→', t); h('span', 'transfer-route', c.linkRoute, t);
+    }
+    const L = h('div', 'letter', null, b); h('p', 'lead', c.head, L);
+    if (c.linkSummary) h('p', 'body extra', c.linkSummary, b);
+    if (c.linkQuestion) h('p', 'body extra', fmt(UI.question, {q: c.linkQuestion}), b);
+  },
   scene: (b, c) => { h('h2', 'head', c.head || fmt(STR.sceneHead, {n: (c.rows || []).length}), b); const rows = h('div', 'rows', null, b); (c.rows || []).forEach(r => r.goto ? goButton(rows, r.text, r.goto, 'row') : h('p', 'row', r.text, rows)); },
 };
 function makeCell(n) {
@@ -354,6 +369,8 @@ function makeCell(n) {
 // later lines sit lower, and a thin curved line runs from under the speaker's last line to just above the head.
 function placeTalk(C, f) {
   const n = C.n, c = n.node.cell, T = n.talk, W = C.lw, fs = PX * f, padx = fs * .7, gapLine = fs * .35, LB = C.lh * C.letter;
+  // lines end where the band's right padding starts: it holds the "+N" badge of a cut that opens
+  const end = W - Math.max(padx, parseFloat(getComputedStyle(C.band).paddingRight) || 0);
   const pic = DATA.images[c.pic], lines = c.lines || [], who = [...new Set(lines.map(l => l.id))].sort();
   // where the picture sits in its area once fitted at its own aspect
   const A = C.lh - LB, k = pic.w && pic.h ? Math.min(W / pic.w, A / pic.h) : 0, dw = k ? pic.w * k : W, dh = k ? pic.h * k : A;
@@ -365,12 +382,12 @@ function placeTalk(C, f) {
   const hx = who.map((q, i) => heads[q] ? ox + heads[q][0] * dw : W * (i + 1) / (who.length + 1));
   const hy = who.map(q => heads[q] ? oy + heads[q][1] * dh : LB);
   const lane = i => [i === 0 ? padx : (hx[i - 1] + hx[i]) / 2 + fs * .25,
-                      i === who.length - 1 ? W - padx : (hx[i + 1] + hx[i]) / 2 - fs * .25];
+                      i === who.length - 1 ? end : (hx[i + 1] + hx[i]) / 2 - fs * .25];
   const exchange = lines.length === 2 && who.length === 2;
   let textH = 0; const blocks = [];
   lines.forEach((l, j) => {
     const i = who.indexOf(l.id), narrowLane = exchange || who.some(q => q !== l.id && lastOf(q) < j);
-    const [lo, hi] = narrowLane ? lane(i) : [padx, W - padx], el = T.say[j];
+    const [lo, hi] = narrowLane ? lane(i) : [padx, end], el = T.say[j];
     Object.assign(el.style, {left: '0px', top: '0px', width: 'auto', maxWidth: Math.max(fs * 2, (hi - lo) * (narrowLane ? 1 : .92)) + 'px'});
     const rg = document.createRange(); rg.selectNodeContents(el); const rs = [...rg.getClientRects()], base = el.getBoundingClientRect();
     const bw = rs.length ? Math.max(...rs.map(r => r.right)) - Math.min(...rs.map(r => r.left)) : 0;
@@ -403,11 +420,13 @@ function fits(C) { return roomy(C.band || C.body) && metroOk(C); }
 // bodies may go entirely, the rest keep at least one line. Heads go last.
 const CLAMP = [['.routes li span', 0], ['.body', 0], ['.routes li', 1], ['.letter p:not(.lead)', 1], ['.lab', 1], ['.row', 1], ['.lead', 1], ['.head', 1]];
 const linesOf = e => { const lh = parseFloat(getComputedStyle(e).lineHeight); return e.offsetHeight && lh > 0 ? Math.round(e.offsetHeight / lh) : 0; };
+// Gives up an element's lines from the end, down to `least` (0 hides it), until the cell fits; true when it fits.
+function shed(e, least, ok) {
+  for (let k = linesOf(e) - 1; k >= least && !ok(); k--) { if (k) { e.classList.add('clamp'); e.style.webkitLineClamp = k; } else e.hidden = true; }
+  return ok();
+}
 function clip(C, ok) {
-  for (const [sel, least] of CLAMP) for (const e of [...C.body.querySelectorAll(sel)].reverse()) {
-    for (let k = linesOf(e) - 1; k >= least && !ok(); k--) { if (k) { e.classList.add('clamp'); e.style.webkitLineClamp = k; } else e.hidden = true; }
-    if (ok()) return true;
-  }
+  for (const [sel, least] of CLAMP) for (const e of [...C.body.querySelectorAll(sel)].reverse()) if (shed(e, least, ok)) return true;
   return false;
 }
 // Lay a cell out once for its rect; the per-frame transform only zooms it. The layout box is the cut's box on
@@ -422,19 +441,29 @@ function layoutCell(C, n, T, fw) {
   const setLetter = s => { C.letter = s; if (C.band) el.style.setProperty('--letter', s); };
   const ok = () => {
     if (metro) { metro.classList.remove('stagger'); if (!metroOk(C)) metro.classList.add('stagger'); }
-    return (!n.talk || placeTalk(C, 1)) && fits(C);
+    return (!n.talk || placeTalk(C, 1)) && fits(C) && badgeRoom();
   };
+  // a lettering band that holds a "+N" badge is at least the badge's room tall, or wide when it stands beside the picture
+  const badgeRoom = () => !C.band || !el.classList.contains('has-badge') ||
+    (el.classList.contains('side-left') ? C.band.offsetWidth >= PX * 2.7 : C.band.offsetHeight >= PX * 1.7);
   el.style.fontSize = PX + 'px';
-  setLetter(base);
-  // a cut that opens keeps its bottom-right corner clear for its "+N" badge while its text still fits
+  // Extras (a transfer card's context lines) give way, the last first and line by line, before a cut counts as
+  // clipped; then a picture cell's band grows. True when the cell fits.
+  const extras = [...C.body.querySelectorAll('.extra')].reverse();
+  const settle = () => {
+    extras.forEach(e => { e.classList.remove('clamp'); e.style.webkitLineClamp = ''; e.hidden = false; });
+    setLetter(base);
+    if (ok() || extras.some(e => shed(e, 0, ok))) return true;
+    if (C.band) for (let s = base + LETTER_STEP; s <= Math.max(LETTER_MAX, base) + 1e-9; s += LETTER_STEP) { setLetter(+s.toFixed(3)); if (ok()) return true; }
+    setLetter(base);
+    return false;
+  };
+  // a cut that opens keeps its top-right corner clear for its "+N" badge while its text still fits, growing its
+  // lettering band for the room first
   const badge = openable(n.node);
   el.classList.toggle('has-badge', badge);
-  C.fit = 1; C.clipped = !ok();
-  if (C.clipped && badge) { el.classList.remove('has-badge'); C.clipped = !ok(); }
-  if (C.clipped && C.band) {
-    for (let s = base + LETTER_STEP; s <= Math.max(LETTER_MAX, base) + 1e-9 && C.clipped; s += LETTER_STEP) { setLetter(+s.toFixed(3)); C.clipped = !ok(); }
-    if (C.clipped) setLetter(base);
-  }
+  C.fit = 1; C.clipped = !settle();
+  if (C.clipped && badge) { el.classList.remove('has-badge'); C.clipped = !settle(); }
   if (C.clipped) clip(C, ok);
 }
 const onScreen = r => !!r && r.right > 0 && r.bottom > 0 && r.left < vw && r.top < vh;
@@ -520,8 +549,8 @@ function emit(n, a, e, now) {
     if (r.paper) setRect(r.paper, v.x + dx, v.y, v.w, v.h);
   }
 }
-// A cut that opens wears "+N" in its bottom-right corner, N the levels inside it, so it never reads as a
-// reading-order number; a cut that only reads may wear its sources link there instead.
+// A cut that opens wears "+N" in its top-right corner, N the levels inside it, so it never reads as a
+// reading-order number; a cut that only reads may wear its sources link in its bottom-right corner instead.
 function makeCorner(n, levels) {
   if (levels > 0) {
     const el = h('button', 'panel-corner depth-badge', fmt(UI.depthBadge || '+{n}', {n: levels}), panelCornersEl);
@@ -543,12 +572,23 @@ function makeCorner(n, levels) {
 function drawCorner(n, camera) {
   const r = rects.get(n.node.id);
   if (n.solo || !r || r.alpha < .85) return;
-  const v = n.r, x = (v.x + v.w - camera.x) * camera.s, y = (v.y + v.h - camera.y) * camera.s;
-  if (v.w * camera.s < 50 || v.h * camera.s < 30 || x < 28 || y < 24 || x > vw || y > vh) return;
+  const v = n.r, s = camera.s;
+  if (v.w * s < 50 || v.h * s < 30) return;
+  const depth = splitDepth(n.node), levels = depth && openable(n.node) ? Math.min(depth, MAXD + 1 - DEPTH.get(n.node)) : 0;
+  // "+N" sits in the room its cut's lettering leaves at the top right (reader.css .has-badge), so it is sized from
+  // the cut's lettering base: 0.7 of it, up to 12 px. A cut lettered beside its picture leaves that room at the top
+  // right of its lettering column. A picture with its lettering baked in has no such room; its badge keeps to the
+  // bottom-right corner its drawing leaves clear.
+  const C = cells.get(n.node.id), top = levels > 0 && !!C;
+  let x = (v.x + v.w - camera.x) * s, y = (v.y + v.h - camera.y) * s, inset = 6, em = 0;
+  if (top) {
+    const b = fontWorld(n) * s;
+    if (C.el.matches('.side-left.has-badge')) x = (v.x + v.w * C.letter - camera.x) * s;
+    y = (v.y - camera.y) * s; inset = Math.min(6, b * .25); em = Math.min(12, b * .7);
+    if (x < 28 || x > vw || y < 0 || y > vh - 24) return;
+  } else if (x < 28 || y < 24 || x > vw || y > vh) return;
   let corner = panelCorners.get(n.node.id);
   if (!corner) {
-    const depth = splitDepth(n.node);
-    const levels = depth && openable(n.node) ? Math.min(depth, MAXD + 1 - DEPTH.get(n.node)) : 0;
     const el = makeCorner(n, levels);
     if (!el) return;
     el.dataset.id = n.node.id;
@@ -556,8 +596,10 @@ function drawCorner(n, camera) {
     panelCorners.set(n.node.id, corner);
   }
   corner.fr = fr;
-  corner.el.style.left = (x - 6) + 'px';
-  corner.el.style.top = (y - 6) + 'px';
+  corner.el.classList.toggle('top', top);
+  corner.el.style.fontSize = em ? em.toFixed(2) + 'px' : '';
+  corner.el.style.left = (x - inset) + 'px';
+  corner.el.style.top = (top ? y + inset : y - inset) + 'px';
 }
 function render(now) {
   const e = ec = effCam(), s = e.s;
@@ -573,7 +615,10 @@ function render(now) {
   walk(ROOT, 1);
   rects.forEach((r, id) => { if (r.fr !== fr) { r.el.remove(); rects.delete(id); } });
   cells.forEach((C, id) => { if (C.fr !== fr) { C.el.remove(); cells.delete(id); } });
-  paintHeader(e, focus() === ROOT ? 1 : CONFIG.dim);
+  paintHeader(e, focus() === ROOT ? 1 : CONFIG.headDim);
+  const F = focus(), mat = F === ROOT ? 0 : openOf(F);
+  matEl.style.display = mat > .01 ? '' : 'none';
+  if (mat > .01) { const R = cutOf(F).r, p = 6 / s; setRect(matEl, R.x - p, R.y - p, R.w + 2 * p, R.h + 2 * p); matEl.style.opacity = mat.toFixed(3); }
   const ls = liveLeaves(), act = new Set(activeCuts());
   if (hov && !ls.includes(hov)) hov = null;
   act.forEach(n => drawCorner(n, e));
@@ -817,17 +862,23 @@ function focusCard(node) {
   focusBody.replaceChildren();
   const card = h('article', 'fcard k-' + node.kind, null, focusBody);
   card.dataset.id = node.id;
-  if (pic) { const img = h('img', 'fart', null, card); img.src = pic.src; img.alt = c.alt || c.head || ''; }
+  if (pic) {
+    // at most 54% of the screen's height, so a tall cut leaves its words and actions on the first screen
+    const img = h('img', 'fart', null, card); img.src = pic.src; img.alt = c.alt || c.head || '';
+    if (pic.w && pic.h) img.style.width = 'min(100%, ' + (54 * pic.w / pic.h).toFixed(3) + 'vh)';
+  }
   addTag(card, c.tag);
   const lead = node.kind === 'beat' ? '' : c.head;
   if (lead) h('h2', 'head', lead, card);
+  if (c.linkRoute) h('p', 'body ftransfer', [UI[c.linkKind], '→', c.linkRoute].filter(Boolean).join(' '), card);
   // the cut's own question, else the question of the cut it sits in, the one opened last
   const q = questionOf(node, focus());
   if (q) h('p', 'body fq', fmt(UI.question, {q}), card);
   if (c.cap) h('p', 'cap', c.cap, card);
   if (c.beat === 'text' && c.text) h('p', 'cap', c.text, card);
   (c.lines || []).forEach(l => h('p', 'say who' + l.who, l.say, card));
-  if (c.body && c.body !== c.cap && c.body !== lead) h('p', 'body', c.body, card);
+  const body = c.body || c.linkSummary;
+  if (body && body !== c.cap && body !== lead) h('p', 'body', body, card);
   if ((c.stops || []).length) { const ol = h('ol', 'fstops', null, card); c.stops.forEach(s => { const li = h('li', null, null, ol); if (s.time) h('span', 'time', shortDate(s.time), li); h('span', 'lab', s.label || '', li); }); }
   if ((c.routes || []).length) { const ul = h('ul', 'routes', null, card); c.routes.forEach(r => { const li = h('li', null, null, ul); h('b', null, r.title, li); if (r.question) h('span', null, ' ' + r.question, li); }); }
   if ((c.rows || []).length) { const rows = h('div', 'rows', null, card); c.rows.forEach(r => r.goto ? goButton(rows, r.text, r.goto, 'row') : h('p', 'row', r.text, rows)); }
@@ -878,13 +929,13 @@ function toggleFocus() {
 // The whole sheet at the top level's fit, before any room is given to the mini-map.
 function rootFit() { const {aw, ah} = avail(); return Math.min(aw / (PW * 1.02), ah / (PH * 1.02)); }
 // The fit of the focus: at the top level the whole sheet as large as the room the chrome leaves; an opened cut
-// fills CONFIG.fill of that room along its tighter side, at whatever zoom that takes, with no cap. On a desktop
-// view a tall cut whose lettering would read under CONFIG.minPx there comes closer, up to CONFIG.fillMax. Either
-// sits centred in the view, and gives way only when it would run under the mini-map: it stays centred and a
-// little smaller, or moves left just far enough, whichever leaves it larger.
+// fills CONFIG.fill (CONFIG.fillNarrow on a phone) of that room along its tighter side, at whatever zoom that
+// takes, with no cap. On a desktop view a tall cut whose lettering would read under CONFIG.minPx there comes
+// closer, up to CONFIG.fillMax. Either sits centred in the view, and gives way only when it would run under the
+// mini-map: it stays centred and a little smaller, or moves left just far enough, whichever leaves it larger.
 function fitFocus() {
   INS = {...CHROME};
-  const F = focus(), R = focusRect(), fill = F === ROOT ? 1 / 1.02 : CONFIG.fill;
+  const F = focus(), R = focusRect(), fill = F === ROOT ? 1 / 1.02 : narrow() ? CONFIG.fillNarrow : CONFIG.fill;
   const {aw, ah} = avail(), cx = INS.l + aw / 2, cy = INS.t + ah / 2;
   sAll = rootFit() * .8;
   let s = Math.min(aw * fill / R.w, ah * fill / R.h);
@@ -1041,7 +1092,7 @@ let rt = 0; addEventListener('resize', () => { clearTimeout(rt); rt = setTimeout
 // Lettering roles as reader.css sizes them; state() reports each in screen px so siblings can be compared.
 // BODY_ROLES are the reading text that check_reader.py holds to its minimum size; tags and labels are metadata.
 const ROLES = {title: '.head.big', head: '.head:not(.big), .letter .lead', cap: '.cap, .letter p:not(.lead)', say: '.say',
-  body: '.body, .lab, .row, .routes li', tag: '.tag', label: '.chip, .time, .conn'};
+  body: '.body, .lab, .row, .routes li', tag: '.tag', label: '.chip, .time, .conn, .transfer-head'};
 const BODY_ROLES = ['title', 'head', 'cap', 'say', 'body'];
 // The families the lettering uses: the first name of each element's computed font-family, over all drawn text.
 function fontsUsed() {
@@ -1115,9 +1166,22 @@ function focusState() {
     const cs = getComputedStyle(x);
     if (r.left < box.left - 1 || r.right > box.right + 1 || x.scrollWidth > x.clientWidth + 1 && cs.overflowX !== 'visible' || cs.webkitLineClamp !== 'none' && cs.webkitLineClamp && cs.webkitLineClamp !== '') over.push(x.tagName.toLowerCase() + '.' + x.className);
   });
+  const rectOf = sel => { const e = card && card.querySelector(sel), r = e && e.getBoundingClientRect(); return r ? {x: r.x, y: r.y, w: r.width, h: r.height} : null; };
   return {id: focusCutId, sizes, overflow: over, clipped: over.length > 0, question: (card && card.querySelector('.fq') || {}).textContent || '',
+    art: rectOf('.fart'), words: rectOf('.head, .fq, .cap'),
     overflowX: +Math.max(0, focusEl.scrollWidth - focusEl.clientWidth, document.documentElement.scrollWidth - vw).toFixed(2),
     rect: {x: box.x, y: box.y, w: box.width, h: box.height}};
+}
+// What a "+N" badge covers in its own cut: the picture's area ("art") or any element that holds lettering.
+function badgeCovers(id, b) {
+  const hit = r => Math.min(b.right, r.right) - Math.max(b.left, r.left) > .5 && Math.min(b.bottom, r.bottom) - Math.max(b.top, r.top) > .5;
+  const image = rects.get(id)?.image, C = cells.get(id), out = [];
+  if (image && hit(image.getBoundingClientRect())) out.push('art');
+  if (C && !C.el.style.visibility) C.el.querySelectorAll('.in *').forEach(x => {
+    if (x.closest('[hidden]') || ![...x.childNodes].some(t => t.nodeType === 3 && t.textContent.trim())) return;
+    if (hit(x.getBoundingClientRect())) out.push(x.tagName.toLowerCase() + '.' + x.className);
+  });
+  return out;
 }
 function state() {
   const act = new Set(activeCuts());
@@ -1149,7 +1213,7 @@ function state() {
     const parent = PARENT.get(n.node);
     return {id: n.node.id, kind: n.node.kind, box: n.node.box, depth: DEPTH.get(n.node), parent: parent ? parent.id : null,
       active: act.has(n), dimmed: !act.has(n), opens: openable(n.node), rect: R, overflow: over,
-      clipped: !!(drawn && C.clipped), fit: C && C.fit, letter: C && C.band ? {drawn: letterOf(n.node.cell || {}), shown: C.letter} : null, base: drawn ? +(PX * C.k).toFixed(2) : 0, sizes, least: isFinite(least) ? +least.toFixed(3) : null,
+      clipped: !!(drawn && C.clipped), fit: C && C.fit, alpha: +(rects.get(n.node.id)?.alpha ?? 0).toFixed(3), letter: C && C.band ? {drawn: letterOf(n.node.cell || {}), shown: C.letter} : null, base: drawn ? +(PX * C.k).toFixed(2) : 0, sizes, least: isFinite(least) ? +least.toFixed(3) : null,
       times: drawn ? [...C.el.querySelectorAll('.metro .time')].map(e => e.textContent) : [], tails, cap,
       visible: !!R && R.x < vw && R.y < vh && R.x + R.w > 0 && R.y + R.h > 0};
   });
@@ -1157,10 +1221,10 @@ function state() {
   const manga = mangaState(), text = sel => [...document.querySelectorAll(sel)].map(e => e.textContent);
   // the focus drawn at its fit, in screen px: centred unless the mini-map pushed it
   const R = focusRect(), framed = {x: (R.x - frameCam.x) * sBase, y: (R.y - frameCam.y) * sBase, w: R.w * sBase, h: R.h * sBase};
-  const badges = [...panelCornersEl.querySelectorAll('.depth-badge')].map(e => { const r = e.getBoundingClientRect(); return {id: e.dataset.id, text: e.textContent, rect: {x: r.x, y: r.y, w: r.width, h: r.height}}; });
+  const badges = [...panelCornersEl.querySelectorAll('.depth-badge')].map(e => { const r = e.getBoundingClientRect(); return {id: e.dataset.id, text: e.textContent, rect: {x: r.x, y: r.y, w: r.width, h: r.height}, covers: badgeCovers(e.dataset.id, r)}; });
   return {focus: stack.length > 1 ? focus().id : null, leaves, errors: errors.slice(), cam: {...cam}, stops: {sAll, sBase, sClose}, stop: stopIdx,
     stage: stageOf(focus()), framed, insets: {...INS}, crumbs: text('#crumbs .crumb'), badges,
-    header: {overflow: !!header.overflow, rect: {x: hb.x, y: hb.y, w: hb.width, h: hb.height}, base: +(CONFIG.font * (ec || cam).s).toFixed(2),
+    header: {overflow: !!header.overflow, opacity: +header.el.style.opacity, rect: {x: hb.x, y: hb.y, w: hb.width, h: hb.height}, base: +(CONFIG.font * (ec || cam).s).toFixed(2),
       sizes: Object.fromEntries([['sheet', 'h1'], ['label', '.sub, .note']].map(([role, sel]) => [role,
         [...header.el.querySelectorAll(sel)].map(x => +(parseFloat(getComputedStyle(x).fontSize) * hb.width / header.el.offsetWidth).toFixed(2))]))},
     ask: {shown: asking, question: asking && (msgEl.querySelector('.q') || {}).textContent || '', legs: asking ? text('#msg .leg') : [],

@@ -111,11 +111,11 @@ def load_art(art, manifest, key, integrated):
         if picture.format != "PNG":
             raise ValueError(f"Artwork for {key} is not a PNG.")
         picture = picture.convert("RGB")
-    if integrated and not entry.get("cleanPaper"):
-        from cut_art import clean
+    from cut_art import clean, clear_halo
 
-        picture = Image.fromarray(clean(picture, (0, 0, *picture.size)))
-    return picture, entry
+    # Art cut before the halo rule still carries the guide's pale pink line near its edges.
+    pixels = clean(picture, (0, 0, *picture.size)) if integrated and not entry.get("cleanPaper") else clear_halo(picture)
+    return Image.fromarray(pixels), entry
 
 
 def plot_art(source, width, height):
@@ -213,6 +213,19 @@ def reader_data(plan, metro, script, frames, manifest, art, root):
     revision = metro.get("revision") or {}
     snapshot = revision.get("head") if design else None
 
+    def transfer(target, head, route):
+        """Where a link cut leads: the destination's route, what waits there, and that route's question when it is
+        not the question of the route the link sits on. Empty when the destination is not a planned cut."""
+        destination = plan["nodes"].get(target)
+        if not destination:
+            return {}
+        home = routes.get(destination.get("route"), {})
+        summary = (panels.get(target) or {}).get("caption") or metro["events"].get(destination.get("event"), {}).get("summary")
+        question = home.get("question")
+        return {"linkKind": "transfer", "linkRoute": home.get("title"),
+                "linkSummary": summary if summary != head else None,
+                "linkQuestion": question if question != route.get("question") else None}
+
     def build(node_id, inherited=None, head_inherited=None):
         panel = panels[node_id]
         record = records[node_id]
@@ -252,6 +265,8 @@ def reader_data(plan, metro, script, frames, manifest, art, root):
         elif kind == "text":
             entry["beat"] = kind
             kind = "beat"
+        elif kind == "link":
+            entry.update(transfer(panel.get("goto"), head, route))
         elif kind == "route":
             entry["stops"] = [
                 {"time": metro["events"][station_id].get("time"),
