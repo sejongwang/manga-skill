@@ -91,8 +91,8 @@ def prepare(args):
             if item["picture"]:
                 pictures[item["picture"]] = {"node": item["node"], "area": item["area"], "sheet": stem}
         jobs.append({
-            "id": stem, "reference": str(reference.relative_to(out)),
-            "prompt": str(prompt_path.relative_to(out)), "layout": str(metadata.relative_to(out)),
+            "id": stem, "reference": reference.relative_to(out).as_posix(),
+            "prompt": prompt_path.relative_to(out).as_posix(), "layout": metadata.relative_to(out).as_posix(),
         })
 
     frames["lettering"] = args.lettering
@@ -179,7 +179,7 @@ def ingest(args):
             warnings.append("Speaker anchors need visual inspection")
         if cell.get("band"):
             entry["band"] = cell["band"]
-        entry.update(file=str(file.relative_to(out)), original=str(raw.relative_to(out)),
+        entry.update(file=file.relative_to(out).as_posix(), original=raw.relative_to(out).as_posix(),
                      expectedAspect=round(expected_aspect, 4), speakers=cell["speakers"], warnings=warnings)
         pictures[picture_id] = entry
         for warning in warnings:

@@ -132,6 +132,9 @@ class PipelineTest(unittest.TestCase):
         index = read(art / "image-jobs.json")
         self.assertEqual(len(index["jobs"]), 1)
         job = index["jobs"][0]
+        # Committed editions are rebuilt on other systems, so stored paths use forward slashes.
+        for key in ("reference", "prompt", "layout"):
+            self.assertNotIn("\\", job[key])
         layout = read(art / job["layout"])
         expected = ["cut:event:partial-file", "cut:event:safe-write"]
         self.assertEqual([cell["node"] for cell in layout["cells"]], expected)
@@ -165,6 +168,7 @@ class PipelineTest(unittest.TestCase):
             self.assertEqual(picture["crop"], item["output"])
             self.assertEqual(picture["guideOffsetPx"], 0)
             self.assertFalse(picture["warnings"])
+            self.assertNotIn("\\", picture["file"] + picture["original"])
             with Image.open(art / picture["file"]) as crop:
                 self.assertEqual(crop.getpixel((0, 0)), (255, 255, 255))
 
