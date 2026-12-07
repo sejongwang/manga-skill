@@ -41,7 +41,7 @@ body{margin:0;min-height:100vh;background:var(--desk);color:var(--ink);font:15px
 .cell p,.cell h1,.cell h2,.cell ul{margin:0}
 .cell .in{position:absolute;inset:0;padding:.55em .7em .6em;display:flex;flex-direction:column;gap:.35em;overflow:hidden}
 /* type roles: each element takes its role's family and calc(var(--b) * size) from the variables above */
-.cell.has-chip .in{padding-bottom:calc(var(--b)*1.7)}
+.cell.has-chip .in,.cell.has-badge .in{padding-bottom:calc(var(--b)*1.7)}
 .tag{flex:none;align-self:flex-start;max-width:100%;overflow:hidden;text-overflow:ellipsis;border:calc(var(--b)*.09) solid var(--ink);padding:0 .4em .05em;font-family:var(--tag-font);font-size:calc(var(--b)*var(--tag-size));line-height:1.25;white-space:nowrap}
 .cap{flex:none;font-family:var(--cap-font);font-size:calc(var(--b)*var(--cap-size));line-height:1.22;white-space:pre-line}
 .body{font-family:var(--body-font);font-weight:400;font-size:calc(var(--b)*var(--body-size));color:var(--body);line-height:1.3}
@@ -55,7 +55,7 @@ body{margin:0;min-height:100vh;background:var(--desk);color:var(--ink);font:15px
 .letter{flex:1 1 auto;display:flex;flex-direction:column;justify-content:safe center;align-items:center;text-align:center;gap:.15em;text-wrap:balance}
 .letter p{font-family:var(--cap-font);font-size:calc(var(--b)*var(--cap-size));white-space:pre-line}
 .letter .lead{font-family:var(--head-font);font-size:calc(var(--b)*var(--head-size))}
-.cell.lettered .in,.cell.lettered.has-chip .in{padding:0;display:block}
+.cell.lettered .in,.cell.lettered.has-chip .in,.cell.lettered.has-badge .in{padding:0;display:block}
 .band{position:absolute;left:0;right:0;top:0;height:calc(var(--letter)*100%);padding:.45em .7em .2em;display:flex;flex-direction:column;gap:.2em;overflow:hidden}
 /* a wide cell letters beside its picture: the band is a left column of --letter of the width, full height */
 .side-left .band{right:auto;bottom:0;height:auto;width:calc(var(--letter)*100%);padding:.6em .4em .6em .7em;justify-content:center}
@@ -111,9 +111,6 @@ button.row:hover{color:var(--accent)}
 .sheet-head h1{font-family:var(--sheet-font);font-size:calc(var(--b)*var(--sheet-size));line-height:1.15}
 /* the subtitle is generated (repository, window): one line, cut with an ellipsis; the full text is its tooltip */
 .sheet-head .sub{font-family:var(--label-font-role);font-weight:400;font-size:calc(var(--b)*var(--label-size));line-height:1.1;max-width:100%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.sheet-head.deep h1{max-width:100%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.sheet-head .legs{display:flex;gap:.4em;justify-content:center;white-space:nowrap;overflow:hidden;max-width:100%}
-.sheet-head .leg{border:calc(var(--b)*.06) solid var(--line);border-radius:.6em;padding:0 .45em}
 .sheet-head .note{font-family:var(--label-font-role);font-weight:400;font-size:calc(var(--b)*var(--label-size));line-height:1.1;color:var(--soft);letter-spacing:0}
 
 /* chrome */
@@ -126,6 +123,13 @@ button.crumb:hover{background:var(--tint)}
 .crumb-sep{flex:none;color:var(--soft)}
 .msg{z-index:2;position:fixed;left:12px;right:12px;margin:0 auto;width:fit-content;max-width:calc(100% - 24px);overflow:hidden;white-space:nowrap;text-overflow:ellipsis;font-size:14px;color:var(--soft);background:var(--bar);border:1px solid var(--line);border-radius:10px;padding:6px 12px;text-align:center;pointer-events:none}
 .msg:empty{display:none}
+/* inside an opened cut the status line asks its question, with the kinds of the legs it stands on */
+.msg.asks{display:flex;align-items:center;gap:6px}
+.msg .q{flex:0 1 auto;overflow:hidden;text-overflow:ellipsis;color:var(--ink);font-weight:600}
+.msg .leg{flex:none;border:1px solid var(--line);border-radius:8px;padding:0 6px;font-size:12px;line-height:18px;color:var(--soft);background:var(--tint)}
+.narrow .msg.asks{gap:4px}
+/* a phone gives the whole line to the question */
+.narrow .msg .leg{display:none}
 .hud{z-index:2;position:fixed;left:12px;right:12px;margin:0 auto;width:fit-content;bottom:18px;display:flex;align-items:center;gap:2px;padding:5px;background:var(--bar);border:1px solid var(--line);border-radius:14px;flex-wrap:wrap;justify-content:center}
 .hud button{font:inherit;font-size:14px;color:var(--ink);background:none;border:0;border-radius:9px;height:44px;padding:0 11px;cursor:pointer;white-space:nowrap}
 .hud button:hover{background:var(--tint)}
@@ -151,13 +155,25 @@ button.crumb:hover{background:var(--tint)}
 .wide .msg{left:auto;right:12px;margin:0;max-width:calc(45% - 24px)}
 .narrow .crumbs{left:8px;max-width:calc(100% - 16px);font-size:13px}
 .narrow .crumb{max-width:9em}
+/* a phone: one toolbar row 8 px off the bottom (pinch zooms, so the zoom steps and full screen go); it scrolls
+   sideways rather than wrap a lone button onto a second row */
+.narrow .hud{bottom:8px;left:8px;right:8px;max-width:calc(100% - 16px);padding:3px;flex-wrap:nowrap;justify-content:flex-start;overflow-x:auto;scrollbar-width:none;overscroll-behavior-x:contain}
+.narrow .hud::-webkit-scrollbar{display:none}
+.narrow .hud button{padding:0 6px;flex:none}
+.narrow .seg{border:0;flex:none}
+.narrow #zoom-in,.narrow #zoom-out,.narrow #fs{display:none}
+/* the smallest phones also leave out the page-fit step: a double tap on the desk fits the page */
+@media (max-width:360px){.narrow .seg{display:none}}
+.narrow .msg{font-size:12px;line-height:18px;padding:3px 10px}
 
 .b-talk .say{font-weight:700}
 #panel-corners{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:2}
 .panel-corner{position:absolute;transform:translate(-100%,-100%);padding:2px 4px;background:#fffffff2;color:#625e57;font:11px/1.25 system-ui,sans-serif;white-space:nowrap;pointer-events:auto}
 .source-link{text-decoration:underline;text-underline-offset:2px}
-.depth-badge{border:0;min-width:18px;cursor:pointer;font-variant-numeric:tabular-nums}
+/* "+N": the levels inside a cut that opens, a pill in its corner; reading-order numbers are filled circles */
+.depth-badge{border:1.5px solid var(--ink);border-radius:999px;padding:1px 8px 2px;background:var(--paper);color:var(--ink);font:700 12px/1.25 system-ui,sans-serif;cursor:pointer;font-variant-numeric:tabular-nums;box-shadow:0 1px 2px #00000026}
 .panel-corner:hover,.panel-corner:focus-visible{color:var(--ink);background:var(--paper)}
+.depth-badge:hover,.depth-badge:focus-visible{background:var(--tint)}
 .panel-corner:focus-visible{outline:1px solid var(--ink);outline-offset:1px}
 #source-dialog{color:var(--ink);background:var(--paper);width:min(660px,calc(100% - 32px));max-height:82vh;border:1px solid var(--line);border-radius:12px;padding:22px}
 #source-dialog::backdrop{background:#0006}

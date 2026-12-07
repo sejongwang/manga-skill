@@ -651,6 +651,24 @@
         "facts": {
           "$ref": "#/definitions/facts"
         },
+        "tag": {
+          "type": "string",
+          "minLength": 1
+        },
+        "cap": {
+          "type": "string",
+          "minLength": 1
+        },
+        "question": {
+          "type": "string",
+          "minLength": 1
+        },
+        "lines": {
+          "$ref": "#/definitions/lines"
+        },
+        "emphasisType": {
+          "$ref": "#/definitions/emphasisType"
+        },
         "preferShape": {
           "$ref": "#/definitions/preferShape"
         }

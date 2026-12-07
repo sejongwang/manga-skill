@@ -18,7 +18,7 @@ Give the route three to six concrete props. For each prop, write an `id`, a plai
      - `wide` (`art_ar > 1.4`): lay out side-by-side comparison, timeline, or left-to-right pipeline flow across the horizontal axis.
      - `square`: center one balanced focal mechanism with clean breathing room.
 - **Recursive `beats` up to depth 5.** Any beat may contain nested `beats` (with optional stable `id`, `question`, `grade`, `emphasisType`) when opening it answers a genuinely new question (condition, exception, mechanism, proof boundary). Stop a branch once its `leafGrain` is reached; do not pad shallow stories to 5 levels, and never exceed depth 5.
-- **Dedicated child replacement.** Opening a cut replaces the entire stage with a fresh 276 × 400 page of new dedicated child cuts. Never repeat the parent’s drawing or include a filler close-up of the same scene.
+- **Dedicated in-place child replacement.** Opening a cut removes its parent face and splits its exact rectangle in-place into dedicated child cuts laid out at that cut’s proportions while surrounding cuts stay dimmed on the page as context. Assign every opened level its own question. Use a `questions` entry with the cut ID for a route or event, and `question` on a nested beat. For example, “How is a model chosen?” can open “Which model runs when the first one times out?” Read adjacent levels in sequence and rewrite any question that repeats its parent’s title or question.
 - **Trace one concrete example.** When explaining a rule, counter, or discrepancy (e.g. why a count is 0), trace one named concrete artifact end-to-end so the reader can verify the outcome visually.
 
 ## Turn each event into a visible change
@@ -33,7 +33,9 @@ Give the route three to six concrete props. For each prop, write an `id`, a plai
 
 Read the preceding face, these scenes in order, and the following face. Check that the new sequence makes sense in place of the closed face. Write a short handoff in the first or last caption when the adjoining panels need it. Set `featuredBeat` to the one-based position of the scene that needs the most space. The cut dictionary chooses its placement and proportion while preserving reading order.
 
-When a chapter or route needs an illustrated overview, add it in `covers`. Give the overview its own dated timeline or representative drawing with `route`, `pic`, and `facts`. Use `texts` for the title and other requested slots. The illustration supplies the body of a covered cut.
+Give every first-page route, chapter, or group cover a readable heading and caption in the edition’s Korean or English. Set the heading through the cut’s `#head` slot and the caption through the cover’s `cap`. Name the subject in the heading and state what readers will learn in the caption. Give the overview its own drawing and cited `facts`. A useful group drawing shows what its members share. Keep navigation links `small` and identify their destination in the heading.
+
+Write core facts where the reader needs them. Show the actual model fallback order in a story cut, label the operations that have limits such as “max 6” and “max 3”, and identify who built the repository when the evidence establishes authorship. If attribution is unknown, say so in the cut. The evidence dialog supplies the supporting records.
 
 Start with zero text-only beats. An exception carries an `unknown` or a `verbatim` reason and a one-line `why` explaining why the content needs its own cell. Cite the recorded unknown or the exact source wording. A scene change or situation description belongs in an illustrated scene's caption, dialogue, or date tag. The panel layout holds story beats. A small source link on the panel opens supporting records and unresolved questions in a dialog.
 

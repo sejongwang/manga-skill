@@ -824,6 +824,9 @@ def tree_grades(nodes, weights):
     for nid, node in nodes.items():
         if node["children"]:
             siblings = sibling_grades(node["children"], weights)
+            for child in node["children"]:
+                if nodes[child]["kind"] == "link":
+                    siblings[child]["grade"] = "small"
             grades.update(siblings)
             if any(g["rank"] == 1 and g["tie"] for g in siblings.values()):
                 ties.append(nid)

@@ -1,24 +1,31 @@
 """Check a built reader in a headless Chromium: what the reader shows, not what the script promises.
 
-Each viewport (1280 x 800 unless given) is measured at the page fit, and then, at EVERY viewport, every cut that
-has children is opened with a real mouse click at the centre of its drawn rectangle, its page is read, its own
-cuts are opened the same way, and Escape must bring the reader back to the parent page. Over the page-fit cells
-and the cuts of each opened page:
+The reader splits cuts in place on one page. Each viewport (1280 x 800 unless given) is measured at the page fit,
+and then, at EVERY viewport, every cut that has children is opened with a real mouse click at the centre of its
+drawn rectangle, the cut it splits into is read, its own cuts are opened the same way down to the deepest level,
+and Escape must close each one again. Over the page-fit cells and the cuts of each opened cut:
   - the page uses at most two font families,
-  - each lettering role has one size, in every cell and every page,
+  - each lettering role is one multiple of its cut's lettering base, in every cell of every opened cut,
   - on a desktop viewport (wider than NARROW_PX) the smallest reading text (titles, heads, captions, dialogue,
     prose) is at least MIN_BODY_PX screen px,
-  - an opened page shows only its own cuts: no ancestor cut and no neighbour stays on screen,
-  - the toolbar, breadcrumb, message and mini-map cover no cut and no page header, and nothing reaches past the
-    viewport's sides.
-At a narrow viewport (NARROW_PX wide or less) every cut of every page is also opened in focused reading, where its
-reading text must be at least FOCUS_MIN_PX with nothing clipped. In every view no cell clips or overflows its
+  - an opened cut's face is gone: its own children alone tile its rectangle, all of them on screen,
+  - the zoom follows the cut down: an opened cut fills at least MIN_SHARE of the view along its fuller side,
+  - a cut opened among siblings keeps at least one cut around it on screen as dimmed context,
+  - an opened cut's stage has the shape of the cut (its aspect, clamped to STAGE_ASPECT), so its children were
+    framed for the rectangle they fill,
+  - the reading path runs through every cut on the page in Z order, into the opened cut and out again,
+  - Escape closes the cut and brings its face back,
+  - the toolbar, breadcrumb, question bar, message and mini-map cover no cut of the opened cut and no page header,
+    and nothing reaches past the viewport's sides.
+At a narrow viewport (NARROW_PX wide or less) every cut of every opened cut is also read in focused reading, where
+its reading text must be at least FOCUS_MIN_PX with nothing clipped. In every view no cell clips or overflows its
 lettering (the reader never shrinks text to fit), the sheet header fits, and the reader reported no errors.
 Needs Node.js 22 or later and a Chromium build: --browser, MANGA_BROWSER, a Playwright download, Chrome, Chromium or Edge.
 """
 import argparse
 import glob
 import json
+import math
 import os
 import shutil
 import subprocess
@@ -32,6 +39,8 @@ MEASURE = SCRIPTS / "measure_reader.cjs"
 MAX_FONTS = 2
 BODY_ROLES = ("sheet", "title", "head", "cap", "say", "body")  # reader.js BODY_ROLES and the header title
 SAME = 0.01  # two sizes of one role differ by more than this fraction
+STAGE_ASPECT = (0.45, 3.0)  # an opened stage takes its cut's aspect within the cut dictionary's AMIN..AMAX
+MIN_SHARE = 0.30  # an opened cut fills at least this share of the view along its fuller side (the reader fits 0.86)
 
 
 def browser_candidates():
@@ -84,8 +93,8 @@ def node_ready():
 def measure(reader, browser, viewports, opens=True, screenshots=None, settle_ms=None):
     """[{viewport, open, via, state, manga, ...}] from measure_reader.cjs; open is None for the page-fit view.
 
-    via is "fit", "click" (a page opened by a real click), "focus" (a cut in focused reading, open is its page)
-    or "coverage" (per viewport: the cuts with children and the ones the clicks opened)."""
+    via is "fit", "click" (a cut split open in place by a real click), "focus" (a cut in focused reading, open is
+    the cut it sits in) or "coverage" (per viewport: the cuts with children and the ones the clicks opened)."""
     if not node_ready():
         raise RuntimeError("measuring needs Node.js 22 or later on PATH")
     job = {"browser": browser, "url": Path(reader).resolve().as_uri(), "viewports": [list(v) for v in viewports],
@@ -108,7 +117,8 @@ def where(view):
 
 
 def reading_cells(view):
-    """The cells a reader reads in a view: all visible cells at page fit, the opened cut's children otherwise."""
+    """The cells a reader reads in a view: all visible cells at page fit, the opened cut's children otherwise
+    (the dimmed cuts around it are context, read at their own level)."""
     visible = [leaf for leaf in view["state"]["leaves"] if leaf["visible"]]
     return visible if view["open"] is None else [leaf for leaf in visible if leaf.get("parent") == view["open"]]
 
@@ -117,27 +127,63 @@ def body_sizes(roles):
     return [value for role in BODY_ROLES for value in roles.get(role, [])]
 
 
+def sized(values, base, where):
+    """(px, px over the page's lettering base, where) for each size; a size without a base compares as px."""
+    return [(value, value / base if base else value, where) for value in values]
+
+
 def page_view_problems(view, at):
-    """What a click-opened page or a page fit shows wrong, from the reader's own inspection hooks."""
+    """What a click-opened cut or a page fit shows wrong, from the reader's own inspection hooks."""
     problems, state, manga = [], view["state"], view.get("manga") or {}
     via, chrome = view.get("via"), state.get("chrome") or {}
     if via == "click":
+        cut = view["open"]
         if not view.get("clickOpened"):
             where_to = manga.get("activePageId") or "nothing"
-            problems.append(f"{at}: a real click on {view['open']} did not open its page (the reader shows {where_to})")
-        if manga.get("parentVisible"):
-            problems.append(f"{at}: a cut of an opened page's ancestors stays on screen")
-        if manga.get("neighborCount"):
-            problems.append(f"{at}: {manga['neighborCount']} cuts from other pages stay on screen")
+            problems.append(f"{at}: a real click on {cut} did not open it (the reader shows {where_to})")
+        if manga.get("pageMode") != "in-place":
+            problems.append(f"{at}: the reader splits cuts in {manga.get('pageMode')!r} mode, not in place")
+        if manga.get("parentFaceVisible") or manga.get("parentVisible"):
+            problems.append(f"{at}: the face of an opened cut stays on screen over its children")
+        kids, active = view.get("kids") or [], manga.get("activeChildIds") or []
+        if kids and active != kids:
+            problems.append(f"{at}: {cut} shows {', '.join(active[:4]) or 'nothing'} in place of its own cuts "
+                            f"{', '.join(kids[:4])}")
+        hidden = [kid for kid in active if kid not in (manga.get("visibleCutIds") or [])]
+        if hidden:
+            problems.append(f"{at}: {len(hidden)} cuts of {cut} are off screen: {', '.join(hidden[:4])}")
+        share = manga.get("focusScreenShare") or 0
+        if share < MIN_SHARE:
+            problems.append(f"{at}: {cut} fills {share:.1%} of the view, under {MIN_SHARE:.0%}; the zoom stopped short")
+        if view.get("siblings", 0) > 0 and not manga.get("dimmedContextCount"):
+            problems.append(f"{at}: no dimmed cut stays around {cut}; the page around it is gone")
         if view.get("escapeOk") is False:
             problems.append(f"{at}: Escape did not return to {view.get('parent')} (the reader shows {view.get('escapeTo')})")
-        if state["header"]["overflow"]:
-            problems.append(f"{at}: the page title of {view['open']} overflows its band")
+        elif view.get("faceRestored") is False:
+            problems.append(f"{at}: Escape closed {cut} without bringing its face back")
+        path = view.get("path")
+        if path and path["segments"] != len(path["leaves"]) - 1:
+            problems.append(f"{at}: the reading path draws {path['segments']} steps through {len(path['leaves'])} cuts; "
+                            "it must run through every cut on the page in order")
+        problems += stage_problems(view, at)
     if chrome.get("hudOverlaps"):
         problems.append(f"{at}: the toolbar or breadcrumb covers {', '.join(chrome['overlaps'][:4])}")
     if chrome.get("overflowX", 0) > 0.5:
         problems.append(f"{at}: the page reaches {chrome['overflowX']} px past the viewport's side")
     return problems
+
+
+def stage_problems(view, at):
+    """An opened cut whose stage, the page its children were framed on, is not shaped like the cut."""
+    stage, box = (view.get("manga") or {}).get("stage"), view.get("box")
+    if not stage or not box or box[3] <= 0 or stage[1] <= 0:
+        return []
+    want = min(STAGE_ASPECT[1], max(STAGE_ASPECT[0], box[2] / box[3]))
+    got = stage[0] / stage[1]
+    if abs(math.log(got / want)) <= SAME:
+        return []
+    return [f"{at}: {view['open']} was framed on a {stage[0]} x {stage[1]} stage (aspect {got:.3f}), not the shape of "
+            f"its cut ({box[2]:.1f} x {box[3]:.1f}, aspect {want:.3f})"]
 
 
 def focus_view_problems(view, at):
@@ -189,10 +235,10 @@ def evaluate(views, min_px=MIN_BODY_PX):
         mine = sizes.setdefault(size, {})
         for leaf in reading_cells(view):
             for role, values in leaf["sizes"].items():
-                mine.setdefault(role, []).extend((value, f"{leaf['id']} ({at})") for value in values)
+                mine.setdefault(role, []).extend(sized(values, leaf.get("base"), f"{leaf['id']} ({at})"))
         if view["open"] is None:
             for role, values in state["header"]["sizes"].items():
-                mine.setdefault(role, []).extend((value, f"sheet header ({at})") for value in values)
+                mine.setdefault(role, []).extend(sized(values, state["header"].get("base"), f"sheet header ({at})"))
         roles = {}
         for leaf in reading_cells(view):
             for role, values in leaf["sizes"].items():
@@ -200,22 +246,26 @@ def evaluate(views, min_px=MIN_BODY_PX):
         manga, chrome = view.get("manga") or {}, state.get("chrome") or {}
         summary.append({"view": at, "kind": view.get("via") or "page", "fonts": state["fonts"],
                         "roles": {role: sorted(values) for role, values in sorted(roles.items())},
-                        "activePageId": manga.get("activePageId"), "parentVisible": manga.get("parentVisible"),
-                        "neighborCount": manga.get("neighborCount"), "hudOverlaps": chrome.get("hudOverlaps"),
+                        "activePageId": manga.get("activePageId"), "depth": manga.get("depth"),
+                        "parentFaceVisible": manga.get("parentFaceVisible"),
+                        "dimmedContextCount": manga.get("dimmedContextCount"),
+                        "focusScreenShare": manga.get("focusScreenShare"), "zoomOverPage": manga.get("zoomOverPage"),
+                        "hudOverlaps": chrome.get("hudOverlaps"),
                         "clipped": sum(1 for leaf in reading_cells(view) if leaf["clipped"] or leaf["overflow"])})
     for size, roles in sizes.items():
         at = f"{size[0]}x{size[1]}"
         if len(fonts[size]) > MAX_FONTS:
             problems.append(f"{at}: {len(fonts[size])} font families ({', '.join(sorted(fonts[size]))}), over {MAX_FONTS}")
         for role, values in sorted(roles.items()):
-            low, high = min(values), max(values)
-            if role != "sheet" and high[0] > low[0] * (1 + SAME):
-                problems.append(f"{at}: role {role} is {low[0]} px in {low[1]} but {high[0]} px in {high[1]}")
+            low, high = min(values, key=lambda v: v[1]), max(values, key=lambda v: v[1])
+            if role != "sheet" and high[1] > low[1] * (1 + SAME):
+                problems.append(f"{at}: role {role} is {low[0]} px in {low[2]} but {high[0]} px in {high[2]}"
+                                f" ({low[1]:.3f} and {high[1]:.3f} times the page's lettering base)")
         body = body_sizes(roles)
         smallest = min(body) if body else None
         # A narrow viewport shows the whole page smaller; its reading floor is the focused reading below.
         if smallest and smallest[0] < min_px and size[0] > NARROW_PX:
-            problems.append(f"{at}: the smallest reading text is {smallest[0]} px in {smallest[1]}, under {min_px} px")
+            problems.append(f"{at}: the smallest reading text is {smallest[0]} px in {smallest[2]}, under {min_px} px")
         for row in summary:
             if row["kind"] != "focus" and row["view"].startswith(at + " "):
                 row["smallestBodyPx"] = smallest and smallest[0]

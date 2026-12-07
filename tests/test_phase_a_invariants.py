@@ -1,5 +1,6 @@
 import copy
 import json
+import math
 import os
 from pathlib import Path
 import shutil
@@ -8,6 +9,7 @@ import sys
 import tempfile
 import unittest
 from unittest.mock import patch
+from zipfile import ZipFile
 
 from PIL import Image, ImageDraw, ImageOps
 
@@ -17,25 +19,37 @@ sys.path.insert(0, str(SCRIPTS))
 import check_invariants as gate
 
 
-def frame(parent, depth, grade, box, **fields):
-    return dict(parent=parent, depth=depth, grade=grade, box=box,
-                kids=[], pageMode="independent", **fields)
+def frame(parent, depth, grade, box, stage_box):
+    return dict(parent=parent, depth=depth, grade=grade, box=box, stageBox=stage_box,
+                kids=[], pageMode="in-place")
+
+
+def split(nodes, parent, code, emphasis, marks, sig, slots):
+    """Place explicit (left, top, right, bottom) fractions independently of the checker parser."""
+    row = nodes[parent]
+    px, py, pw, ph = row["box"]
+    aspect = min(3, max(.45, pw/ph))
+    sw, sh = round(math.sqrt(110400*aspect), 2), round(math.sqrt(110400/aspect), 2)
+    row.update(stage=[sw, sh], gap=8, frame=code, emphasisType=emphasis, marks=marks, sig=sig,
+               kids=[key for key, _, _ in slots])
+    for key, grade, (left, top, right, bottom) in slots:
+        x, y = left*sw + (4 if left else 0), top*sh + (4 if top else 0)
+        w, h = right*sw - (4 if right < 1 else 0) - x, bottom*sh - (4 if bottom < 1 else 0) - y
+        local = [round(value, 4) for value in (x, y, w, h)]
+        world = [round(value, 4) for value in (px+x*pw/sw, py+y*ph/sh, w*pw/sw, h*ph/sh)]
+        nodes[key] = frame(parent, row["depth"]+1, grade, world, local)
 
 
 def edition_fixture():
-    nodes = {
-        "root": frame(None, 0, "medium", [0, 0, 276, 400]),
-        "intro": frame("root", 1, "small", [0, 0, 276, 100]),
-        "station": frame("root", 1, "large", [0, 100, 276, 300]),
-        "history": frame("station", 2, "large", [0, 0, 138, 400]),
-        "claim": frame("station", 2, "medium", [138, 0, 138, 200]),
-        "question": frame("station", 2, "small", [138, 200, 138, 200]),
-    }
-    nodes["root"].update(frame="r3(LL)", kids=["intro", "station"], requestedType="gyeol",
-                         emphasisType="gyeol", sig="12", marks=[1])
-    nodes["station"].update(frame="c0(Lr0(LL))", kids=["history", "claim", "question"],
-                            emphasisType="gi", sig="211", marks=[0])
-    frames = {"pageMode": "independent", "page": {"w": 276, "h": 400}, "nodes": nodes,
+    page = [0, 0, 276, 400]
+    nodes = {"root": frame(None, 0, "medium", page.copy(), page.copy())}
+    split(nodes, "root", "r3(LL)", "gyeol", [1], "12",
+          [("intro", "small", (0, 0, 1, .25)), ("station", "large", (0, .25, 1, 1))])
+    nodes["root"]["requestedType"] = "gyeol"
+    split(nodes, "station", "c0(Lr0(LL))", "gi", [0], "211",
+          [("history", "large", (0, 0, .5, 1)), ("claim", "medium", (.5, 0, 1, .5)),
+           ("question", "small", (.5, .5, 1, 1))])
+    frames = {"pageMode": "in-place", "page": {"w": 276, "h": 400}, "nodes": nodes,
               "panels": {"station": {"asset": "station/face"}, "history": {"asset": "station/history"}}}
     metro = {
         "routes": [
@@ -59,7 +73,7 @@ def edition_fixture():
 
 def reader_node(key, nodes):
     row = nodes[key]
-    node = {field: row[field] for field in ("box", "grade", "pageMode", "sig", "marks", "emphasisType")
+    node = {field: row[field] for field in ("box", "stageBox", "stage", "grade", "pageMode", "sig", "marks", "emphasisType")
             if field in row}
     node.update(id=key, cell={})
     if row["kids"]:
@@ -76,6 +90,7 @@ class EditionGateTests(unittest.TestCase):
         (self.edition / "illustration/art").mkdir(parents=True)
         self.frames, self.metro, self.payload = edition_fixture()
         self.script = {}
+        self.reader = {"page": {"w": 276, "h": 400}, "pageMode": "in-place"}
 
     def save(self, file, value):
         (self.edition / file).write_text(json.dumps(value), encoding="utf-8")
@@ -86,7 +101,8 @@ class EditionGateTests(unittest.TestCase):
         self.save("development-metro.json", self.metro)
         if root is None:
             root = reader_node("root", self.frames["nodes"])
-        html = "<script>window.COMIC_DATA = " + json.dumps({"root": root, "metro": self.payload}) + ";</script>"
+        data = {"root": root, "metro": self.payload, "pageMode": "in-place", "reader": self.reader}
+        html = "<script>window.COMIC_DATA = " + json.dumps(data) + ";</script>"
         (self.edition / "reader/index.html").write_text(html, encoding="utf-8")
         run = subprocess.run([sys.executable, str(SCRIPTS / "check_invariants.py"), "--edition",
                               str(self.edition), "--json", *args], text=True, capture_output=True)
@@ -106,14 +122,66 @@ class EditionGateTests(unittest.TestCase):
         parent = "question"
         for i in range(levels):
             key = f"extra{i}"
-            nodes[parent].update(kids=[key], frame="L", emphasisType="flat", marks=[], sig="2")
-            nodes[key] = frame(parent, nodes[parent]["depth"] + 1, "medium", [0, 0, 276, 400])
+            split(nodes, parent, "L", "flat", [], "2", [(key, "medium", (0, 0, 1, 1))])
             parent = key
 
     def test_valid_edition_reaches_depth_five(self):
         self.add_levels(3)
         result = self.run_gate()
         self.assertTrue(result["ok"], result)
+
+    def test_scoped_reader_translates_world_boxes_and_preserves_stage(self):
+        nodes = self.frames["nodes"]
+        scoped = reader_node("station", nodes)
+        x, y, w, h = scoped["box"]
+        self.reader["page"] = {"w": w, "h": h}
+        for node in [scoped, *scoped["bands"][0]]:
+            bx, by, bw, bh = node["box"]
+            node["box"] = [bx-x, by-y, bw, bh]
+        self.assertTrue(self.run_gate(root=scoped)["ok"])
+        scoped["stage"] = [276, 400]
+        self.assert_failure("ZOrderPreserved", "reader.station.stage", root=scoped)
+
+    def test_stage_aspect_area_and_missing_stage(self):
+        station = self.frames["nodes"]["station"]
+        stage = station.pop("stage")
+        self.assert_failure("ZOrderPreserved", "positive stage dimensions")
+        station["stage"] = [276, 400]
+        self.assert_failure("ZOrderPreserved", "clamped cut aspect")
+        station["stage"] = [value / 2 for value in stage]
+        self.assert_failure("ZOrderPreserved", "expected stage area")
+
+    def test_stage_clamps_extreme_cut_aspects(self):
+        for code, aspect, slots in (
+                ("c3(LL)", .45, [(0, 0, .25, 1), (.25, 0, 1, 1)]),
+                ("r3(LL)", 3, [(0, 0, 1, .25), (0, .25, 1, 1)])):
+            with self.subTest(code=code):
+                nodes = self.frames["nodes"] = {"root": self.frames["nodes"]["root"]}
+                split(nodes, "root", code, "gyeol", [1], "12",
+                      [("intro", "small", slots[0]), ("station", "large", slots[1])])
+                parent = "intro"
+                if code == "r3(LL)":
+                    split(nodes, parent, code, "gyeol", [1], "12",
+                          [("strip", "small", slots[0]), ("rest", "large", slots[1])])
+                    parent = "strip"
+                split(nodes, parent, "L", "flat", [], "2", [("detail", "medium", (0, 0, 1, 1))])
+                sw, sh = nodes[parent]["stage"]
+                self.assertAlmostEqual(sw/sh, aspect, places=3)
+                result = self.run_gate()
+                self.assertTrue(result["ok"], result)
+
+    def test_nested_world_box_must_stay_inside_parent_on_page(self):
+        nodes = self.frames["nodes"]
+        nodes["history"]["box"][1] = nodes["station"]["box"][1] - .01
+        self.assert_failure("ZOrderPreserved", "outside its parent")
+
+    def test_stage_slot_and_world_mapping_are_checked_independently(self):
+        node = self.frames["nodes"]["claim"]
+        for field in ("stageBox", "box"):
+            with self.subTest(field=field):
+                node[field][2] -= .1
+                self.assert_failure("ZOrderPreserved", "claim." + field)
+                node[field][2] += .1
 
     def test_lossless_detects_missing_fields_even_when_text_survives_elsewhere(self):
         for fields in [("coverage", "gap"), ("coverage", "window"), ("coverage", "omitted"),
@@ -178,6 +246,15 @@ class EditionGateTests(unittest.TestCase):
         self.frames["nodes"]["station"]["grade"] = "small"
         self.assert_failure("SizeMatchesImportance", "higher grade but smaller area")
 
+    def test_equal_area_different_grade_local_split_passes(self):
+        nodes = self.frames["nodes"]
+        del nodes["question"]
+        split(nodes, "station", "c0(LL)", "flat", [], "22",
+              [("history", "large", (0, 0, .5, 1)), ("claim", "small", (.5, 0, 1, 1))])
+        self.assertEqual(nodes["history"]["box"][2:], nodes["claim"]["box"][2:])
+        result = self.run_gate()
+        self.assertTrue(result["ok"], result)
+
     def test_emphasis_matches_story_and_dictionary(self):
         for field, value in [("marks", []), ("sig", "222"), ("emphasisType", "multi"), ("requestedType", "gi")]:
             with self.subTest(field=field):
@@ -193,6 +270,25 @@ class EditionGateTests(unittest.TestCase):
         root = reader_node("root", self.frames["nodes"])
         del root["bands"][0][1]["pageMode"]
         self.assert_failure("DedicatedReplacement", "pageMode", root=root)
+
+    def test_rejects_independent_edition_and_node_modes(self):
+        for record in (self.frames, self.frames["nodes"]["station"], self.reader):
+            with self.subTest(record=record):
+                record["pageMode"] = "independent"
+                self.assert_failure("DedicatedReplacement", "expected in-place")
+                record["pageMode"] = "in-place"
+
+    def test_tla_discovery_skips_the_mise_shell_shim(self):
+        mise = self.edition / "mise"
+        jar = mise / "http-tarballs/build-hash/tla2tools.jar"
+        jar.parent.mkdir(parents=True)
+        with ZipFile(jar, "w") as archive:
+            archive.writestr("tlc2/TLC.class", b"fixture")
+        shim = self.edition / "tla2tools.jar"
+        shim.write_text("#!/bin/sh\nexit 1\n")
+        with patch.dict(os.environ, {"MISE_DATA_DIR": str(mise), "TLA2TOOLS_JAR": ""}):
+            with patch.object(shutil, "which", return_value=str(shim)):
+                self.assertEqual(gate.tla_jar(), jar.resolve())
 
     def test_check_tla_tool_failure_sets_cli_exit_status(self):
         with patch.dict(os.environ, {"TLA2TOOLS_JAR": str(self.edition / "absent.jar")}):
@@ -213,12 +309,20 @@ class EditionGateTests(unittest.TestCase):
         self.assertEqual(result["tlc"]["queued"], 0)
         spec = Path(self.scratch.name) / "MangaSplit.tla"
         source = (gate.SPEC_DIR / spec.name).read_text()
-        clean = "stack' = <<c>> \\o stack /\\ Render(c)"
-        self.assertIn(clean, source)
-        spec.write_text(source.replace(clean, "stack' = <<c>> \\o stack /\\ Render(Active)"))
         shutil.copy(gate.SPEC_DIR / "MangaSplit.cfg", spec.with_suffix(".cfg"))
-        with self.assertRaisesRegex(gate.Violation, "Invariant DedicatedReplacement is violated"):
-            gate.check_tla(spec.parent)
+        transition = "Replace(leaves,c,1,Kids(c))"
+        for original, mutation, invariant in (
+                (transition, "Replace(leaves,c,1,Append(Kids(c),c))", "DedicatedReplacement"),
+                (transition, "Kids(c)", "DedicatedReplacement"),
+                (transition, "Replace(leaves,c,1,Tail(Kids(c)) \\o <<Head(Kids(c))>>)", "InPlaceTilingAndZOrder"),
+                ("<<14200,0,13400,19600>>", "<<14100,0,13400,19600>>", "InPlaceTilingAndZOrder"),
+                ("restored' = prior[Len(prior)]", "restored' = Snapshot(openStack,liveLeaves,zoom)", "DepthAndRoundTrip"),
+                ("zoom' = FitZoom(c)", "zoom' = Min(800, FitZoom(c))", "DepthAndRoundTrip")):
+            with self.subTest(mutation=mutation):
+                self.assertEqual(source.count(original), 1)
+                spec.write_text(source.replace(original, mutation))
+                with self.assertRaisesRegex(gate.Violation, f"Invariant {invariant} is violated"):
+                    gate.check_tla(spec.parent)
 
 
 if __name__ == "__main__":

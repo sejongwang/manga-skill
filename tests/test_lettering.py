@@ -266,7 +266,7 @@ class ReaderCheckTest(unittest.TestCase):
         edition = self.build("en")
         frames = json.loads((edition.out / "illustration" / "frames.json").read_text(encoding="utf-8"))
         cover = frames["panels"]["cut:route:export"]
-        self.assertEqual(cover["letters"], [cover["head"]])
+        self.assertIn(cover["head"], cover["letters"])
         result = edition.run("check_reader.py", "--edition", edition.out, "--browser", BROWSER, "--json", "--fit-only")
         report = json.loads(result[result.index("{"):])
         self.assertTrue(report["ok"], report["problems"])

@@ -1,17 +1,24 @@
-// Zoom-portal comic reader: one page at a time. Opening a cut zooms into it and replaces the page with that
-// cut's own full page of children; Esc zooms back out to the page it came from. Nothing of an ancestor page
-// stays on stage, so neighbours never bleed into an opened cut.
-// Input: window.COMIC_DATA (the fixed reader data); every node's box is its rectangle on its parent's page.
+// In-place comic reader: one 276 x 400 page that splits where you click. Opening a cut replaces its face with its
+// own children inside the cut's rectangle on the page, and the camera flies in until the cut fills the view. Cuts
+// outside the opened cut stay on the page, dimmed, and still open with a click; opening one closes the branch that
+// was open before. Esc closes the opened cut, brings its face back and flies out to the cut it sits in.
+// Input: window.COMIC_DATA. Every node with children has a stage, [w, h]: the page's area at the node's own aspect,
+// on which its children were framed. A child's box is its rectangle on the page ("in-place" frames); boxes on the
+// parent's stage (older "independent" frames) are mapped into the parent's rectangle the same way.
 (function () {
 'use strict';
 const DATA = window.COMIC_DATA, STR = DATA.strings, UI = STR.ui;
 const Q = new URLSearchParams(location.search), STATIC = Q.get('static') === '1';
 const CONFIG = Object.assign({
-  page: {w: 276, h: 400},      // one page, world units
+  page: {w: 276, h: 400},      // the page, world units
   margin: 10, head: 54,        // sheet margin and header band above the page
-  maxDepth: 5,                 // pages below the first one
-  closeZoom: 6,                // zoom stop 3 as a multiple of the page fit
-  font: 12.5,                  // base lettering size in world units, the same on every page
+  maxDepth: 5,                 // levels a cut can open below the page
+  fill: .86,                   // an opened cut fills this share of the view along its tighter side
+  fillMax: .96,                // ...or up to this share on a desktop view, where its lettering would read under minPx
+  minPx: 16,                   // the smallest lettering base an opened cut's fit gives on a desktop view
+  closeZoom: 6,                // zoom stop 3 as a multiple of the opened cut's fit
+  font: 12.5,                  // base lettering size in stage units, the same at every level
+  dim: .4,                     // opacity of the cuts outside the opened one
   miniBreak: 1000,             // the mini-map shows above this viewport width
   narrow: 480,                 // at or under this width a tapped cut opens in focused reading
   wide: 760,                   // above this width the status line shares the top bar with the breadcrumb
@@ -25,11 +32,7 @@ const mkEl = (t, c, p) => { const e = document.createElementNS(NS, t); if (c) e.
 const h = (tag, cls, text, parent) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; if (parent) parent.appendChild(e); return e; };
 const $ = id => document.getElementById(id);
 
-const M = CONFIG.margin, HEAD = CONFIG.head, PCW = CONFIG.page.w, PCH = CONFIG.page.h;
-const PW = PCW + 2 * M, PH = PCH + 2 * M + HEAD, MAXD = CONFIG.maxDepth, LAM = 2.4;
-const HEAD_RECT = {x: M, y: M, w: PCW, h: HEAD - 6};
-const PAGE_RECT = {x: M, y: M + HEAD, w: PCW, h: PCH};
-
+const M = CONFIG.margin, HEAD = CONFIG.head, MAXD = CONFIG.maxDepth, LAM = 2.4;
 const svg = $('stage'), mini = $('mini'), msgEl = $('msg'), hud = $('hud'), depthEl = $('depth'), txtEl = $('txt');
 const crumbsEl = $('crumbs'), panelCornersEl = $('panel-corners'), focusEl = $('focus'), focusBody = $('focus-body');
 const reduce = STATIC || matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -58,49 +61,93 @@ function splitDepth(node) {
 function findPath(d, id, acc = []) { acc.push(d); if (d.id === id) return acc; for (const k of kidsOf(d)) if (findPath(k, id, acc)) return acc; acc.pop(); return null; }
 const cellOf = d => d.cell || {};
 const headOf = d => { const c = cellOf(d); return c.head || c.cap || c.text || d.id; };
-const questionOf = d => { const c = cellOf(d); return c.question || c.routeQuestion || ''; };
+// A node's own question; the route's question stands in only where no node on the way asks one.
+const ownQuestion = d => !d ? '' : cellOf(d).question || d.question || '';
+const questionOf = (d, page) => ownQuestion(d) || ownQuestion(page) || cellOf(d).routeQuestion || (page ? cellOf(page).routeQuestion : '') || '';
+// A leg kind is snake_case in the record; the page shows its label in the page language.
+const legLabel = k => { const key = String(k).replace(/-/g, '_'); return (STR.legs || {})[key] || key.replace(/_/g, ' '); };
 const talks = d => cellOf(d).beat === 'talk' || kidsOf(d).some(talks);
+const stageOf = P => { const s = P && P.stage; return Array.isArray(s) && s.length === 2 && s[0] > 0 && s[1] > 0 ? [+s[0], +s[1]] : [CONFIG.page.w, CONFIG.page.h]; };
 
-// A page lays its children out on one full page. Each child's box is its rectangle on that page; the
-// children together tile the page. Frames from before independent pages placed children inside the
-// parent's own rectangle, so the rectangle the children tile is mapped onto the page either way.
-function pageCuts(P) {
-  const kids = kidsOf(P);
-  if (!kids.length) return {mode: 'independent', cuts: [{node: P, r: {...PAGE_RECT}, solo: true}]};
-  const boxes = kids.map(k => Array.isArray(k.box) && k.box.length === 4 ? k.box : [0, 0, PCW, PCH]);
+// ---------- the page: every node's rectangle on it ----------
+// The sheet: the page (PCW x PCH) under its header band, inside the sheet margin. World units are sheet units.
+const ROOT = DATA.root, [PCW, PCH] = stageOf(ROOT), PW = PCW + 2 * M, PH = PCH + 2 * M + HEAD;
+const HEAD_RECT = {x: M, y: M, w: PCW, h: HEAD - 6}, PAGE_RECT = {x: M, y: M + HEAD, w: PCW, h: PCH};
+// One cut per node, made once: its rectangle r on the sheet, its parent, its depth, and fw, the world size of the
+// lettering base inside it. A node's children letter at CONFIG.font stage units, so at the zoom that fits the node
+// every child's base reads at one screen size, whatever the depth.
+const CUTS = new Map(), PARENT = new Map(), DEPTH = new Map(), SCALE = new Map();
+(function place(P, r, depth) {
+  CUTS.set(P, {node: P, r, talk: null, dm: null, solo: P === ROOT && !canOpen(P)});
+  DEPTH.set(P, depth);
+  const kids = kidsOf(P), stage = stageOf(P);
+  SCALE.set(P, Math.min(r.w / stage[0], r.h / stage[1]));   // world units per unit of P's stage
+  if (!kids.length) return;
+  // the children tile P: their boxes' bounds land on P's rectangle (the identity for in-place boxes)
+  const boxes = kids.map(k => Array.isArray(k.box) && k.box.length === 4 ? k.box.map(Number) : [0, 0, stage[0], stage[1]]);
   const x0 = Math.min(...boxes.map(b => b[0])), y0 = Math.min(...boxes.map(b => b[1]));
-  const x1 = Math.max(...boxes.map(b => b[0] + b[2])), y1 = Math.max(...boxes.map(b => b[1] + b[3]));
-  const sx = PCW / Math.max(1e-6, x1 - x0), sy = PCH / Math.max(1e-6, y1 - y0);
-  const mode = Math.abs(x0) < .5 && Math.abs(y0) < .5 && near(sx, 1, .005) && near(sy, 1, .005) ? 'independent' : 'nested';
-  return {mode, cuts: kids.map((node, i) => {
+  const sx = r.w / Math.max(1e-9, Math.max(...boxes.map(b => b[0] + b[2])) - x0);
+  const sy = r.h / Math.max(1e-9, Math.max(...boxes.map(b => b[1] + b[3])) - y0);
+  kids.forEach((k, i) => {
     const b = boxes[i];
-    return {node, r: {x: M + (b[0] - x0) * sx, y: M + HEAD + (b[1] - y0) * sy, w: b[2] * sx, h: b[3] * sy}};
-  })};
-}
+    PARENT.set(k, P);
+    place(k, {x: r.x + (b[0] - x0) * sx, y: r.y + (b[1] - y0) * sy, w: b[2] * sx, h: b[3] * sy}, depth + 1);
+  });
+})(ROOT, {...PAGE_RECT}, 0);
+const cutOf = node => CUTS.get(node);
+const pathOf = node => { const out = []; for (let n = node; n; n = PARENT.get(n)) out.unshift(n); return out; };
+const within = (node, F) => { for (let n = node; n; n = PARENT.get(n)) if (n === F) return true; return false; };
+// A cut opens when it has children and its own level is within the depth the reader opens.
+const openable = node => canOpen(node) && node !== ROOT && DEPTH.get(node) <= MAXD;
 
 // ---------- state ----------
-let stack = [DATA.root], view = null, showPath = false, focusCutId = null;
-let vw = innerWidth, vh = innerHeight, INS = {l: 20, r: 20, t: 46, b: 120}, cam = null, ec = null;
+// stack: the open path from the page to the focus, the cut opened last. Everything open is on it.
+let stack = [ROOT], showPath = false, focusCutId = null;
+const focus = () => stack[stack.length - 1];
+// how far each node on the page is open, 0..1; a closing node animates down to 0 and leaves the map
+const openAmt = new Map([[ROOT, 1]]);
+const openOf = node => node === ROOT ? 1 : openAmt.get(node) || 0;
+// The cuts drawn as faces, in reading (Z) order: a node is split open when it is on the open path.
+function liveLeaves(n = ROOT, acc = []) {
+  if (canOpen(n) && (n === ROOT || stack.includes(n))) kidsOf(n).forEach(k => liveLeaves(k, acc));
+  else acc.push(cutOf(n));
+  return acc;
+}
+const activeCuts = () => { const F = focus(); return canOpen(F) ? kidsOf(F).map(cutOf) : [cutOf(F)]; };
+const isDim = node => !within(node, focus());
+// CHROME is the room the toolbar, breadcrumb and message leave; INS is that, moved off the mini-map for this focus.
+let vw = innerWidth, vh = innerHeight, CHROME = {l: 20, r: 20, t: 46, b: 120}, INS = {...CHROME}, miniBox = null, cam = null, ec = null;
 let sAll = .5, sBase = 1, sClose = 4, frameCam = null;
 let fly = null, phys = null, raf = 0, last = 0, g = null, wg = null, wT = 0, hov = null, hovLock = null;
 let sd = 1, spd = 0, spdAt = 0, shake = null, mouseIn = false, lastPtr = {x: vw / 2, y: vh / 2};
-let miniDirty = true, mvEl = null, fr = 0, stopIdx = -1, deskAt = 0;
+let miniDirty = true, mvEl = null, fr = 0, stopIdx = -1, deskAt = 0, layoutBusy = false, dimBusy = false;
 const ptrs = new Map(), rects = new Map(), cells = new Map(), panelCorners = new Map(), nums = new Map();
-const active = () => stack[stack.length - 1];
 const narrow = () => vw <= CONFIG.narrow;
 
 // ---------- SVG layers ----------
 const gStatic = mkEl('g', null, svg), gPan = mkEl('g', null, svg), pathEl = mkEl('path', 'rp', svg), headEl = mkEl('path', 'ah', svg), gNum = mkEl('g', 'nums', svg);
-{ const r = mkEl('rect', 'sheet', gStatic); r.setAttribute('width', PW); r.setAttribute('height', PH); }
-mini.setAttribute('viewBox', '-8 -8 ' + (PW + 16) + ' ' + (PH + 16)); mini.style.aspectRatio = (PW + 16) + ' / ' + (PH + 16);
+const sheetEl = mkEl('rect', 'sheet', gStatic);
+setRect(sheetEl, 0, 0, PW, PH);
+const MINI_W = 128, MINI_H = 200; // the mini-map's largest box in px
+{
+  const ar = (PW + 16) / (PH + 16), w = Math.min(MINI_W, MINI_H * ar);
+  mini.setAttribute('viewBox', '-8 -8 ' + (PW + 16) + ' ' + (PH + 16)); mini.style.aspectRatio = (PW + 16) + ' / ' + (PH + 16);
+  mini.style.width = w.toFixed(1) + 'px';
+}
 
 // ---------- camera ----------
+// cam = {s, x, y}: s screen px per world unit, (x, y) the world point at the screen's top-left corner.
 function avail() { return {aw: Math.max(80, vw - INS.l - INS.r), ah: Math.max(80, vh - INS.t - INS.b)}; }
 function fromCenter(cx, cy, s) { const {aw, ah} = avail(); return {s, x: cx - (INS.l + aw / 2) / s, y: cy - (INS.t + ah / 2) / s}; }
 function centerOf(c) { const {aw, ah} = avail(); return [c.x + (INS.l + aw / 2) / c.s, c.y + (INS.t + ah / 2) / c.s]; }
+// The rectangle the fit frames: the whole sheet with its header at the top level, the opened cut below it.
+const focusRect = () => focus() === ROOT ? {x: 0, y: 0, w: PW, h: PH} : cutOf(focus()).r;
 function bounds(s) {
   const m = 28; let x0 = -(INS.l + m) / s, x1 = PW + (m - vw + INS.r) / s, y0 = -(INS.t + m) / s, y1 = PH + (m - vh + INS.b) / s;
-  if (x0 > x1) x0 = x1 = (x0 + x1) / 2; if (y0 > y1) y0 = y1 = (y0 + y1) / 2; return {x0, x1, y0, y1};
+  if (x0 > x1) x0 = x1 = (x0 + x1) / 2; if (y0 > y1) y0 = y1 = (y0 + y1) / 2;
+  // the camera centred on the opened cut is always in bounds, even where the cut sits at the page's edge
+  const R = focusRect(), c = fromCenter(R.x + R.w / 2, R.y + R.h / 2, s);
+  return {x0: Math.min(x0, c.x), x1: Math.max(x1, c.x), y0: Math.min(y0, c.y), y1: Math.max(y1, c.y)};
 }
 function clampCam(c) { const b = bounds(c.s); return {s: c.s, x: clamp(c.x, b.x0, b.x1), y: clamp(c.y, b.y0, b.y1)}; }
 const rb = (d, D) => (1 - 1 / (d * .55 / D + 1)) * D, urb = (b, D) => { b = Math.min(b, D * .97); return D / .55 * (b / (D - b)); };
@@ -109,10 +156,9 @@ const unband = (x, lo, hi, D) => x < lo ? lo - urb(lo - x, D) : x > hi ? hi + ur
 const bandZ = z => band(z, Math.log(sAll), Math.log(sClose), .45), unbandZ = z => unband(z, Math.log(sAll), Math.log(sClose), .45);
 function effCam() { if (Math.abs(sd - 1) < 1e-4) return cam; const s = cam.s * sd, ax = lastPtr.x, ay = lastPtr.y; return {s, x: cam.x + ax / cam.s - ax / s, y: cam.y + ay / cam.s - ay / s}; }
 const wpt = (x, y) => { const e = ec || cam; return [e.x + x / e.s, e.y + y / e.s]; };
-function cutAt(x, y) { const [wx, wy] = wpt(x, y); return view.cuts.find(c => wx >= c.r.x && wx <= c.r.x + c.r.w && wy >= c.r.y && wy <= c.r.y + c.r.h) || null; }
-// The camera that fills the view with rectangle R (the portal's far end).
-function camOnRect(R) { const {aw, ah} = avail(), s = Math.min((aw - 24) / R.w, (ah - 24) / R.h); return fromCenter(R.x + R.w / 2, R.y + R.h / 2, s); }
-// The camera that shows one cut of the page as large as it fits, within the zoom stops.
+// Every cut on the page answers a click, the dimmed ones too.
+function cutAt(x, y) { const [wx, wy] = wpt(x, y); return liveLeaves().find(c => wx >= c.r.x && wx <= c.r.x + c.r.w && wy >= c.r.y && wy <= c.r.y + c.r.h) || null; }
+// The camera that shows one cut of the opened one as large as it fits, within the zoom stops.
 function camFor(cut) {
   const R = cut.r, {aw, ah} = avail();
   let s = clamp(Math.min((aw - 36) / R.w, (ah - 36) / R.h), sBase, sClose);
@@ -130,13 +176,13 @@ function vwn(p0, p1) {
   }
   f.S = Math.abs(S); return f;
 }
-function stopCam() { if (fly && fly.done) return; fly = null; phys = null; }
-// Fly the camera to t; `done` runs once it arrives (at once when motion is reduced). `dur` caps the flight.
-function flyTo(t, done, dur) {
+function stopCam() { fly = null; phys = null; }
+// Fly the camera to t along a smooth zoom-pan; at once when motion is reduced. `dur` caps the flight.
+function flyTo(t, dur) {
   phys = null; const d = Math.hypot((t.x - cam.x) * cam.s, (t.y - cam.y) * cam.s) + Math.abs(Math.log(t.s / cam.s)) * 400;
-  if (reduce || d < .5) { cam = {...t}; fly = null; kick(); if (done) done(); return; }
+  if (reduce || d < .5) { cam = {...t}; fly = null; kick(); return; }
   const {aw} = avail(), a = centerOf(cam), b = centerOf(t), it = vwn([a[0], a[1], aw / cam.s], [b[0], b[1], aw / t.s]);
-  fly = {it, t0: performance.now(), dur: dur || clamp(260 + 230 * it.S, 260, 820), end: {...t}, done}; kick();
+  fly = {it, t0: performance.now(), dur: dur || clamp(300 + 200 * it.S, 300, 900), end: {...t}}; kick();
 }
 function release(vpx, vpy, ax, ay) {
   const z = Math.log(cam.s); let zt = clamp(z, Math.log(sAll), Math.log(sClose));
@@ -147,10 +193,11 @@ function release(vpx, vpy, ax, ay) {
   if (reduce) { const s = Math.exp(zt), wx = cam.x + ax / cam.s, wy = cam.y + ay / cam.s; cam = snap ? {...frameCam} : clampCam({s, x: wx - ax / s, y: wy - ay / s}); phys = null; kick(); return; }
   phys = p; kick();
 }
+// Stop 1 shows the whole sheet, stop 2 fits the opened cut, stop 3 is a close-up of it.
 function goStop(i) {
   if (i === 0) flyTo(clampCam(fromCenter(PW / 2, PH / 2, sAll)));
   else if (i === 1) flyTo({...frameCam});
-  else { const R = hov ? hov.r : null, c = R ? [R.x + R.w / 2, R.y + R.h / 2] : centerOf(cam); flyTo(clampCam(fromCenter(c[0], c[1], sClose))); }
+  else { const R = hov && !isDim(hov.node) ? hov.r : focusRect(), c = [R.x + R.w / 2, R.y + R.h / 2]; flyTo(clampCam(fromCenter(c[0], c[1], sClose))); }
 }
 function stepStop(dir) {
   const st = [sAll, sBase, sClose]; let i = dir > 0 ? st.findIndex(v => v > cam.s * 1.03) : -1;
@@ -169,7 +216,7 @@ function sp(o, k, vo, vk, T, w, z, dt) {
 function stepCam(now, dt) {
   if (fly) {
     const u = clamp((now - fly.t0) / fly.dur, 0, 1), e = 1 - Math.pow(1 - u, 3), v = fly.it(e), {aw} = avail();
-    if (u >= 1) { const done = fly.done; cam = fly.end; fly = null; if (done) done(); } else cam = fromCenter(v[0], v[1], aw / v[2]);
+    if (u >= 1) { cam = fly.end; fly = null; } else cam = fromCenter(v[0], v[1], aw / v[2]);
     return true;
   }
   if (!phys) return false;
@@ -187,24 +234,36 @@ function stepCam(now, dt) {
   spd = Math.hypot(p.vx, p.vy) * cam.s; spdAt = now;
   if (!phys || !mv) phys = null; return true;
 }
+// Opening and closing: a node on the open path opens towards 1, any other towards 0, then leaves the map.
+function stepLayout(dt) {
+  let busy = false;
+  for (const [node, o] of openAmt) {
+    const t = stack.includes(node) ? 1 : 0, v = reduce || dt < 0 ? t : t > o ? Math.min(t, o + dt / .32) : Math.max(t, o - dt / .32);
+    if (!v && !t) openAmt.delete(node); else openAmt.set(node, v);
+    if (v !== t) busy = true;
+  }
+  return layoutBusy = busy;
+}
 function stepFx(now, dt) {
   const v = now - spdAt > 90 ? 0 : spd, zooming = fly || (phys && phys.zt != null) || (g && g.type === 'pinch') || (wg && wg.zoom);
   const ft = reduce || zooming ? 1 : 1 - .1 * smooth(700, 2600, v);
   sd += (ft - sd) * (1 - Math.exp(-dt / .15)); if (Math.abs(sd - ft) < 4e-4) sd = ft;
   let busy = false;
-  if (view.alpha < 1) { view.alpha = reduce ? 1 : Math.min(1, view.alpha + dt / .24); busy = true; }
   if (shake) { if (now - shake.t0 > 300) shake = null; else busy = true; }
   return sd !== 1 || busy;
 }
-const animating = () => !!fly || view.alpha < 1;
+const animating = () => !!fly || layoutBusy || dimBusy;
+// A face gives way to its children: the face fades out over the first half of the opening, the children in.
+const faceAlpha = o => 1 - smooth(0, .55, o), kidAlpha = o => smooth(.25, 1, o);
 
 // ---------- cell content ----------
 const PX = 20; // layout px of the base size inside a cell box; the box is zoomed by transform, never reflowed per frame
-// One type system. Every page letters at CONFIG.font world units, so one role reads at one size on every page
-// at the page fit. Each role is a fixed multiple of the base with its own family (reader.css variables).
+// One type system. A cut letters at CONFIG.font units of its parent's stage, so one role reads at one size in
+// every cut of one opened cut, and at the fit of any opened cut, at the size it has on the first page. Each role is a
+// fixed multiple of the base with its own family (reader.css variables).
 // A cell never shrinks or grows its type to fit: text that does not fit loses lines from the end, with an ellipsis,
 // and the cell reports clipped, which check_reader.py fails so the script gets shorter text.
-const fontWorld = () => CONFIG.font;
+const fontWorld = n => CONFIG.font * SCALE.get(PARENT.get(n.node) || n.node);
 // A stop time is an ISO stamp; it shows as a short date in the page language. Other text is kept as written.
 const shortDate = (() => {
   let f = null; try { f = new Intl.DateTimeFormat(DATA.lang || 'ko', {month: 'short', day: 'numeric', timeZone: 'UTC'}); } catch (_) {}
@@ -249,11 +308,12 @@ const goButton = (parent, text, id, cls) => {
   const b = h('button', cls, null, parent); b.type = 'button'; h('span', 'arrow', '→', b); h('span', null, text, b);
   b.addEventListener('click', e => { e.stopPropagation(); jump(id); }); return b;
 };
+// An illustrated cover of a route, chapter or group letters its head above its caption, so no cover is silent.
+const COVERS = new Set(['route', 'chapter', 'group']);
 function drawPicture(b, c, n) {
   const L = letterBand(b);
-  // A drawn cover of a route, chapter or the root keeps its title in the band; event and scene pictures letter only tags, captions and dialogue.
-  if (!['event', 'beat'].includes(n.node.kind) && c.head) h('h2', 'head', c.head, L);
   addTag(L, c.tag);
+  if (COVERS.has(n.node.kind) && c.head && c.head !== c.cap) h('h2', 'head', c.head, L);
   if (c.cap) h('p', 'cap', c.cap, L);
   if (c.beat === 'talk') {
     const say = (c.lines || []).map(l => h('p', 'say who' + l.who, l.say, b));
@@ -350,7 +410,8 @@ function clip(C, ok) {
   }
   return false;
 }
-// Lay a cell out once for its rect; the per-frame transform only zooms it.
+// Lay a cell out once for its rect; the per-frame transform only zooms it. The layout box is the cut's box on
+// its parent's stage at the base size, so a cut letters the same at every depth.
 function layoutCell(C, n, T, fw) {
   const el = C.el, K = PX / fw, W = T.w * K, H = T.h * K;
   Object.assign(C, {K, tw: T.w, th: T.h, lw: W, lh: H});
@@ -365,72 +426,70 @@ function layoutCell(C, n, T, fw) {
   };
   el.style.fontSize = PX + 'px';
   setLetter(base);
+  // a cut that opens keeps its bottom-right corner clear for its "+N" badge while its text still fits
+  const badge = openable(n.node);
+  el.classList.toggle('has-badge', badge);
   C.fit = 1; C.clipped = !ok();
+  if (C.clipped && badge) { el.classList.remove('has-badge'); C.clipped = !ok(); }
   if (C.clipped && C.band) {
     for (let s = base + LETTER_STEP; s <= Math.max(LETTER_MAX, base) + 1e-9 && C.clipped; s += LETTER_STEP) { setLetter(+s.toFixed(3)); C.clipped = !ok(); }
     if (C.clipped) setLetter(base);
   }
   if (C.clipped) clip(C, ok);
 }
+const onScreen = r => !!r && r.right > 0 && r.bottom > 0 && r.left < vw && r.top < vh;
 function paint(n, alpha, e) {
   let C = cells.get(n.node.id);
-  if (!C || C.n !== n) { if (C) C.el.remove(); C = makeCell(n); cells.set(n.node.id, C); }
+  if (!C) { C = makeCell(n); cells.set(n.node.id, C); }
   C.fr = fr;
-  const T = n.r, fw = fontWorld();
-  const key = T.w.toFixed(2) + 'x' + T.h.toFixed(2) + '@' + fw.toFixed(3) + (fontsReady ? 'f' : '');
-  if (C.key !== key) { layoutCell(C, n, T, fw); C.key = key; }
+  const T = n.r, fw = fontWorld(n);
+  if (C.key !== String(fontsReady)) { layoutCell(C, n, T, fw); C.key = String(fontsReady); }
   const k = e.s / C.K, X = (T.x - e.x) * e.s, Y = (T.y - e.y) * e.s;
   const st = C.el.style; C.k = k;
-  st.transform = 'translate(' + X.toFixed(2) + 'px,' + Y.toFixed(2) + 'px) scale(' + k.toFixed(5) + ')';
-  st.opacity = alpha.toFixed(3);
-  st.visibility = alpha < .01 || PX * k < 1.5 ? 'hidden' : '';
   C.screen = {x: X, y: Y, w: T.w * e.s, h: T.h * e.s};
+  // a cell off screen is not drawn at all, so a deep zoom never rasterises the page's far cuts at full size
+  const off = !onScreen({left: X, top: Y, right: X + C.screen.w, bottom: Y + C.screen.h});
+  st.visibility = alpha < .01 || PX * k < 1.5 || off ? 'hidden' : '';
+  if (st.visibility) return C;
+  st.transform = 'translate(' + X.toFixed(2) + 'px,' + Y.toFixed(2) + 'px) scale(' + k.toPrecision(6) + ')';
+  st.opacity = alpha.toFixed(3);
   return C;
 }
-// The sheet header (the page title, then a subtitle or the route question) rides the same zoom as the cells.
+// The sheet header (the comic's title, then its subtitle) rides the same zoom as the cells.
 const header = (() => {
   const el = h('div', 'cell sheet-head', null, txtEl), body = h('div', 'in', null, el);
   el.style.setProperty('--b', PX + 'px');
+  h('h1', null, DATA.title || headOf(ROOT), body);
+  if (DATA.subtitle) h('p', 'sub', DATA.subtitle, body).title = DATA.subtitle;
+  if (talks(ROOT)) h('p', 'note', STR.dramatized, body);
   return {el, body, key: ''};
 })();
-function fillHeader(P) {
-  const C = header, b = C.body;
-  b.replaceChildren(); C.key = '';
-  C.el.classList.toggle('deep', P !== DATA.root);
-  if (P === DATA.root) {
-    h('h1', null, DATA.title || headOf(P), b);
-    if (DATA.subtitle) h('p', 'sub', DATA.subtitle, b).title = DATA.subtitle;
-    if (talks(DATA.root)) h('p', 'note', STR.dramatized, b);
-    return;
-  }
-  // A deeper page is titled by the cut it opens, and asks that cut's question (or its route's).
-  const t = h('h1', null, headOf(P), b); t.title = headOf(P);
-  const q = questionOf(P);
-  if (q) { const s = h('p', 'sub q', fmt(UI.question, {q}), b); s.title = q; }
-  const kinds = [...new Set((cellOf(P).legs || []).map(l => l && l.kind).filter(Boolean))];
-  if (kinds.length) { const n = h('p', 'note legs', null, b); kinds.forEach(k => h('span', 'leg', k, n)); }
-}
 function paintHeader(e, alpha) {
-  // The header letters at the page's base like every cell. Deeper titles and every subtitle keep to one line;
-  // a root title too long for the band overflows and is reported.
-  const C = header, R = HEAD_RECT, K = PX / fontWorld();
+  // The header letters at the page's base like every first-page cell. The subtitle keeps to one line;
+  // a title too long for the band overflows and is reported.
+  const C = header, R = HEAD_RECT, K = PX / CONFIG.font;
   if (C.key !== String(fontsReady)) {
     C.el.style.transform = 'none'; C.el.style.width = R.w * K + 'px'; C.el.style.height = R.h * K + 'px';
-    C.el.style.setProperty('--b', PX + 'px'); C.el.style.fontSize = PX + 'px';
+    C.el.style.fontSize = PX + 'px';
     C.overflow = !roomy(C.body);
     C.key = String(fontsReady);
   }
-  C.el.style.transform = 'translate(' + ((R.x - e.x) * e.s).toFixed(2) + 'px,' + ((R.y - e.y) * e.s).toFixed(2) + 'px) scale(' + (e.s / K).toFixed(5) + ')';
+  C.el.style.transform = 'translate(' + ((R.x - e.x) * e.s).toFixed(2) + 'px,' + ((R.y - e.y) * e.s).toFixed(2) + 'px) scale(' + (e.s / K).toPrecision(6) + ')';
   C.el.style.opacity = alpha.toFixed(3);
 }
 
 // ---------- render ----------
 function setRect(el, x, y, w, hh) { el.setAttribute('x', x); el.setAttribute('y', y); el.setAttribute('width', Math.max(0, w)); el.setAttribute('height', Math.max(0, hh)); }
+// A cut outside the opened one fades to CONFIG.dim, and back when it is inside again.
+function dimOf(n, target) {
+  if (n.dm == null || reduce) n.dm = target;
+  else if (n.dm !== target) { n.dm += (target - n.dm) * .2; if (Math.abs(target - n.dm) < .02) n.dm = target; else dimBusy = true; }
+  return 1 - (1 - CONFIG.dim) * n.dm;
+}
 function emit(n, a, e, now) {
   const id = n.node.id;
   let r = rects.get(id);
-  if (!r || r.n !== n) {
-    if (r) r.el.remove();
+  if (!r) {
     const el = mkEl('g', 'panel', gPan);
     el.dataset.id = id;
     const c = n.node.cell || {};
@@ -447,10 +506,10 @@ function emit(n, a, e, now) {
     r = {el, n, image, paper, frame: mkEl('rect', cls, el), cls};
     rects.set(id, r);
   }
-  r.fr = fr; const v = n.r; let dx = 0;
+  r.fr = fr; r.alpha = a; const v = n.r; let dx = 0;
   if (shake && shake.id === id) { const u = (now - shake.t0) / 300; if (u > 0 && u < 1) dx = Math.sin(u * Math.PI * 5) * (1 - u) * 5 / e.s; }
   setRect(r.frame, v.x + dx, v.y, v.w, v.h);
-  const cls = 'pn' + (r.image ? ' panel-outline' : '') + (canOpen(n.node) && !n.solo ? ' opens' : '') + (n === hov ? ' hov' : '');
+  const cls = 'pn' + (r.image ? ' panel-outline' : '') + (openable(n.node) ? ' opens' : '') + (n === hov ? ' hov' : '');
   if (cls !== r.cls) { r.frame.setAttribute('class', cls); r.cls = cls; }
   r.el.style.opacity = a.toFixed(3);
   const c = n.node.cell || {}, C = c.baked ? null : paint(n, a, e);
@@ -461,9 +520,11 @@ function emit(n, a, e, now) {
     if (r.paper) setRect(r.paper, v.x + dx, v.y, v.w, v.h);
   }
 }
+// A cut that opens wears "+N" in its bottom-right corner, N the levels inside it, so it never reads as a
+// reading-order number; a cut that only reads may wear its sources link there instead.
 function makeCorner(n, levels) {
   if (levels > 0) {
-    const el = h('button', 'panel-corner depth-badge', levels, panelCornersEl);
+    const el = h('button', 'panel-corner depth-badge', fmt(UI.depthBadge || '+{n}', {n: levels}), panelCornersEl);
     el.type = 'button';
     el.title = fmt(UI.moreLevels, {n: levels});
     el.setAttribute('aria-label', headOf(n.node) + ' · ' + el.title);
@@ -478,14 +539,16 @@ function makeCorner(n, levels) {
   el.addEventListener('click', event => { event.preventDefault(); showSources(n.node); });
   return el;
 }
+// Corners go only on the opened cut's own cuts: the dimmed context stays quiet.
 function drawCorner(n, camera) {
-  if (n.solo || view.alpha < .85) return;
+  const r = rects.get(n.node.id);
+  if (n.solo || !r || r.alpha < .85) return;
   const v = n.r, x = (v.x + v.w - camera.x) * camera.s, y = (v.y + v.h - camera.y) * camera.s;
   if (v.w * camera.s < 50 || v.h * camera.s < 30 || x < 28 || y < 24 || x > vw || y > vh) return;
   let corner = panelCorners.get(n.node.id);
   if (!corner) {
     const depth = splitDepth(n.node);
-    const levels = depth ? Math.min(depth, MAXD - (stack.length - 1)) : 0;
+    const levels = depth && openable(n.node) ? Math.min(depth, MAXD + 1 - DEPTH.get(n.node)) : 0;
     const el = makeCorner(n, levels);
     if (!el) return;
     el.dataset.id = n.node.id;
@@ -493,25 +556,32 @@ function drawCorner(n, camera) {
     panelCorners.set(n.node.id, corner);
   }
   corner.fr = fr;
-  corner.el.style.left = (x - 5) + 'px';
-  corner.el.style.top = (y - 4) + 'px';
+  corner.el.style.left = (x - 6) + 'px';
+  corner.el.style.top = (y - 6) + 'px';
 }
 function render(now) {
   const e = ec = effCam(), s = e.s;
   svg.setAttribute('viewBox', e.x + ' ' + e.y + ' ' + vw / s + ' ' + vh / s);
-  fr++;
-  const a = smooth(0, 1, view.alpha);
-  view.cuts.forEach(n => emit(n, a, e, now));
+  fr++; dimBusy = false;
+  // Draw the page: a node open (or opening, or closing) shows its children inside its rectangle; a node not fully
+  // open shows its face under them, fading as they come in. Nothing else is drawn: the opened cut has no face.
+  const walk = (node, a) => {
+    const o = openOf(node), kids = kidsOf(node);
+    if (!kids.length || o < .995) { const n = cutOf(node); emit(n, a * faceAlpha(o) * dimOf(n, isDim(node) ? 1 : 0), e, now); }
+    if (kids.length && o > .005) kids.forEach(k => walk(k, a * kidAlpha(o)));
+  };
+  walk(ROOT, 1);
   rects.forEach((r, id) => { if (r.fr !== fr) { r.el.remove(); rects.delete(id); } });
   cells.forEach((C, id) => { if (C.fr !== fr) { C.el.remove(); cells.delete(id); } });
-  paintHeader(e, a);
-  if (hov && !view.cuts.includes(hov)) hov = null;
-  view.cuts.forEach(n => drawCorner(n, e));
+  paintHeader(e, focus() === ROOT ? 1 : CONFIG.dim);
+  const ls = liveLeaves(), act = new Set(activeCuts());
+  if (hov && !ls.includes(hov)) hov = null;
+  act.forEach(n => drawCorner(n, e));
   panelCorners.forEach((corner, id) => { if (corner.fr !== fr) { corner.el.remove(); panelCorners.delete(id); } });
-  // The Z reading path: an arrow from each cut to the next, and each cut's number, while the path is on.
-  let d = '', hd = '', pv = null, mh = ''; const gp = 14 / s, ah = 4.5 / s, f = x => x.toFixed(2);
-  view.cuts.forEach((n, i) => {
-    const v = n.r, cx = v.x + v.w / 2, cy = v.y + v.h / 2;
+  // The Z reading path runs through every cut on the page in order, into an opened cut and out to the next one.
+  let d = '', hd = '', pv = null, mh = ''; const gp = 14 / s, ah = 4.5 / s, f = x => x.toFixed(4);
+  ls.forEach((n, i) => {
+    const v = n.r, cx = v.x + v.w / 2, cy = v.y + v.h / 2, dim = !act.has(n);
     if (showPath && pv) {
       const dx = cx - pv.x, dy = cy - pv.y, len = Math.hypot(dx, dy);
       if (len > gp * 2.6) {
@@ -520,87 +590,94 @@ function render(now) {
         hd += 'M' + f(ex) + ' ' + f(ey) + 'L' + f(ex - ux * ah * 2 - uy * ah) + ' ' + f(ey - uy * ah * 2 + ux * ah) + 'L' + f(ex - ux * ah * 2 + uy * ah) + ' ' + f(ey - uy * ah * 2 - ux * ah) + 'Z';
       }
     }
-    let t = nums.get(i);
-    if (!t) { const gg = mkEl('g', 'num', gNum); t = {g: gg, c: mkEl('circle', null, gg), tx: mkEl('text', null, gg)}; t.tx.setAttribute('text-anchor', 'middle'); t.tx.textContent = String(i + 1); nums.set(i, t); }
-    t.fr = fr; t.g.style.display = showPath && view.cuts.length > 1 ? '' : 'none';
+    let t = nums.get(n.node.id);
+    if (!t) { const gg = mkEl('g', 'num', gNum); t = {g: gg, c: mkEl('circle', null, gg), tx: mkEl('text', null, gg)}; t.tx.setAttribute('text-anchor', 'middle'); nums.set(n.node.id, t); }
+    t.fr = fr; t.g.style.display = showPath && ls.length > 1 && Math.min(v.w, v.h) * s >= 26 ? '' : 'none';
+    t.g.style.opacity = dim ? .45 : 1;
+    if (t.tx.textContent !== String(i + 1)) t.tx.textContent = String(i + 1);
     t.c.setAttribute('cx', f(cx)); t.c.setAttribute('cy', f(cy)); t.c.setAttribute('r', f(11 / s));
     t.tx.setAttribute('x', f(cx)); t.tx.setAttribute('y', f(cy + 4.5 / s)); t.tx.setAttribute('font-size', f(13 / s));
     pv = {x: cx, y: cy};
-    if (miniDirty) mh += '<rect class="mpn' + (canOpen(n.node) && !n.solo ? ' on' : '') + '" x="' + f(v.x) + '" y="' + f(v.y) + '" width="' + f(v.w) + '" height="' + f(v.h) + '"/>';
+    if (miniDirty) mh += '<rect class="mpn' + (dim ? '' : ' on') + '" x="' + f(v.x) + '" y="' + f(v.y) + '" width="' + f(v.w) + '" height="' + f(v.h) + '"/>';
   });
-  nums.forEach((t, i) => { if (t.fr !== fr) { t.g.remove(); nums.delete(i); } });
+  nums.forEach((t, id) => { if (t.fr !== fr) { t.g.remove(); nums.delete(id); } });
   pathEl.setAttribute('d', d); headEl.setAttribute('d', hd);
   if (miniDirty || !mvEl) { mini.innerHTML = '<rect class="msheet" x="0" y="0" width="' + PW + '" height="' + PH + '"/>' + mh + '<rect class="mv"/>'; mvEl = mini.querySelector('.mv'); miniDirty = false; }
   setRect(mvEl, e.x, e.y, vw / s, vh / s);
   const si = near(cam.s, sAll, .04) ? 0 : near(cam.s, sBase, .04) ? 1 : near(cam.s, sClose, .04) ? 2 : -1;
   if (si !== stopIdx) { stopIdx = si; [0, 1, 2].forEach(i => $('z' + i).setAttribute('aria-pressed', i === si)); }
+  return dimBusy;
 }
 function tick(now) {
   raf = 0; const dt = clamp((now - last) / 1000, .001, .034); last = now;
-  const b = stepCam(now, dt), c = stepFx(now, dt);
-  render(now);
+  const a = stepLayout(dt), b = stepCam(now, dt), c = stepFx(now, dt), d = render(now);
+  if (a) miniDirty = true;
   if (b && mouseIn && !g) hoverAt(lastPtr.x, lastPtr.y);
-  if (b || c || fly) kick();
+  if (a || b || c || d || fly) kick();
 }
 function kick() { if (!raf && !STATIC) raf = requestAnimationFrame(tick); else if (STATIC) settleSoon(); }
 let settleQ = false;
 function settleSoon() { if (settleQ) return; settleQ = true; queueMicrotask(() => { settleQ = false; settle(); }); }
-function settle() { for (let i = 0; i < 60; i++) { const now = performance.now(), b = stepCam(now, .034), c = stepFx(now, .034); render(now); if (!(b || c)) break; } }
+function settle() { for (let i = 0; i < 60; i++) { const now = performance.now(), a = stepLayout(.034), b = stepCam(now, .034), c = stepFx(now, .034), d = render(now); if (!(a || b || c || d)) break; } }
 
-// ---------- pages ----------
-function setView(P) {
-  const {mode, cuts} = pageCuts(P);
-  view = {page: P, mode, alpha: 1, cuts: cuts.map(c => ({...c, owner: P, talk: null}))};
+// ---------- the open path ----------
+// Makes `next` the open path: nodes on it open, every other open node closes, and the zoom stops fit the new focus.
+function setStack(next) {
+  stack = next;
+  for (const node of stack) if (!openAmt.has(node)) openAmt.set(node, 0);
+  if (reduce) stepLayout(-1);
   hov = null; miniDirty = true;
-  fillHeader(P); renderCrumbs(); describe();
-  if (focusCutId && !view.cuts.some(c => c.node.id === focusCutId)) closeFocus();
+  fitFocus(); renderCrumbs(); describe();
+  if (focusCutId && !activeCuts().some(c => c.node.id === focusCutId)) closeFocus();
+}
+// One crumb per opened cut. A cut titled like the one before it is named by its own caption or tag; when
+// it has neither, the two read as one crumb, the deeper one.
+function crumbs() {
+  const out = [];
+  stack.forEach((P, i) => {
+    let label = i ? headOf(P) : (DATA.title || headOf(P));
+    const prev = out[out.length - 1];
+    if (prev && label === prev.label) {
+      const c = cellOf(P), alt = [c.cap, c.tag, c.text].map(s => String(s || '').split('\n')[0].trim()).find(s => s && s !== label);
+      if (alt) label = alt; else out.pop();
+    }
+    out.push({i, label});
+  });
+  return out;
 }
 function renderCrumbs() {
   crumbsEl.replaceChildren();
-  stack.forEach((P, i) => {
-    if (i) h('span', 'crumb-sep', '›', crumbsEl);
-    const label = i ? headOf(P) : (DATA.title || headOf(P)), here = i === stack.length - 1;
+  crumbs().forEach(({i, label}, k) => {
+    if (k) h('span', 'crumb-sep', '›', crumbsEl);
+    const here = i === stack.length - 1;
     const b = h(here ? 'b' : 'button', here ? 'crumb here' : 'crumb', label, crumbsEl);
     b.title = label;
     if (!here) { b.type = 'button'; b.dataset.depth = i; b.addEventListener('click', () => popTo(i)); }
   });
 }
-// Ends a running portal animation at once, so the next action starts from a settled page.
+// Ends a running flight and any opening or closing at once, so the next action starts from a settled page.
 function finishTransition() {
-  for (let i = 0; i < 4 && fly; i++) { const done = fly.done; cam = fly.end; fly = null; if (done) done(); }
-  if (view) view.alpha = 1;
+  if (fly) { cam = fly.end; fly = null; }
+  stepLayout(-1);
+  CUTS.forEach(n => { if (n.dm != null) n.dm = isDim(n.node) ? 1 : 0; });
 }
-// The portal: zoom into the cut, then show its own page where the cut was and settle it to the page fit.
-function openCut(cut) {
-  if (!canOpen(cut.node) || cut.solo) return false;
-  finishTransition();
-  if (stack.length - 1 >= MAXD) { nope(cut, fmt(UI.maxDepth, {n: MAXD})); return false; }
-  closeFocus();
-  const arrive = () => {
-    const {aw, ah} = avail(), S = {x: (cut.r.x - cam.x) * cam.s, y: (cut.r.y - cam.y) * cam.s, w: cut.r.w * cam.s, h: cut.r.h * cam.s};
-    stack.push(cut.node); setView(cut.node);
-    if (reduce) { cam = {...frameCam}; } else {
-      // the new page starts where the opened cut was on screen
-      const s = Math.min(S.w / PCW, S.h / PCH, aw / PW, ah / PH);
-      cam = {s, x: PAGE_RECT.x + PCW / 2 - (S.x + S.w / 2) / s, y: PAGE_RECT.y + PCH / 2 - (S.y + S.h / 2) / s};
-      view.alpha = 0; flyTo({...frameCam}, null, 300);
-    }
-    if (stack.length - 1 === MAXD) { depthEl.classList.add('full'); setTimeout(() => depthEl.classList.remove('full'), 900); }
-    kick();
-  };
-  if (reduce) arrive(); else flyTo(camOnRect(cut.r), arrive, 380);
+// Opens a cut in place: its face goes, its children tile its rectangle, every branch off the path to it closes,
+// and the camera flies in until the cut fills the view.
+function openNode(node) {
+  if (!openable(node)) return false;
+  finishTransition(); closeFocus();
+  setStack(pathOf(node));
+  flyTo({...frameCam});
+  if (stack.length - 1 === MAXD) { depthEl.classList.add('full'); setTimeout(() => depthEl.classList.remove('full'), 900); }
   kick(); return true;
 }
-// Back out to the page at depth i, zooming out of the cut that was opened from it.
+// Closes the open path down to depth i, flying out to the cut at that depth.
 function popTo(i) {
   finishTransition();
   if (focusCutId) closeFocus();
   if (i < 0 || i >= stack.length - 1) return false;
-  const child = stack[i + 1];
-  stack = stack.slice(0, i + 1); setView(active());
-  const cut = view.cuts.find(c => c.node === child);
-  if (cut && !reduce) { cam = camOnRect(cut.r); view.alpha = .35; flyTo({...frameCam}, null, 420); }
-  else cam = {...frameCam};
+  setStack(stack.slice(0, i + 1));
+  flyTo({...frameCam});
   say(stack.length > 1 ? fmt(UI.stepOut, {d: stack.length - 1, max: MAXD}) : UI.backToPage);
   kick(); return true;
 }
@@ -611,10 +688,23 @@ function collapse() {
 }
 
 // ---------- actions ----------
-function say(t) { msgEl.textContent = t; }
+// The status line. Inside an opened cut it asks that cut's own question (its route's when it has none) with the
+// kinds of the legs it stands on; a passing message takes the line for a few seconds, then the question is back.
+let sayT = 0;
+function say(t) {
+  clearTimeout(sayT); msgEl.classList.remove('asks'); msgEl.textContent = t;
+  if (t && stack.length > 1) sayT = setTimeout(describe, 3500);
+}
+function ask(F) {
+  const q = questionOf(F), kinds = [...new Set((cellOf(F).legs || []).map(l => l && l.kind).filter(Boolean))];
+  if (!q && !kinds.length) { say(fmt(UI.status, {head: headOf(F), d: stack.length - 1, max: MAXD})); return; }
+  clearTimeout(sayT); msgEl.replaceChildren(); msgEl.classList.add('asks');
+  if (q) { const s = h('span', 'q', fmt(UI.question, {q}), msgEl); s.title = q; }
+  kinds.forEach(k => h('span', 'leg', legLabel(k), msgEl));
+}
 function updDepth() { const d = stack.length - 1; [...depthEl.children].forEach((e, i) => e.classList.toggle('on', i < d)); return d; }
 function nope(cut, t) { if (!reduce) shake = {id: cut.node.id, t0: performance.now()}; say(t); kick(); }
-function describe() { const d = updDepth(); say(d ? fmt(UI.status, {head: headOf(active()), d, max: MAXD}) : UI.hint); }
+function describe() { if (updDepth()) ask(focus()); else say(UI.hint); }
 function showSources(node) {
   const {unknown, cards} = node.cell.details;
   $('source-title').textContent = node.cell.head || UI.details;
@@ -661,7 +751,7 @@ function showMetro() {
       if ((r.legs || []).length) {
         const legs = h('ul', 'metro-legs', null, li);
         r.legs.forEach(l => {
-          const it = h('li', null, null, legs); h('span', 'leg', l.kind || '', it); it.append(' ' + (l.from || '') + ' → ' + (l.to || ''));
+          const it = h('li', null, null, legs); h('span', 'leg', l.kind ? legLabel(l.kind) : '', it); it.append(' ' + (l.from || '') + ' → ' + (l.to || ''));
           if (l.question) h('p', 'metro-q', l.question, it);
           if ((l.evidence || []).length) h('p', 'metro-ev', text(l.evidence), it);
         });
@@ -680,28 +770,39 @@ function showMetro() {
   if ((m.unknowns || []).length) { const s = sec(UI.unknowns), ul = h('ul', null, null, s); m.unknowns.forEach(u => h('li', null, typeof u === 'string' ? u : (u.text || u.id || text(u)), ul)); }
   $('metro-dialog').showModal();
 }
+// A click on a cut: one with children opens in place; one that leads elsewhere goes there; a dimmed cut that only
+// reads brings its own opened cut back into focus; a cut of the opened one comes closer, or on a phone opens in
+// focused reading.
 function commit(cut) {
   if (!cut) return;
   if (cut.solo) { if (narrow()) focusCut(cut.node.id); return; }
-  if (canOpen(cut.node)) openCut(cut);
-  else if (cut.node.goto) jump(cut.node.goto);
-  else if (narrow()) focusCut(cut.node.id);
+  const node = cut.node;
+  if (openable(node)) { openNode(node); return; }
+  if (node.goto) { jump(node.goto); return; }
+  if (canOpen(node)) { nope(cut, fmt(UI.maxDepth, {n: MAXD})); return; }
+  if (isDim(node)) {
+    finishTransition(); closeFocus();
+    setStack(pathOf(PARENT.get(node)));
+    if (narrow()) focusCut(node.id); else flyTo({...frameCam});
+    kick(); return;
+  }
+  if (narrow()) focusCut(node.id);
   else flyTo(camFor(cut));
 }
-// Open every page on the way to a node (and the node's own page when it has children), then bring it into view.
+// Open every cut on the way to a node (and the node itself when it opens), then bring it into view.
 function openPath(id) {
-  const dp = findPath(DATA.root, id);
+  const dp = findPath(ROOT, id);
   if (!dp) { reportError('no node with id ' + id); say(fmt(UI.notFound, {id})); return false; }
   finishTransition(); closeFocus();
   const target = dp[dp.length - 1];
-  stack = (canOpen(target) ? dp : dp.slice(0, -1)).slice(0, MAXD + 1);
-  setView(active()); cam = {...frameCam};
-  const cut = view.cuts.find(c => c.node === target && !c.solo);
-  if (cut) flyTo(camFor(cut));
+  setStack((openable(target) ? dp : dp.slice(0, -1)).slice(0, MAXD + 1));
+  cam = {...frameCam};
+  const leaf = liveLeaves().find(c => c.node === target);
+  if (leaf && !leaf.solo) flyTo(camFor(leaf));
   kick();
-  return active() === target || !!cut;
+  return focus() === target || !!leaf;
 }
-function jump(id) { if (openPath(id)) { const d = findPath(DATA.root, id); say(fmt(UI.jumped, {head: headOf(d[d.length - 1])})); } }
+function jump(id) { if (openPath(id)) { const d = findPath(ROOT, id); say(fmt(UI.jumped, {head: headOf(d[d.length - 1])})); } }
 function reset() { finishTransition(); closeFocus(); if (stack.length > 1) popTo(0); else flyTo({...frameCam}); describe(); }
 function togglePath() { showPath = !showPath; $('path').setAttribute('aria-pressed', showPath); kick(); }
 function fullscreen() {
@@ -720,7 +821,8 @@ function focusCard(node) {
   addTag(card, c.tag);
   const lead = node.kind === 'beat' ? '' : c.head;
   if (lead) h('h2', 'head', lead, card);
-  const q = questionOf(node);
+  // the cut's own question, else the question of the cut it sits in, the one opened last
+  const q = questionOf(node, focus());
   if (q) h('p', 'body fq', fmt(UI.question, {q}), card);
   if (c.cap) h('p', 'cap', c.cap, card);
   if (c.beat === 'text' && c.text) h('p', 'cap', c.text, card);
@@ -730,22 +832,29 @@ function focusCard(node) {
   if ((c.routes || []).length) { const ul = h('ul', 'routes', null, card); c.routes.forEach(r => { const li = h('li', null, null, ul); h('b', null, r.title, li); if (r.question) h('span', null, ' ' + r.question, li); }); }
   if ((c.rows || []).length) { const rows = h('div', 'rows', null, card); c.rows.forEach(r => r.goto ? goButton(rows, r.text, r.goto, 'row') : h('p', 'row', r.text, rows)); }
   const acts = h('div', 'factions', null, card);
-  if (canOpen(node) && node !== active()) {
+  if (openable(node)) {
     const b = h('button', 'fopen', fmt(UI.openCut, {n: kidsOf(node).length}), acts); b.type = 'button';
-    b.addEventListener('click', () => { const cut = view.cuts.find(x => x.node === node); closeFocus(); if (cut) openCut(cut); });
+    b.addEventListener('click', () => { closeFocus(); openNode(node); });
   }
   if (node.goto && !canOpen(node)) { const b = h('button', 'fopen', UI.goto, acts); b.type = 'button'; b.addEventListener('click', () => { closeFocus(); jump(node.goto); }); }
   if (c.details) { const b = h('button', 'fsrc', UI.details, acts); b.type = 'button'; b.addEventListener('click', () => showSources(node)); }
 }
+// Reads one cut of the opened cut; a cut elsewhere on the page first brings its own opened cut into focus.
 function focusCut(id) {
   finishTransition();
-  let cut = view.cuts.find(c => c.node.id === id);
-  if (!cut) { if (!openPath(id)) return false; cut = view.cuts.find(c => c.node.id === id); }
-  if (!cut) return false;
-  focusCutId = id; focusCard(cut.node);
-  const i = view.cuts.indexOf(cut);
-  $('focus-count').textContent = view.cuts.length > 1 ? (i + 1) + ' / ' + view.cuts.length : '';
-  $('focus-prev').disabled = i <= 0; $('focus-next').disabled = i >= view.cuts.length - 1;
+  const dp = findPath(ROOT, id), node = dp && dp[dp.length - 1];
+  if (!node) { reportError('no node with id ' + id); return false; }
+  let cuts = activeCuts();
+  if (!cuts.some(c => c.node === node)) {
+    const parent = PARENT.get(node);
+    if (!parent || DEPTH.get(parent) > MAXD) return false;
+    setStack(pathOf(parent)); cam = {...frameCam}; kick();
+    cuts = activeCuts();
+  }
+  const i = cuts.findIndex(c => c.node === node);
+  focusCutId = id; focusCard(node);
+  $('focus-count').textContent = cuts.length > 1 ? (i + 1) + ' / ' + cuts.length : '';
+  $('focus-prev').disabled = i <= 0; $('focus-next').disabled = i >= cuts.length - 1;
   focusEl.hidden = false; document.body.classList.add('focusing');
   focusEl.scrollTop = 0; $('focus-close').focus({preventScroll: true});
   say(''); return true;
@@ -753,41 +862,66 @@ function focusCut(id) {
 function closeFocus() {
   if (!focusCutId && focusEl.hidden) return;
   focusCutId = null; focusEl.hidden = true; document.body.classList.remove('focusing'); focusBody.replaceChildren();
-  if (view) describe();
+  describe();
 }
 function focusStep(dir) {
   if (!focusCutId) return;
-  const i = view.cuts.findIndex(c => c.node.id === focusCutId), n = view.cuts[i + dir];
+  const cuts = activeCuts(), i = cuts.findIndex(c => c.node.id === focusCutId), n = cuts[i + dir];
   if (n) focusCut(n.node.id);
 }
 function toggleFocus() {
   if (focusCutId) { closeFocus(); return; }
-  const c = hov || view.cuts[0]; if (c) focusCut(c.node.id);
+  const c = hov && !isDim(hov.node) ? hov : activeCuts()[0]; if (c) focusCut(c.node.id);
 }
 
 // ---------- viewport ----------
+// The whole sheet at the top level's fit, before any room is given to the mini-map.
+function rootFit() { const {aw, ah} = avail(); return Math.min(aw / (PW * 1.02), ah / (PH * 1.02)); }
+// The fit of the focus: at the top level the whole sheet as large as the room the chrome leaves; an opened cut
+// fills CONFIG.fill of that room along its tighter side, at whatever zoom that takes, with no cap. On a desktop
+// view a tall cut whose lettering would read under CONFIG.minPx there comes closer, up to CONFIG.fillMax. Either
+// sits centred in the view, and gives way only when it would run under the mini-map: it stays centred and a
+// little smaller, or moves left just far enough, whichever leaves it larger.
+function fitFocus() {
+  INS = {...CHROME};
+  const F = focus(), R = focusRect(), fill = F === ROOT ? 1 / 1.02 : CONFIG.fill;
+  const {aw, ah} = avail(), cx = INS.l + aw / 2, cy = INS.t + ah / 2;
+  sAll = rootFit() * .8;
+  let s = Math.min(aw * fill / R.w, ah * fill / R.h);
+  const px = CONFIG.font * SCALE.get(F) * s;
+  if (F !== ROOT && !narrow() && px < CONFIG.minPx) s = Math.min(s * CONFIG.minPx / px, aw * CONFIG.fillMax / R.w, ah * CONFIG.fillMax / R.h);
+  if (miniBox) {
+    const mw = parseFloat(mini.style.width), mh = mw * (PH + 16) / (PW + 16), mx = vw - miniBox.right - mw, my = vh - miniBox.bottom - mh;
+    if (STATIC) { mini.style.bottom = 'auto'; mini.style.top = my + 'px'; }
+    const over = cx + R.w * s / 2 + 8 - mx;   // how far the centred focus reaches into the mini-map's columns
+    if (over > 0 && cy + R.h * s / 2 + 8 > my) {
+      const centred = Math.max(2 * (mx - 8 - cx) / R.w, 2 * (my - 8 - cy) / R.h);
+      const moved = Math.min((aw - 2 * over) * fill / R.w, ah * fill / R.h);
+      if (moved > centred) { INS.r += 2 * over; s = moved; } else s = centred;
+    }
+  }
+  sBase = s; frameCam = fromCenter(R.x + R.w / 2, R.y + R.h / 2, sBase);
+  sAll = Math.min(sAll, sBase * .8); sClose = sBase * CONFIG.closeZoom;
+}
 function layout() {
   const c = cam ? centerOf(cam) : null, ob = sBase, os = cam ? cam.s : 0;
   vw = innerWidth; vh = innerHeight; svg.style.width = vw + 'px'; svg.style.height = vh + 'px';
-  const wide = vw > CONFIG.wide, hasMini = vw > CONFIG.miniBreak, side = narrow() ? 10 : 20;
+  // a phone keeps 8 px at each side and a compact toolbar 8 px off the bottom, so the page gets the screen
+  const wide = vw > CONFIG.wide, hasMini = vw > CONFIG.miniBreak, side = narrow() ? 8 : 20, foot = narrow() ? 8 : 18;
   document.body.classList.toggle('narrow', narrow());
   document.body.classList.toggle('wide', wide);
   mini.style.display = hasMini ? '' : 'none';
+  miniBox = hasMini ? {right: 18, bottom: 18} : null;
   if (STATIC) { hud.style.bottom = 'auto'; hud.style.top = '0px'; }
   // A wide view shows the status line beside the breadcrumb; otherwise it sits above the toolbar.
-  const hb = hud.getBoundingClientRect(), cb = crumbsEl.getBoundingClientRect(), msgH = narrow() ? 30 : 36;
-  INS = {l: side, r: hasMini ? 164 : side, t: Math.max(14, cb.bottom + 8), b: hb.height + 18 + (wide ? 10 : msgH + 12)};
+  const hb = hud.getBoundingClientRect(), cb = crumbsEl.getBoundingClientRect(), msgH = narrow() ? 26 : 36, gap = narrow() ? 6 : 8;
+  CHROME = {l: side, r: side, t: Math.max(14, cb.bottom + gap), b: hb.height + foot + (wide ? 10 : msgH + 2 * gap)};
   if (wide) { msgEl.style.top = '8px'; msgEl.style.bottom = 'auto'; }
-  else if (STATIC) { msgEl.style.bottom = 'auto'; msgEl.style.top = (vh - hb.height - 18 - 8 - msgH) + 'px'; }
-  else { msgEl.style.top = ''; msgEl.style.bottom = (hb.height + 26) + 'px'; }
-  if (STATIC) { // headless capture can resize the window after layout; pin bottom-anchored chrome to this layout
-    hud.style.top = (vh - 18 - hb.height) + 'px';
-    mini.style.bottom = 'auto'; mini.style.top = (vh - 18 - mini.getBoundingClientRect().height) + 'px';
-  }
+  else if (STATIC) { msgEl.style.bottom = 'auto'; msgEl.style.top = (vh - hb.height - foot - gap - msgH) + 'px'; }
+  else { msgEl.style.top = ''; msgEl.style.bottom = (hb.height + foot + gap) + 'px'; }
+  if (STATIC) hud.style.top = (vh - foot - hb.height) + 'px'; // headless capture can resize the window after layout; pin bottom-anchored chrome to this layout
   msgEl.style.maxHeight = msgH + 'px';
-  const {aw, ah} = avail();
-  sBase = Math.min(aw / (PW * 1.02), ah / (PH * 1.02)); sAll = sBase * .8; sClose = sBase * CONFIG.closeZoom;
-  frameCam = fromCenter(PW / 2, PH / 2, sBase);
+  fitFocus();
   stopCam(); finishTransition();
   if (c) { const s = clamp(os * sBase / ob, sAll, sClose); cam = near(s, sBase) ? {...frameCam} : clampCam(fromCenter(c[0], c[1], s)); }
   else cam = {...frameCam};
@@ -809,7 +943,6 @@ svg.addEventListener('pointerdown', e => {
   try { svg.setPointerCapture(e.pointerId); } catch (_) {}
   ptrs.set(e.pointerId, {x: e.clientX, y: e.clientY}); lastPtr = {x: e.clientX, y: e.clientY};
   if (wg) { clearTimeout(wT); wg = null; }
-  if (fly && fly.done) finishTransition();
   stopCam();
   if (ptrs.size === 2) { startPinch(); kick(); return; }
   if (ptrs.size > 2) return;
@@ -854,7 +987,7 @@ svg.addEventListener('pointerup', endPtr); svg.addEventListener('pointercancel',
 svg.addEventListener('pointerleave', e => { if (e.pointerType === 'mouse') { mouseIn = false; if (!g) { hov = null; kick(); } } });
 function wheelEnd() { const w = wg; wg = null; if (!w) return; release(0, 0, lastPtr.x, lastPtr.y); }
 svg.addEventListener('wheel', e => {
-  e.preventDefault(); if (g) return; if (fly && fly.done) finishTransition(); stopCam();
+  e.preventDefault(); if (g) return; stopCam();
   const now = performance.now(), u = e.deltaMode === 1 ? 16 : e.deltaMode === 2 ? vh : 1, X = e.clientX, Y = e.clientY; lastPtr = {x: X, y: Y};
   const rs = () => { const b = bounds(cam.s); wg.rx = unband(cam.x, b.x0, b.x1, vw / cam.s); wg.ry = unband(cam.y, b.y0, b.y1, vh / cam.s); };
   if (!wg) { wg = {z: unbandZ(Math.log(cam.s)), tx: 0, ty: 0, zoom: false, t: now}; rs(); }
@@ -925,7 +1058,6 @@ const shown = el => {
   const cs = getComputedStyle(el); if (cs.display === 'none' || cs.visibility === 'hidden' || +cs.opacity < .01) return null;
   const r = el.getBoundingClientRect(); return r.width > .5 && r.height > .5 ? r : null;
 };
-const onScreen = r => !!r && r.right > 0 && r.bottom > 0 && r.left < vw && r.top < vh;
 // The cuts drawn on screen, read back from the DOM: every panel and every lettered cell with an id.
 function visibleIds() {
   const out = new Set();
@@ -933,19 +1065,29 @@ function visibleIds() {
   txtEl.querySelectorAll('.cell[data-id]').forEach(el => { if (onScreen(shown(el))) out.add(el.dataset.id); });
   return out;
 }
-function mangaState() {
-  const ids = visibleIds(), kids = new Set(view.cuts.map(c => c.node.id)), above = new Set(stack.map(d => d.id));
-  const solo = view.cuts.length === 1 && view.cuts[0].solo;
-  return {activePageId: active().id, stackIds: stack.map(d => d.id), depth: stack.length - 1, visibleCutIds: [...ids],
-    parentVisible: !solo && [...ids].some(id => above.has(id)), neighborCount: [...ids].filter(id => !kids.has(id)).length,
-    focusedCutId: focusCutId, pageMode: view.mode, animating: animating(), maxDepth: MAXD};
+// How much of the view the focus fills: its visible part's share of the room the chrome leaves, along its fuller
+// side. An opened cut at its fit fills CONFIG.fill; a capped zoom leaves a deep cut a sliver of the view.
+function screenShare(R, e) {
+  const {aw, ah} = avail(), x0 = Math.max(INS.l, (R.x - e.x) * e.s), x1 = Math.min(INS.l + aw, (R.x + R.w - e.x) * e.s);
+  const y0 = Math.max(INS.t, (R.y - e.y) * e.s), y1 = Math.min(INS.t + ah, (R.y + R.h - e.y) * e.s);
+  return x1 <= x0 || y1 <= y0 ? 0 : +Math.max((x1 - x0) / aw, (y1 - y0) / ah).toFixed(4);
 }
-// Chrome against the page: the HUD, breadcrumb, message and mini-map must not cover any cut or the page header,
-// and nothing may reach past the viewport's sides.
+function mangaState() {
+  const ids = visibleIds(), F = focus(), leaves = liveLeaves(), active = activeCuts().map(c => c.node.id);
+  const face = stack.slice(1).some(n => ids.has(n.id)), e = ec || cam;
+  return {pageMode: 'in-place', activePageId: F.id, focusId: F.id, stackIds: stack.map(d => d.id), depth: stack.length - 1,
+    visibleCutIds: active.filter(id => ids.has(id)), activeChildIds: active, allLiveLeafIds: leaves.map(c => c.node.id),
+    parentVisible: face, parentFaceVisible: face, dimmedContextCount: leaves.filter(c => isDim(c.node) && ids.has(c.node.id)).length,
+    focusScreenShare: screenShare(focusRect(), e), zoom: +e.s.toFixed(4), zoomOverPage: +(e.s / rootFit()).toFixed(3),
+    stage: stageOf(F), focusedCutId: focusCutId, animating: animating(), maxDepth: MAXD};
+}
+// Chrome against the page: the HUD, breadcrumb, status line and mini-map must not cover any cut of the
+// opened cut (the dimmed context may run under them) or, at the top level, the page header; nothing may reach past
+// the viewport's sides.
 function chromeState() {
   const bars = [['hud', hud], ['crumbs', crumbsEl], ['msg', msgEl], ['mini', mini]].map(([k, el]) => [k, el.textContent.trim() || k === 'mini' || k === 'hud' ? shown(el) : null]).filter(x => x[1]);
-  const things = view.cuts.map(n => { const C = cells.get(n.node.id), r = rects.get(n.node.id); return [n.node.id, C && C.screen ? {left: C.screen.x, top: C.screen.y, right: C.screen.x + C.screen.w, bottom: C.screen.y + C.screen.h} : r && shown(r.frame)]; }).filter(x => x[1]);
-  const hb = shown(header.el); if (hb) things.push(['header', hb]);
+  const things = activeCuts().map(n => { const C = cells.get(n.node.id), r = rects.get(n.node.id); return [n.node.id, C && C.screen ? {left: C.screen.x, top: C.screen.y, right: C.screen.x + C.screen.w, bottom: C.screen.y + C.screen.h} : r && shown(r.frame)]; }).filter(x => x[1]);
+  const hb = focus() === ROOT && shown(header.el); if (hb) things.push(['header', hb]);
   const overlaps = [];
   for (const [k, b] of bars) for (const [id, r] of things) {
     const w = Math.min(b.right, r.right) - Math.max(b.left, r.left), hh = Math.min(b.bottom, r.bottom) - Math.max(b.top, r.top);
@@ -954,7 +1096,10 @@ function chromeState() {
   let overflowX = Math.max(0, document.documentElement.scrollWidth - vw);
   for (const [, b] of bars) overflowX = Math.max(overflowX, b.right - vw, -b.left);
   if (near(cam.s, sBase, .01)) for (const [, r] of things) overflowX = Math.max(overflowX, r.right - vw, -r.left);
-  return {overlaps, hudOverlaps: overlaps.length, overflowX: +Math.max(0, overflowX).toFixed(2), atFit: near(cam.s, sBase, .01),
+  // the toolbar shows every button it keeps on one row, with nothing scrolled out of sight
+  const tops = [...hud.querySelectorAll('button')].map(shown).filter(Boolean).map(r => r.top);
+  const hudOneRow = hud.scrollWidth <= hud.clientWidth + 1 && Math.max(...tops) - Math.min(...tops) < 2;
+  return {overlaps, hudOverlaps: overlaps.length, hudOneRow, overflowX: +Math.max(0, overflowX).toFixed(2), atFit: near(cam.s, sBase, .01),
     rects: Object.fromEntries(bars.map(([k, b]) => [k, {x: b.left, y: b.top, w: b.width, h: b.height}]))};
 }
 function focusState() {
@@ -970,56 +1115,66 @@ function focusState() {
     const cs = getComputedStyle(x);
     if (r.left < box.left - 1 || r.right > box.right + 1 || x.scrollWidth > x.clientWidth + 1 && cs.overflowX !== 'visible' || cs.webkitLineClamp !== 'none' && cs.webkitLineClamp && cs.webkitLineClamp !== '') over.push(x.tagName.toLowerCase() + '.' + x.className);
   });
-  return {id: focusCutId, sizes, overflow: over, clipped: over.length > 0,
+  return {id: focusCutId, sizes, overflow: over, clipped: over.length > 0, question: (card && card.querySelector('.fq') || {}).textContent || '',
     overflowX: +Math.max(0, focusEl.scrollWidth - focusEl.clientWidth, document.documentElement.scrollWidth - vw).toFixed(2),
     rect: {x: box.x, y: box.y, w: box.width, h: box.height}};
 }
 function state() {
-  const leaves = view.cuts.map(n => {
+  const act = new Set(activeCuts());
+  const leaves = liveLeaves().map(n => {
     const C = cells.get(n.node.id), frame = rects.get(n.node.id)?.frame;
     let R = C && C.screen;
     if (!R && frame) {
       const {x, y, width, height} = frame.getBoundingClientRect();
       R = {x, y, w: width, h: height};
     }
-    const over = [], sizes = {};
+    const over = [], sizes = {}, drawn = !!C && !C.el.style.visibility;
     let least = Infinity;
     const out = (b, r) => b.left < r.left - 1 || b.top < r.top - 1 || b.right > r.right + 1 || b.bottom > r.bottom + 1;
     // every lettering box stays inside its cell, and inside its band or card when it has one
-    if (C && R) C.el.querySelectorAll('.in *').forEach(x => {
+    if (drawn && R) C.el.querySelectorAll('.in *').forEach(x => {
       if (!x.textContent.trim() || x.closest('[hidden]')) return;
       const b = x.getBoundingClientRect(); if (!b.width && !b.height) return;
       const box = x.parentNode.closest('.band') || (x.classList.contains('say') ? C.band : null);
       if (out(b, {left: R.x, top: R.y, right: R.x + R.w, bottom: R.y + R.h}) || (box && out(b, box.getBoundingClientRect()))) over.push(x.tagName.toLowerCase() + '.' + x.className);
     });
-    if (C) for (const [role, sel] of Object.entries(ROLES)) C.el.querySelectorAll(sel).forEach(x => {
+    if (drawn) for (const [role, sel] of Object.entries(ROLES)) C.el.querySelectorAll(sel).forEach(x => {
       if (!x.textContent.trim() || x.closest('[hidden]')) return;
       const px = parseFloat(getComputedStyle(x).fontSize); least = Math.min(least, px / PX);
       (sizes[role] = sizes[role] || []).push(+(px * C.k).toFixed(2));
     });
-    const tails = C && n.talk ? [...C.el.querySelectorAll('.tails path')].map(p => p.getAttribute('d')) : [];
-    const capEl = C && n.talk && C.band ? C.band.querySelector('.cap:not([hidden])') : null;   // [caption bottom, first line top]
+    const tails = drawn && n.talk ? [...C.el.querySelectorAll('.tails path')].map(p => p.getAttribute('d')) : [];
+    const capEl = drawn && n.talk && C.band ? C.band.querySelector('.cap:not([hidden])') : null;   // [caption bottom, first line top]
     const cap = capEl ? [capEl.getBoundingClientRect().bottom, Math.min(...n.talk.say.map(e => e.getBoundingClientRect().top))] : null;
-    return {id: n.node.id, kind: n.node.kind, box: n.node.box, parent: n.solo ? null : view.page.id, opens: canOpen(n.node) && !n.solo, rect: R, overflow: over,
-      clipped: !!(C && C.clipped), fit: C && C.fit, letter: C && C.band ? {drawn: letterOf(n.node.cell || {}), shown: C.letter} : null, base: C ? +(PX * C.k).toFixed(2) : 0, sizes, least: isFinite(least) ? +least.toFixed(3) : null,
-      times: C ? [...C.el.querySelectorAll('.metro .time')].map(e => e.textContent) : [], tails, cap,
+    const parent = PARENT.get(n.node);
+    return {id: n.node.id, kind: n.node.kind, box: n.node.box, depth: DEPTH.get(n.node), parent: parent ? parent.id : null,
+      active: act.has(n), dimmed: !act.has(n), opens: openable(n.node), rect: R, overflow: over,
+      clipped: !!(drawn && C.clipped), fit: C && C.fit, letter: C && C.band ? {drawn: letterOf(n.node.cell || {}), shown: C.letter} : null, base: drawn ? +(PX * C.k).toFixed(2) : 0, sizes, least: isFinite(least) ? +least.toFixed(3) : null,
+      times: drawn ? [...C.el.querySelectorAll('.metro .time')].map(e => e.textContent) : [], tails, cap,
       visible: !!R && R.x < vw && R.y < vh && R.x + R.w > 0 && R.y + R.h > 0};
   });
-  const hb = header.el.getBoundingClientRect();
-  const manga = mangaState();
-  return {focus: stack.length > 1 ? active().id : null, leaves, errors: errors.slice(), cam: {...cam}, stops: {sAll, sBase, sClose}, stop: stopIdx,
-    header: {overflow: !!header.overflow, rect: {x: hb.x, y: hb.y, w: hb.width, h: hb.height},
+  const hb = header.el.getBoundingClientRect(), ab = msgEl.getBoundingClientRect(), asking = msgEl.classList.contains('asks');
+  const manga = mangaState(), text = sel => [...document.querySelectorAll(sel)].map(e => e.textContent);
+  // the focus drawn at its fit, in screen px: centred unless the mini-map pushed it
+  const R = focusRect(), framed = {x: (R.x - frameCam.x) * sBase, y: (R.y - frameCam.y) * sBase, w: R.w * sBase, h: R.h * sBase};
+  const badges = [...panelCornersEl.querySelectorAll('.depth-badge')].map(e => { const r = e.getBoundingClientRect(); return {id: e.dataset.id, text: e.textContent, rect: {x: r.x, y: r.y, w: r.width, h: r.height}}; });
+  return {focus: stack.length > 1 ? focus().id : null, leaves, errors: errors.slice(), cam: {...cam}, stops: {sAll, sBase, sClose}, stop: stopIdx,
+    stage: stageOf(focus()), framed, insets: {...INS}, crumbs: text('#crumbs .crumb'), badges,
+    header: {overflow: !!header.overflow, rect: {x: hb.x, y: hb.y, w: hb.width, h: hb.height}, base: +(CONFIG.font * (ec || cam).s).toFixed(2),
       sizes: Object.fromEntries([['sheet', 'h1'], ['label', '.sub, .note']].map(([role, sel]) => [role,
         [...header.el.querySelectorAll(sel)].map(x => +(parseFloat(getComputedStyle(x).fontSize) * hb.width / header.el.offsetWidth).toFixed(2))]))},
+    ask: {shown: asking, question: asking && (msgEl.querySelector('.q') || {}).textContent || '', legs: asking ? text('#msg .leg') : [],
+      rect: {x: ab.x, y: ab.y, w: ab.width, h: ab.height}},
     fonts: fontsUsed(), bodyRoles: BODY_ROLES, lettering: DATA.lettering,
     showPath, pathD: pathEl.getAttribute('d') || '', msg: msgEl.textContent, fontsReady, fullscreen: !!document.fullscreenElement,
     viewport: {w: vw, h: vh}, narrow: narrow(), manga, chrome: chromeState(), focusCard: focusState()};
 }
-window.ComicReader = {state, openPath, collapse, settle, focusCut, closeFocus, popTo, openCut: id => { const c = view.cuts.find(x => x.node.id === id); return !!c && openCut(c); }};
+window.ComicReader = {state, openPath, collapse, settle, focusCut, closeFocus, popTo, togglePath,
+  openCut: id => { const dp = findPath(ROOT, id); return !!dp && openNode(dp[dp.length - 1]); }};
 window.__MANGA_STATE__ = mangaState;
 
 let fontsReady = false;
-setView(DATA.root);
+renderCrumbs(); describe();
 layout();
 const target = Q.get('open') || decodeURIComponent((location.hash.match(/#open=(.+)$/) || [])[1] || '');
 if (target) openPath(target);

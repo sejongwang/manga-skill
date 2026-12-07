@@ -3,10 +3,12 @@
 // stdin: {"browser": "<executable>", "url": "<reader url>", "viewports": [[w, h], ...], "opens": true,
 //         "screenshots": "<folder or empty>", "narrow": 480, "settleMs": 2500}
 // The reader is loaded with ?static=1, which writes #reader-state once fonts and pictures are ready.
-// At EVERY viewport, "opens" walks the whole comic the way a reader does: it clicks each cut that has
-// children with real mouse events at the centre of the cut's drawn rectangle, records the page that opens,
-// walks that page the same way, then presses Escape and records whether the reader came back to the parent.
-// At a narrow viewport (width <= "narrow") it also opens every cut of every page in focused reading.
+// At EVERY viewport, "opens" walks the whole comic the way a reader does: it clicks each cut of the opened cut
+// that has children with real mouse events at the centre of the cut's drawn rectangle, records the cut that
+// splits open in place (with its box on the page, its own children and how many siblings stay around it as
+// dimmed context), walks into it the same way down to the deepest level, then presses Escape and records whether
+// the reader came back to the parent with the cut's face restored.
+// At a narrow viewport (width <= "narrow") it also opens every cut of every opened cut in focused reading.
 // Talks to the browser over the DevTools protocol with Node's built-in WebSocket (Node 22 or later).
 'use strict';
 const {spawn} = require('child_process');
@@ -146,11 +148,14 @@ async function main() {
       await shot(`fit-${tag}`);
       if (!job.opens) continue;
       const openable = await evaluate("(() => { const out = []; const walk = d => { const kids = (d.bands || []).flat(); if (kids.length) { out.push(d.id); kids.forEach(walk); } }; walk(window.COMIC_DATA.root); return out.slice(1); })()");
+      // each node's own children, in reading order, from the reader's data
+      const kidsById = await evaluate("(() => { const out = {}; const walk = d => { const kids = (d.bands || []).flat(); out[d.id] = kids.map(k => k.id); kids.forEach(walk); }; walk(window.COMIC_DATA.root); return out; })()");
+      const activeLeaves = async () => (await evaluate('ComicReader.state().leaves')).filter(l => l.active);
       const opened = new Set();
       // Focused reading of every cut on the page now shown: a real tap for a cut that only reads, the reader's
       // own focus for a cut whose tap opens a page or jumps elsewhere.
       const focusAll = async pageId => {
-        const cuts = (await evaluate('ComicReader.state().leaves')).map(l => ({id: l.id, opens: l.opens, kind: l.kind}));
+        const cuts = (await activeLeaves()).map(l => ({id: l.id, opens: l.opens, kind: l.kind}));
         for (const cut of cuts) {
           const goes = await evaluate(`!!(function f(d){ if (d.id === ${JSON.stringify(cut.id)}) return d.goto; for (const k of (d.bands||[]).flat()) { const g = f(k); if (g !== undefined) return g; } })(window.COMIC_DATA.root)`);
           let via = 'api', point = null;
@@ -168,10 +173,11 @@ async function main() {
       };
       const walk = async (pageId, depth) => {
         if (narrow) await focusAll(pageId);
-        const cuts = (await evaluate('ComicReader.state().leaves')).filter(l => l.opens).map(l => l.id);
-        for (const id of cuts) {
+        const cuts = (await activeLeaves()).filter(l => l.opens);
+        for (const {id, box} of cuts) {
           const point = await evaluate(`${CLICK_POINT}(${JSON.stringify(id)})`);
-          const view = {viewport: vp, open: id, via: 'click', parent: pageId, depth: depth + 1, point};
+          const view = {viewport: vp, open: id, via: 'click', parent: pageId, depth: depth + 1, point, box,
+                        kids: kidsById[id] || [], siblings: (kidsById[pageId] || []).length - 1};
           if (point) {
             await click(point.x, point.y);
             const got = await waitFor(s => s.activePageId === id);
@@ -179,6 +185,8 @@ async function main() {
           } else view.clickOpened = false;
           view.state = await readerState();
           view.manga = await manga();
+          // the reading path with the cut open: one arrow from each cut on the page to the next, in Z order
+          view.path = await evaluate(`(() => { ComicReader.togglePath(); ComicReader.settle(); const s = ComicReader.state(); ComicReader.togglePath(); ComicReader.settle(); return {segments: (s.pathD.match(/M/g) || []).length, leaves: s.manga.allLiveLeafIds}; })()`);
           views.push(view);
           await shot(`open-${tag}-${id}`);
           if (!view.clickOpened) {
@@ -191,6 +199,8 @@ async function main() {
           const back = await waitFor(s => s.activePageId === pageId);
           view.escapeOk = back.ok;
           view.escapeTo = back.s && back.s.activePageId;
+          // the closed cut wears its own face again, among its parent's cuts
+          view.faceRestored = !!back.s && back.s.visibleCutIds.includes(id) && !back.s.allLiveLeafIds.some(x => (kidsById[id] || []).includes(x));
           if (!back.ok) await evaluate(`ComicReader.openPath(${JSON.stringify(pageId)})`);
         }
       };

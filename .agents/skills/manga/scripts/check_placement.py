@@ -845,8 +845,9 @@ def check_weight(plan, metro, p):
             w = p.nodes[c]["weight"]
             if (w.get("rank"), w.get("tie")) != (rank[i], tie[i]):
                 bad.append(f"{c}: rank/tie {w.get('rank')}/{w.get('tie')}, expected {rank[i]}/{tie[i]}")
-            if p.nodes[c].get("grade") not in grades[i]:
-                bad.append(f"{c}: grade {p.nodes[c].get('grade')}, expected {'/'.join(sorted(grades[i]))}")
+            expected_grades = {"small"} if p.nodes[c].get("kind") == "link" else grades[i]
+            if p.nodes[c].get("grade") not in expected_grades:
+                bad.append(f"{c}: grade {p.nodes[c].get('grade')}, expected {'/'.join(sorted(expected_grades))}")
     reported = set(plan["report"].get("ties", []))
     bad += [f"{n}: top weight tied but not in report.ties" for n in sorted(ties - reported)]
     bad += [f"{n}: in report.ties but its top weight is not tied" for n in sorted(reported - ties)]

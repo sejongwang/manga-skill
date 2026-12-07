@@ -21,11 +21,11 @@ DRIFT_LIMIT = 0.10
 
 def layout_fingerprint(script_sha, plan_sha):
     return {"chooseFramesSha256": sha256_file(CHOOSER), "scriptSha256": script_sha,
-            "planSha256": plan_sha, "pageMode": "independent"}
+            "planSha256": plan_sha, "pageMode": "in-place"}
 
 
 def choose_frames(tree):
-    result = subprocess.run(["node", str(CHOOSER)], input=json.dumps({"root": tree}),
+    result = subprocess.run(["node", str(CHOOSER), "--strict"], input=json.dumps({"root": tree}),
                             capture_output=True, text=True, encoding="utf-8")
     if result.returncode:
         raise ValueError(f"The cut dictionary could not choose frames: {result.stderr.strip()}")
@@ -54,14 +54,18 @@ def plan_frames(edition, plan, script):
 
 
 def write_geometry(frames, out):
-    from art_sheets import art_geometry
+    from art_sheets import art_geometry, sheet_box, sheet_stage
 
     integrated = frames.get("lettering") == "integrated"
     rows = []
     for node, panel in sorted(frames["panels"].items()):
-        box = frames["nodes"][node]["box"]
+        record = frames["nodes"][node]
+        box = sheet_box(frames, node)
+        (_, _, pw, ph), size = sheet_stage(frames, record.get("parent") or node)
         area = art_geometry(box, panel.get("letters", []), panel.get("kind") == "talk", integrated=integrated)
-        rows.append({"node": node, "asset": panel.get("asset"), "box": box, **area,
+        rows.append({"node": node, "asset": panel.get("asset"), "box": record["box"],
+                     **({"stageBox": box} if "stageBox" in record else {}), "parentStage": [pw, ph],
+                     "sheetSize": size, **area,
                      "preferShape": panel.get("preferShape", "any")})
     out.mkdir(parents=True, exist_ok=True)
     write_json_atomically(out / "panel-geometry.json", rows)
@@ -79,7 +83,7 @@ def geometry(args):
     if not frames or ("layoutFingerprint" in frames and not (path.parent / INDEX).is_file()):
         script, plan, script_sha = inputs(args.edition)
         fingerprint = layout_fingerprint(script_sha, script["input"]["plan"]["sha256"])
-        if frames.get("layoutFingerprint") != fingerprint:
+        if frames.get("layoutFingerprint") != fingerprint or frames.get("pageMode") != fingerprint["pageMode"]:
             lettering = frames.get("lettering", "overlay")
             frames, _ = plan_frames(args.edition, plan, script)
             frames.update(layoutFingerprint=fingerprint, lettering=lettering)
@@ -113,7 +117,8 @@ def prepare(args):
         if (not getattr(args, "rebuild_frames", False) and existing.get("layoutFingerprint") == fingerprint
                 and existing.get("artSheetsSha256") == sheet_sha):
             cached = load_json(frames_path) if frames_path.is_file() else {}
-            if cached.get("layoutFingerprint") == fingerprint and "pictures" in cached:
+            if (cached.get("layoutFingerprint") == fingerprint and cached.get("pageMode") == fingerprint["pageMode"]
+                    and "pictures" in cached):
                 print(f"Using existing image jobs: {index_path}")
                 write_geometry(cached, out)
                 return 0
@@ -138,13 +143,7 @@ def prepare(args):
         stem = f"{slug(parent)}-{hashlib.sha256(parent.encode()).hexdigest()[:8]}"
         reference = out / "sheets" / f"{stem}.png"
         reference.parent.mkdir(parents=True, exist_ok=True)
-        # The sheet renderer takes a parent canvas and child rectangles in the same coordinate system.
-        page_frames = frames
-        if frames.get("pageMode") == "independent":
-            page = frames["page"]
-            nodes = frames["nodes"]
-            page_frames = dict(frames, nodes={**nodes, parent: dict(nodes[parent], box=[0, 0, page["w"], page["h"]])})
-        sheet, prompt = draw_sheet(stem, parent, page_frames, by_id, selected, script["stages"], reference,
+        sheet, prompt = draw_sheet(stem, parent, frames, by_id, selected, script["stages"], reference,
                                    integrated=args.lettering == "integrated", full_frame_guides=args.full_frame_guides)
         metadata = reference.with_suffix(".json")
         prompt_path = reference.with_suffix(".prompt.txt")
@@ -340,6 +339,8 @@ def ingest_job(args):
         entry.update(registration)
         if cell.get("band"):
             entry["band"] = cell["band"]
+        if cell.get("bakedCoverText"):
+            entry["bakedCoverText"] = True
         entry.update(file=file.relative_to(out).as_posix(), original=raw.relative_to(out).as_posix(),
                      expectedAspect=round(expected_aspect, 4), speakers=cell["speakers"], warnings=warnings,
                      inkFill=ink_fill(picture))

@@ -17,7 +17,7 @@ sys.path.insert(0, str(SCRIPTS))
 
 import artwork
 import build_reader
-from art_sheets import BORDER
+from art_sheets import BORDER, lettering_band
 from comic_lib import sha256_file
 from compile_metro import catalog
 from cut_art import outer
@@ -127,8 +127,9 @@ class BackendTest(unittest.TestCase):
             for row in (entry, entry["cell"]):
                 self.assertEqual(row["routeQuestion"], route["question"])
                 self.assertEqual(row["legs"], route["legs"])
-        self.assertTrue(all(node["pageMode"] == "independent" and
-                            {"grade", "emphasisType", "marks", "sig"} <= node.keys() for node in nodes.values()))
+        self.assertEqual((data["pageMode"], data["reader"]["pageMode"]), ("in-place", "in-place"))
+        self.assertTrue(all(node["pageMode"] == "in-place" and
+                            {"grade", "emphasisType", "marks", "sig", "stageBox"} <= node.keys() for node in nodes.values()))
 
     def test_require_art_does_not_publish_incomplete_reader(self):
         self.requests_copy()
@@ -178,8 +179,13 @@ class BackendTest(unittest.TestCase):
             self.assertEqual(current["nodes"]["cut:root"]["gap"], 22)
             self.assertEqual(current["layoutFingerprint"], {
                 "chooseFramesSha256": sha256_file(shim), "scriptSha256": sha256_file(self.out / "script.json"),
-                "planSha256": sha256_file(self.out / "placement-plan.json"), "pageMode": "independent",
+                "planSha256": sha256_file(self.out / "placement-plan.json"), "pageMode": "in-place",
             })
+            current.update(pageMode="independent", pictures={"stale": {}})
+            write(cached, current)
+            build_reader.build_reader(self.out, self.html)
+            self.assertEqual(read(cached)["pageMode"], "in-place")
+            self.assertNotIn("pictures", read(cached))
             with patch.object(build_reader, "choose_frames", side_effect=AssertionError("valid cache was rebuilt")):
                 build_reader.build_reader(self.out, self.html)
         self.pipe.run_tool("build_reader.py", "--edition", self.out, "--rebuild-frames")
@@ -204,6 +210,7 @@ class BackendTest(unittest.TestCase):
                                {"kind": "pic", "grade": "small", "pic": f"File edges at level {level}.",
                                 "facts": ["event:partial-file"]}]
             parent = parent["beats"][0]
+        parent["cap"] = "The label reads 12."
         write(path, part)
         return path, part
 
@@ -223,10 +230,39 @@ class BackendTest(unittest.TestCase):
         panel = frames["panels"][leaf_id]
         self.assertEqual(frames["nodes"][parent_id]["requestedType"], "ends")
         self.assertEqual(frames["nodes"][leaf_id]["depth"], 5)
+        child = leaf_id
+        for depth in range(5, 0, -1):
+            row = frames["nodes"][child]
+            self.assertEqual(row["depth"], depth)
+            parent = row["parent"]
+            px, py, pw, ph = by_id[parent]["box"]
+            sw, sh = by_id[parent]["stage"]
+            x, y, w, h = by_id[child]["stageBox"]
+            self.assertEqual(by_id[child]["box"], row["box"])
+            self.assertTrue(0 <= x < x+w <= sw+.0001 and 0 <= y < y+h <= sh+.0001)
+            for actual, expected in zip(row["box"], (px+x*pw/sw, py+y*ph/sh, w*pw/sw, h*ph/sh)):
+                self.assertAlmostEqual(actual, expected, delta=.00011)
+            self.assertEqual(by_id[parent]["gap"], 8)
+            self.assertAlmostEqual(by_id[parent]["localGap"], 8*min(pw/sw, ph/sh), delta=.000051)
+            child = parent
         self.assertEqual(panel["asset"], "partial-file/storage/contents/contents")
         self.assertEqual(panel["legs"], self.pipe.draft["routes"][0]["legs"])
         self.assertEqual(build_reader.asset_row(panel["asset"], read(self.out / "script.json"))["pic"],
                          "File contents at level 5.")
+        # An image without a saved band exercises the reader's lettering fallback at depth five.
+        edition_art = self.out / "illustration"
+        (edition_art / "art").mkdir()
+        Image.new("RGB", (120, 120), "white").save(edition_art / "art/leaf.png")
+        write(edition_art / "art/manifest.json", {"pictures": {panel["asset"]: {"file": "art/leaf.png"}}})
+        self.pipe.run_tool("build_reader.py", "--edition", self.out)
+        data = read_payload(self.html)
+        leaf = next(row for row in panels(data["root"]) if row["id"] == leaf_id)
+        sw, sh = leaf["stageBox"][2:]
+        side, share = lettering_band(sw, sh, panel["letters"])
+        self.assertNotEqual(share, lettering_band(*leaf["box"][2:], panel["letters"])[1])
+        self.assertEqual((leaf["cell"]["side"], leaf["cell"]["letter"]), (side, share))
+        image = data["images"][leaf["cell"]["pic"]]
+        self.assertAlmostEqual(image["w"] / image["h"], sw / (sh * (1-share)), delta=.03)
         art = self.root / "deep-art"
         self.pipe.run_tool("artwork.py", "prepare", "--edition", self.out, "--out", art,
                            "--parent", parent_id + "/contents")

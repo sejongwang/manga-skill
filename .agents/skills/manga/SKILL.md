@@ -1,12 +1,12 @@
 ---
 name: manga
-description: Create an illustrated, zoomable comic that audits a repository’s development history or explains a system’s product and architecture design. Preserves 100% of the metro graph, replaces opened cuts with dedicated child pages, and verifies reading order, emphasis, and legibility.
+description: Create an illustrated, zoomable comic that audits a repository’s development history or explains a system’s product and architecture design. Preserves 100% of the metro graph, splits opened cuts in-place into dedicated child cuts while zooming cleanly into them, and verifies reading order, emphasis, and legibility.
 license: MIT
 ---
 
 # Manga
 
-Deliver an offline, zoomable comic grounded in repository records. Opening a cut zooms into a dedicated full-size child page (276 × 400) whose new cuts completely replace the parent and neighbors, preserving Z-shaped reading order and narrative emphasis at every depth up to 5. The corner number shows remaining depth; at the deepest cut, the source link opens verified evidence and unknowns. A request for a plan, script, or data ends at the corresponding JSON output.
+Deliver an offline, zoomable comic grounded in repository records. The comic page measures 276 × 400 world units. Opening a cut replaces its face in-place inside its exact rectangle with dedicated child cuts while surrounding cuts stay dimmed on the page as context, and the camera zooms in so the opened cut fills the viewport cleanly up to depth 5. The child cuts follow unbroken Z-shaped reading order inside the parent rectangle. The corner number shows remaining depth. At the deepest cut, the source link opens verified evidence and unknowns. A request for a plan, script, or data ends at the corresponding JSON output.
 
 ## 1. Set scope, mode, and depth contract
 
@@ -19,7 +19,9 @@ Choose the mode and two-axis depth contract before drafting:
   - Whole-repo history map: `depthProfile: "deep"` (4–5 levels), high `leafGrain` (architecture/module shifts; delegate raw lines to evidence dialogs).
   - Bounded PR/bug audit: `depthProfile: "asymmetric"` (3–5 levels on causal branches, 0–1 on simple ones), concrete `leafGrain` (branch conditions, storage slots, queries).
   - Architecture / TLA+ design: `depthProfile: "shallow"` (1–2 levels), `leafGrain` at model concepts (states, guards, invariants, counterexamples).
-- **Reader questions first**: list the essential questions the reader must answer from the comic alone (`questions`), assign each to a cut, and mark unverified facts as `unknown`. Never bury a core answer inside a source dialog.
+- Give each opened level a distinct `question` and assign it to that cut in `questions` or on its nested beat. State the answer in the story cuts. For example, name the verified author, write the model fallback order in sequence, and put limits such as “max 6” and “max 3” next to the operations they govern. Mark unverified facts as `unknown`.
+- Letter every first-page route, chapter, or group cover with a crisp `head` and `cap` in the edition language. The heading names the subject and the caption tells readers what they will learn. Give groups a drawing that explains their relationship and keep navigation links `small`.
+- Give each map state a distinct, consistent visible cue and show the contrast in a legend. Reserve a solid checkmark for a fully verified result. Use an open or partial mark for unfinished or unverified work.
 
 ## 2. Build the story and lossless metro
 
@@ -54,7 +56,7 @@ python3 "$skill/scripts/build_reader.py" --edition "$edition" --rebuild-frames
 python3 "$skill/scripts/check_invariants.py" --edition "$edition"
 ```
 
-Then follow [Illustrating fixed cuts](references/illustration.md). Each openable node has its own independent 276 × 400 portrait template (1024 × 1536 PNG). Edit each job in place with ImageGen (`--lettering overlay` default), preserve `#FF0000` guides, and import via `artwork.py ingest` (with `--recover-guides` when a returned guide drifts slightly). Never reuse or clone a parent image for a child cut; ingest rejects cloned child artwork and washed-out non-red guides.
+Every openable cut maps its dedicated children in-place into its world rectangle on the 276 × 400 page, while drawing its illustration sheet on a matching full-area stage (110,400 world units, aspect clamped to 0.45–3.0). Sheets use 1536 × 1024 pixels for stages wider than 1.15 times their height and 1024 × 1536 pixels otherwise. Edit each job in place with ImageGen (`--lettering overlay` by default), keep every `#FF0000` guide a strict 90° axis-aligned rectangle (never slanted or trapezoidal), and import via `artwork.py ingest`. Each child cut needs a dedicated drawing. [Illustrating fixed cuts](references/illustration.md)
 
 ## 4. Publish and verify every gate
 
@@ -73,7 +75,7 @@ python3 "$skill/scripts/check_reader.py" --edition "$edition" --min-px 16 \
   --viewport 390x844 --viewport 320x568 --screenshots "$edition/review"
 ```
 
-- `check_invariants.py` fails on any Metro loss (omitted route questions, legs, transfers, claims, unknowns, or `coverage`), parent/child art cloning, illegal `cutdict` Z-order framing, or `small > medium > large` area inversions.
-- `check_reader.py` clicks every openable cut with real pointer events at every viewport, checks `Escape` round-trip, fails parent/neighbor bleed, HUD collisions, text clipping, or desktop reading text under 16 px (and mobile focused-cut text under 16 px).
+- `check_invariants.py` fails on any Metro loss (omitted route questions, legs, transfers, claims, unknowns, or `coverage`), parent/child art cloning, in-place tiling errors, illegal `cutdict` Z-order framing, `small > medium > large` area inversions, or severe Dead-Band waste.
+- `check_reader.py` clicks every openable cut with real pointer events at every viewport, checks `Escape` round-trip, verifies dynamic zoom and dimmed neighbor context, and fails on parent-face show-through, HUD collisions, text clipping, or desktop reading text under 16 px (and mobile focused-cut text under 16 px).
 
 Before delivering, [review the composed screenshots](references/illustration.md#review-the-composed-reader) for visual clarity, Z-order eye flow, and size-importance alignment. Deliver the reader, the covered range, and any material gaps. Keep the metro, script, placement plan, frames, and generated artwork with the edition.

@@ -34,7 +34,7 @@ def child_bands(node, nodes):
     for child_id in node["children"]:
         child = nodes[child_id]
         members = child["children"] if child["kind"] == "group" and child["children"] else [child_id]
-        yield child["grade"], members
+        yield "small" if child["kind"] == "link" else child["grade"], members
 
 
 def event_page_depths(plan):
@@ -168,22 +168,43 @@ def frame_tree(plan, script, metro=None):
         for grade, member_ids in child_bands(node, nodes):
             bands.append([visit(member, depth + 1) for member in member_ids])
             grades.append(grade)
-        cover = script.get("covers", {}).get(node_id)
+        cover = script.get("covers", {}).get(node_id, {})
         art = None
-        if cover and "pic" in cover:
-            route = cover["route"]
-            avoid = dict.fromkeys(item for event in script["events"].values() if event["route"] == route
+        if "pic" in cover:
+            cover_route = cover["route"]
+            avoid = dict.fromkeys(item for event in script["events"].values() if event["route"] == cover_route
                                   for item in event.get("avoid", []))
-            art = picture(f"{node_id}/cover", route, cover, script["stages"][route], avoid)
-        result = cell(node_id, node["grade"], kind=node["kind"], picture=art,
-                      reuse=(cover or {}).get("use"), prefer_shape=(cover or {}).get("preferShape", "any"))
+            art = picture(f"{node_id}/cover", cover_route, cover, script["stages"][cover_route], avoid)
+        grade = "small" if node["kind"] == "link" else node["grade"]
+        result = cell(node_id, grade, kind=node["kind"], picture=art,
+                      reuse=cover.get("use"), prefer_shape=cover.get("preferShape", "any"))
         result["head"] = text_of(node, "head", script)
-        # A cover's drawing replaces the body text; its title is still lettered above the drawing.
-        result["letters"] = [result["head"]] if cover else [result["head"], text_of(node, "body", script)]
+        result["caption"] = cover.get("cap") or text_of(node, "body", script)
+        if cover or node["kind"] == "route":
+            subject = routes.get(cover.get("route"), route)
+            result["head"] = result["head"] or subject.get("title")
+            result["caption"] = result["caption"] or cover.get("question") or subject.get("question")
+        result["tag"] = cover.get("tag")
+        result["dialogue"] = cover.get("lines", [])
+        result["letters"] = [result["tag"], result["head"], result["caption"],
+                             *(line["say"] for line in result["dialogue"])]
+        if cover:
+            result["facts"] = cover.get("facts", [])
+            for field in ("question", "emphasisType"):
+                if field in cover:
+                    result[field] = cover[field]
         result.update(route_info, bands=bands, bandGrades=grades, goto=node.get("goto"))
         return result
 
-    return visit(plan["root"])
+    tree = visit(plan["root"])
+    questions = {}
+    for assignment in script.get("questions", (metro or {}).get("questions", [])):
+        questions.setdefault(assignment["cut"], assignment["question"])
+    for node in walk(tree):
+        question = questions.get(node["id"]) or (node.get("routeQuestion") if node["kind"] == "route" else None)
+        if question:
+            node.setdefault("question", question)
+    return tree
 
 
 def walk(tree):

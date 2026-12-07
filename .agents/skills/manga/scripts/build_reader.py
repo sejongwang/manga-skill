@@ -22,8 +22,8 @@ def edition_frames(plan, script, script_sha, art, *, metro=None, rebuild=False):
     path = art / "frames.json" if art is not None else None
     fingerprint = layout_fingerprint(script_sha, script["input"]["plan"]["sha256"])
     cached = load_json(path) if path and path.is_file() else {}
-    if (not rebuild and cached.get("schema") == FRAME_SCHEMA and cached.get("layoutFingerprint") == fingerprint
-            and cached.get("pageMode") == fingerprint["pageMode"]):
+    current_layout = cached.get("layoutFingerprint") == fingerprint and cached.get("pageMode") == fingerprint["pageMode"]
+    if not rebuild and current_layout and cached.get("schema") == FRAME_SCHEMA:
         return cached
     tree = frame_tree(plan, script, metro)
     frames = choose_frames(tree)
@@ -31,7 +31,7 @@ def edition_frames(plan, script, script_sha, art, *, metro=None, rebuild=False):
     frames["layoutFingerprint"] = fingerprint
     if "lettering" in cached:
         frames["lettering"] = cached["lettering"]
-    if cached.get("layoutFingerprint") == fingerprint and "pictures" in cached:
+    if current_layout and "pictures" in cached:
         frames["pictures"] = cached["pictures"]
     if path:
         path.parent.mkdir(parents=True, exist_ok=True)
@@ -80,7 +80,7 @@ def get_details(panel, event, metro):
     return {"unknown": unknown, "cards": cards} if unknown or cards else None
 
 
-def art_band(entry, w, h, letters, talk, head=False):
+def art_band(entry, w, h, letters, talk):
     """The lettering band the picture was drawn around: stored at ingest, else recovered from the drawn aspect.
 
     The band is not recomputed from the text, so a later change to the estimate cannot squeeze an imported drawing."""
@@ -92,7 +92,7 @@ def art_band(entry, w, h, letters, talk, head=False):
         share = 1 - w / aspect / h
         return "top", round(min(.58, share), 4) if share > .005 else 0
     from art_sheets import lettering_band
-    return lettering_band(w, h, letters, talk, head)
+    return lettering_band(w, h, letters, talk)
 
 
 def load_art(art, manifest, key, integrated):
@@ -185,6 +185,8 @@ def metro_payload(metro, script):
         transfers = [dict(record, station=station) for station, record in transfers.items()]
     payload["transfers"] = transfers
     coverage = dict(metro.get("coverage", {}))
+    if payload["mode"] == "design" and metro.get("revision", {}).get("head"):
+        coverage.setdefault("revision", metro["revision"]["head"])
     if "window" in metro:
         coverage.setdefault("window", metro["window"])
     payload["coverage"] = coverage
@@ -197,14 +199,19 @@ def metro_payload(metro, script):
 def reader_data(plan, metro, script, frames, manifest, art, root):
     records, panels = frames["nodes"], frames["panels"]
     scope = frame_scope(records, panels, root)
-    page = frames["page"]
     page_mode = frames.get("pageMode")
     left, top, width, height = records[root]["box"]
+    # A scoped in-place export translates the selected world rectangle to the origin.
+    # Its scale and every descendant's gutters stay identical to the full edition.
     if page_mode == "independent":
-        left, top, width, height = 0, 0, page["w"], page["h"]
+        left, top = 0, 0
+        width, height = records[root].get("stage", [276, 400])
     routes = {route["id"]: route for route in metro["routes"]}
     images, sources, variants, missing = {}, {}, {}, set()
     integrated = manifest.get("lettering", frames.get("lettering", "overlay")) == "integrated"
+    design = metro.get("mode", script.get("mode")) == "design"
+    revision = metro.get("revision") or {}
+    snapshot = revision.get("head") if design else None
 
     def build(node_id, inherited=None, head_inherited=None):
         panel = panels[node_id]
@@ -220,13 +227,19 @@ def reader_data(plan, metro, script, frames, manifest, art, root):
         body = panel.get("caption") or event.get("summary")
         if not body and plan_node:
             body = text_of(plan_node, "body", script)
-        details = get_details(panel, event, metro) or inherited
+        details = get_details(panel, event, metro)
+        if details and snapshot and not any(snapshot in (card.get("locator") or "") and not card.get("url")
+                                            for card in details["cards"]):
+            details["cards"].append({"title": "검토한 리비전" if script.get("lang") == "ko" else "Examined revision",
+                                     "locator": snapshot})
+        details = details or inherited
         if details and inherited and not details["unknown"]:
             details = dict(details, unknown=inherited["unknown"])
         entry = {
             "head": head, "body": body, "tag": panel.get("tag"), "cap": panel.get("caption"),
             "text": panel.get("text"), "details": details,
-            "routeQuestion": route.get("question"), "legs": legs, "question": panel.get("question"),
+            "routeQuestion": route.get("question"), "legs": legs,
+            "question": panel.get("question") or plan_node.get("question"),
         }
         kind = panel.get("kind", "event")
         if kind in ("pic", "talk"):
@@ -269,10 +282,16 @@ def reader_data(plan, metro, script, frames, manifest, art, root):
             source = sources[asset]
             if source:
                 row = asset_row(asset, script)
-                aw, ah = w, h
-                if not integrated:
-                    side, share = art_band(manifest["pictures"][asset], w, h, panel.get("letters", []), bool(dialogue),
-                                           panel.get("kind") in ("root", "chapter", "route"))
+                art_w, art_h = record["stageBox"][2:] if page_mode == "in-place" else (w, h)
+                aw, ah = art_w, art_h
+                cover = node_id in script.get("covers", {})
+                baked = integrated and (not cover or source[1].get("bakedCoverText", False))
+                if not baked:
+                    side, share = art_band(manifest["pictures"][asset], art_w, art_h, panel.get("letters", []), bool(dialogue))
+                    # A pre-D001 cover has a full-frame drawing and no printed heading or caption.
+                    if cover and (integrated or not share):
+                        from art_sheets import lettering_band
+                        side, share = lettering_band(art_w, art_h, panel.get("letters", []), bool(dialogue))
                     entry.update(side=side, letter=share)
                     if side == "left":
                         aw *= 1 - share
@@ -283,11 +302,12 @@ def reader_data(plan, metro, script, frames, manifest, art, root):
                     image_key = f"image-{len(images)}"
                     images[image_key] = plot_art(source, aw, ah)
                     variants[variant] = image_key
-                entry.update(pic=variants[variant], baked=integrated, alt=describe_asset(row, integrated) or head)
+                entry.update(pic=variants[variant], baked=baked, alt=describe_asset(row, baked) or head)
             else:
                 missing.add(asset)
         if dialogue:
-            cast = script["stages"].get(owner.get("route"), {}).get("cast", [])
+            cast_route = script.get("covers", {}).get(node_id, {}).get("route") or owner.get("route")
+            cast = script["stages"].get(cast_route, {}).get("cast", [])
             order = {actor["id"]: index for index, actor in enumerate(cast)}
             entry["lines"] = [{"id": line["who"], "who": order.get(line["who"], position), "say": line["say"]}
                               for position, line in enumerate(dialogue)]
@@ -297,11 +317,15 @@ def reader_data(plan, metro, script, frames, manifest, art, root):
         box = [round(x - left, 4), round(y - top, 4), w, h]
         if node_id == root and page_mode == "independent":
             box = [0, 0, width, height]
-        node = {"id": node_id, "kind": kind, "box": box, "cell": entry,
+        node = {"id": node_id, "kind": kind, "box": box, "stage": record.get("stage", [276, 400]), "cell": entry,
                 "grade": record.get("grade", panel.get("grade", owner.get("grade", "medium"))),
                 "emphasisType": record.get("emphasisType", panel.get("emphasisType")),
                 "marks": record.get("marks", []), "sig": record.get("sig"), "pageMode": page_mode,
                 "routeQuestion": entry["routeQuestion"], "legs": legs, "question": entry["question"]}
+        if page_mode == "in-place":
+            node["stageBox"] = record["stageBox"]
+            if "gap" in record:
+                node.update(gap=record["gap"], localGap=record["localGap"])
         children = [build(child, details, head) for child in record.get("kids", [])]
         if children:
             node["bands"] = [children]
@@ -314,12 +338,14 @@ def reader_data(plan, metro, script, frames, manifest, art, root):
     root_plan = plan["nodes"].get(root, {})
     route = routes.get(root_plan.get("route"), {})
     title = route.get("title") if root_plan.get("kind") == "route" else None
-    revision = metro.get("revision") or {}
     head = revision.get("head")
     base = revision.get("baseExclusive")
     suffix = f"  ·  {base[:12]} → {head[:12]}" if base and head else f"  ·  {head[:12]}" if head else ""
     window = metro.get("window") or {}
-    if window.get("from") and window.get("through"):
+    if design:
+        label = "설계 지도" if script.get("lang") == "ko" else "Architecture"
+        subtitle = f"{metro['repository']} · {label}"
+    elif window.get("from") and window.get("through"):
         dates = f"{window['from']} – {window['through']}"
         subtitle = "  ·  ".join((metro["repository"], f"{dates} {window.get('zone', '')}".rstrip()))
     else:
@@ -329,7 +355,8 @@ def reader_data(plan, metro, script, frames, manifest, art, root):
         "lang": script.get("lang", "en"),
         "title": title or tree["cell"]["head"],
         "subtitle": subtitle,
-        "reader": {"page": {"w": width, "h": height},
+        "pageMode": page_mode,
+        "reader": {"pageMode": page_mode, "page": {"w": width, "h": height},
                    "maxDepth": max(1, max(records[key]["depth"] - records[root]["depth"] for key in scope))},
         "root": tree,
         "images": images,

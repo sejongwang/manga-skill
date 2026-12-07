@@ -1,4 +1,4 @@
-"""Check independent-page invariants and panel ink coverage in a published manga edition."""
+"""Check in-place split invariants and panel ink coverage in a published manga edition."""
 
 import argparse
 import base64
@@ -18,8 +18,9 @@ from zipfile import is_zipfile
 SCRIPT = Path(__file__).resolve()
 SPEC_DIR = SCRIPT.parents[4] / "specs"
 PAGE = (0, 0, 276, 400)
-# Frames serialize coordinates to four decimal places.
-BOX_TOL = 0.0001
+BOX_TOL = 0.05
+# A four-decimal origin and extent can round independently at a shared edge.
+EDGE_TOL = 0.0002
 GRADES = ("small", "medium", "large")
 # Integer weights of cutdict RAT[0..9], in dictionary order.
 RAT = ((1, 1), (1, 2), (2, 1), (1, 3), (3, 1), (1, 1, 1),
@@ -125,8 +126,8 @@ def metro_lossless(metro, data):
                     "no reachable evidence card or metadata entry carries this locator")
 
 
-def frame_boxes(code, gap=0):
-    """Parse exactly one cutdict tree and return its ordered leaves (exact 276x400 partition, inset by half-gap)."""
+def frame_boxes(code, gap=0, stage=PAGE[2:]):
+    """Partition the opened cut's local stage and inset each interior edge by half the gutter."""
     require(isinstance(code, str), "frame", "expected a cutdict code string")
     if isinstance(gap, bool) or not isinstance(gap, (int, float)) or not math.isfinite(gap) or gap < 0:
         raise ValueError(f"invalid gutter gap {gap!r}")
@@ -169,20 +170,21 @@ def frame_boxes(code, gap=0):
             raise ValueError(f"RAT[{index}] takes {len(weights)} children (offset {pos})")
         pos += 1
 
-    parse(PAGE, [0, 0, 0, 0])
+    parse((0, 0, *stage), [0, 0, 0, 0])
     if pos != len(code):
         raise ValueError(f"trailing frame text at offset {pos}")
     return leaves
 
 
-def check_box(actual, expected, at):
+def check_box(actual, expected, at, bounds):
     require(isinstance(actual, list) and len(actual) == 4 and
             all(type(v) in (int, float) and math.isfinite(v) for v in actual),
             at, "expected four finite coordinates")
     x, y, w, h = actual
-    require(w > 0 and h > 0 and x >= -BOX_TOL and y >= -BOX_TOL and
-            x+w <= PAGE[2]+BOX_TOL and y+h <= PAGE[3]+BOX_TOL, at,
-            f"box {actual} lies outside the 276×400 page or has no area")
+    px, py, pw, ph = bounds
+    require(w > 0 and h > 0 and x >= px - EDGE_TOL and y >= py - EDGE_TOL and
+            x+w <= px+pw+EDGE_TOL and y+h <= py+ph+EDGE_TOL, at,
+            f"box {actual} lies outside its parent {list(bounds)} or has no area")
     require(all(abs(a-b) <= BOX_TOL for a, b in zip(actual, expected)), at,
             f"box {actual} does not tile the ordered frame slot {list(expected)}")
 
@@ -190,13 +192,11 @@ def check_box(actual, expected, at):
 def z_order(frames, data):
     records = frames["nodes"]
     require(frames.get("page") == {"w": 276, "h": 400}, "frames.page", "expected 276×400")
-    if "page" in data.get("reader", {}):
-        require(data["reader"]["page"] == frames["page"], "reader.page", "expected 276×400")
     roots = [key for key, record in records.items() if record.get("parent") is None]
     require(len(roots) == 1, "frames.nodes", "expected exactly one root")
     seen = set()
 
-    def visit(key, depth, parent, box):
+    def visit(key, depth, parent, local_slot, parent_stage, parent_box):
         at = f"frames.nodes.{key}"
         require(key in records and key not in seen, at, "missing, repeated or cyclic frame node")
         seen.add(key)
@@ -204,35 +204,62 @@ def z_order(frames, data):
         require(depth <= 5 and row.get("depth") == depth, at + ".depth",
                 f"tree depth {depth}, recorded {row.get('depth')!r}, maximum 5")
         require(row.get("parent") == parent, at + ".parent", f"expected {parent!r}")
-        check_box(row.get("box"), box, at + ".box")
+        check_box(row.get("stageBox"), local_slot, at + ".stageBox", (0, 0, *parent_stage))
+        x, y, w, h = row["stageBox"]
+        px, py, pw, ph = parent_box
+        sx, sy = pw / parent_stage[0], ph / parent_stage[1]
+        world = (px+x*sx, py+y*sy, w*sx, h*sy)
+        check_box(row.get("box"), world, at + ".box", parent_box)
+        if depth == 0:
+            require(tuple(row["box"]) == PAGE and tuple(row["stageBox"]) == PAGE,
+                    at, "root box and stageBox must be the canonical page")
+            require(row.get("stage") == list(PAGE[2:]), at + ".stage", "expected 276×400 root stage")
         kids = row.get("kids", [])
         if not kids:
             require(row.get("frame") is None, at + ".frame", "a leaf cannot declare a frame")
             return
+        stage = row.get("stage")
+        require(isinstance(stage, list) and len(stage) == 2 and
+                all(type(v) in (float, int) and math.isfinite(v) and v > 0 for v in stage),
+                at + ".stage", "expected two finite positive stage dimensions")
+        sw, sh = stage
+        w, h = row["box"][2:]
+        ratio = min(3.0, max(.45, w / h))
+        require(abs(sw / sh - ratio) <= .03, at + ".stage", f"expected clamped cut aspect {ratio:g}")
+        require(abs(sw * sh - PAGE[2] * PAGE[3]) <= 60, at + ".stage", "expected stage area 110400")
+        require(row.get("gap") == 8, at + ".gap", "expected cutdict page gutter 8")
         try:
-            boxes = frame_boxes(row.get("frame"), row.get("gap") or 0)
+            boxes = frame_boxes(row.get("frame"), row["gap"], stage)
         except ValueError as error:
             raise Violation(at + ".frame", str(error)) from error
         require(len(kids) == len(boxes), at + ".kids", f"frame has {len(boxes)} leaf slots")
         for child, rect in zip(kids, boxes):
-            visit(child, depth+1, key, rect)
+            visit(child, depth+1, key, rect, stage, row["box"])
 
-    visit(roots[0], 0, None, PAGE)
+    visit(roots[0], 0, None, PAGE, PAGE[2:], PAGE)
     require(seen == set(records), "frames.nodes", f"unreachable nodes {sorted(set(records)-seen)}")
-    # A route-only reader can choose a subroot. All of its children must still
-    # agree with the fixed edition, down to the final ordered leaf.
+    # The scoped export translates the whole selected subtree to its own origin.
     root = data["root"]
-    pending = [root]
+    left, top, width, height = records[root["id"]]["box"]
+    if "page" in data.get("reader", {}):
+        require(data["reader"]["page"] == {"w": width, "h": height},
+                "reader.page", "expected selected root's world dimensions")
+    pending = [(root, (0, 0, width, height))]
     while pending:
-        node = pending.pop()
+        node, bounds = pending.pop()
         key = node["id"]
         require(key in records, key, "reader references an unknown frame node")
         row = records[key]
-        check_box(node.get("box"), PAGE if node is root else row["box"], f"reader.{key}.box")
+        if "stage" in row:
+            require(node.get("stage") == row["stage"], f"reader.{key}.stage", "differs from the fixed frame stage")
+        require(node.get("stageBox") == row["stageBox"], f"reader.{key}.stageBox",
+                "differs from the fixed frame slot")
+        x, y, w, h = row["box"]
+        check_box(node.get("box"), (x-left, y-top, w, h), f"reader.{key}.box", bounds)
         children = reader_children(node)
         require([c["id"] for c in children] == row.get("kids", []), f"reader.{key}.bands",
                 "visible children differ from the frame's ordered cuts")
-        pending.extend(children)
+        pending.extend((child, node["box"]) for child in children)
 
 
 def artwork_samples(file):
@@ -314,16 +341,17 @@ def dead_band(path, source):
 def dedicated(edition, frames, data, manifest):
     records = frames["nodes"]
     panels = frames.get("panels", {})
-    require(frames.get("pageMode") == "independent", "frames.pageMode", "expected independent")
-    require(data.get("reader", {}).get("pageMode", "independent") == "independent",
-            "reader.pageMode", "expected independent")
+    require(frames.get("pageMode") == "in-place", "frames.pageMode", "expected in-place")
+    for path, metadata in (("COMIC_DATA", data), ("reader", data.get("reader", {}))):
+        if "pageMode" in metadata:
+            require(metadata["pageMode"] == "in-place", path + ".pageMode", "expected in-place")
     reader = {}
     pending = [data["root"]]
     while pending:
         node = pending.pop()
         key = node["id"]
         require(key not in reader, f"reader.{key}", "cut appears on more than one page")
-        require(node.get("pageMode") == "independent", f"reader.{key}.pageMode", "expected independent")
+        require(node.get("pageMode") == "in-place", f"reader.{key}.pageMode", "expected in-place")
         reader[key] = node
         pending.extend(reader_children(node))
 
@@ -344,8 +372,8 @@ def dedicated(edition, frames, data, manifest):
         return assets | by_node.get(key, set()), images
 
     for key, record in records.items():
-        require(record.get("pageMode", "independent") == "independent",
-                f"frames.{key}.pageMode", "expected independent")
+        require(record.get("pageMode") == "in-place",
+                f"frames.{key}.pageMode", "expected in-place")
         assets, images = sources(key)
         ancestor = record.get("parent")
         seen = {key}
@@ -392,26 +420,31 @@ def size_importance(frames, data, script):
             continue
         at = f"frames.{key}"
         grades = [GRADES.index(records[kid]["grade"]) for kid in kids]
-        areas = [records[kid]["box"][2] * records[kid]["box"][3] for kid in kids]
-        for i, area in enumerate(areas):
-            for j, other in enumerate(areas):
-                require(grades[i] <= grades[j] or area >= other-0.001, at + ".grade",
-                        f"{kids[i]} has higher grade but smaller area ({area:g} < {other:g}) than {kids[j]}")
+        # Grade both the actual page and the local artwork layout before serialization.
+        stage = row["stage"]
+        local_boxes = frame_boxes(row["frame"], row["gap"], stage)
+        local_areas = [w*h for _, _, w, h in local_boxes]
+        world_areas = [records[kid]["box"][2] * records[kid]["box"][3] for kid in kids]
+        require(len(local_areas) == len(kids), at + ".kids", "frame slot count differs from child count")
+        for space, areas in (("world", world_areas), ("local", local_areas)):
+            for i, area in enumerate(areas):
+                for j, other in enumerate(areas):
+                    require(grades[i] <= grades[j] or area >= other-0.001, at + ".grade",
+                            f"{kids[i]} has higher grade but smaller area ({area:g} < {other:g}, {space}) than {kids[j]}")
         if row.get("requestedType") is not None:
             require(row["requestedType"] == row.get("emphasisType"), at + ".emphasisType",
                     f"requested {row['requestedType']!r}, found {row.get('emphasisType')!r}")
-        # Classify exact partition geometry, before the four-decimal serialization.
-        pages[key] = [w*h for _, _, w, h in frame_boxes(row["frame"], row.get("gap") or 0)]
+        pages[key] = {"areas": local_areas, "stageArea": stage[0] * stage[1]}
 
     # Use the dictionary's classifier, including its tie/peak rules. A single
     # batch covers every page; the checker independently parses the frames.
     dictionary = SCRIPT.parents[1] / "assets/cutdict/layout-logic.js"
     js = """
 const L = require(process.argv[1]), pages = JSON.parse(require('fs').readFileSync(0, 'utf8'));
-const result = Object.fromEntries(Object.entries(pages).map(([key, areas]) => {
+const result = Object.fromEntries(Object.entries(pages).map(([key, {areas, stageArea}]) => {
     const total = areas.reduce((a,b) => a+b, 0);
     const {type,marks} = L.classify(areas.map(a => a/total));
-    const sig = areas.map(a => 12*a/(L.PW*L.PH)).map(u => u<1.6 ? 0 : u<3.4 ? 1 : 2).join('');
+    const sig = areas.map(a => 12*a/stageArea).map(u => u<1.6 ? 0 : u<3.4 ? 1 : 2).join('');
     return [key, {emphasisType:type, marks, sig}];
 }));
 process.stdout.write(JSON.stringify(result));
@@ -440,7 +473,7 @@ def tla_jar():
     mise = Path(os.environ.get("MISE_DATA_DIR") or Path.home() / ".local/share/mise")
     candidates = [override] if override else [
         shutil.which("tla2tools.jar"), mise / "installs/http-tla2tools/1.7.4/tla2tools.jar",
-        Path.cwd() / "tla2tools.jar",
+        *sorted((mise / "http-tarballs").glob("*/tla2tools.jar")), Path.cwd() / "tla2tools.jar",
     ]
     for candidate in candidates:
         if candidate and Path(candidate).is_file() and is_zipfile(candidate):

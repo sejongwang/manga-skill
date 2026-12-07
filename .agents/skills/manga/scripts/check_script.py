@@ -348,19 +348,25 @@ def visual_event(script, event_id, event, ctx):
 def visual_covers(script, ctx, owners):
     covers = script.get("covers") or {}
     failures = []
+    routes = {route["id"] for route in ctx.metro["routes"]}
     for nid, cover in covers.items():
-        if nid not in owners:
-            failures.append(f"covers.{nid}: expected a chapter or route node")
+        owner = owners.get(nid)
+        if owner is None and ctx.plan["nodes"].get(nid, {}).get("kind") == "group":
+            owner = ctx.plan["nodes"][nid].get("route")
+            if owner not in routes:
+                owner = None
+        if owner is None:
+            failures.append(f"covers.{nid}: expected a chapter, route, or group node")
             continue
         if ctx.routes and cover["route"] not in ctx.routes:
             continue
-        if cover["route"] != owners[nid]:
-            failures.append(f"covers.{nid}.route: use the stage assigned to this chapter or route")
+        if cover["route"] != owner:
+            failures.append(f"covers.{nid}.route: use the stage assigned to this chapter, route, or group")
         if "use" in cover:
             failures.append(f"covers.{nid}.use: write a distinct route or chapter overview")
         else:
             stage = script["stages"].get(cover["route"], {})
-            failures += visual_problems(cover, f"covers.{nid}", stage, None, ctx.limits)
+            failures += visual_problems(cover, f"covers.{nid}", stage, None, ctx.limits, talking=bool(cover.get("lines")))
     return failures
 
 

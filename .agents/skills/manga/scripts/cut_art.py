@@ -357,14 +357,20 @@ def guide_boxes(pixels):
         strokes = []
         for edge in (outline, outline[::-1], outline.T, outline.T[::-1]):
             edge_width = min(2 * BORDER + 2, edge.shape[0] // 4)
-            inner = np.flatnonzero(edge[:edge_width].mean(axis=1) >= .85)
+            band = edge[:edge_width]
+            # Every column/row along an axis-aligned rectangular edge must stay inside the thin border band;
+            # slanted/trapezoidal edges drop below 98% coverage and spill red into the interior.
+            if band.any(axis=0).mean() < .98:
+                break
+            inner = np.flatnonzero(band.mean(axis=1) >= .95)
             if not len(inner):
                 break
             strokes.append(int(inner[-1]) + 1)
         if len(strokes) != 4:
             continue
         top, bottom, left, right = strokes
-        if outline[top:height - bottom, left:width - right].mean() > .03:
+        interior = outline[top:height - bottom, left:width - right]
+        if interior.size and (interior.mean() > .002 or int(interior.sum()) > 24):
             continue
         box = (cols.start, rows.start, cols.stop, rows.stop)
         boxes[box] = (cols.start + left + 2, rows.start + top + 2,

@@ -18,9 +18,12 @@ from test_pipeline import ROOT, SKILL, read, write
 
 SCRIPTS = SKILL / "scripts"
 sys.path.insert(0, str(SCRIPTS))
-from art_sheets import area_for, draw_sheet, lettering_band
-from cut_art import ink_fill
+from art_sheets import MARGIN, READER_FONT, area_for, draw_sheet, letter_px, lettering_band
+from build_reader import reader_data
+from artwork import choose_frames
+from cut_art import cut, ink_fill
 from frame_tree import frame_tree, panel_entries, walk
+from plan_placement import tree_grades
 
 REQUESTS = ROOT / "examples/requests"
 
@@ -80,23 +83,28 @@ class PhaseA5Tests(unittest.TestCase):
         self.assertEqual({row["node"] for row in geometry}, set(frames["panels"]))
         for row in geometry:
             node = row["node"]
-            box, panel = frames["nodes"][node]["box"], frames["panels"][node]
+            box, panel = frames["nodes"][node]["stageBox"], frames["panels"][node]
             letters = panel["letters"]
             _, _, w, h = area_for(box, letters)
-            self.assertEqual(row, {"node": node, "box": box, "asset": panel.get("asset"),
+            parent = frames["nodes"][node]["parent"] or node
+            pw, ph = frames["nodes"][parent].get("stage", [276, 400])
+            self.assertEqual(row, {"node": node, "box": frames["nodes"][node]["box"], "stageBox": box,
+                                   "asset": panel.get("asset"),
+                                   "parentStage": [pw, ph], "sheetSize": [1536, 1024] if pw > ph * 1.15 else [1024, 1536],
                                    "band": list(lettering_band(*box[2:], letters)), "aw": w, "ah": h,
                                    "art_ar": w / h, "bucket": "tall" if w/h < .7 else "wide" if w/h > 1.4 else "square",
                                    "preferShape": "wide" if node == cover else "any"})
             self.assertTrue(any(line.startswith(node + " ") for line in summary.splitlines()))
         for cached in (False, True):
             path.unlink()
-            output = self.cli("artwork.py", "prepare", *args, "--parent", "cut:root")
+            output = self.cli("artwork.py", "prepare", *args, "--parent", cover)
             self.assertEqual("Using existing image jobs" in output, cached)
             self.assertEqual(read(path), geometry)
 
         job, = read(self.art / "image-jobs.json")["jobs"]
         sheet = read(self.art / job["layout"])
         with Image.open(self.art / job["reference"]) as ref:
+            self.assertEqual(ref.size, (1536, 1024))
             returned = ref.copy()
         draw = ImageDraw.Draw(returned)
         for cell in sheet["cells"]:
@@ -107,12 +115,129 @@ class PhaseA5Tests(unittest.TestCase):
         raw = self.edition / "return.png"
         returned.save(raw)
         self.cli("artwork.py", "ingest", "--out", self.art, "--job", job["id"], "--image", raw)
-        for entry in read(self.art / "art/manifest.json")["pictures"].values():
+        manifest = read(self.art / "art/manifest.json")
+        self.assertEqual(frames["layoutFingerprint"]["pageMode"], "in-place")
+        self.cli("build_reader.py", "--edition", self.edition)
+        html = (self.edition / "reader/index.html").read_text(encoding="utf-8")
+        data, _ = json.JSONDecoder().raw_decode(html.split("window.COMIC_DATA = ", 1)[1])
+        reader_cells = {node["id"]: node["cell"] for node in walk(data["root"])}
+        for cell in sheet["cells"]:
+            if not cell["picture"]:
+                continue
+            entry = manifest["pictures"][cell["picture"]]
+            published = reader_cells[cell["node"]]
+            sw, sh = frames["nodes"][cell["node"]]["stageBox"][2:]
+            band = lettering_band(sw, sh, frames["panels"][cell["node"]]["letters"])
+            self.assertEqual((published["side"], published["letter"]), band)
+            image = data["images"][published["pic"]]
+            self.assertEqual([image["w"], image["h"]], cell["output"][2:])
+
             with Image.open(self.art / entry["file"]) as image:
                 self.assertEqual(entry["inkFill"], ink_fill(image))
 
+    def test_structural_cover_copy_questions_and_design_subtitle_reach_reader(self):
+        plan, script, metro = [read(REQUESTS / name) for name in
+                               ("placement-plan.json", "script.json", "development-metro.json")]
+        metro["mode"] = "design"
+        cover = "cut:route:regression"
+        station = "cut:event:header-stripped"
+        beat = station + "/beat0"
+        cap, tag, line = "전송 때 인증 헤더가 사라진다.", "회귀", "어디서?"
+        script["covers"][cover].update(cap=cap, tag=tag, lines=[{"who": "A", "say": line}])
+        script["questions"] = [{"cut": station, "question": "어느 헤더가 사라졌나?"}]
+        script["events"]["header-stripped"]["beats"][0]["question"] = "트레이에는 무엇이 남았나?"
+        legacy_link = "cut:link:repair:header-stripped"
+        plan["nodes"][legacy_link]["grade"] = "large"
+        tree = frame_tree(plan, script, metro)
+        by_id = {node["id"]: node for node in walk(tree)}
+        self.assertEqual(by_id[legacy_link]["grade"], "small")
+        self.assertEqual(by_id[cover]["letters"], [tag, by_id[cover]["head"], cap, line])
+        self.assertTrue(by_id[cover]["head"])
+        fallback = by_id["cut:route:repair"]
+        self.assertTrue(fallback["caption"])
+        self.assertIn(fallback["caption"], fallback["letters"])
+        frames = choose_frames(tree)
+        frames["panels"] = panel_entries(by_id, frames["nodes"])
+        Image.new("RGB", (160, 80), "white").save(self.art / "cover.png")
+        cover_image = {"file": "cover.png", "band": ["top", 0]}
+        manifest = {"pictures": {cover + "/cover": cover_image}}
+        for lang, expected in (("ko", "설계 지도"), ("en", "Architecture")):
+            script["lang"] = lang
+            data, _ = reader_data(plan, metro, script, frames, manifest, self.art, plan["root"])
+            self.assertEqual(data["subtitle"], f"{metro['repository']} · {expected}")
+            self.assertEqual(data["metro"]["coverage"]["revision"], metro["revision"]["head"])
+            nodes = {node["id"]: node for node in walk(data["root"])}
+            self.assertEqual(set(nodes), set(frames["nodes"]))
+            for key, node in nodes.items():
+                self.assertEqual(node["stage"], frames["nodes"][key].get("stage", [276, 400]))
+            self.assertEqual(nodes[cover]["cell"]["cap"], cap)
+            self.assertGreater(nodes[cover]["cell"]["letter"], 0)
+            self.assertEqual(nodes[station]["question"], script["questions"][0]["question"])
+            self.assertEqual(nodes[beat]["cell"]["question"], script["events"]["header-stripped"]["beats"][0]["question"])
+            self.assertIn(metro["revision"]["head"], json.dumps(nodes[station]["cell"]["details"]))
+            scoped, _ = reader_data(plan, metro, script, frames, manifest, self.art, cover)
+            left, top, w, h = frames["nodes"][cover]["box"]
+            self.assertEqual(scoped["reader"]["page"], {"w": w, "h": h})
+            self.assertEqual(scoped["root"]["box"], [0, 0, w, h])
+            for node in walk(scoped["root"]):
+                record = frames["nodes"][node["id"]]
+                x, y, w, h = record["box"]
+                self.assertEqual(node["box"], [round(x-left, 4), round(y-top, 4), w, h])
+                self.assertEqual(node["stageBox"], record["stageBox"])
+                if record["kids"]:
+                    self.assertEqual(node["localGap"], record["localGap"])
+        manifest["lettering"] = "integrated"
+        for already_lettered in (False, True):
+            if already_lettered:
+                cover_image["bakedCoverText"] = True
+            data, _ = reader_data(plan, metro, script, frames, manifest, self.art, plan["root"])
+            cell = next(node["cell"] for node in walk(data["root"]) if node["id"] == cover)
+            self.assertEqual(cell["baked"], already_lettered)
+            if not already_lettered:
+                self.assertGreater(cell["letter"], 0)
+
+    def test_navigation_keeps_small_grade_for_a_tied_sibling(self):
+        nodes = {"cut:root": {"children": ["nav", "story"]}, "nav": {"kind": "link", "children": []},
+                 "story": {"kind": "event", "children": []}}
+        grades, _ = tree_grades(nodes, {"nav": {"value": 0}, "story": {"value": 0}})
+        self.assertEqual(grades["nav"]["grade"], "small")
+
+    def test_world_unit_lettering_and_landscape_sheet_crop(self):
+        self.assertEqual(lettering_band(134, 296, ["Tag", "First\nSecond"]), ("top", .2044))
+        self.assertEqual(lettering_band(276, 96, ["Tag", "Short caption"]), ("top", .4635))
+        self.assertEqual(lettering_band(276, 96, [None, ""]), ("top", 0))
+        self.assertEqual(lettering_band(276, 400, ["Short"]), ("top", .14))
+        self.assertEqual(lettering_band(40, 40, ["가나다라마바사아"]), ("top", .55))
+        frames = {"pageMode": "in-place", "nodes": {
+            "parent": {"stage": [552, 200], "box": [99, 72, 55.2, 20], "kids": ["cover"]},
+            "cover": {"box": [99, 72, 27.6, 9.6], "stageBox": [0, 0, 276, 96]}}}
+        nodes = {"cover": {"letters": ["Tag", "Short caption"], "picture": {
+            "id": "cover", "route": "repair", "kind": "pic", "speakers": [], "direction": "Show the tray."}}}
+        ref = self.art / "landscape.png"
+        sheet, prompt = draw_sheet("repair", "parent", frames, nodes, {"cover"}, {"repair": {}}, ref, integrated=False)
+        self.assertEqual(sheet["size"], (1536, 1024))
+        self.assertIn("landscape canvas", prompt)
+        self.assertIn("strict 90-degree axis-aligned rectangle", prompt)
+        self.assertIn("NEVER slant, tilt, curve, or taper", prompt)
+        self.assertAlmostEqual(letter_px(frames, "parent", sheet["size"]), READER_FONT * (1536-2*MARGIN) / 552)
+        cell, = sheet["cells"]
+        self.assertEqual(cell["band"], ["top", .4635])
+        self.assertEqual(cell["output"][1] - cell["frame"][1], round(cell["frame"][3] * .4635))
+        with Image.open(ref) as image:
+            self.assertEqual(image.size, sheet["size"])
+            returned = image.copy()
+        x, y, w, h = cell["area"]
+        draw = ImageDraw.Draw(returned)
+        draw.rectangle((x,y,x+w-1,y+h-1), fill="white")
+        draw.line((x+w//4,y+h//4,x+3*w//4,y+3*h//4), fill="black", width=4)
+        raw = self.art / "return.png"
+        returned.save(raw)
+        pictures, error = cut(sheet, raw)
+        self.assertIsNone(error)
+        self.assertEqual(pictures["cover"][0].size, tuple(cell["output"][2:]))
+
     def test_axis_directives_use_art_region_after_lettering(self):
-        boxes = {"tall": [0, 0, 50, 180], "wide": [55, 0, 100, 80], "square": [160, 0, 100, 95]}
+        boxes = {"tall": [0, 0, 50, 180], "wide": [55, 0, 100, 80], "square": [160, 0, 100, 110]}
         frames = {"nodes": {"page": {"box": [0, 0, 276, 400], "kids": list(boxes)},
                             **{name: {"box": box} for name, box in boxes.items()}}}
         nodes = {name: {"letters": ["Caption."], "picture": {"id": name, "route": "repair", "kind": "pic",
@@ -131,7 +256,8 @@ class PhaseA5Tests(unittest.TestCase):
         write(self.edition / "development-metro.json", metro)
         write(self.edition / "script.json", {})
         (self.edition / "reader").mkdir()
-        data = {"root": fixtures.reader_node("root", frames["nodes"]), "metro": payload}
+        data = {"root": fixtures.reader_node("root", frames["nodes"]), "metro": payload,
+                "pageMode": frames["pageMode"], "reader": {"page": frames["page"], "pageMode": frames["pageMode"]}}
         self.write_reader(data)
         return data
 
