@@ -95,9 +95,13 @@ class EditionGateTests(unittest.TestCase):
     def save(self, file, value):
         (self.edition / file).write_text(json.dumps(value), encoding="utf-8")
 
-    def run_gate(self, *args, root=None):
+    def run_gate(self, *args, root=None, art=None):
         self.save("script.json", self.script)
-        self.save("illustration/frames.json", self.frames)
+        if art is None:
+            self.save("illustration/frames.json", self.frames)
+        else:
+            (art / "frames.json").write_text(json.dumps(self.frames), encoding="utf-8")
+            args = ("--art", str(art), *args)
         self.save("development-metro.json", self.metro)
         if root is None:
             root = reader_node("root", self.frames["nodes"])
@@ -217,6 +221,26 @@ class EditionGateTests(unittest.TestCase):
         d.ellipse((45, 70, 105, 210), fill="black")
         distinct.save(art / "child.png")
         result = self.run_gate()
+        self.assertTrue(result["ok"], result)
+
+    def test_checks_the_frames_and_artwork_in_a_custom_art_folder(self):
+        custom = tempfile.TemporaryDirectory()
+        self.addCleanup(custom.cleanup)
+        art = Path(custom.name) / "drawn"
+        (self.edition / "illustration").rename(art)
+        image = Image.new("RGB", (240, 120), "white")
+        ImageDraw.Draw(image).ellipse((10, 16, 90, 90), fill="black")
+        image.save(art / "art/parent.png")
+        image.save(art / "art/child.png")
+        (art / "art/manifest.json").write_text(json.dumps({"pictures": {
+            "station/face": {"file": "art/parent.png"}, "station/history": {"file": "art/child.png"}}}))
+        result = self.run_gate(art=art)
+        self.assertFalse((self.edition / "illustration").exists())
+        self.assertIn("32×32 grayscale MAE", json.dumps(result["failures"], ensure_ascii=False))
+        distinct = Image.new("RGB", (150, 280), "white")
+        ImageDraw.Draw(distinct).rectangle((25, 24, 125, 256), outline="black", width=4)
+        distinct.save(art / "art/child.png")
+        result = self.run_gate(art=art)
         self.assertTrue(result["ok"], result)
 
     def test_child_reuses_grandparent_asset(self):
