@@ -1,12 +1,20 @@
 """Artwork belongs to the script whose visual fingerprint its illustration run recorded, and to no other."""
 
+import json
 import sys
 import unittest
 from pathlib import Path
+from unittest.mock import patch
+
+from PIL import Image
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
+sys.path.insert(0, str(Path(__file__).resolve().parents[1] / ".agents" / "skills" / "manga" / "scripts"))
 
+import art_sheets
 import test_lettering
+from artwork import inputs, visual_script_sha
+from frame_tree import frame_tree, panel_entries, walk
 from test_pipeline import read, write
 
 
@@ -54,6 +62,96 @@ class ArtworkIdentityTest(unittest.TestCase):
         error = ed.run("build_reader.py", "--edition", ed.out, "--require-art", status=2)
         self.assertIn("different script", error)
         ed.run("build_reader.py", "--edition", ed.out, "--art", run_a, "--require-art")
+
+
+
+# Fields that fix where a picture's cut sits (and so its rectangle on a sheet) without changing a saved layout's
+# prompts, and the keys that name a cut, its picture or its stage.
+PLACEMENT = {"grade", "emphasisType", "preferShape", "featuredBeat", "id", "route"}
+
+
+def leaves(value, path=()):
+    if isinstance(value, dict):
+        for key, item in value.items():
+            yield from leaves(item, (*path, key))
+    elif isinstance(value, list):
+        for index, item in enumerate(value):
+            yield from leaves(item, (*path, index))
+    elif value is not None:
+        yield path, value
+
+
+def changed(value):
+    if isinstance(value, bool):
+        return not value
+    if isinstance(value, (int, float)):
+        return value + (1 if isinstance(value, int) else .01)
+    return value[:-1] + ("Y" if value.endswith("X") else "X")
+
+
+def put(doc, path, value):
+    doc = json.loads(json.dumps(doc))
+    target = doc
+    for key in path[:-1]:
+        target = target[key]
+    target[path[-1]] = value
+    return doc
+
+
+class FingerprintFieldsTest(unittest.TestCase):
+    """The visual fingerprint covers every script field that reaches a sheet prompt or a drawn label, and, for overlay
+    lettering, nothing else but the fields that place a cut."""
+
+    def test_every_field_a_sheet_prompt_reads_is_fingerprinted(self):
+        ed = test_lettering.Edition(self)
+        ed.script("en")
+        path = ed.out / "script.parts" / "export.json"
+        parts = read(path)
+        face = parts["events"]["safe-write"]["face"]
+        face.update(labels=["tray"], marks=[{"text": "v2", "x": .3, "y": .4}])
+        write(path, parts)
+        ed.run("manga.py", "finish", "--out", ed.out)
+        art = ed.out / "illustration"
+        ed.run("artwork.py", "prepare", "--edition", ed.out, "--out", art)
+        script, plan, _ = inputs(ed.out)
+        metro = read(ed.out / "development-metro.json")
+        frames = read(art / "frames.json")
+        scratch = ed.pipe.root / "sheet.png"
+
+        def sheets(doc, lettering):
+            tree = frame_tree(plan, doc, metro)
+            by_id = {node["id"]: node for node in walk(tree)}
+            saved = dict(frames, panels=panel_entries(by_id, frames["nodes"]))
+            groups = {}
+            for node_id, node in by_id.items():
+                parent = saved["nodes"].get(node_id, {}).get("parent")
+                if node["picture"] and parent is not None:
+                    groups.setdefault(parent, set()).add(node_id)
+            # Overlay art is drawn around a band sized to the words the reader letters; ingest stores that band, so
+            # the reader keeps it when the words change. Hold it fixed here.
+            with patch.object(Image.Image, "save"), patch.object(art_sheets, "lettering_band", return_value=("top", .2)):
+                return [art_sheets.draw_sheet("s", parent, saved, by_id, kids, doc["stages"], scratch,
+                                              integrated=lettering == "integrated")
+                        for parent, kids in sorted(groups.items())]
+
+        base = {lettering: sheets(script, lettering) for lettering in ("overlay", "integrated")}
+        self.assertIn("v2", json.dumps(base["overlay"]))
+        self.assertTrue(script["events"]["verify-save"]["avoid"])
+        for path, value in leaves(script):
+            if path[-1] in PLACEMENT:
+                with self.subTest(placement=path):
+                    doc = put(script, path, changed(value))
+                    self.assertNotEqual(visual_script_sha(doc), visual_script_sha(script))
+                continue
+            doc = put(script, path, changed(value))
+            for lettering in ("overlay", "integrated"):
+                drawn = sheets(doc, lettering) != base[lettering]
+                fingerprinted = visual_script_sha(doc, lettering) != visual_script_sha(script, lettering)
+                with self.subTest(field=path, lettering=lettering):
+                    if drawn:
+                        self.assertTrue(fingerprinted, "a field the sheet reads is left out of the fingerprint")
+                    elif lettering == "overlay":
+                        self.assertFalse(fingerprinted, "a field no sheet reads is in the fingerprint")
 
 
 if __name__ == "__main__":
