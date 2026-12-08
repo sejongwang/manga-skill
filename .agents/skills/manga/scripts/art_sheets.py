@@ -23,10 +23,12 @@ STAGING = {
                "and bold legible labels (omit tiny unreadable sub-label text)."),
 }
 STYLE = """[Drawing style]
-- Draw an explanatory black-and-white science webcomic. People have round heads, line bodies and line limbs, with blank faces. Show reactions through posture and gesture.
-- Use fine, slightly irregular black pen lines on pure white. Omit shading, gradients, textures and background decoration.
-- Orange is the only accent. Apply it to the single named point of attention in each illustrated cell. Keep all other objects black and white, using shapes or positions to show their states.
-- Draw recognizable objects with a few lines. Omit cute mascot styling, emoji-like icons, check marks, X stamps and sparkle lines.
+- One house style on every sheet of this comic: a flat explanatory webcomic drawn with one round-tip black marker on pure white. Every line has the same medium weight. Shapes are closed outlines, left white inside.
+- People are stick figures with a round blank head, a line body and line limbs. Show reactions through posture and gesture.
+- Draw each object as a simple icon: its outline plus the few interior lines that make it recognizable. Flat front or side views only. Leave out material texture, ornament and perspective rendering; a wooden drawer is a box with a handle.
+- Never shade. No hatching, cross-hatching, stippling, engraving or woodcut lines, grey tones, gradients, cast shadows, ground lines or background scenery. Solid black fills only small marks such as an arrowhead.
+- Orange is the only accent. Apply it flat to the single named point of attention in each illustrated cell. Keep all other objects black and white, using shapes or positions to show their states.
+- Omit cute mascot styling, emoji-like icons, check marks, X stamps and sparkle lines.
 - Preserve each named prop's shape, relative proportions and usual position across the route. Show the difference through the named visible change.
 - Every red guide MUST remain a strict 90-degree axis-aligned rectangle with perfectly straight horizontal top/bottom and vertical left/right lines — NEVER slant, tilt, curve, or taper any panel edge into a trapezoid.
 - Compose for each supplied rectangle. Stack related elements in tall areas and arrange them side by side in shallow ones.

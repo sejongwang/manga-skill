@@ -337,7 +337,8 @@ class Brief:
             for other in other_routes:
                 out.append(f"  - `{other['id']}` ({quote(other.get('title'))}): {quote(other.get('question'))}")
         out += ["", "## Stage and covers", "",
-                f"`stages.{rid}`: define the objects that come back in later cuts. "
+                f"`stages.{rid}`: define the objects that come back in later cuts. Each prop's `look` names "
+                "a plain silhouette (a box, a disc, a lever), never a material or ornament. "
                 "`cast` lists anonymous figures in fixed left-to-right order.", ""]
         for nid in covers:
             out += [f"- `covers[{one_line(nid)}]`: illustrate this {self.node(nid)['kind']} with a "
