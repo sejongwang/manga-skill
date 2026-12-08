@@ -123,6 +123,7 @@ def finish(args):
     path = out / "script.json"
     keep_fingerprints(out)
     write_json_atomically(path, script)
+    keep_fingerprints(out)
     print(f"Checked script: {path}")
     return 0
 

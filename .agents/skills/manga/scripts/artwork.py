@@ -75,18 +75,23 @@ def drawn_for(record, edition, script, script_sha):
 
 
 def keep_fingerprints(edition):
-    """Before script.json, its plan or its metro is replaced, record the script's visual fingerprints under its file
-    hash, for drawn_for. A script whose plan or metro is already missing or replaced cannot be resolved, and is not
-    recorded."""
-    if not (edition / "script.json").is_file():
+    """Record script.json's visual fingerprints under its file hash, for drawn_for.
+
+    `finish` records each script it writes, while the plan and metro it was checked against are in place. Before
+    `finish` or `prepare` replaces a script that no run recorded (one written before the store existed), they record
+    it too when its plan and metro are still the ones it names; once they are missing or replaced, it cannot be
+    resolved and stays unrecorded."""
+    path, store = edition / "script.json", edition / FINGERPRINTS
+    if not path.is_file():
+        return
+    known = load_json(store) if store.is_file() else {}
+    if sha256_file(path) in known:
         return
     try:
         script, plan, script_sha = inputs(edition)
     except (OSError, ValueError):
         return
     tree = edition_tree(edition, script, plan)
-    store = edition / FINGERPRINTS
-    known = load_json(store) if store.is_file() else {}
     known[script_sha] = {lettering: visual_script_sha(tree, script["stages"], lettering)
                          for lettering in ("overlay", "integrated")}
     write_json_atomically(store, known)
