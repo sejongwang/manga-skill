@@ -11,7 +11,7 @@ from pathlib import Path
 
 from comic_lib import load_json, sha256_file, slug, write_json, write_json_atomically
 from frame_tree import frame_tree, panel_entries, sheet_box, walk
-from lettering import COVER_ROOM, caption_capacity, scaled
+from lettering import COVER_ROOM, caption_capacity, letter_copy, scaled
 
 CHOOSER = Path(__file__).with_name("choose_frames.cjs")
 INDEX = "image-jobs.json"
@@ -26,13 +26,11 @@ def visual_script_sha(tree, stages, lettering="overlay"):
 
     It reads the objects draw_sheet turns into prompts, so a script or metro field reaches the hash exactly when it
     reaches them: each picture (its direction, visual, marks, labels, avoid list, speakers and route), the copy
-    art_sheets.letter_copy quotes for it under this lettering (for integrated lettering every word its sheet letters,
+    lettering.letter_copy quotes for it under this lettering (for integrated lettering every word its sheet letters,
     wherever frame_tree resolved it from), and the stages the pictures are drawn on. It also covers each cut's place
     in the tree (ID, planned grade, emphasis type, preferred shape and children), since art is drawn for that
     place. Words the reader letters over overlay art, citations and cut geometry are not inputs.
     """
-    from art_sheets import letter_copy
-
     integrated = lettering == "integrated"
     cuts, pictures = [], {}
     for node in walk(tree):

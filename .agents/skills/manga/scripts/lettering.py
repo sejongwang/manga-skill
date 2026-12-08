@@ -4,6 +4,7 @@ The reader sets every role at one fixed size and never shrinks text to fit, so t
 cell from overflowing. A Hangul syllable in the embedded Gaegu face is about 1.7 times as wide as an average
 Latin letter (14.5 px against 8.6 px at 20 px), so a Korean edition gets KO_SCALE of each English count.
 """
+import json
 import math
 import unicodedata
 
@@ -146,3 +147,27 @@ def caption_capacity(w, h, *, lang="en", has_badge=False, has_tag=False, head=""
     plain = text_capacity(w, h, lang=lang, has_badge=has_badge, has_tag=has_tag, head=head, cover=cover, lead=lead,
                           title=title, has_chip=has_chip, lines=lines)
     return min(limits(lang)["caption"], drawn, plain)
+
+
+def letter_copy(node, art, integrated):
+    """Quote the existing script's copy for the model's assigned text layer."""
+    lines = []
+    def quote(value):
+        return json.dumps(value, ensure_ascii=False)
+    if integrated:
+        if node.get("kind") in ("route", "chapter", "group") and node.get("head"):
+            lines.append(f"Panel head: {quote(node['head'])}.")
+        for field, label in (("tag", "Date tag"), ("caption", "Caption")):
+            if node.get(field):
+                lines.append(f"{label}: {quote(node[field])}.")
+        for line in node.get("dialogue", []):
+            lines.append(f"Figure {line['who']} says {quote(line['say'])}.")
+    labels = [mark["text"] for mark in art.get("marks", [])]
+    labels += [label for label in art.get("labels", []) if label not in labels]
+    if labels:
+        lines.append(f"Object labels or timeline lettering: {', '.join(map(quote, labels))}.")
+    if not integrated:
+        for mark in art.get("marks", []):
+            lines.append(f"Place {quote(mark['text'])} near {mark['x']:.0%} across / {mark['y']:.0%} down "
+                         "from the picture area's top left.")
+    return lines

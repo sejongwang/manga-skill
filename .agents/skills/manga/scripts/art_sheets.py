@@ -1,12 +1,11 @@
 """Draw one ImageGen reference sheet from each selected parent frame."""
 
-import json
 import math
 
 from PIL import Image, ImageDraw, ImageFont
 
 from frame_tree import sheet_box
-from lettering import READER_FONT, caption_capacity, wrapped_rows  # noqa: F401 (caption_capacity re-exported)
+from lettering import READER_FONT, caption_capacity, letter_copy, wrapped_rows  # noqa: F401 (caption_capacity re-exported)
 
 BORDER = 5
 MARGIN = 24
@@ -179,30 +178,6 @@ def sheet_geometry(frames, parent):
         bottom = round(oy + (y + h - py) * scale)
         boxes[child] = left, top, right, bottom
     return (width, height), boxes
-
-
-def letter_copy(node, art, integrated):
-    """Quote the existing script's copy for the model's assigned text layer."""
-    lines = []
-    def quote(value):
-        return json.dumps(value, ensure_ascii=False)
-    if integrated:
-        if node.get("kind") in ("route", "chapter", "group") and node.get("head"):
-            lines.append(f"Panel head: {quote(node['head'])}.")
-        for field, label in (("tag", "Date tag"), ("caption", "Caption")):
-            if node.get(field):
-                lines.append(f"{label}: {quote(node[field])}.")
-        for line in node.get("dialogue", []):
-            lines.append(f"Figure {line['who']} says {quote(line['say'])}.")
-    labels = [mark["text"] for mark in art.get("marks", [])]
-    labels += [label for label in art.get("labels", []) if label not in labels]
-    if labels:
-        lines.append(f"Object labels or timeline lettering: {', '.join(map(quote, labels))}.")
-    if not integrated:
-        for mark in art.get("marks", []):
-            lines.append(f"Place {quote(mark['text'])} near {mark['x']:.0%} across / {mark['y']:.0%} down "
-                         "from the picture area's top left.")
-    return lines
 
 
 def draw_sheet(name, parent, frames, by_id, selected, stages, reference, *, integrated=True, full_frame_guides=False):
