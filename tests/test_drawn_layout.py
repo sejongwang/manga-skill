@@ -215,5 +215,35 @@ class DrawnLayoutTest(unittest.TestCase):
         self.assertEqual(after_finish, after_build)
 
 
+    def test_geometry_reports_the_art_rectangle_a_kept_sheet_was_drawn_for(self):
+        edition = test_lettering.Edition(self)
+        edition.script("en")
+        path = edition.out / "script.parts" / "export.json"
+        doc = json.loads(path.read_text(encoding="utf-8"))
+        face = doc["events"]["safe-write"]["face"]
+        caption, face["cap"] = face["cap"], "Both files fit."
+        path.write_text(json.dumps(doc), encoding="utf-8")
+        run("manga.py", "finish", "--out", edition.out)
+        art = edition.illustrate()
+        jobs = json.loads((art / "image-jobs.json").read_text(encoding="utf-8"))["jobs"]
+        cells = [cell for job in jobs
+                 for cell in json.loads((art / job["layout"]).read_text(encoding="utf-8"))["cells"]]
+        drawn = next(cell for cell in cells if cell["picture"] == "safe-write/face")
+
+        def row():
+            run("artwork.py", "geometry", "--edition", edition.out, "--out", art)
+            rows = json.loads((art / "panel-geometry.json").read_text(encoding="utf-8"))
+            return next(row for row in rows if row["asset"] == "safe-write/face")
+
+        short = row()
+        face["cap"] = caption
+        path.write_text(json.dumps(doc), encoding="utf-8")
+        run("manga.py", "finish", "--out", edition.out)
+        self.assertIn("Using existing image jobs", run("artwork.py", "prepare", "--edition", edition.out, "--out", art).stdout)
+        long = row()
+        self.assertEqual(long["band"], drawn["band"])
+        self.assertEqual((long["aw"], long["ah"]), (short["aw"], short["ah"]))
+
+
 if __name__ == "__main__":
     unittest.main()
