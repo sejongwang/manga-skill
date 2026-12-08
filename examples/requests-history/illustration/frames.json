@@ -4,7 +4,7 @@
     "pageMode": "in-place",
     "planSha256": "f05937b4875fbc85bc9e82499fdab43f62ebee2bb5c201ff4d89ad4d45934873",
     "scriptSha256": "763e79abb6197c80458a6dbcc2bda8bc5cfcbc3b4c5e257fa93e319502984884",
-    "visualScriptSha256": "1829467803baf3fe417b011c8d3a36212a160cb2fefe80a58d697a4aa2958519"
+    "visualScriptSha256": "v3:cb73fac82c3b50767df692036572d8c4b45e296b68070034b9bcba1c495de67f"
   },
   "lettering": "overlay",
   "nodes": {
