@@ -101,6 +101,20 @@ class ChooserTest(unittest.TestCase):
         self.assertTrue(any(w["id"] == "r" and "regrade" in w["note"] for w in frames["warnings"]), frames["warnings"])
         self.assertFalse(any(w.get("unframed") for w in frames["warnings"]))
 
+    def test_nine_grouped_cuts_get_a_frame_that_keeps_the_groups_and_steps_every_grade(self):
+        # The best nested split draws a large cut of the second group smaller than a medium of the first; a frame
+        # the grammar writes beyond the dictionary's leaf aspect keeps all three groups and steps every grade.
+        grades = ["medium"] * 5 + ["large", "medium", "small", "large"]
+        bands = [[{"id": f"k{i}", "grade": grades[i]} for i in range(j, j + 3)] for j in (0, 3, 6)]
+        frames = choose_frames({"id": "r", "bands": bands, "bandGrades": ["medium", "large", "large"]})
+        root = frames["nodes"]["r"]
+        areas = [frames["nodes"][f"k{i}"]["box"][2] * frames["nodes"][f"k{i}"]["box"][3] for i in range(len(grades))]
+        self.assertEqual(unstepped(grades, areas), [], root)
+        ranges = node(f"process.stdout.write(JSON.stringify([...CF.subtreeRanges("
+                      f"CF.parseCode({json.dumps(root['frame'])}, dict.K.RAT)).ranges]))")
+        self.assertLessEqual({"0-2", "3-5", "6-8"}, set(ranges), root["frame"])
+        self.assertEqual(frames["warnings"], [])
+
 
 class FeaturedBeatTest(unittest.TestCase):
     """`featuredBeat` through finish and the illustration layout, on the pipeline test's first route alone: its
