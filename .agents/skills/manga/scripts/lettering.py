@@ -6,8 +6,9 @@ Latin letter (14.5 px against 8.6 px at 20 px), so a Korean edition gets KO_SCAL
 """
 import unicodedata
 
-# English counts in code points. Captions take two lines, dialogue two lines per beat in visual-first mode.
-LIMITS = {"caption": 48, "say": 26, "tag": 12, "textBeat": 70}
+# English counts in code points. Captions carry a complete plain-language explanation (up to three lines);
+# dialogue carries one or two natural utterances per beat in visual-first mode.
+LIMITS = {"caption": 84, "say": 50, "tag": 15, "textBeat": 110}
 KO_SCALE = 0.6
 SCALES = {"ko": KO_SCALE}
 # Smallest body lettering, in screen px, at the page fit of a desktop viewport (the reference one or larger).

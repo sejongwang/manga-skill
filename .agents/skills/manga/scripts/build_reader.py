@@ -336,6 +336,19 @@ def reader_data(plan, metro, script, frames, manifest, art, root):
             # Older cached frames copied the station's time gap into its opening beat.
             tag = asset_row(f"{station}/{beat_path}", script).get("tag")
         cap = panel.get("caption") or target_panel.get("caption")
+        if panel.get("kind") == "link" and not panel.get("caption") and target_panel.get("caption"):
+            import math
+            from art_sheets import READER_FONT
+            from lettering import wrapped_rows
+            stage_w, stage_h = record["stageBox"][2:] if page_mode == "in-place" and "stageBox" in record else (w, h)
+            def _band_share(lines):
+                per_row = max(8, math.floor((stage_w - 1.4 * READER_FONT) / (0.62 * READER_FONT)))
+                rows = sum(wrapped_rows(p, per_row) for line in lines if line for p in str(line).splitlines())
+                return (READER_FONT + rows * (1.28 * READER_FONT)) / max(stage_h, 1)
+            if _band_share([tag, cap]) > 0.58:
+                cap = head
+                if _band_share([tag, cap]) > 0.58:
+                    tag = None
         entry = {
             "head": head, "body": body, "tag": tag, "cap": cap,
             "text": panel.get("text"), "details": details,

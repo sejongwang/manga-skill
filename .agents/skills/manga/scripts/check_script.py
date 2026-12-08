@@ -242,8 +242,8 @@ def normalized(text):
 def caption_problems(row, visual, change, at, cap):
     caption = row.get("cap") or ""
     failures = over(f"{at}.cap", caption, cap["caption"])
-    if len(caption.splitlines()) > 2:
-        failures.append(f"{at}.cap: use at most two lines")
+    if len(caption.splitlines()) > 3:
+        failures.append(f"{at}.cap: use at most three lines")
     prose = normalized(caption)
     if prose in {"and", "but", "later", "meanwhile", "so", "then", "그래서", "그런데", "하지만", "일단", "이어서"}:
         failures.append(f"{at}.cap: use the connector to lead into a concrete action or observation")

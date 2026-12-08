@@ -57,10 +57,14 @@ when referring to it by name. A beat may specify its `question`, `grade`, and re
   Put scene transitions and setup in the illustrated scene's caption, dialogue, or date tag.
   Sources open from the source link on the panel.
 
-Read the captions and dialogue in order to check that the setup, change, and outcome are clear.
+Write captions and dialogue for a reader who has never opened the repository. Every caption should
+read as a natural, self-contained sentence stating what problem or situation triggered the step,
+what changed, and what effect it had—never a cryptic commit-title fragment or unexplained code
+token (for example, do not write "cursor -1" or "returns 409"; explain why it resets or rejects).
+Read the captions and dialogue in order to check that the setup, change, and outcome flow cleanly.
 Connectors such as "But" introduce concrete actions or observations. Existing storyboard captions
 and lines can carry forward when the records support them.
-Caption: at most {caption} code points in two lines. Dialogue: up to two lines of {say} each. A short `tag`
+Caption: at most {caption} code points in up to three lines. Dialogue: up to two lines of {say} each. A short `tag`
 is at most {tag} code points. The event face can show the gap from the previous stop. Give a beat
 its own tag only when the record dates the step it depicts.
 Each authored claim or depiction must carry fact IDs. Cite only the brief's scoped facts. Keep
@@ -130,8 +134,9 @@ def slot_line(node, name, event=None, lang="en"):
         return f"{name}: none wanted (budget 0; plan says {t['needsText']})"
     if "needsText" in t and event is not None and name == "body" and WRITING_MODE == "visual-first":
         # writer_slots drops an event body in this mode: a texts entry for it would never reach the page.
+        # Face captions follow the shared caption budget in lettering.py rather than the legacy text-slot body cap.
         return (f"{name}: needsText ({t['needsText']}), write it as the face caption "
-                f"`events[\"{event}\"].face.cap`, at most {min(budget, limits(lang)['caption'])} code points")
+                f"`events[\"{event}\"].face.cap`, at most {limits(lang)['caption']} code points")
     if "needsText" in t:
         return f"{name}: needsText ({t['needsText']}), write `texts[\"{node['id']}#{name}\"]`, at most {budget} code points"
     if "missing" in t:

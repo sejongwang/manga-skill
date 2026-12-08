@@ -77,11 +77,20 @@ class Edition:
             with Image.open(art / job["reference"]) as ref:
                 page = ref.convert("RGB")
             draw = ImageDraw.Draw(page)
-            for cell in layout["cells"]:
+            for idx, cell in enumerate(layout["cells"]):
                 if "area" in cell:
                     x, y, w, h = cell["area"]
                     draw.rectangle((x, y, x + w - 1, y + h - 1), fill="white")
-                    draw.ellipse((x + w * .3, y + h * .3, x + w * .7, y + h * .7), outline="black", width=6)
+                    key = sum(ord(ch) for ch in str(cell.get("picture", idx))) % 4
+                    if key == 0:
+                        draw.ellipse((x + w * .25, y + h * .25, x + w * .75, y + h * .75), outline="black", width=6)
+                    elif key == 1:
+                        draw.rectangle((x + w * .2, y + h * .2, x + w * .8, y + h * .8), outline="black", width=6)
+                    elif key == 2:
+                        draw.polygon([(x + w * .5, y + h * .18), (x + w * .82, y + h * .8), (x + w * .18, y + h * .8)], outline="black", width=6)
+                    else:
+                        draw.line((x + w * .2, y + h * .2, x + w * .8, y + h * .8), fill="black", width=6)
+                        draw.line((x + w * .8, y + h * .2, x + w * .2, y + h * .8), fill="black", width=6)
             raw = self.pipe.root / f"{job['id']}.png"
             page.save(raw)
             self.run("artwork.py", "ingest", "--out", art, "--job", job["id"], "--image", raw)
@@ -99,10 +108,19 @@ class BudgetTest(unittest.TestCase):
         for lang in ("en", "ko"):
             cap = limits(lang)
             text = limits_text(lang)
-            self.assertIn(f"Caption: at most {cap['caption']} code points in two lines", text)
+            self.assertIn(f"Caption: at most {cap['caption']} code points in up to three lines", text)
             self.assertIn(f"up to two lines of {cap['say']} each", text)
             self.assertIn(f"is at most {cap['tag']} code points", text)
             self.assertNotIn("{caption}", text)
+        guide = (SKILL / "references" / "script.md").read_text(encoding="utf-8")
+        self.assertIn(f"{limits('en')['caption']} code points ({limits('ko')['caption']} in a Korean edition", guide)
+        self.assertIn(f"{limits('en')['say']} code points each ({limits('ko')['say']} in Korean)", guide)
+
+    def test_explanatory_korean_caption_fits_within_budget(self):
+        # Full cause-and-effect sentence rather than cryptic commit-log shorthand.
+        sample = "대상 선택 창을 닫을 때 선택 커서를 초기화해, 잘못된 대상이 남는 버그를 막았다."
+        self.assertGreater(len(sample), 40)
+        self.assertLessEqual(len(sample), limits("ko")["caption"])
 
     def test_wide_text_takes_more_rows(self):
         self.assertAlmostEqual(text_width("가나"), 2 / KO_SCALE)
