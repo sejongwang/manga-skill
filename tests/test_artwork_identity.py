@@ -83,6 +83,25 @@ class ArtworkIdentityTest(unittest.TestCase):
         self.assertIn("different script", error)
         self.assertTrue((art / cover["prompt"]).is_file())
 
+    def test_a_run_for_one_route_outlives_an_edit_to_a_route_it_does_not_draw(self):
+        ed = test_lettering.Edition(self)
+        ed.script("en")
+        flags = ("--route", "export", "--lettering", "integrated")
+        art = ed.illustrate(*flags)
+        build = ("build_reader.py", "--edition", ed.out, "--root", "cut:route:export", "--require-art")
+        ed.run(*build)
+        # The verification cover letters its route's question; this run draws no verification picture.
+        ed.pipe.draft["routes"][1]["question"] = "What can the interrupt test verify about saving?"
+        ed.pipe.prepare()
+        ed.run("manga.py", "finish", "--out", ed.out)
+        ed.run(*build)
+        ed.run("artwork.py", "prepare", "--edition", ed.out, "--out", art, *flags)
+        # The question of the route it draws still belongs to it.
+        ed.pipe.draft["routes"][0]["question"] = "Which export step preserves the complete file?"
+        ed.pipe.prepare()
+        ed.run("manga.py", "finish", "--out", ed.out)
+        self.assertIn("different script", ed.run(*build, status=2))
+
     def test_integrated_art_outlives_an_edit_to_words_no_sheet_letters(self):
         for legacy in (False, True):
             with self.subTest(legacy=legacy):
