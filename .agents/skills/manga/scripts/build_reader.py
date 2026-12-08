@@ -10,7 +10,7 @@ import sys
 from pathlib import Path
 from urllib.parse import urlsplit
 
-from artwork import FRAME_SCHEMA, choose_frames, inputs, layout_fingerprint, visual_script_sha
+from artwork import choose_frames, inputs, kept_layout, layout_fingerprint, visual_script_sha
 from comic_lib import SKILL, load_json, write_json_atomically
 from frame_tree import frame_tree, panel_entries, scene_key, text_of, walk
 
@@ -20,19 +20,20 @@ TEMPLATE_FIELD = re.compile(r"\{\{(lang|title|css|data|js)\}\}")
 
 def edition_frames(plan, script, script_sha, art, *, metro=None, rebuild=False):
     path = art / "frames.json" if art is not None else None
-    fingerprint = layout_fingerprint(script_sha, script["input"]["plan"]["sha256"])
+    fingerprint = layout_fingerprint(script, script_sha, script["input"]["plan"]["sha256"])
     cached = load_json(path) if path and path.is_file() else {}
-    current_layout = cached.get("layoutFingerprint") == fingerprint and cached.get("pageMode") == fingerprint["pageMode"]
-    if not rebuild and current_layout and cached.get("schema") == FRAME_SCHEMA:
-        return cached
     tree = frame_tree(plan, script, metro)
-    frames = choose_frames(tree)
+    if kept_layout(cached, fingerprint, rebuild=rebuild):
+        frames = cached
+    else:
+        frames = choose_frames(tree)
+        frames["layoutFingerprint"] = fingerprint
+        if "lettering" in cached:
+            frames["lettering"] = cached["lettering"]
+        # The same inputs give the same layout, so the run's pictures still fit it.
+        if "pictures" in cached and kept_layout(cached, fingerprint):
+            frames["pictures"] = cached["pictures"]
     frames["panels"] = panel_entries({node["id"]: node for node in walk(tree)}, frames["nodes"])
-    frames["layoutFingerprint"] = fingerprint
-    if "lettering" in cached:
-        frames["lettering"] = cached["lettering"]
-    if current_layout and "pictures" in cached:
-        frames["pictures"] = cached["pictures"]
     if path:
         path.parent.mkdir(parents=True, exist_ok=True)
         write_json_atomically(path, frames)

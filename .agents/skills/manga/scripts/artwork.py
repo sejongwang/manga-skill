@@ -58,9 +58,24 @@ def visual_script_sha(script):
     return hashlib.sha256(raw).hexdigest()
 
 
-def layout_fingerprint(script_sha, plan_sha):
+def layout_fingerprint(script, script_sha, plan_sha):
+    """What a layout is computed from: the chooser, the whole script and its visual part, and the plan."""
     return {"chooseFramesSha256": sha256_file(CHOOSER), "scriptSha256": script_sha,
-            "planSha256": plan_sha, "pageMode": "in-place"}
+            "visualScriptSha256": visual_script_sha(script), "planSha256": plan_sha, "pageMode": "in-place"}
+
+
+def kept_layout(frames, fingerprint, *, rebuild=False):
+    """Whether saved frames still give the edition's layout.
+
+    Art drawn on frames (they list an illustration run's pictures) fixes their geometry for as long as the chooser,
+    the plan and the visual script stay the same, so editing words or citations never moves a cut under its art.
+    Integrated lettering draws the words into the art, so there the whole script must stay the same. Frames without
+    art hold only while the whole script does, and a rebuild recomputes them."""
+    drawn = "pictures" in frames and frames.get("lettering") != "integrated"
+    saved = frames.get("layoutFingerprint") or {}
+    held = [key for key in fingerprint if not (drawn and key == "scriptSha256")]
+    return (frames.get("schema") == FRAME_SCHEMA and frames.get("pageMode") == fingerprint["pageMode"]
+            and all(saved.get(key) == fingerprint[key] for key in held) and (drawn or not rebuild))
 
 
 def choose_frames(tree):
@@ -84,9 +99,11 @@ def inputs(edition):
     return script, plan, sha256_file(script_path)
 
 
-def plan_frames(edition, plan, script):
+def plan_frames(edition, plan, script, saved=None):
+    """The edition's frames with panels lettered from the current script: the saved frames' geometry when given,
+    else frames freshly chosen."""
     tree = frame_tree(plan, script, load_json(edition / "development-metro.json"))
-    frames = choose_frames(tree)
+    frames = saved if saved is not None else choose_frames(tree)
     by_id = {node["id"]: node for node in walk(tree)}
     frames["panels"] = panel_entries(by_id, frames["nodes"])
     return frames, by_id
@@ -140,8 +157,8 @@ def geometry(args):
     if not frames or ("layoutFingerprint" in frames and not (path.parent / INDEX).is_file()):
         script, plan, script_sha = inputs(args.edition)
         lang = script.get("lang", "en")
-        fingerprint = layout_fingerprint(script_sha, script["input"]["plan"]["sha256"])
-        if frames.get("layoutFingerprint") != fingerprint or frames.get("pageMode") != fingerprint["pageMode"]:
+        fingerprint = layout_fingerprint(script, script_sha, script["input"]["plan"]["sha256"])
+        if not kept_layout(frames, fingerprint):
             lettering = frames.get("lettering", "overlay")
             frames, _ = plan_frames(args.edition, plan, script)
             frames.update(layoutFingerprint=fingerprint, lettering=lettering)
@@ -155,7 +172,7 @@ def prepare(args):
     from art_sheets import REGISTRATION, draw_sheet
 
     script, plan, script_sha = inputs(args.edition)
-    fingerprint = layout_fingerprint(script_sha, script["input"]["plan"]["sha256"])
+    fingerprint = layout_fingerprint(script, script_sha, script["input"]["plan"]["sha256"])
     sheet_sha = sha256_file(Path(__file__).with_name("art_sheets.py"))
     routes = set(args.route)
     known_routes = {home["route"] for home in plan["homes"].values()}
@@ -165,24 +182,29 @@ def prepare(args):
     out = args.out
     index_path = out / INDEX
     frames_path = out / "frames.json"
+    rebuild = getattr(args, "rebuild_frames", False)
+    cached = load_json(frames_path) if frames_path.is_file() else {}
+    # The run this folder holds goes on while its script, or the layout its art was drawn on, holds.
+    run_sha = script_sha
     if index_path.exists():
         existing = load_json(index_path)
-        if (existing["scriptSha256"], existing["routes"], existing.get("parents", []),
-                existing.get("lettering", "overlay"), existing.get("registration"),
-                existing.get("fullFrameGuides", False)) != (
-                    script_sha, sorted(routes), sorted(parents), args.lettering, REGISTRATION, args.full_frame_guides):
+        if (existing["scriptSha256"] != script_sha and not kept_layout(cached, fingerprint)) or (
+                existing["routes"], existing.get("parents", []), existing.get("lettering", "overlay"),
+                existing.get("registration"), existing.get("fullFrameGuides", False)) != (
+                    sorted(routes), sorted(parents), args.lettering, REGISTRATION, args.full_frame_guides):
             raise ValueError("This output folder already holds a different illustration run. Choose a new folder.")
-        if (not getattr(args, "rebuild_frames", False) and existing.get("layoutFingerprint") == fingerprint
-                and existing.get("artSheetsSha256") == sheet_sha):
-            cached = load_json(frames_path) if frames_path.is_file() else {}
-            if (cached.get("layoutFingerprint") == fingerprint and cached.get("pageMode") == fingerprint["pageMode"]
-                    and "pictures" in cached):
-                print(f"Using existing image jobs: {index_path}")
-                write_geometry(cached, out, lang=script.get("lang", "en"))
-                return 0
+        run_sha = existing["scriptSha256"]
+        if not rebuild and "pictures" in cached and kept_layout(cached, fingerprint) and existing.get("artSheetsSha256") == sheet_sha:
+            frames, _ = plan_frames(args.edition, plan, script, saved=cached)
+            write_json_atomically(frames_path, frames)
+            print(f"Using existing image jobs: {index_path}")
+            write_geometry(frames, out, lang=script.get("lang", "en"))
+            return 0
 
-    frames, by_id = plan_frames(args.edition, plan, script)
-    frames["layoutFingerprint"] = fingerprint
+    drawn = "pictures" in cached and kept_layout(cached, fingerprint, rebuild=rebuild)
+    frames, by_id = plan_frames(args.edition, plan, script, saved=cached if drawn else None)
+    if not drawn:
+        frames["layoutFingerprint"] = fingerprint
     if parents - frames["nodes"].keys():
         raise ValueError(f"Unknown frame parents: {', '.join(sorted(parents - frames['nodes'].keys()))}")
     groups, unframed = {}, []
@@ -221,7 +243,7 @@ def prepare(args):
     write_json_atomically(frames_path, frames)
     write_geometry(frames, out, lang=script.get("lang", "en"))
     write_json_atomically(index_path, {
-        "layoutFingerprint": fingerprint, "scriptSha256": script_sha,
+        "layoutFingerprint": frames["layoutFingerprint"], "scriptSha256": run_sha,
         "visualScriptSha256": visual_script_sha(script), "routes": sorted(routes),
         "artSheetsSha256": sheet_sha,
         "parents": sorted(parents), "registration": REGISTRATION, "fullFrameGuides": args.full_frame_guides,
