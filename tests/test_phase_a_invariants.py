@@ -48,7 +48,7 @@ def edition_fixture():
     nodes["root"]["requestedType"] = "gyeol"
     split(nodes, "station", "c0(Lr0(LL))", "gi", [0], "211",
           [("history", "large", (0, 0, .5, 1)), ("claim", "medium", (.5, 0, 1, .5)),
-           ("question", "small", (.5, .5, 1, 1))])
+           ("question", "medium", (.5, .5, 1, 1))])
     frames = {"pageMode": "in-place", "page": {"w": 276, "h": 400}, "nodes": nodes,
               "panels": {"station": {"asset": "station/face"}, "history": {"asset": "station/history"}}}
     metro = {
@@ -246,14 +246,28 @@ class EditionGateTests(unittest.TestCase):
         self.frames["nodes"]["station"]["grade"] = "small"
         self.assert_failure("SizeMatchesImportance", "higher grade but smaller area")
 
-    def test_equal_area_different_grade_local_split_passes(self):
+    def test_a_higher_grade_drawn_at_its_siblings_size_fails_unless_the_parent_asks_for_flat(self):
         nodes = self.frames["nodes"]
         del nodes["question"]
         split(nodes, "station", "c0(LL)", "flat", [], "22",
               [("history", "large", (0, 0, .5, 1)), ("claim", "small", (.5, 0, 1, 1))])
         self.assertEqual(nodes["history"]["box"][2:], nodes["claim"]["box"][2:])
+        self.assert_failure("SizeMatchesImportance", "history has a higher grade but is not drawn larger")
+        nodes["station"]["requestedType"] = "flat"
         result = self.run_gate()
         self.assertTrue(result["ok"], result)
+
+    def test_a_higher_grade_needs_the_choosers_visible_step(self):
+        nodes = self.frames["nodes"]
+        del nodes["question"]
+        # 0.505 of the width against 0.495: about 2% larger, no more than the chooser's step
+        split(nodes, "station", "c0(LL)", "flat", [], "22",
+              [("history", "large", (0, 0, .505, 1)), ("claim", "small", (.505, 0, 1, 1))])
+        self.assert_failure("SizeMatchesImportance", "history has a higher grade but is not drawn larger")
+        chooser = SCRIPTS / "choose_frames.cjs"
+        share = subprocess.run(["node", "-e", f"process.stdout.write(String(require({json.dumps(str(chooser))}).TIE_SHARE))"],
+                               capture_output=True, text=True, check=True).stdout
+        self.assertEqual(gate.TIE_SHARE, float(share))
 
     def test_emphasis_matches_story_and_dictionary(self):
         for field, value in [("marks", []), ("sig", "222"), ("emphasisType", "multi"), ("requestedType", "gi")]:
