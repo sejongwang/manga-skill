@@ -25,6 +25,7 @@ def visual_script_sha(script):
 
     Pure overlay prose edits (captions, dialogue lines, texts, linkCaps, change, questions) leave
     this hash unchanged so authors can polish narrative flow without invalidating illustrations.
+    The hashes of the plan and metro files are left out too: the pictures do not draw on them.
     """
     def _visual_row(row):
         if not isinstance(row, dict):
@@ -39,7 +40,6 @@ def visual_script_sha(script):
         return out
 
     payload = {
-        "plan": (script.get("input") or {}).get("plan", {}).get("sha256"),
         "stages": script.get("stages") or {},
         "covers": {k: _visual_row(v) for k, v in sorted((script.get("covers") or {}).items())},
         "events": {

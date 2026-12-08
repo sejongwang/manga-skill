@@ -8,7 +8,7 @@ from pathlib import Path
 
 import check_placement
 import check_script
-from artwork import cover_room_problems, plan_frames
+from artwork import cover_room_problems, plan_frames, visual_script_sha
 from comic_lib import STRINGS, dumps, load_json, load_strings, sha256_file, write_json, write_json_atomically
 from compile_metro import compile_metro
 from merge_script import merge
@@ -87,6 +87,18 @@ def prepare(args):
     return 0
 
 
+def keep_artwork_fingerprint(manifest_path, script_path):
+    """Artwork drawn before visual fingerprints names only the hash of the script file it was drawn from. Before
+    that script is replaced, record its visual fingerprint, so a change no picture depends on keeps the artwork."""
+    if not (manifest_path.is_file() and script_path.is_file()):
+        return
+    manifest = load_json(manifest_path)
+    if "visualScriptSha256" in manifest or manifest.get("scriptSha256") != sha256_file(script_path):
+        return
+    manifest["visualScriptSha256"] = visual_script_sha(load_json(script_path))
+    write_json_atomically(manifest_path, manifest)
+
+
 def finish(args):
     out = args.out
     plan_path = out / "placement-plan.json"
@@ -110,6 +122,7 @@ def finish(args):
     if crowded:
         return 1
     path = out / "script.json"
+    keep_artwork_fingerprint(out / "illustration" / "art" / "manifest.json", path)
     write_json_atomically(path, script)
     print(f"Checked script: {path}")
     return 0
