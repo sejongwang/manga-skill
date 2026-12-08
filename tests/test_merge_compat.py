@@ -7,9 +7,10 @@ import unittest
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
+sys.path.insert(0, str(Path(__file__).resolve().parents[1] / ".agents" / "skills" / "manga" / "scripts"))
 
 import test_lettering
-from test_pipeline import read, write
+from test_pipeline import SKILL, read, write
 
 
 def reader_images(out):
@@ -52,6 +53,32 @@ class LegacyArtworkTest(unittest.TestCase):
         self.rebuild(ed, lambda doc: doc["events"]["safe-write"]["face"].update(pic="An empty desk."))
         err = ed.run("build_reader.py", "--edition", ed.out, "--require-art", status=2)
         self.assertIn("different script", err)
+
+
+class GuideColourTest(unittest.TestCase):
+    """references/illustration.md accepts a returned guide within 96 per channel of #FF0000."""
+
+    def cut(self, colour):
+        from PIL import Image, ImageDraw
+        import cut_art
+        box = [40, 40, 320, 320]
+        sheet = {"sheet": "test", "node": "cut:root", "size": [400, 400], "registration": "red-frames/v1",
+                 "lettering": "overlay", "cells": [{"node": "cut:a", "frame": box, "guide": box, "rect": box,
+                                                    "output": box, "area": [60, 60, 280, 280], "picture": "a/face",
+                                                    "kind": "pic", "speakers": []}]}
+        image = Image.new("RGB", (400, 400), "white")
+        draw = ImageDraw.Draw(image)
+        draw.rectangle((40, 40, 359, 359), outline=colour, width=5)
+        draw.ellipse((140, 140, 260, 260), outline="black", width=4)
+        return cut_art.registered_cut(sheet, image)[1]
+
+    def test_guide_within_the_documented_tolerance_registers(self):
+        guide = (SKILL / "references" / "illustration.md").read_text(encoding="utf-8")
+        self.assertIn("within 96 per channel of #FF0000", guide)
+        self.assertIsNone(self.cut((170, 80, 80)))
+
+    def test_guide_beyond_the_tolerance_is_a_colour_error(self):
+        self.assertIn("per channel of #FF0000", self.cut((150, 40, 40)))
 
 
 if __name__ == "__main__":
