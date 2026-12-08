@@ -132,6 +132,19 @@ class TextOnlyReaderTest(unittest.TestCase):
         self.assertTrue(found["ok"], found["problems"])
 
 
+    def test_the_worked_example_reads_without_its_artwork(self):
+        """A small cut whose picture is missing shows its station summary only when the summary fits."""
+        pipe = test_pipeline.PipelineTest("test_shared_station_keeps_one_home_and_finishes")
+        pipe.setUp()
+        self.addCleanup(pipe.doCleanups)
+        ed = pipe.root / "requests"
+        shutil.copytree(test_pipeline.ROOT / "examples" / "requests", ed,
+                        ignore=shutil.ignore_patterns("illustration", "reader", "review", "media"))
+        pipe.run_tool("build_reader.py", "--edition", ed)
+        found = self.check(type("Edition", (), {"out": ed}))
+        self.assertTrue(found["ok"], found["problems"])
+
+
 def crowded_draft(routes=4):
     """A first page of `routes` two-stop routes and no chapters."""
     draft = {"repository": "demo/app", "mode": "history", "sources": {}, "events": {}, "routes": []}
