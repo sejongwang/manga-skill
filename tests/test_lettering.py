@@ -240,6 +240,26 @@ class ScriptLangTest(unittest.TestCase):
         self.assertTrue(all("crashed" not in line for check in result["checks"] for line in check["failures"]))
 
 
+class CoverDialogueTest(unittest.TestCase):
+    def test_cover_lines_are_cited_scoped_and_cast_like_event_lines(self):
+        edition = Edition(self)
+        edition.script("en")
+        path = edition.out / "script.parts" / "export.json"
+        part = json.loads(path.read_text(encoding="utf-8"))
+        cover = part["covers"]["cut:route:export"]
+        cover["lines"] = [{"who": "AbsentActor", "say": "Did it ship?", "facts": ["source:does-not-exist"]},
+                          {"who": "A", "say": "It held.", "facts": ["source:interrupt-test"]}]
+        path.write_text(json.dumps(part), encoding="utf-8")
+        failure = edition.run("manga.py", "finish", "--out", edition.out, status=1)
+        at = "covers.cut:route:export.lines"
+        self.assertIn(f"{at}[0]: source:does-not-exist is not a fact of the plan", failure)
+        self.assertIn(f"{at}[1]: source:interrupt-test is housed outside cut:route:export", failure)
+        self.assertIn(f"{at}[0].who: 'AbsentActor' is not in stages.export.cast", failure)
+        cover["lines"] = [{"who": "A", "say": "It held.", "facts": ["event:safe-write"]}]
+        path.write_text(json.dumps(part), encoding="utf-8")
+        edition.run("manga.py", "finish", "--out", edition.out)
+
+
 class BandTest(unittest.TestCase):
     def test_reader_keeps_the_band_the_picture_was_drawn_around(self):
         from build_reader import art_band
