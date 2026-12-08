@@ -1,5 +1,6 @@
 """Artwork belongs to the script whose visual fingerprint its illustration run recorded, and to no other."""
 
+import hashlib
 import json
 import shutil
 import signal
@@ -106,6 +107,39 @@ class ArtworkIdentityTest(unittest.TestCase):
                 ed.run("build_reader.py", "--edition", ed.out, "--require-art")
 
 
+
+    def test_a_run_recorded_in_an_older_fingerprint_format_is_judged_by_its_script_file(self):
+        older = hashlib.sha256(b"a fingerprint computed the way an earlier release did").hexdigest()
+        for lettering in ("overlay", "integrated"):
+            ed = test_lettering.Edition(self)
+            ed.script("en")
+            art = ed.illustrate("--lettering", lettering)
+            for name in ("art/manifest.json", "image-jobs.json", "frames.json"):
+                doc = read(art / name)
+                for record in (doc, doc.get("layoutFingerprint") or {}):
+                    if "visualScriptSha256" in record:
+                        record["visualScriptSha256"] = older
+                write(art / name, doc)
+            nodes = read(art / "frames.json")["nodes"]
+            for external in (False, True):
+                with self.subTest(lettering=lettering, external=external):
+                    edition = shutil.copytree(ed.out, ed.pipe.root / f"{lettering}-{external}" / "edition")
+                    folder, flags = edition / "illustration", []
+                    if external:
+                        folder = folder.rename(edition.parent / "separate-art")
+                        flags = ["--art", folder]
+                    ed.run("build_reader.py", "--edition", edition, *flags, "--require-art")
+                    self.assertEqual(read(folder / "frames.json")["nodes"], nodes)
+                    ed.run("artwork.py", "prepare", "--edition", edition, "--out", folder, "--lettering", lettering)
+                    self.assertEqual(read(folder / "frames.json")["nodes"], nodes)
+                    # The same run stops belonging once the script draws something else.
+                    path = edition / "script.parts" / "export.json"
+                    parts = read(path)
+                    parts["events"]["safe-write"]["face"]["pic"] = "A box of oranges rests on the scales."
+                    write(path, parts)
+                    ed.run("manga.py", "finish", "--out", edition)
+                    error = ed.run("build_reader.py", "--edition", edition, *flags, "--require-art", status=2)
+                    self.assertIn("different script", error)
 
     def test_ingest_refuses_to_mix_lettering_modes_in_one_manifest(self):
         for legacy in (False, True):
