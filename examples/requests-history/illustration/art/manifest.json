@@ -1,0 +1,1475 @@
+{
+  "lettering": "overlay",
+  "pictures": {
+    "archive-length/face": {
+      "band": [
+        "top",
+        0.4748
+      ],
+      "cleanPaper": true,
+      "crop": [
+        526,
+        1107,
+        474,
+        360
+      ],
+      "drift": 0,
+      "expectedAspect": 1.3167,
+      "file": "art/archive-length_face-8213953a-b7e55aaffa73.png",
+      "guideOffsetPx": 0.5,
+      "h": 360,
+      "index": 2,
+      "inkFill": {
+        "ar": 1.3167,
+        "heightFill": 0.5611,
+        "longAxis": null,
+        "longAxisFill": null,
+        "widthFill": 0.8924
+      },
+      "original": "returns/cut_route_files-0f1700c3-b7e55aaffa73.png",
+      "registration": "red-frames/v1",
+      "sheet": "cut_route_files-0f1700c3",
+      "speakers": [],
+      "w": 474,
+      "warnings": []
+    },
+    "archive-walk/face": {
+      "band": [
+        "top",
+        0.4748
+      ],
+      "cleanPaper": true,
+      "crop": [
+        24,
+        1107,
+        474,
+        360
+      ],
+      "drift": 0,
+      "expectedAspect": 1.3167,
+      "file": "art/archive-walk_face-8fcfbfb9-b7e55aaffa73.png",
+      "guideOffsetPx": 0.5,
+      "h": 360,
+      "index": 1,
+      "inkFill": {
+        "ar": 1.3167,
+        "heightFill": 0.6167,
+        "longAxis": null,
+        "longAxisFill": null,
+        "widthFill": 0.9072
+      },
+      "original": "returns/cut_route_files-0f1700c3-b7e55aaffa73.png",
+      "registration": "red-frames/v1",
+      "sheet": "cut_route_files-0f1700c3",
+      "speakers": [],
+      "w": 474,
+      "warnings": []
+    },
+    "archive-write/collision": {
+      "band": [
+        "top",
+        0.2174
+      ],
+      "cleanPaper": true,
+      "crop": [
+        72,
+        236,
+        450,
+        764
+      ],
+      "drift": 0,
+      "expectedAspect": 0.589,
+      "file": "art/archive-write_collision-6769573d-d65977e99694.png",
+      "guideOffsetPx": 1.0,
+      "h": 764,
+      "index": 0,
+      "inkFill": {
+        "ar": 0.589,
+        "heightFill": 0.8914,
+        "longAxis": "height",
+        "longAxisFill": 0.8914,
+        "widthFill": 0.6933
+      },
+      "original": "returns/cut_event_archive-write-e56a5e92-d65977e99694.png",
+      "registration": "red-frames/v1",
+      "sheet": "cut_event_archive-write-e56a5e92",
+      "speakers": [],
+      "w": 450,
+      "warnings": []
+    },
+    "archive-write/face": {
+      "band": [
+        "top",
+        0.2284
+      ],
+      "cleanPaper": true,
+      "crop": [
+        24,
+        225,
+        976,
+        529
+      ],
+      "drift": 0,
+      "expectedAspect": 1.845,
+      "file": "art/archive-write_face-1628ffd0-b7e55aaffa73.png",
+      "guideOffsetPx": 1.0,
+      "h": 529,
+      "index": 0,
+      "inkFill": {
+        "ar": 1.845,
+        "heightFill": 0.5784,
+        "longAxis": "width",
+        "longAxisFill": 0.9047,
+        "widthFill": 0.9047
+      },
+      "original": "returns/cut_route_files-0f1700c3-b7e55aaffa73.png",
+      "registration": "red-frames/v1",
+      "sheet": "cut_route_files-0f1700c3",
+      "speakers": [],
+      "w": 976,
+      "warnings": []
+    },
+    "archive-write/replace": {
+      "band": [
+        "top",
+        0.2174
+      ],
+      "cleanPaper": true,
+      "crop": [
+        550,
+        236,
+        914,
+        764
+      ],
+      "drift": 0,
+      "expectedAspect": 1.1963,
+      "file": "art/archive-write_replace-58155cbc-d65977e99694.png",
+      "guideOffsetPx": 1.0,
+      "h": 764,
+      "index": 1,
+      "inkFill": {
+        "ar": 1.1963,
+        "heightFill": 0.7932,
+        "longAxis": null,
+        "longAxisFill": null,
+        "widthFill": 0.8851
+      },
+      "original": "returns/cut_event_archive-write-e56a5e92-d65977e99694.png",
+      "registration": "red-frames/v1",
+      "sheet": "cut_event_archive-write-e56a5e92",
+      "speakers": [],
+      "w": 914,
+      "warnings": []
+    },
+    "cut:chapter:network/cover": {
+      "band": [
+        "top",
+        0.2044
+      ],
+      "cleanPaper": true,
+      "crop": [
+        24,
+        275,
+        976,
+        832
+      ],
+      "drift": 0,
+      "expectedAspect": 1.1731,
+      "file": "art/cut_chapter_network_cover-d50df11b-44882b3b0d8e.png",
+      "guideOffsetPx": 0.0,
+      "h": 832,
+      "index": 0,
+      "inkFill": {
+        "ar": 1.1731,
+        "heightFill": 0.4519,
+        "longAxis": null,
+        "longAxisFill": null,
+        "widthFill": 0.9385
+      },
+      "original": "returns/cut_root-3f6f1067-44882b3b0d8e.png",
+      "rawRegistrationError": "red guide does not align with the fixed frame for cut:chapter:workshop: 962 of 962 lines across its bottom edge find no red guide",
+      "registeredSheet": "registered/cut_root-3f6f1067-44882b3b0d8e.png",
+      "registration": "red-frames/v1",
+      "sheet": "cut_root-3f6f1067",
+      "speakers": [],
+      "w": 976,
+      "warnings": []
+    },
+    "cut:chapter:workshop/cover": {
+      "band": [
+        "top",
+        0.55
+      ],
+      "cleanPaper": true,
+      "crop": [
+        24,
+        1322,
+        976,
+        153
+      ],
+      "drift": 0,
+      "expectedAspect": 6.3791,
+      "file": "art/cut_chapter_workshop_cover-0aa5657a-44882b3b0d8e.png",
+      "guideOffsetPx": 0.0,
+      "h": 153,
+      "index": 1,
+      "inkFill": {
+        "ar": 6.3791,
+        "heightFill": 0.8497,
+        "longAxis": "width",
+        "longAxisFill": 0.7039,
+        "widthFill": 0.7039
+      },
+      "original": "returns/cut_root-3f6f1067-44882b3b0d8e.png",
+      "rawRegistrationError": "red guide does not align with the fixed frame for cut:chapter:workshop: 962 of 962 lines across its bottom edge find no red guide",
+      "registeredSheet": "registered/cut_root-3f6f1067-44882b3b0d8e.png",
+      "registration": "red-frames/v1",
+      "sheet": "cut_root-3f6f1067",
+      "speakers": [],
+      "w": 976,
+      "warnings": []
+    },
+    "cut:route:files/cover": {
+      "band": [
+        "top",
+        0.472
+      ],
+      "cleanPaper": true,
+      "crop": [
+        24,
+        497,
+        361,
+        274
+      ],
+      "drift": 0,
+      "expectedAspect": 1.3175,
+      "file": "art/cut_route_files_cover-388e3b7e-4f5b0d55b2ed.png",
+      "guideOffsetPx": 0.5,
+      "h": 274,
+      "index": 0,
+      "inkFill": {
+        "ar": 1.3175,
+        "heightFill": 0.6788,
+        "longAxis": null,
+        "longAxisFill": null,
+        "widthFill": 0.9114
+      },
+      "original": "returns/cut_chapter_workshop-91c2b22f-4f5b0d55b2ed.png",
+      "registration": "red-frames/v1",
+      "sheet": "cut_chapter_workshop-91c2b22f",
+      "speakers": [],
+      "w": 361,
+      "warnings": []
+    },
+    "cut:route:json/cover": {
+      "band": [
+        "top",
+        0.55
+      ],
+      "cleanPaper": true,
+      "crop": [
+        24,
+        1061,
+        476,
+        230
+      ],
+      "drift": 0,
+      "expectedAspect": 2.0696,
+      "file": "art/cut_route_json_cover-d45c93bd-b6e8267dbb2e.png",
+      "guideOffsetPx": 1.0,
+      "h": 230,
+      "index": 1,
+      "inkFill": {
+        "ar": 2.0696,
+        "heightFill": 0.4957,
+        "longAxis": "width",
+        "longAxisFill": 0.8761,
+        "widthFill": 0.8761
+      },
+      "original": "returns/cut_chapter_network-e9f537fd-b6e8267dbb2e.png",
+      "registration": "red-frames/v1",
+      "sheet": "cut_chapter_network-e9f537fd",
+      "speakers": [],
+      "w": 476,
+      "warnings": []
+    },
+    "cut:route:proxy/cover": {
+      "band": [
+        "top",
+        0.36
+      ],
+      "cleanPaper": true,
+      "crop": [
+        24,
+        429,
+        976,
+        327
+      ],
+      "drift": 0,
+      "expectedAspect": 2.9847,
+      "file": "art/cut_route_proxy_cover-35ba4767-b6e8267dbb2e.png",
+      "guideOffsetPx": 0.5,
+      "h": 327,
+      "index": 0,
+      "inkFill": {
+        "ar": 2.9847,
+        "heightFill": 0.7798,
+        "longAxis": "width",
+        "longAxisFill": 0.9273,
+        "widthFill": 0.9273
+      },
+      "original": "returns/cut_chapter_network-e9f537fd-b6e8267dbb2e.png",
+      "registration": "red-frames/v1",
+      "sheet": "cut_chapter_network-e9f537fd",
+      "speakers": [],
+      "w": 976,
+      "warnings": []
+    },
+    "cut:route:runtime/cover": {
+      "band": [
+        "top",
+        0.3087
+      ],
+      "cleanPaper": true,
+      "crop": [
+        407,
+        413,
+        722,
+        358
+      ],
+      "drift": 0,
+      "expectedAspect": 2.0168,
+      "file": "art/cut_route_runtime_cover-de892e51-4f5b0d55b2ed.png",
+      "guideOffsetPx": 0.5,
+      "h": 358,
+      "index": 1,
+      "inkFill": {
+        "ar": 2.0168,
+        "heightFill": 0.8799,
+        "longAxis": "width",
+        "longAxisFill": 0.9418,
+        "widthFill": 0.9418
+      },
+      "original": "returns/cut_chapter_workshop-91c2b22f-4f5b0d55b2ed.png",
+      "registration": "red-frames/v1",
+      "sheet": "cut_chapter_workshop-91c2b22f",
+      "speakers": [],
+      "w": 722,
+      "warnings": []
+    },
+    "cut:route:wire/cover": {
+      "band": [
+        "top",
+        0.55
+      ],
+      "cleanPaper": true,
+      "crop": [
+        524,
+        1061,
+        476,
+        230
+      ],
+      "drift": 0,
+      "expectedAspect": 2.0696,
+      "file": "art/cut_route_wire_cover-478d989d-b6e8267dbb2e.png",
+      "guideOffsetPx": 1.0,
+      "h": 230,
+      "index": 2,
+      "inkFill": {
+        "ar": 2.0696,
+        "heightFill": 0.413,
+        "longAxis": "width",
+        "longAxisFill": 0.9265,
+        "widthFill": 0.9265
+      },
+      "original": "returns/cut_chapter_network-e9f537fd-b6e8267dbb2e.png",
+      "registration": "red-frames/v1",
+      "sheet": "cut_chapter_network-e9f537fd",
+      "speakers": [],
+      "w": 476,
+      "warnings": []
+    },
+    "cut:route:workbench/cover": {
+      "band": [
+        "top",
+        0.472
+      ],
+      "cleanPaper": true,
+      "crop": [
+        1151,
+        497,
+        361,
+        274
+      ],
+      "drift": 0,
+      "expectedAspect": 1.3175,
+      "file": "art/cut_route_workbench_cover-3c0f1074-4f5b0d55b2ed.png",
+      "guideOffsetPx": 0.5,
+      "h": 274,
+      "index": 2,
+      "inkFill": {
+        "ar": 1.3175,
+        "heightFill": 0.8978,
+        "longAxis": null,
+        "longAxisFill": null,
+        "widthFill": 0.8643
+      },
+      "original": "returns/cut_chapter_workshop-91c2b22f-4f5b0d55b2ed.png",
+      "registration": "red-frames/v1",
+      "sheet": "cut_chapter_workshop-91c2b22f",
+      "speakers": [],
+      "w": 361,
+      "warnings": []
+    },
+    "json-docs/face": {
+      "band": [
+        "top",
+        0.4548
+      ],
+      "cleanPaper": true,
+      "crop": [
+        524,
+        477,
+        476,
+        279
+      ],
+      "drift": 0,
+      "expectedAspect": 1.7061,
+      "file": "art/json-docs_face-b87ddad6-1b3e40770719.png",
+      "guideOffsetPx": 1.0,
+      "h": 279,
+      "index": 1,
+      "inkFill": {
+        "ar": 1.7061,
+        "heightFill": 0.8638,
+        "longAxis": "width",
+        "longAxisFill": 0.916,
+        "widthFill": 0.916
+      },
+      "original": "returns/cut_route_json-8bb18303-1b3e40770719.png",
+      "registration": "red-frames/v1",
+      "sheet": "cut_route_json-8bb18303",
+      "speakers": [],
+      "w": 476,
+      "warnings": []
+    },
+    "json-error/catch": {
+      "band": [
+        "top",
+        0.1849
+      ],
+      "cleanPaper": true,
+      "crop": [
+        409,
+        266,
+        1103,
+        636
+      ],
+      "drift": 0,
+      "expectedAspect": 1.7343,
+      "file": "art/json-error_catch-1b7ab851-73e92b6ca00d.png",
+      "guideOffsetPx": 1.0,
+      "h": 636,
+      "index": 1,
+      "inkFill": {
+        "ar": 1.7343,
+        "heightFill": 0.5283,
+        "longAxis": "width",
+        "longAxisFill": 0.9121,
+        "widthFill": 0.9121
+      },
+      "original": "returns/cut_event_json-error-cad7642b-73e92b6ca00d.png",
+      "registration": "red-frames/v1",
+      "sheet": "cut_event_json-error-cad7642b",
+      "speakers": [],
+      "w": 1103,
+      "warnings": []
+    },
+    "json-error/catch/inherit": {
+      "band": [
+        "top",
+        0.1592
+      ],
+      "cleanPaper": true,
+      "crop": [
+        552,
+        179,
+        905,
+        821
+      ],
+      "drift": 0,
+      "expectedAspect": 1.1023,
+      "file": "art/json-error_catch_inherit-3c443dd3-4dba58957964.png",
+      "guideOffsetPx": 1.0,
+      "h": 821,
+      "index": 1,
+      "inkFill": {
+        "ar": 1.1023,
+        "heightFill": 0.827,
+        "longAxis": null,
+        "longAxisFill": null,
+        "widthFill": 0.7834
+      },
+      "original": "returns/cut_event_json-error_catch-dc0ef9a4-4dba58957964.png",
+      "registration": "red-frames/v1",
+      "sheet": "cut_event_json-error_catch-dc0ef9a4",
+      "speakers": [],
+      "w": 905,
+      "warnings": []
+    },
+    "json-error/catch/selected": {
+      "band": [
+        "top",
+        0.2737
+      ],
+      "cleanPaper": true,
+      "crop": [
+        79,
+        291,
+        445,
+        709
+      ],
+      "drift": 0,
+      "expectedAspect": 0.6276,
+      "file": "art/json-error_catch_selected-ad5b4fb5-4dba58957964.png",
+      "guideOffsetPx": 1.0,
+      "h": 709,
+      "index": 0,
+      "inkFill": {
+        "ar": 0.6276,
+        "heightFill": 0.8547,
+        "longAxis": "height",
+        "longAxisFill": 0.8547,
+        "widthFill": 0.8607
+      },
+      "original": "returns/cut_event_json-error_catch-dc0ef9a4-4dba58957964.png",
+      "registration": "red-frames/v1",
+      "sheet": "cut_event_json-error_catch-dc0ef9a4",
+      "speakers": [],
+      "w": 445,
+      "warnings": []
+    },
+    "json-error/face": {
+      "band": [
+        "top",
+        0.3597
+      ],
+      "cleanPaper": true,
+      "crop": [
+        24,
+        964,
+        976,
+        328
+      ],
+      "drift": 0,
+      "expectedAspect": 2.9756,
+      "file": "art/json-error_face-d7a7b5d4-1b3e40770719.png",
+      "guideOffsetPx": 1.0,
+      "h": 328,
+      "index": 2,
+      "inkFill": {
+        "ar": 2.9756,
+        "heightFill": 0.7774,
+        "longAxis": "width",
+        "longAxisFill": 0.8842,
+        "widthFill": 0.8842
+      },
+      "original": "returns/cut_route_json-8bb18303-1b3e40770719.png",
+      "registration": "red-frames/v1",
+      "sheet": "cut_route_json-8bb18303",
+      "speakers": [],
+      "w": 976,
+      "warnings": []
+    },
+    "json-error/invalid": {
+      "band": [
+        "top",
+        0.3178
+      ],
+      "cleanPaper": true,
+      "crop": [
+        24,
+        370,
+        359,
+        532
+      ],
+      "drift": 0,
+      "expectedAspect": 0.6748,
+      "file": "art/json-error_invalid-6c8a3c4f-73e92b6ca00d.png",
+      "guideOffsetPx": 1.0,
+      "h": 532,
+      "index": 0,
+      "inkFill": {
+        "ar": 0.6748,
+        "heightFill": 0.9079,
+        "longAxis": null,
+        "longAxisFill": null,
+        "widthFill": 0.7326
+      },
+      "original": "returns/cut_event_json-error-cad7642b-73e92b6ca00d.png",
+      "registration": "red-frames/v1",
+      "sheet": "cut_event_json-error-cad7642b",
+      "speakers": [],
+      "w": 359,
+      "warnings": []
+    },
+    "json-input/face": {
+      "band": [
+        "top",
+        0.4548
+      ],
+      "cleanPaper": true,
+      "crop": [
+        24,
+        477,
+        476,
+        279
+      ],
+      "drift": 0,
+      "expectedAspect": 1.7061,
+      "file": "art/json-input_face-82ee87e1-1b3e40770719.png",
+      "guideOffsetPx": 0.5,
+      "h": 279,
+      "index": 0,
+      "inkFill": {
+        "ar": 1.7061,
+        "heightFill": 0.5735,
+        "longAxis": "width",
+        "longAxisFill": 0.9328,
+        "widthFill": 0.9328
+      },
+      "original": "returns/cut_route_json-8bb18303-1b3e40770719.png",
+      "registration": "red-frames/v1",
+      "sheet": "cut_route_json-8bb18303",
+      "speakers": [],
+      "w": 476,
+      "warnings": []
+    },
+    "json-input/numbers": {
+      "band": [
+        "top",
+        0.4013
+      ],
+      "cleanPaper": true,
+      "crop": [
+        24,
+        379,
+        976,
+        202
+      ],
+      "drift": 0,
+      "expectedAspect": 4.8317,
+      "file": "art/json-input_numbers-b9d44ed2-0f1cfbcddc88.png",
+      "guideOffsetPx": 0.5,
+      "h": 202,
+      "index": 0,
+      "inkFill": {
+        "ar": 4.8317,
+        "heightFill": 0.7673,
+        "longAxis": "width",
+        "longAxisFill": 0.7971,
+        "widthFill": 0.7971
+      },
+      "original": "returns/cut_event_json-input-5a7ace76-0f1cfbcddc88.png",
+      "registration": "red-frames/v1",
+      "sheet": "cut_event_json-input-5a7ace76",
+      "speakers": [],
+      "w": 976,
+      "warnings": []
+    },
+    "json-input/reject": {
+      "band": [
+        "top",
+        0.1971
+      ],
+      "cleanPaper": true,
+      "crop": [
+        24,
+        741,
+        976,
+        552
+      ],
+      "drift": 0,
+      "expectedAspect": 1.7681,
+      "file": "art/json-input_reject-2a6d1d9c-0f1cfbcddc88.png",
+      "guideOffsetPx": 1.0,
+      "h": 552,
+      "index": 1,
+      "inkFill": {
+        "ar": 1.7681,
+        "heightFill": 0.846,
+        "longAxis": "width",
+        "longAxisFill": 0.8924,
+        "widthFill": 0.8924
+      },
+      "original": "returns/cut_event_json-input-5a7ace76-0f1cfbcddc88.png",
+      "registration": "red-frames/v1",
+      "sheet": "cut_event_json-input-5a7ace76",
+      "speakers": [],
+      "w": 976,
+      "warnings": []
+    },
+    "proxy-entry/defaults": {
+      "band": [
+        "top",
+        0.14
+      ],
+      "cleanPaper": true,
+      "crop": [
+        169,
+        563,
+        686,
+        949
+      ],
+      "drift": 0,
+      "expectedAspect": 0.7229,
+      "file": "art/proxy-entry_defaults-5fb0cfcc-ea24c63a51ec.png",
+      "guideOffsetPx": 0.0,
+      "h": 949,
+      "index": 1,
+      "inkFill": {
+        "ar": 0.7229,
+        "heightFill": 0.7187,
+        "longAxis": null,
+        "longAxisFill": null,
+        "widthFill": 0.8484
+      },
+      "original": "returns/cut_event_proxy-entry-5164d52c-ea24c63a51ec.png",
+      "rawRegistrationError": "red guide does not align with the fixed frame for cut:event:proxy-entry/why: its top edge is +2.5px from its place, more than the 1px allowed",
+      "registeredSheet": "registered/cut_event_proxy-entry-5164d52c-ea24c63a51ec.png",
+      "registration": "red-frames/v1",
+      "sheet": "cut_event_proxy-entry-5164d52c",
+      "speakers": [],
+      "w": 686,
+      "warnings": []
+    },
+    "proxy-entry/face": {
+      "band": [
+        "top",
+        0.2516
+      ],
+      "cleanPaper": true,
+      "crop": [
+        24,
+        318,
+        359,
+        584
+      ],
+      "drift": 0,
+      "expectedAspect": 0.6147,
+      "file": "art/proxy-entry_face-c7dd63ee-2df9fa03627c.png",
+      "guideOffsetPx": 1.0,
+      "h": 584,
+      "index": 0,
+      "inkFill": {
+        "ar": 0.6147,
+        "heightFill": 0.8973,
+        "longAxis": "height",
+        "longAxisFill": 0.8973,
+        "widthFill": 0.8496
+      },
+      "original": "returns/cut_route_proxy-eeae687f-2df9fa03627c.png",
+      "registration": "red-frames/v1",
+      "sheet": "cut_route_proxy-eeae687f",
+      "speakers": [],
+      "w": 359,
+      "warnings": []
+    },
+    "proxy-entry/why": {
+      "band": [
+        "top",
+        0.55
+      ],
+      "cleanPaper": true,
+      "crop": [
+        169,
+        222,
+        686,
+        162
+      ],
+      "detectedHeads": [
+        [
+          0.13,
+          0.13
+        ],
+        [
+          0.499,
+          0.191
+        ],
+        [
+          0.838,
+          0.068
+        ]
+      ],
+      "drift": 0,
+      "expectedAspect": 4.2346,
+      "file": "art/proxy-entry_why-e368d4b8-ea24c63a51ec.png",
+      "guideOffsetPx": 0.0,
+      "h": 162,
+      "headAnchorReview": "The first and third candidates are the two visible heads. The middle candidate is the top of the proxy arch.",
+      "heads": [
+        [
+          0.13,
+          0.13
+        ],
+        [
+          0.838,
+          0.068
+        ]
+      ],
+      "index": 0,
+      "inkFill": {
+        "ar": 4.2346,
+        "heightFill": 0.8642,
+        "longAxis": "width",
+        "longAxisFill": 0.8557,
+        "widthFill": 0.8557
+      },
+      "original": "returns/cut_event_proxy-entry-5164d52c-ea24c63a51ec.png",
+      "rawRegistrationError": "red guide does not align with the fixed frame for cut:event:proxy-entry/why: its top edge is +2.5px from its place, more than the 1px allowed",
+      "registeredSheet": "registered/cut_event_proxy-entry-5164d52c-ea24c63a51ec.png",
+      "registration": "red-frames/v1",
+      "sheet": "cut_event_proxy-entry-5164d52c",
+      "speakers": [
+        "A",
+        "B"
+      ],
+      "w": 686,
+      "warnings": [
+        "Speaker anchors need visual inspection"
+      ]
+    },
+    "proxy-split/eager": {
+      "band": [
+        "top",
+        0.3995
+      ],
+      "cleanPaper": true,
+      "crop": [
+        24,
+        374,
+        976,
+        205
+      ],
+      "drift": 0,
+      "expectedAspect": 4.761,
+      "file": "art/proxy-split_eager-8c10b67a-a6cc27229481.png",
+      "guideOffsetPx": 0.0,
+      "h": 205,
+      "index": 0,
+      "inkFill": {
+        "ar": 4.761,
+        "heightFill": 0.8732,
+        "longAxis": "width",
+        "longAxisFill": 0.751,
+        "widthFill": 0.751
+      },
+      "original": "returns/cut_event_proxy-split-9fb9585e-a6cc27229481.png",
+      "rawRegistrationError": "red guide does not align with the fixed frame for cut:event:proxy-split/eager: 961 of 962 lines across its bottom edge find no red guide",
+      "registeredSheet": "registered/cut_event_proxy-split-9fb9585e-a6cc27229481.png",
+      "registration": "red-frames/v1",
+      "sheet": "cut_event_proxy-split-9fb9585e",
+      "speakers": [],
+      "w": 976,
+      "warnings": []
+    },
+    "proxy-split/face": {
+      "band": [
+        "top",
+        0.3181
+      ],
+      "cleanPaper": true,
+      "crop": [
+        409,
+        370,
+        718,
+        532
+      ],
+      "drift": 0,
+      "expectedAspect": 1.3496,
+      "file": "art/proxy-split_face-25470e68-2df9fa03627c.png",
+      "guideOffsetPx": 1.0,
+      "h": 532,
+      "index": 1,
+      "inkFill": {
+        "ar": 1.3496,
+        "heightFill": 0.7237,
+        "longAxis": null,
+        "longAxisFill": null,
+        "widthFill": 0.8886
+      },
+      "original": "returns/cut_route_proxy-eeae687f-2df9fa03627c.png",
+      "registration": "red-frames/v1",
+      "sheet": "cut_route_proxy-eeae687f",
+      "speakers": [],
+      "w": 718,
+      "warnings": []
+    },
+    "proxy-split/split": {
+      "band": [
+        "top",
+        0.1962
+      ],
+      "cleanPaper": true,
+      "crop": [
+        24,
+        740,
+        976,
+        558
+      ],
+      "drift": 0,
+      "expectedAspect": 1.7491,
+      "file": "art/proxy-split_split-314c3536-a6cc27229481.png",
+      "guideOffsetPx": 0.0,
+      "h": 558,
+      "index": 1,
+      "inkFill": {
+        "ar": 1.7491,
+        "heightFill": 0.5986,
+        "longAxis": "width",
+        "longAxisFill": 0.9016,
+        "widthFill": 0.9016
+      },
+      "original": "returns/cut_event_proxy-split-9fb9585e-a6cc27229481.png",
+      "rawRegistrationError": "red guide does not align with the fixed frame for cut:event:proxy-split/eager: 961 of 962 lines across its bottom edge find no red guide",
+      "registeredSheet": "registered/cut_event_proxy-split-9fb9585e-a6cc27229481.png",
+      "registration": "red-frames/v1",
+      "sheet": "cut_event_proxy-split-9fb9585e",
+      "speakers": [],
+      "w": 976,
+      "warnings": []
+    },
+    "proxy-split/split/absent": {
+      "band": [
+        "top",
+        0.2159
+      ],
+      "cleanPaper": true,
+      "crop": [
+        553,
+        235,
+        901,
+        765
+      ],
+      "drift": 0,
+      "expectedAspect": 1.1778,
+      "file": "art/proxy-split_split_absent-fd9bbb76-dc34e04648f3.png",
+      "guideOffsetPx": 1.0,
+      "h": 765,
+      "index": 1,
+      "inkFill": {
+        "ar": 1.1778,
+        "heightFill": 0.8614,
+        "longAxis": null,
+        "longAxisFill": null,
+        "widthFill": 0.9212
+      },
+      "original": "returns/cut_event_proxy-split_split-0a5b9c84-dc34e04648f3.png",
+      "registration": "red-frames/v1",
+      "sheet": "cut_event_proxy-split_split-0a5b9c84",
+      "speakers": [],
+      "w": 901,
+      "warnings": []
+    },
+    "proxy-split/split/given": {
+      "band": [
+        "top",
+        0.273
+      ],
+      "cleanPaper": true,
+      "crop": [
+        82,
+        290,
+        443,
+        710
+      ],
+      "drift": 0,
+      "expectedAspect": 0.6239,
+      "file": "art/proxy-split_split_given-fb262df3-dc34e04648f3.png",
+      "guideOffsetPx": 1.0,
+      "h": 710,
+      "index": 0,
+      "inkFill": {
+        "ar": 0.6239,
+        "heightFill": 0.8169,
+        "longAxis": "height",
+        "longAxisFill": 0.8169,
+        "widthFill": 0.8172
+      },
+      "original": "returns/cut_event_proxy-split_split-0a5b9c84-dc34e04648f3.png",
+      "registration": "red-frames/v1",
+      "sheet": "cut_event_proxy-split_split-0a5b9c84",
+      "speakers": [],
+      "w": 443,
+      "warnings": []
+    },
+    "proxy-url/face": {
+      "band": [
+        "top",
+        0.55
+      ],
+      "cleanPaper": true,
+      "crop": [
+        1153,
+        401,
+        359,
+        228
+      ],
+      "drift": 0,
+      "expectedAspect": 1.5746,
+      "file": "art/proxy-url_face-9296b3a5-2df9fa03627c.png",
+      "guideOffsetPx": 1.0,
+      "h": 228,
+      "index": 2,
+      "inkFill": {
+        "ar": 1.5746,
+        "heightFill": 0.6974,
+        "longAxis": "width",
+        "longAxisFill": 0.883,
+        "widthFill": 0.883
+      },
+      "original": "returns/cut_route_proxy-eeae687f-2df9fa03627c.png",
+      "registration": "red-frames/v1",
+      "sheet": "cut_route_proxy-eeae687f",
+      "speakers": [],
+      "w": 359,
+      "warnings": []
+    },
+    "release-27/face": {
+      "band": [
+        "top",
+        0.55
+      ],
+      "cleanPaper": true,
+      "crop": [
+        555,
+        787,
+        895,
+        213
+      ],
+      "drift": 0,
+      "expectedAspect": 4.2019,
+      "file": "art/release-27_face-233a2e70-f8e5dcdfcb1d.png",
+      "guideOffsetPx": 1.0,
+      "h": 213,
+      "index": 3,
+      "inkFill": {
+        "ar": 4.2019,
+        "heightFill": 0.831,
+        "longAxis": "width",
+        "longAxisFill": 0.867,
+        "widthFill": 0.867
+      },
+      "original": "returns/cut_route_runtime-76674bd9-f8e5dcdfcb1d.png",
+      "registration": "red-frames/v1",
+      "sheet": "cut_route_runtime-76674bd9",
+      "speakers": [],
+      "w": 895,
+      "warnings": []
+    },
+    "runtime-26/face": {
+      "band": [
+        "top",
+        0.55
+      ],
+      "cleanPaper": true,
+      "crop": [
+        782,
+        285,
+        668,
+        213
+      ],
+      "drift": 0,
+      "expectedAspect": 3.1362,
+      "file": "art/runtime-26_face-9936771f-f8e5dcdfcb1d.png",
+      "guideOffsetPx": 1.0,
+      "h": 213,
+      "index": 1,
+      "inkFill": {
+        "ar": 3.1362,
+        "heightFill": 0.7559,
+        "longAxis": "width",
+        "longAxisFill": 0.8952,
+        "widthFill": 0.8952
+      },
+      "original": "returns/cut_route_runtime-76674bd9-f8e5dcdfcb1d.png",
+      "registration": "red-frames/v1",
+      "sheet": "cut_route_runtime-76674bd9",
+      "speakers": [],
+      "w": 668,
+      "warnings": []
+    },
+    "runtime-codecs/face": {
+      "band": [
+        "top",
+        0.443
+      ],
+      "cleanPaper": true,
+      "crop": [
+        86,
+        234,
+        668,
+        264
+      ],
+      "drift": 0,
+      "expectedAspect": 2.5303,
+      "file": "art/runtime-codecs_face-545b627f-f8e5dcdfcb1d.png",
+      "guideOffsetPx": 0.5,
+      "h": 264,
+      "index": 0,
+      "inkFill": {
+        "ar": 2.5303,
+        "heightFill": 0.7765,
+        "longAxis": "width",
+        "longAxisFill": 0.8069,
+        "widthFill": 0.8069
+      },
+      "original": "returns/cut_route_runtime-76674bd9-f8e5dcdfcb1d.png",
+      "registration": "red-frames/v1",
+      "sheet": "cut_route_runtime-76674bd9",
+      "speakers": [],
+      "w": 668,
+      "warnings": []
+    },
+    "runtime-matrix/face": {
+      "band": [
+        "top",
+        0.55
+      ],
+      "cleanPaper": true,
+      "crop": [
+        86,
+        787,
+        441,
+        213
+      ],
+      "drift": 0,
+      "expectedAspect": 2.0704,
+      "file": "art/runtime-matrix_face-9d6eb3ea-f8e5dcdfcb1d.png",
+      "guideOffsetPx": 1.0,
+      "h": 213,
+      "index": 2,
+      "inkFill": {
+        "ar": 2.0704,
+        "heightFill": 0.831,
+        "longAxis": "width",
+        "longAxisFill": 0.805,
+        "widthFill": 0.805
+      },
+      "original": "returns/cut_route_runtime-76674bd9-f8e5dcdfcb1d.png",
+      "registration": "red-frames/v1",
+      "sheet": "cut_route_runtime-76674bd9",
+      "speakers": [],
+      "w": 441,
+      "warnings": []
+    },
+    "test-budget/face": {
+      "band": [
+        "top",
+        0.3171
+      ],
+      "cleanPaper": true,
+      "codeBandOverflowPixels": 5252,
+      "crop": [
+        24,
+        645,
+        976,
+        458
+      ],
+      "drift": 0,
+      "expectedAspect": 2.131,
+      "file": "full-frame-retry/art/test-budget_face-9cad3524-585899477caf.png",
+      "guideOffsetPx": 0.5,
+      "h": 458,
+      "index": 1,
+      "inkFill": {
+        "ar": 2.131,
+        "heightFill": 0.9389,
+        "longAxis": "width",
+        "longAxisFill": 0.5451,
+        "widthFill": 0.5451
+      },
+      "original": "full-frame-retry/returns/cut_route_workbench-80452850-585899477caf.png",
+      "registration": "red-frames/v1",
+      "sheet": "cut_route_workbench-80452850",
+      "speakers": [],
+      "w": 976,
+      "warnings": [
+        "Drawing overlapped the code lettering area; retained it proportionally inside the fixed art region"
+      ]
+    },
+    "test-fixtures/face": {
+      "band": [
+        "top",
+        0.4664
+      ],
+      "cleanPaper": true,
+      "codeBandOverflowPixels": 1494,
+      "crop": [
+        24,
+        226,
+        976,
+        179
+      ],
+      "drift": 0,
+      "expectedAspect": 5.4525,
+      "file": "full-frame-retry/art/test-fixtures_face-4e785f3a-585899477caf.png",
+      "guideOffsetPx": 0.5,
+      "h": 179,
+      "index": 0,
+      "inkFill": {
+        "ar": 5.4525,
+        "heightFill": 0.9218,
+        "longAxis": "width",
+        "longAxisFill": 0.4447,
+        "widthFill": 0.4447
+      },
+      "original": "full-frame-retry/returns/cut_route_workbench-80452850-585899477caf.png",
+      "registration": "red-frames/v1",
+      "sheet": "cut_route_workbench-80452850",
+      "speakers": [],
+      "w": 976,
+      "warnings": [
+        "Drawing overlapped the code lettering area; retained it proportionally inside the fixed art region"
+      ]
+    },
+    "thread-lock/face": {
+      "band": [
+        "top",
+        0.4664
+      ],
+      "cleanPaper": true,
+      "codeBandOverflowPixels": 4342,
+      "crop": [
+        24,
+        1288,
+        976,
+        179
+      ],
+      "drift": 0,
+      "expectedAspect": 5.4525,
+      "file": "full-frame-retry/art/thread-lock_face-b8c2a0cb-585899477caf.png",
+      "guideOffsetPx": 1.0,
+      "h": 179,
+      "index": 2,
+      "inkFill": {
+        "ar": 5.4525,
+        "heightFill": 0.9441,
+        "longAxis": "width",
+        "longAxisFill": 0.4939,
+        "widthFill": 0.4939
+      },
+      "original": "full-frame-retry/returns/cut_route_workbench-80452850-585899477caf.png",
+      "registration": "red-frames/v1",
+      "sheet": "cut_route_workbench-80452850",
+      "speakers": [],
+      "w": 976,
+      "warnings": [
+        "Drawing overlapped the code lettering area; retained it proportionally inside the fixed art region"
+      ]
+    },
+    "wire-chunks/face": {
+      "band": [
+        "top",
+        0.55
+      ],
+      "cleanPaper": true,
+      "crop": [
+        362,
+        526,
+        300,
+        230
+      ],
+      "drift": 0,
+      "expectedAspect": 1.3043,
+      "file": "art/wire-chunks_face-7127ece9-7c4986d17c1e.png",
+      "guideOffsetPx": 0.0,
+      "h": 230,
+      "index": 1,
+      "inkFill": {
+        "ar": 1.3043,
+        "heightFill": 0.7522,
+        "longAxis": null,
+        "longAxisFill": null,
+        "widthFill": 0.8767
+      },
+      "original": "returns/cut_route_wire-81a77d6f-7c4986d17c1e.png",
+      "rawRegistrationError": "red guide does not align with the fixed frame for cut:event:wire-compress: 299 of 299 lines across its bottom edge find no red guide",
+      "registeredSheet": "registered/cut_route_wire-81a77d6f-7c4986d17c1e.png",
+      "registration": "red-frames/v1",
+      "sheet": "cut_route_wire-81a77d6f",
+      "speakers": [],
+      "w": 300,
+      "warnings": []
+    },
+    "wire-compress/face": {
+      "band": [
+        "top",
+        0.4548
+      ],
+      "cleanPaper": true,
+      "crop": [
+        24,
+        477,
+        313,
+        279
+      ],
+      "drift": 0,
+      "expectedAspect": 1.1219,
+      "file": "art/wire-compress_face-8fb03372-7c4986d17c1e.png",
+      "guideOffsetPx": 0.0,
+      "h": 279,
+      "index": 0,
+      "inkFill": {
+        "ar": 1.1219,
+        "heightFill": 0.8996,
+        "longAxis": null,
+        "longAxisFill": null,
+        "widthFill": 0.6038
+      },
+      "original": "returns/cut_route_wire-81a77d6f-7c4986d17c1e.png",
+      "rawRegistrationError": "red guide does not align with the fixed frame for cut:event:wire-compress: 299 of 299 lines across its bottom edge find no red guide",
+      "registeredSheet": "registered/cut_route_wire-81a77d6f-7c4986d17c1e.png",
+      "registration": "red-frames/v1",
+      "sheet": "cut_route_wire-81a77d6f",
+      "speakers": [],
+      "w": 313,
+      "warnings": []
+    },
+    "wire-header/face": {
+      "band": [
+        "top",
+        0.55
+      ],
+      "cleanPaper": true,
+      "crop": [
+        687,
+        526,
+        313,
+        230
+      ],
+      "drift": 0,
+      "expectedAspect": 1.3609,
+      "file": "art/wire-header_face-bb746afc-7c4986d17c1e.png",
+      "guideOffsetPx": 0.0,
+      "h": 230,
+      "index": 2,
+      "inkFill": {
+        "ar": 1.3609,
+        "heightFill": 0.8087,
+        "longAxis": null,
+        "longAxisFill": null,
+        "widthFill": 0.9042
+      },
+      "original": "returns/cut_route_wire-81a77d6f-7c4986d17c1e.png",
+      "rawRegistrationError": "red guide does not align with the fixed frame for cut:event:wire-compress: 299 of 299 lines across its bottom edge find no red guide",
+      "registeredSheet": "registered/cut_route_wire-81a77d6f-7c4986d17c1e.png",
+      "registration": "red-frames/v1",
+      "sheet": "cut_route_wire-81a77d6f",
+      "speakers": [],
+      "w": 313,
+      "warnings": []
+    },
+    "wire-host/default": {
+      "band": [
+        "top",
+        0.3843
+      ],
+      "cleanPaper": true,
+      "crop": [
+        24,
+        422,
+        359,
+        480
+      ],
+      "drift": 0,
+      "expectedAspect": 0.7479,
+      "file": "art/wire-host_default-4df8cb0a-04beabc88c73.png",
+      "guideOffsetPx": 1.0,
+      "h": 480,
+      "index": 0,
+      "inkFill": {
+        "ar": 0.7479,
+        "heightFill": 0.6875,
+        "longAxis": null,
+        "longAxisFill": null,
+        "widthFill": 0.8942
+      },
+      "original": "returns/cut_event_wire-host-bfc534a9-04beabc88c73.png",
+      "registration": "red-frames/v1",
+      "sheet": "cut_event_wire-host-bfc534a9",
+      "speakers": [],
+      "w": 359,
+      "warnings": []
+    },
+    "wire-host/explicit": {
+      "band": [
+        "top",
+        0.1849
+      ],
+      "cleanPaper": true,
+      "crop": [
+        409,
+        266,
+        1103,
+        636
+      ],
+      "drift": 0,
+      "expectedAspect": 1.7343,
+      "file": "art/wire-host_explicit-514ec4b2-04beabc88c73.png",
+      "guideOffsetPx": 1.0,
+      "h": 636,
+      "index": 1,
+      "inkFill": {
+        "ar": 1.7343,
+        "heightFill": 0.4874,
+        "longAxis": "width",
+        "longAxisFill": 0.9293,
+        "widthFill": 0.9293
+      },
+      "original": "returns/cut_event_wire-host-bfc534a9-04beabc88c73.png",
+      "registration": "red-frames/v1",
+      "sheet": "cut_event_wire-host-bfc534a9",
+      "speakers": [],
+      "w": 1103,
+      "warnings": []
+    },
+    "wire-host/face": {
+      "band": [
+        "top",
+        0.3597
+      ],
+      "cleanPaper": true,
+      "crop": [
+        24,
+        964,
+        976,
+        328
+      ],
+      "drift": 0,
+      "expectedAspect": 2.9756,
+      "file": "art/wire-host_face-b0834a5f-7c4986d17c1e.png",
+      "guideOffsetPx": 0.0,
+      "h": 328,
+      "index": 3,
+      "inkFill": {
+        "ar": 2.9756,
+        "heightFill": 0.5274,
+        "longAxis": "width",
+        "longAxisFill": 0.9385,
+        "widthFill": 0.9385
+      },
+      "original": "returns/cut_route_wire-81a77d6f-7c4986d17c1e.png",
+      "rawRegistrationError": "red guide does not align with the fixed frame for cut:event:wire-compress: 299 of 299 lines across its bottom edge find no red guide",
+      "registeredSheet": "registered/cut_route_wire-81a77d6f-7c4986d17c1e.png",
+      "registration": "red-frames/v1",
+      "sheet": "cut_route_wire-81a77d6f",
+      "speakers": [],
+      "w": 976,
+      "warnings": []
+    }
+  },
+  "schema": "manga/artwork/v1",
+  "scriptSha256": "763e79abb6197c80458a6dbcc2bda8bc5cfcbc3b4c5e257fa93e319502984884",
+  "visualScriptSha256": "1829467803baf3fe417b011c8d3a36212a160cb2fefe80a58d697a4aa2958519"
+}

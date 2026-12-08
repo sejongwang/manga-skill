@@ -1,0 +1,21 @@
+{
+  "schema": "manga/metro-placement-editorial/v1",
+  "chapters": [
+    {
+      "id": "network",
+      "routes": [
+        "proxy",
+        "json",
+        "wire"
+      ]
+    },
+    {
+      "id": "workshop",
+      "routes": [
+        "files",
+        "runtime",
+        "workbench"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,92 @@
+{
+  "cells": [
+    {
+      "area": [
+        109,
+        333,
+        389,
+        624
+      ],
+      "band": [
+        "top",
+        0.273
+      ],
+      "frame": [
+        82,
+        24,
+        443,
+        976
+      ],
+      "guide": [
+        82,
+        290,
+        443,
+        710
+      ],
+      "kind": "pic",
+      "node": "cut:event:proxy-split/split/given",
+      "output": [
+        82,
+        290,
+        443,
+        710
+      ],
+      "picture": "proxy-split/split/given",
+      "rect": [
+        82,
+        290,
+        443,
+        710
+      ],
+      "speakers": []
+    },
+    {
+      "area": [
+        608,
+        281,
+        791,
+        673
+      ],
+      "band": [
+        "top",
+        0.2159
+      ],
+      "frame": [
+        553,
+        24,
+        901,
+        976
+      ],
+      "guide": [
+        553,
+        235,
+        901,
+        765
+      ],
+      "kind": "pic",
+      "node": "cut:event:proxy-split/split/absent",
+      "output": [
+        553,
+        235,
+        901,
+        765
+      ],
+      "picture": "proxy-split/split/absent",
+      "rect": [
+        553,
+        235,
+        901,
+        765
+      ],
+      "speakers": []
+    }
+  ],
+  "lettering": "overlay",
+  "node": "cut:event:proxy-split/split",
+  "registration": "red-frames/v1",
+  "sheet": "cut_event_proxy-split_split-0a5b9c84",
+  "size": [
+    1536,
+    1024
+  ]
+}

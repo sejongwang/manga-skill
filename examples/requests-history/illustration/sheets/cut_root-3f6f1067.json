@@ -1,0 +1,92 @@
+{
+  "cells": [
+    {
+      "area": [
+        83,
+        325,
+        858,
+        732
+      ],
+      "band": [
+        "top",
+        0.2044
+      ],
+      "frame": [
+        24,
+        61,
+        976,
+        1046
+      ],
+      "guide": [
+        24,
+        275,
+        976,
+        832
+      ],
+      "kind": "pic",
+      "node": "cut:chapter:network",
+      "output": [
+        24,
+        275,
+        976,
+        832
+      ],
+      "picture": "cut:chapter:network/cover",
+      "rect": [
+        24,
+        275,
+        976,
+        832
+      ],
+      "speakers": []
+    },
+    {
+      "area": [
+        83,
+        1332,
+        858,
+        133
+      ],
+      "band": [
+        "top",
+        0.55
+      ],
+      "frame": [
+        24,
+        1136,
+        976,
+        339
+      ],
+      "guide": [
+        24,
+        1322,
+        976,
+        153
+      ],
+      "kind": "pic",
+      "node": "cut:chapter:workshop",
+      "output": [
+        24,
+        1322,
+        976,
+        153
+      ],
+      "picture": "cut:chapter:workshop/cover",
+      "rect": [
+        24,
+        1322,
+        976,
+        153
+      ],
+      "speakers": []
+    }
+  ],
+  "lettering": "overlay",
+  "node": "cut:root",
+  "registration": "red-frames/v1",
+  "sheet": "cut_root-3f6f1067",
+  "size": [
+    1024,
+    1536
+  ]
+}

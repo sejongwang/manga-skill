@@ -1,0 +1,92 @@
+{
+  "cells": [
+    {
+      "area": [
+        46,
+        451,
+        315,
+        422
+      ],
+      "band": [
+        "top",
+        0.3843
+      ],
+      "frame": [
+        24,
+        122,
+        359,
+        780
+      ],
+      "guide": [
+        24,
+        422,
+        359,
+        480
+      ],
+      "kind": "pic",
+      "node": "cut:event:wire-host/default",
+      "output": [
+        24,
+        422,
+        359,
+        480
+      ],
+      "picture": "wire-host/default",
+      "rect": [
+        24,
+        422,
+        359,
+        480
+      ],
+      "speakers": []
+    },
+    {
+      "area": [
+        476,
+        305,
+        969,
+        558
+      ],
+      "band": [
+        "top",
+        0.1849
+      ],
+      "frame": [
+        409,
+        122,
+        1103,
+        780
+      ],
+      "guide": [
+        409,
+        266,
+        1103,
+        636
+      ],
+      "kind": "pic",
+      "node": "cut:event:wire-host/explicit",
+      "output": [
+        409,
+        266,
+        1103,
+        636
+      ],
+      "picture": "wire-host/explicit",
+      "rect": [
+        409,
+        266,
+        1103,
+        636
+      ],
+      "speakers": []
+    }
+  ],
+  "lettering": "overlay",
+  "node": "cut:event:wire-host",
+  "registration": "red-frames/v1",
+  "sheet": "cut_event_wire-host-bfc534a9",
+  "size": [
+    1536,
+    1024
+  ]
+}

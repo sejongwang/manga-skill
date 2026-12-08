@@ -1,0 +1,92 @@
+{
+  "cells": [
+    {
+      "area": [
+        106,
+        334,
+        391,
+        623
+      ],
+      "band": [
+        "top",
+        0.2737
+      ],
+      "frame": [
+        79,
+        24,
+        445,
+        976
+      ],
+      "guide": [
+        79,
+        291,
+        445,
+        709
+      ],
+      "kind": "pic",
+      "node": "cut:event:json-error/catch/selected",
+      "output": [
+        79,
+        291,
+        445,
+        709
+      ],
+      "picture": "json-error/catch/selected",
+      "rect": [
+        79,
+        291,
+        445,
+        709
+      ],
+      "speakers": []
+    },
+    {
+      "area": [
+        607,
+        229,
+        795,
+        721
+      ],
+      "band": [
+        "top",
+        0.1592
+      ],
+      "frame": [
+        552,
+        24,
+        905,
+        976
+      ],
+      "guide": [
+        552,
+        179,
+        905,
+        821
+      ],
+      "kind": "pic",
+      "node": "cut:event:json-error/catch/inherit",
+      "output": [
+        552,
+        179,
+        905,
+        821
+      ],
+      "picture": "json-error/catch/inherit",
+      "rect": [
+        552,
+        179,
+        905,
+        821
+      ],
+      "speakers": []
+    }
+  ],
+  "lettering": "overlay",
+  "node": "cut:event:json-error/catch",
+  "registration": "red-frames/v1",
+  "sheet": "cut_event_json-error_catch-dc0ef9a4",
+  "size": [
+    1536,
+    1024
+  ]
+}

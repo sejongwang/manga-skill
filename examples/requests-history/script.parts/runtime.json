@@ -1,0 +1,155 @@
+{
+  "stages": {
+    "runtime": {
+      "props": [
+        {
+          "id": "tile",
+          "name": "Python tile",
+          "look": "Square tile with one beveled corner.",
+          "states": {
+            "added": "Fits in an open lane.",
+            "retiring": "Dashed outline pointing toward an exit."
+          }
+        },
+        {
+          "id": "lens",
+          "name": "Detector",
+          "look": "Circle on a short angled handle.",
+          "states": {
+            "default": "Centered over text.",
+            "fallback": "Parked in a second slot."
+          }
+        },
+        {
+          "id": "rack",
+          "name": "Matrix",
+          "look": "Open rectangular rack with horizontal ledges.",
+          "states": {
+            "new": "One extra tile fits on the last ledge.",
+            "recorded": "An attached release card points at the rack."
+          }
+        },
+        {
+          "id": "card",
+          "name": "Release card",
+          "look": "Upright rectangle with folded upper corner.",
+          "states": {
+            "committed": "Solid line around card, open circle beside it.",
+            "planned": "A dashed note projects from it."
+          }
+        }
+      ],
+      "cast": []
+    }
+  },
+  "events": {
+    "runtime-codecs": {
+      "change": "Python 3 shifted its default detector while retaining a chardet compatibility path.",
+      "face": {
+        "cap": "A detector guesses the text encoding when the server is silent.",
+        "pic": "Two outline Detector lenses sit on a Matrix ledge. The orange lens is centered on a page of plain strokes and a spare lens rests in the next slot. Stage left to right across the full width. Keep the important objects and their handoff on a shared horizontal axis.",
+        "facts": [
+          "event:runtime-codecs"
+        ],
+        "preferShape": "any",
+        "labels": []
+      },
+      "grade": "medium",
+      "beats": [],
+      "emphasisType": "gyeol"
+    },
+    "runtime-26": {
+      "change": "Python 3.5 support ended and the security extra stopped installing dependencies.",
+      "face": {
+        "cap": "The July release changed the detector and dropped Python 3.5.",
+        "pic": "A Release card anchors the ledge. A beveled Python tile moves through an exit lane while the Detector lens stays on the rack. Use a dashed outline only for the departing lane. Stage left to right across the full width. Keep the important objects and their handoff on a shared horizontal axis.",
+        "facts": [
+          "event:runtime-26"
+        ],
+        "preferShape": "any",
+        "labels": []
+      },
+      "grade": "medium",
+      "beats": [],
+      "emphasisType": "gyeol"
+    },
+    "runtime-matrix": {
+      "change": "Python 3.10 and PyPy 3.7 entered the configured test matrix.",
+      "face": {
+        "cap": "The next test matrix made room for Python 3.10.",
+        "pic": "An orange Python tile slides onto one open horizontal Matrix ledge. Existing tiles already occupy the other ledges. Stage left to right across the full width. Keep the important objects and their handoff on a shared horizontal axis.",
+        "facts": [
+          "event:runtime-matrix"
+        ],
+        "preferShape": "any",
+        "labels": []
+      },
+      "grade": "medium",
+      "beats": [],
+      "emphasisType": "gyeol"
+    },
+    "release-27": {
+      "change": "The release notes recorded current support and signaled future removal.",
+      "face": {
+        "cap": "January’s notes confirmed 3.10 support and flagged older versions.",
+        "pic": "A tall Release card stands beside the filled Matrix with one orange Python tile. Two outline tiles have dashed exit lanes and an open circle, indicating a forecast. Stage left to right across the full width. Keep the important objects and their handoff on a shared horizontal axis.",
+        "facts": [
+          "event:release-27"
+        ],
+        "preferShape": "any",
+        "labels": []
+      },
+      "grade": "large",
+      "beats": [],
+      "emphasisType": "gyeol"
+    }
+  },
+  "covers": {
+    "cut:route:runtime": {
+      "cap": "Each release has to say which Python versions can run it.",
+      "pic": "Two Release cards hang from the same Matrix rack, where an orange beveled Python tile is moving into an open ledge. Use rectangular tabs rather than a decorative calendar. Stage left to right across the full width. Keep the important objects and their handoff on a shared horizontal axis.",
+      "facts": [
+        "event:runtime-26",
+        "event:runtime-matrix",
+        "event:release-27"
+      ],
+      "grade": "large",
+      "preferShape": "any",
+      "route": "runtime",
+      "emphasisType": "gyeol",
+      "question": "Which Python versions and dependencies did the releases support?"
+    }
+  },
+  "texts": {
+    "cut:event:runtime-codecs#head": {
+      "text": "Text detector",
+      "facts": [
+        "event:runtime-codecs"
+      ]
+    },
+    "cut:event:runtime-26#head": {
+      "text": "v2.26.0",
+      "facts": [
+        "event:runtime-26"
+      ]
+    },
+    "cut:event:runtime-matrix#head": {
+      "text": "Python 3.10",
+      "facts": [
+        "event:runtime-matrix"
+      ]
+    },
+    "cut:event:release-27#head": {
+      "text": "v2.27.0",
+      "facts": [
+        "event:release-27"
+      ]
+    },
+    "cut:route:runtime#head": {
+      "text": "Python support",
+      "facts": [
+        "event:runtime-codecs"
+      ]
+    }
+  }
+}

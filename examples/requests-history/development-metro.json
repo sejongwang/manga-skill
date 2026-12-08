@@ -1,0 +1,1320 @@
+{
+  "claims": {
+    "archive-length-record": {
+      "evidence": [
+        "2d2447e2"
+      ],
+      "level": "observed",
+      "text": "A tar member object can expose fileno but raise AttributeError when called. super_len now catches that error along with UnsupportedOperation and can proceed through its other length checks. A tarfile test exercises the case."
+    },
+    "archive-walk-record": {
+      "evidence": [
+        "d8829f9f"
+      ],
+      "level": "observed",
+      "text": "A Windows network-share root can stop changing when split. The new empty-prefix guard breaks the parent search, allowing the helper to return the original path if no zip is found. A Windows-only test covers the non-progress case."
+    },
+    "archive-write-record": {
+      "evidence": [
+        "24630743",
+        "atomic-write"
+      ],
+      "level": "observed",
+      "text": "The helper stopped using zipfile.extract to create a shared nested directory. It reads the member into a temporary file and renames or replaces it at a basename-only destination."
+    },
+    "json-docs-record": {
+      "evidence": [
+        "f79d1ef4",
+        "06462a6e",
+        "4193b95d",
+        "54336568",
+        "a5b45edf",
+        "827b87b9"
+      ],
+      "level": "observed",
+      "text": "The quickstart and Response.json docstring distinguished simplejson.JSONDecodeError, the Python 3 standard library’s JSONDecodeError, and Python 2 ValueError, depending on the decoder and interpreter."
+    },
+    "json-error-record": {
+      "evidence": [
+        "db575eee",
+        "decoder-wrapper",
+        "text-decoder"
+      ],
+      "level": "observed",
+      "text": "The new JSONDecodeError inherits InvalidJSONError and the compatibility-selected decoder exception. The final text-parsing path wraps decoder errors, mapping Python 2 and 3 constructor arguments separately. The Unicode-sniffing path can still raise the wrapper earlier and takes its own constructor path. Tests assert the Requests exception for non-JSON content."
+    },
+    "json-input-record": {
+      "evidence": [
+        "05a1a215",
+        "ab38e2c7",
+        "json-writer"
+      ],
+      "level": "observed",
+      "text": "prepare_body serializes the json= argument with allow_nan=False and translates the encoder’s ValueError to InvalidJSONError. The later quickstart clarifies when data or files take precedence."
+    },
+    "proxy-entry-record": {
+      "evidence": [
+        "60ea7f0c",
+        "8c211a96",
+        "proxy-call"
+      ],
+      "level": "observed",
+      "text": "Session.send previously defaulted to the session proxy map. The change calls rebuild_proxies, and added tests compare direct sending with Session.request."
+    },
+    "proxy-split-record": {
+      "evidence": [
+        "99b3b492",
+        "0d5347e6",
+        "77d1e9aa",
+        "explicit-guard",
+        "header-deletion",
+        "trust-guard"
+      ],
+      "level": "observed",
+      "text": "In 2.26.0, Python evaluated the default expression passed to setdefault even if proxies was supplied. The called rebuild_proxies deletes Proxy-Authorization before handling the redirect’s replacement credentials. The refactor uses resolve_proxies for direct sends and only when the argument is absent. Redirects retain the credential-rebuilding path. A follow-up short-circuits bypass lookup when trust_env is false."
+    },
+    "proxy-url-record": {
+      "evidence": [
+        "ef59aa02",
+        "28d537dd"
+      ],
+      "level": "observed",
+      "text": "The adapter’s URL helper switched from urlparse to urllib3.parse_url, supplies the requested default scheme when absent, and retained the older authority/path fallback. A test covers preserving an explicit scheme."
+    },
+    "release-27-record": {
+      "evidence": [
+        "0192aac2",
+        "release-header",
+        "readme-purpose"
+      ],
+      "level": "observed",
+      "text": "The version and history commit records January 3, 2022, officially adds Python 3.10 support and forecasts the end of Python 2.7 and 3.6 support in 2022 without committing to dates. It records the proxy, JSON, adapter and file fixes."
+    },
+    "runtime-26-record": {
+      "evidence": [
+        "a1a6a549",
+        "f6c0619d",
+        "94f9f735"
+      ],
+      "level": "observed",
+      "text": "The release notes are dated July 13, 2021. Python 3.5 support was dropped, and requests[security] became a no-op. Python 2.7 and 3.6+ remained in the documented floor."
+    },
+    "runtime-codecs-record": {
+      "evidence": [
+        "2ed84f55",
+        "33cf965f",
+        "2c2138e8"
+      ],
+      "level": "observed",
+      "text": "Python 3 installs charset_normalizer by default to reduce licensing ambiguity. The compatibility layer still prefers chardet when present. Python 2 retains chardet and the idna 2.x line, while Python 3 can install idna 3.x."
+    },
+    "runtime-matrix-record": {
+      "evidence": [
+        "248122a6",
+        "b0829a86",
+        "86bbee71",
+        "17e6e27a",
+        "ci-matrix"
+      ],
+      "level": "observed",
+      "text": "The test workflow adds Python 3.10 and a Linux-only PyPy 3.7 lane. At the head it lists CPython 2.7 and 3.6–3.10 on Ubuntu, macOS and Windows, with PyPy lanes on Linux."
+    },
+    "test-budget-record": {
+      "evidence": [
+        "aae78010",
+        "b351e906",
+        "8e764f35",
+        "c193d974",
+        "ci-timeout"
+      ],
+      "level": "observed",
+      "text": "The Tests workflow gives the job ten minutes and runs on pushes and pull requests. CodeQL’s branch target changes to main. The local Makefile moves parallel execution from detox to tox -p."
+    },
+    "test-fixtures-record": {
+      "evidence": [
+        "e253eba5",
+        "33d448eb",
+        "b227e3cb",
+        "55da533a",
+        "e77dd8de"
+      ],
+      "level": "observed",
+      "text": "A local certificate fixture replaces the old pytest-httpbin common-name setup. The test changes also pin Flask below 2.0, fix a non-listening socket on affected platforms, and defer importing trustme until the fixture runs."
+    },
+    "thread-lock-record": {
+      "evidence": [
+        "7adb8686",
+        "8ea90a5c",
+        "70a13e2a",
+        "1e5fad74",
+        "thread-clock"
+      ],
+      "level": "observed",
+      "text": "The workflow evolved from its first scheduled locker to a corrected permissions and input configuration. At the head it is scheduled hourly and asks the action to lock issues and pull requests after 90 inactive days."
+    },
+    "wire-chunks-record": {
+      "evidence": [
+        "2d30aeb7"
+      ],
+      "level": "observed",
+      "text": "A new low-level test checks that invalid chunked response framing surfaces as ChunkedEncodingError. This commit adds the test rather than implementing the behavior."
+    },
+    "wire-compress-record": {
+      "evidence": [
+        "53514694"
+      ],
+      "level": "observed",
+      "text": "Requests began using urllib3’s generated Accept-Encoding value. Installed brotli or brotlicffi enables br support, and Requests keeps the existing comma-and-space formatting."
+    },
+    "wire-header-record": {
+      "evidence": [
+        "10968357"
+      ],
+      "level": "observed",
+      "text": "The adapter catches urllib3’s InvalidHeader and raises Requests’ InvalidHeader with the request attached. A low-level test covers the translation."
+    },
+    "wire-host-record": {
+      "evidence": [
+        "7556ea42",
+        "6fbfca90",
+        "4ab2550d",
+        "host-guard"
+      ],
+      "level": "observed",
+      "text": "The chunked send path tells the underlying connection to skip its automatic Host header only if the prepared request already carries one. Low-level tests cover the caller-provided and default cases."
+    }
+  },
+  "coverage": {
+    "authors": [
+      "Nate Prewitt: 20 (2 merges)",
+      "Ian Stapleton Cordasco: 14 (11 merges)",
+      "Christian Clauss: 3 (0 merges)",
+      "Ben Li-Sauerwine: 2 (0 merges)",
+      "Michał Górny: 2 (0 merges)",
+      "Steve Berdy: 2 (0 merges)",
+      "Борис Верховский: 2 (0 merges)",
+      "Abhinav Vashisth: 1 (0 merges)",
+      "Alan Yee: 1 (0 merges)",
+      "Andrew M. White: 1 (0 merges)",
+      "Ash Berlin-Taylor: 1 (0 merges)",
+      "Ben Bodenmiller: 1 (0 merges)",
+      "Bernát Gábor: 1 (0 merges)",
+      "Coco Mishra: 1 (0 merges)",
+      "David Glick: 1 (0 merges)",
+      "David Hotham: 1 (0 merges)",
+      "Egor: 1 (0 merges)",
+      "Francois Marier: 1 (0 merges)",
+      "Greg Dubicki: 1 (0 merges)",
+      "Hans96: 1 (0 merges)",
+      "Israel Tsadok: 1 (0 merges)",
+      "Jeremy Cline: 1 (0 merges)",
+      "Kevin Kirsche: 1 (0 merges)",
+      "Mark Bell: 1 (0 merges)",
+      "Mateus Dubiela Oliveira: 1 (0 merges)",
+      "Naor Livne: 1 (0 merges)",
+      "Peter David McCormick: 1 (0 merges)",
+      "Quentin Pradet: 1 (0 merges)",
+      "TAHRI Ahmed R: 1 (0 merges)",
+      "Thomas Lam: 1 (0 merges)",
+      "XiaojueGuan: 1 (0 merges)",
+      "hodbn: 1 (0 merges)",
+      "laggardkernel: 1 (0 merges)",
+      "tallalnparis4ev: 1 (0 merges)",
+      "Álvaro Mondéjar: 1 (0 merges)",
+      "Дилян Палаузов: 1 (0 merges)"
+    ],
+    "commitCount": 74,
+    "examined": [
+      "74 commits including 58 first-parent records and 13 merges. All commit subjects and path statistics indexed, with story patches, workflow files, tests and release notes inspected.",
+      "Release boundaries are December 16, 2020 and January 3, 2022. The final commit was authored December 28, 2021 and committed January 3, 2022. The author inventory uses Git author names as recorded.",
+      "The edition traces a Python HTTP/1.1 client and its urllib3 adapter. Requests builds and resolves requests, while urllib3 handles transport and optional transfer decoding. No storage backend migration appears in this window."
+    ],
+    "gap": [
+      "Historical tests, hosted CI, release distribution and live behavior were not independently executed or observed for this edition."
+    ],
+    "omitted": [
+      "Editorial corrections, examples and corrected documentation links: f6072f1e (Format c_rehash), 083aa67a (Merge pull request #5723 from bbodenmiller/patch-2), 74b72800 (Fix typo request -> requests), 913880c4 (Fix typo), c45a4dfe (grammar fix (#5791)), 1466ad71 (Fix GitHub links (#5835)), b0e025ad (Fix broken link to adapters essay (#5899)), 9572d6a2 (General doc updates (#5923)), fc106ab5 (fix minor typos (#5934)), 39d0fdd9 (Update README.md (#5998)), 401e17bb (Update basic auth example), e2064a2c (Merge pull request #6018 from nateprewitt/basic_auth_update), e50dc12b (Fix doc link)",
+      "Contributor onboarding, reporting, policy and documentation builds: ef6ceffc (Provide directions for cloning repository despite malformed commits), bdc00eb0 (Merge pull request #5755 from pdmccormick/master), f6d43b03 (Updated to new be-cordial-or-be-on-your-way URL and CoC now references Python Community CoC (#5811)), 941a77f2 (docs: Update the Red Hat vulnerabilities contact (#5881)), 9dd6e47b (Add doc build requirements for RTD (#5956)), 590350f8 (Update Bug_report.md (#5965))",
+      "Smaller API and validation edits beside the main mechanisms: c2674158 (Remove call to set default value for allow_redirects), a3d54b83 (Update advanced.rst (#5821)), 658c10e8 (Raise InvalidURL if hosts starts with '.' as was reported at #5367.), d0965999 (Merge pull request #5414 from mondeja/5367), 4246792b (Fix erroneous use of 'schema' instead of 'scheme'), 2b06a952 (Merge pull request #6017 from nateprewitt/schema2scheme)"
+    ],
+    "window": "v2.25.1 (exclusive) c2b307dbefe21177af03f9feb37181a89a799fcc to v2.27.0 (inclusive) 0192aac24123735b3eaf9b08df46429bb770c283"
+  },
+  "depthProfile": "asymmetric",
+  "entry": "proxy-entry",
+  "events": {
+    "archive-length": {
+      "claims": [
+        "archive-length-record"
+      ],
+      "detail": "A tar member object can expose fileno but raise AttributeError when called. super_len now catches that error along with UnsupportedOperation and can proceed through its other length checks. A tarfile test exercises the case.",
+      "evidence": [
+        "2d2447e2"
+      ],
+      "id": "archive-length",
+      "routes": [
+        "files"
+      ],
+      "summary": "An archive member can also be the body of a request.",
+      "time": "2021-11-28T12:04:49-08:00",
+      "title": "A file without a descriptor"
+    },
+    "archive-walk": {
+      "claims": [
+        "archive-walk-record"
+      ],
+      "detail": "A Windows network-share root can stop changing when split. The new empty-prefix guard breaks the parent search, allowing the helper to return the original path if no zip is found. A Windows-only test covers the non-progress case.",
+      "evidence": [
+        "d8829f9f"
+      ],
+      "id": "archive-walk",
+      "routes": [
+        "files"
+      ],
+      "summary": "Before extraction can happen, the helper has to find the zip.",
+      "time": "2021-08-02T19:40:34-05:00",
+      "title": "The path that stood still"
+    },
+    "archive-write": {
+      "claims": [
+        "archive-write-record"
+      ],
+      "detail": "The helper stopped using zipfile.extract to create a shared nested directory. It reads the member into a temporary file and renames or replaces it at a basename-only destination.",
+      "evidence": [
+        "24630743",
+        "atomic-write"
+      ],
+      "id": "archive-write",
+      "routes": [
+        "files"
+      ],
+      "summary": "A file inside a zip must reach disk before a caller can use its path.",
+      "time": "2021-07-06T19:14:51-05:00",
+      "title": "Two readers, one extracted file"
+    },
+    "json-docs": {
+      "claims": [
+        "json-docs-record"
+      ],
+      "detail": "The quickstart and Response.json docstring distinguished simplejson.JSONDecodeError, the Python 3 standard library’s JSONDecodeError, and Python 2 ValueError, depending on the decoder and interpreter.",
+      "evidence": [
+        "f79d1ef4",
+        "06462a6e",
+        "4193b95d",
+        "54336568",
+        "a5b45edf",
+        "827b87b9"
+      ],
+      "id": "json-docs",
+      "routes": [
+        "json"
+      ],
+      "summary": "The quickstart listed different errors for the same bad body.",
+      "time": "2021-03-18T13:19:28+01:00",
+      "title": "Reading JSON"
+    },
+    "json-error": {
+      "claims": [
+        "json-error-record"
+      ],
+      "detail": "The new JSONDecodeError inherits InvalidJSONError and the compatibility-selected decoder exception. The final text-parsing path wraps decoder errors, mapping Python 2 and 3 constructor arguments separately. The Unicode-sniffing path can still raise the wrapper earlier and takes its own constructor path. Tests assert the Requests exception for non-JSON content.",
+      "evidence": [
+        "db575eee",
+        "decoder-wrapper",
+        "text-decoder"
+      ],
+      "id": "json-error",
+      "routes": [
+        "json"
+      ],
+      "summary": "Requests gave callers a shared name for decoder failures.",
+      "time": "2021-07-26T08:56:44-07:00",
+      "title": "One error at the boundary",
+      "unknown": "The committed test and inheritance are visible. This audit did not run the historical interpreter and decoder matrix."
+    },
+    "json-input": {
+      "claims": [
+        "json-input-record"
+      ],
+      "detail": "prepare_body serializes the json= argument with allow_nan=False and translates the encoder’s ValueError to InvalidJSONError. The later quickstart clarifies when data or files take precedence.",
+      "evidence": [
+        "05a1a215",
+        "ab38e2c7",
+        "json-writer"
+      ],
+      "id": "json-input",
+      "routes": [
+        "json"
+      ],
+      "summary": "Python objects became JSON on the way out.",
+      "time": "2021-05-06T13:18:58-05:00",
+      "title": "Writing JSON"
+    },
+    "proxy-entry": {
+      "claims": [
+        "proxy-entry-record"
+      ],
+      "detail": "Session.send previously defaulted to the session proxy map. The change calls rebuild_proxies, and added tests compare direct sending with Session.request.",
+      "evidence": [
+        "60ea7f0c",
+        "8c211a96",
+        "proxy-call"
+      ],
+      "id": "proxy-entry",
+      "routes": [
+        "proxy"
+      ],
+      "summary": "A prepared request could skip the proxy from its environment.",
+      "time": "2020-12-08T18:37:18+01:00",
+      "title": "The missing detour"
+    },
+    "proxy-split": {
+      "claims": [
+        "proxy-split-record"
+      ],
+      "detail": "In 2.26.0, Python evaluated the default expression passed to setdefault even if proxies was supplied. The called rebuild_proxies deletes Proxy-Authorization before handling the redirect’s replacement credentials. The refactor uses resolve_proxies for direct sends and only when the argument is absent. Redirects retain the credential-rebuilding path. A follow-up short-circuits bypass lookup when trust_env is false.",
+      "evidence": [
+        "99b3b492",
+        "0d5347e6",
+        "77d1e9aa",
+        "explicit-guard",
+        "header-deletion",
+        "trust-guard"
+      ],
+      "id": "proxy-split",
+      "routes": [
+        "proxy"
+      ],
+      "summary": "The proxy lookup also touched the request’s credentials.",
+      "time": "2021-11-24T13:21:01-06:00",
+      "title": "Mapping and credentials",
+      "unknown": "The window contains regression tests and release notes. Throughput on large proxy maps is unmeasured here."
+    },
+    "proxy-url": {
+      "claims": [
+        "proxy-url-record"
+      ],
+      "detail": "The adapter’s URL helper switched from urlparse to urllib3.parse_url, supplies the requested default scheme when absent, and retained the older authority/path fallback. A test covers preserving an explicit scheme.",
+      "evidence": [
+        "ef59aa02",
+        "28d537dd"
+      ],
+      "id": "proxy-url",
+      "routes": [
+        "proxy"
+      ],
+      "summary": "Once selected, a bare proxy address still needed to parse.",
+      "time": "2021-12-28T21:12:00-07:00",
+      "title": "The address with no scheme"
+    },
+    "release-27": {
+      "claims": [
+        "release-27-record"
+      ],
+      "detail": "The version and history commit records January 3, 2022, officially adds Python 3.10 support and forecasts the end of Python 2.7 and 3.6 support in 2022 without committing to dates. It records the proxy, JSON, adapter and file fixes.",
+      "evidence": [
+        "0192aac2",
+        "release-header",
+        "readme-purpose"
+      ],
+      "id": "release-27",
+      "primaryRoute": "runtime",
+      "routes": [
+        "proxy",
+        "runtime"
+      ],
+      "summary": "The January release notes collected the fixes and signaled a support change.",
+      "time": "2022-01-03T07:59:10-07:00",
+      "title": "The v2.27.0 release",
+      "unknown": "Package publication, hosted workflow outcomes, and downstream uptake were outside the local records."
+    },
+    "runtime-26": {
+      "claims": [
+        "runtime-26-record"
+      ],
+      "detail": "The release notes are dated July 13, 2021. Python 3.5 support was dropped, and requests[security] became a no-op. Python 2.7 and 3.6+ remained in the documented floor.",
+      "evidence": [
+        "a1a6a549",
+        "f6c0619d",
+        "94f9f735"
+      ],
+      "id": "runtime-26",
+      "routes": [
+        "runtime"
+      ],
+      "summary": "The new dependency defaults met a smaller support floor.",
+      "time": "2021-07-13T07:52:02-07:00",
+      "title": "The v2.26.0 release"
+    },
+    "runtime-codecs": {
+      "claims": [
+        "runtime-codecs-record"
+      ],
+      "detail": "Python 3 installs charset_normalizer by default to reduce licensing ambiguity. The compatibility layer still prefers chardet when present. Python 2 retains chardet and the idna 2.x line, while Python 3 can install idna 3.x.",
+      "evidence": [
+        "2ed84f55",
+        "33cf965f",
+        "2c2138e8"
+      ],
+      "id": "runtime-codecs",
+      "routes": [
+        "runtime"
+      ],
+      "summary": "A detector guesses the encoding when a reply leaves it unspecified.",
+      "time": "2021-07-06T18:55:02-05:00",
+      "title": "Choosing a text detector"
+    },
+    "runtime-matrix": {
+      "claims": [
+        "runtime-matrix-record"
+      ],
+      "detail": "The test workflow adds Python 3.10 and a Linux-only PyPy 3.7 lane. At the head it lists CPython 2.7 and 3.6–3.10 on Ubuntu, macOS and Windows, with PyPy lanes on Linux.",
+      "evidence": [
+        "248122a6",
+        "b0829a86",
+        "86bbee71",
+        "17e6e27a",
+        "ci-matrix"
+      ],
+      "id": "runtime-matrix",
+      "routes": [
+        "runtime"
+      ],
+      "summary": "The next test matrix added a newer Python alongside older ones.",
+      "time": "2021-09-03T19:03:15-07:00",
+      "title": "Testing Python 3.10",
+      "unknown": "This is the configured matrix, and no hosted job logs were examined."
+    },
+    "test-budget": {
+      "claims": [
+        "test-budget-record"
+      ],
+      "detail": "The Tests workflow gives the job ten minutes and runs on pushes and pull requests. CodeQL’s branch target changes to main. The local Makefile moves parallel execution from detox to tox -p.",
+      "evidence": [
+        "aae78010",
+        "b351e906",
+        "8e764f35",
+        "c193d974",
+        "ci-timeout"
+      ],
+      "id": "test-budget",
+      "routes": [
+        "workbench"
+      ],
+      "summary": "The fixture runs in a suite that also needed a time limit.",
+      "time": "2021-08-27T11:49:51-07:00",
+      "title": "A bounded test run",
+      "unknown": "The configuration shows the limits. The window contains no hosted elapsed-time data."
+    },
+    "test-fixtures": {
+      "claims": [
+        "test-fixtures-record"
+      ],
+      "detail": "A local certificate fixture replaces the old pytest-httpbin common-name setup. The test changes also pin Flask below 2.0, fix a non-listening socket on affected platforms, and defer importing trustme until the fixture runs.",
+      "evidence": [
+        "e253eba5",
+        "33d448eb",
+        "b227e3cb",
+        "55da533a",
+        "e77dd8de"
+      ],
+      "id": "test-fixtures",
+      "routes": [
+        "workbench"
+      ],
+      "summary": "TLS tests need a server whose certificate the test controls.",
+      "time": "2021-07-12T09:44:43-05:00",
+      "title": "A test server of its own"
+    },
+    "thread-lock": {
+      "claims": [
+        "thread-lock-record"
+      ],
+      "detail": "The workflow evolved from its first scheduled locker to a corrected permissions and input configuration. At the head it is scheduled hourly and asks the action to lock issues and pull requests after 90 inactive days.",
+      "evidence": [
+        "7adb8686",
+        "8ea90a5c",
+        "70a13e2a",
+        "1e5fad74",
+        "thread-clock"
+      ],
+      "id": "thread-lock",
+      "routes": [
+        "workbench"
+      ],
+      "summary": "Tests got a time limit, and old project threads got a clock of their own.",
+      "time": "2021-08-25T13:21:35-05:00",
+      "title": "A clock for stale discussions",
+      "unknown": "No historical action runs or lock outcomes were reviewed."
+    },
+    "wire-chunks": {
+      "claims": [
+        "wire-chunks-record"
+      ],
+      "detail": "A new low-level test checks that invalid chunked response framing surfaces as ChunkedEncodingError. This commit adds the test rather than implementing the behavior.",
+      "evidence": [
+        "2d30aeb7"
+      ],
+      "id": "wire-chunks",
+      "routes": [
+        "wire"
+      ],
+      "summary": "The stream reader had to report a broken chunk clearly.",
+      "time": "2021-08-24T19:00:17-07:00",
+      "title": "Framing a streamed reply"
+    },
+    "wire-compress": {
+      "claims": [
+        "wire-compress-record"
+      ],
+      "detail": "Requests began using urllib3’s generated Accept-Encoding value. Installed brotli or brotlicffi enables br support, and Requests keeps the existing comma-and-space formatting.",
+      "evidence": [
+        "53514694"
+      ],
+      "id": "wire-compress",
+      "routes": [
+        "wire"
+      ],
+      "summary": "The client tells a server which compression it can read.",
+      "time": "2021-07-07T08:16:28-05:00",
+      "title": "Accepting compressed replies"
+    },
+    "wire-header": {
+      "claims": [
+        "wire-header-record"
+      ],
+      "detail": "The adapter catches urllib3’s InvalidHeader and raises Requests’ InvalidHeader with the request attached. A low-level test covers the translation.",
+      "evidence": [
+        "10968357"
+      ],
+      "id": "wire-header",
+      "routes": [
+        "wire"
+      ],
+      "summary": "At the adapter, a bad response header could expose a lower-level error.",
+      "time": "2021-08-26T20:11:30-05:00",
+      "title": "The error that crossed layers"
+    },
+    "wire-host": {
+      "claims": [
+        "wire-host-record"
+      ],
+      "detail": "The chunked send path tells the underlying connection to skip its automatic Host header only if the prepared request already carries one. Low-level tests cover the caller-provided and default cases.",
+      "evidence": [
+        "7556ea42",
+        "6fbfca90",
+        "4ab2550d",
+        "host-guard"
+      ],
+      "id": "wire-host",
+      "routes": [
+        "wire"
+      ],
+      "summary": "On the way out, a streamed request could send two Host labels.",
+      "time": "2021-11-29T07:58:31-08:00",
+      "title": "One destination label"
+    }
+  },
+  "leafGrain": "A concrete branch guard, dependency selection or test assertion.",
+  "mode": "history",
+  "questions": [
+    {
+      "cut": "cut:event:proxy-entry",
+      "question": "What did a caller lose by sending a prepared request directly?"
+    },
+    {
+      "cut": "cut:event:proxy-split",
+      "question": "Why did adding a lookup also change an existing header?"
+    },
+    {
+      "cut": "cut:event:json-input",
+      "question": "What happens to a payload containing NaN?"
+    },
+    {
+      "cut": "cut:event:json-error",
+      "question": "How can the caller catch one error and preserve older catches?"
+    },
+    {
+      "cut": "cut:event:wire-host",
+      "question": "Who supplies Host when a request body is sent in chunks?"
+    },
+    {
+      "cut": "cut:event:archive-write",
+      "question": "How did extraction stop two workers racing to make a folder?"
+    }
+  ],
+  "repository": "Requests",
+  "revision": {
+    "baseExclusive": "c2b307dbefe21177af03f9feb37181a89a799fcc",
+    "head": "0192aac24123735b3eaf9b08df46429bb770c283",
+    "shallow": false
+  },
+  "routes": [
+    {
+      "id": "proxy",
+      "legs": [
+        {
+          "evidence": [
+            "60ea7f0c",
+            "99b3b492"
+          ],
+          "from": "proxy-entry",
+          "kind": "fixes",
+          "to": "proxy-split"
+        },
+        {
+          "evidence": [
+            "99b3b492",
+            "ef59aa02"
+          ],
+          "from": "proxy-split",
+          "kind": "same_surface",
+          "to": "proxy-url"
+        },
+        {
+          "evidence": [
+            "ef59aa02",
+            "0192aac2"
+          ],
+          "from": "proxy-url",
+          "kind": "published_in",
+          "to": "release-27"
+        }
+      ],
+      "question": "How did a prepared request get the right detour?",
+      "stops": [
+        "proxy-entry",
+        "proxy-split",
+        "proxy-url",
+        "release-27"
+      ],
+      "title": "The proxy detour"
+    },
+    {
+      "id": "json",
+      "legs": [
+        {
+          "evidence": [
+            "05a1a215",
+            "f79d1ef4"
+          ],
+          "from": "json-input",
+          "kind": "same_surface",
+          "to": "json-docs"
+        },
+        {
+          "evidence": [
+            "f79d1ef4",
+            "db575eee"
+          ],
+          "from": "json-docs",
+          "kind": "fixes",
+          "to": "json-error"
+        }
+      ],
+      "question": "What can a caller catch when JSON goes wrong?",
+      "stops": [
+        "json-input",
+        "json-docs",
+        "json-error"
+      ],
+      "title": "JSON both ways"
+    },
+    {
+      "id": "wire",
+      "legs": [
+        {
+          "evidence": [
+            "53514694",
+            "2d30aeb7"
+          ],
+          "from": "wire-compress",
+          "kind": "same_surface",
+          "to": "wire-chunks"
+        },
+        {
+          "evidence": [
+            "2d30aeb7",
+            "10968357"
+          ],
+          "from": "wire-chunks",
+          "kind": "same_surface",
+          "to": "wire-header"
+        },
+        {
+          "evidence": [
+            "10968357",
+            "7556ea42"
+          ],
+          "from": "wire-header",
+          "kind": "same_surface",
+          "to": "wire-host"
+        }
+      ],
+      "question": "What changed when Requests handed bytes to the network?",
+      "stops": [
+        "wire-compress",
+        "wire-chunks",
+        "wire-header",
+        "wire-host"
+      ],
+      "title": "On the wire"
+    },
+    {
+      "id": "files",
+      "legs": [
+        {
+          "evidence": [
+            "24630743",
+            "d8829f9f"
+          ],
+          "from": "archive-write",
+          "kind": "same_surface",
+          "to": "archive-walk"
+        },
+        {
+          "evidence": [
+            "d8829f9f",
+            "2d2447e2"
+          ],
+          "from": "archive-walk",
+          "kind": "same_surface",
+          "to": "archive-length"
+        }
+      ],
+      "question": "Where did file handling stall or race?",
+      "stops": [
+        "archive-write",
+        "archive-walk",
+        "archive-length"
+      ],
+      "title": "Files and archives"
+    },
+    {
+      "id": "runtime",
+      "legs": [
+        {
+          "evidence": [
+            "2ed84f55",
+            "a1a6a549"
+          ],
+          "from": "runtime-codecs",
+          "kind": "published_in",
+          "to": "runtime-26"
+        },
+        {
+          "evidence": [
+            "a1a6a549",
+            "248122a6"
+          ],
+          "from": "runtime-26",
+          "kind": "followup",
+          "to": "runtime-matrix"
+        },
+        {
+          "evidence": [
+            "248122a6",
+            "0192aac2"
+          ],
+          "from": "runtime-matrix",
+          "kind": "published_in",
+          "to": "release-27"
+        }
+      ],
+      "question": "Which Python versions and dependencies did the releases support?",
+      "stops": [
+        "runtime-codecs",
+        "runtime-26",
+        "runtime-matrix",
+        "release-27"
+      ],
+      "title": "Keeping Python compatibility"
+    },
+    {
+      "id": "workbench",
+      "legs": [
+        {
+          "evidence": [
+            "e253eba5",
+            "aae78010"
+          ],
+          "from": "test-fixtures",
+          "kind": "same_surface",
+          "to": "test-budget"
+        },
+        {
+          "evidence": [
+            "aae78010",
+            "7adb8686"
+          ],
+          "from": "test-budget",
+          "kind": "cross_reference",
+          "to": "thread-lock"
+        }
+      ],
+      "question": "How did the project make recurring work more predictable?",
+      "stops": [
+        "test-fixtures",
+        "test-budget",
+        "thread-lock"
+      ],
+      "title": "The maintenance clock"
+    }
+  ],
+  "schemaVersion": 1,
+  "sources": {
+    "0192aac2": {
+      "excerpt": "v2.27.0",
+      "kind": "git",
+      "label": "Nate Prewitt · 0192aac2",
+      "locator": "0192aac24123735b3eaf9b08df46429bb770c283",
+      "verified": true
+    },
+    "05a1a215": {
+      "excerpt": "Throw value error when serializing JSON object with NaN value (#5810)",
+      "kind": "git",
+      "label": "tallalnparis4ev · 05a1a215",
+      "locator": "05a1a21593c9c8e79393d35fae12c9c27a6f7605",
+      "verified": true
+    },
+    "06462a6e": {
+      "excerpt": "quickstart.rst: r.json() can raise JSONDecodeError on Py3",
+      "kind": "git",
+      "label": "Christian Clauss · 06462a6e",
+      "locator": "06462a6e794b2d016368959e4efe72eb86b2baea",
+      "verified": true
+    },
+    "0d5347e6": {
+      "excerpt": "Only compute should_bypass_proxies if needed",
+      "kind": "git",
+      "label": "Nate Prewitt · 0d5347e6",
+      "locator": "0d5347e6281c85059be176fe650b0aa7128f1dcb",
+      "verified": true
+    },
+    "10968357": {
+      "excerpt": "Appropriately handle urllib3's InvalidHeader exception (#5914)",
+      "kind": "git",
+      "label": "Nate Prewitt · 10968357",
+      "locator": "10968357a19a146332c8dfd8e6d17006d746e580",
+      "verified": true
+    },
+    "17e6e27a": {
+      "excerpt": "General cleanup for 2.27.0",
+      "kind": "git",
+      "label": "Nate Prewitt · 17e6e27a",
+      "locator": "17e6e27a93131b7295165408e69b4cadb098b0d7",
+      "verified": true
+    },
+    "1e5fad74": {
+      "excerpt": "Update lock-issues.yml (#5930)",
+      "kind": "git",
+      "label": "Ian Stapleton Cordasco · 1e5fad74",
+      "locator": "1e5fad7433772b648fcbc921e2a79de5c4c6be8b",
+      "verified": true
+    },
+    "24630743": {
+      "excerpt": "Avoid zip extract racing condition by using read+write instead extract (#5707)",
+      "kind": "git",
+      "label": "Bernát Gábor · 24630743",
+      "locator": "24630743cecd3d0e9db7bee7e47381dbadf2d789",
+      "verified": true
+    },
+    "248122a6": {
+      "excerpt": "Add support for 3.10 (#5928)",
+      "kind": "git",
+      "label": "Nate Prewitt · 248122a6",
+      "locator": "248122a69787651ce157ba3b4cac49c3e827ed98",
+      "verified": true
+    },
+    "28d537dd": {
+      "excerpt": "Merge pull request #5917 from nateprewitt/proxy_scheme_unknown_fix",
+      "kind": "git",
+      "label": "Ian Stapleton Cordasco · 28d537dd",
+      "locator": "28d537dde33b35c3b7071afd99122eff3538b42c",
+      "verified": true
+    },
+    "2c2138e8": {
+      "excerpt": "Update setup.py (#5780)",
+      "kind": "git",
+      "label": "Hans96 · 2c2138e8",
+      "locator": "2c2138e811487b13020eb331482fb991fd399d4e",
+      "verified": true
+    },
+    "2d2447e2": {
+      "excerpt": "Catch AttributeError in utils.super_len (#5239)",
+      "kind": "git",
+      "label": "David Hotham · 2d2447e2",
+      "locator": "2d2447e210cf0b9e8c7484bfc6f158de9b24c171",
+      "verified": true
+    },
+    "2d30aeb7": {
+      "excerpt": "Add a test which verifies that ChunkedEncodingError is emitted if an invalid Transfer-Encoding: chunked response is returned. (#5906)",
+      "kind": "git",
+      "label": "Ben Li-Sauerwine · 2d30aeb7",
+      "locator": "2d30aeb7c6d7180b67e2bb01962f3383739a1c62",
+      "verified": true
+    },
+    "2ed84f55": {
+      "excerpt": "Switch LGPL'd chardet for MIT licensed charset_normalizer (#5797)",
+      "kind": "git",
+      "label": "Ash Berlin-Taylor · 2ed84f55",
+      "locator": "2ed84f55b22f19a1e1e8eea2e50963dce62052d3",
+      "verified": true
+    },
+    "33cf965f": {
+      "excerpt": "Allow idna 3.x to be installed on Python 3.x",
+      "kind": "git",
+      "label": "Naor Livne · 33cf965f",
+      "locator": "33cf965f7271ab4978ed551754db37865c4085db",
+      "verified": true
+    },
+    "33d448eb": {
+      "excerpt": "Pin Flask to <2.0 to fix the test suite",
+      "kind": "git",
+      "label": "TAHRI Ahmed R · 33d448eb",
+      "locator": "33d448eb21bbbf643cc1f61493b0b606d8352aea",
+      "verified": true
+    },
+    "4193b95d": {
+      "excerpt": "simplejson.JSONDecodeError may be raised on Py2 and Py3",
+      "kind": "git",
+      "label": "Christian Clauss · 4193b95d",
+      "locator": "4193b95db0e24b298b2c41d404c8b6e45c977ff5",
+      "verified": true
+    },
+    "4ab2550d": {
+      "excerpt": "Add test for default chunked Host header",
+      "kind": "git",
+      "label": "Nate Prewitt · 4ab2550d",
+      "locator": "4ab2550d667651e11229cf7e0489755fe6d998cc",
+      "verified": true
+    },
+    "53514694": {
+      "excerpt": "Add support for brotli decoding (#5783)",
+      "kind": "git",
+      "label": "Дилян Палаузов · 53514694",
+      "locator": "5351469472eccee7ed1a6cae53341446c520d807",
+      "verified": true
+    },
+    "54336568": {
+      "excerpt": "Merge pull request #5777 from cclauss/patch-1",
+      "kind": "git",
+      "label": "Ian Stapleton Cordasco · 54336568",
+      "locator": "54336568789e0ec41f70c800a96384e4fac58dd9",
+      "verified": true
+    },
+    "55da533a": {
+      "excerpt": "Defer the trustme import until inside the fixture",
+      "kind": "git",
+      "label": "Michał Górny · 55da533a",
+      "locator": "55da533a87afe188282b7f8dfbadeb30c21743d8",
+      "verified": true
+    },
+    "60ea7f0c": {
+      "excerpt": "#5677: Rebuild proxies on Session#send",
+      "kind": "git",
+      "label": "Mateus Dubiela Oliveira · 60ea7f0c",
+      "locator": "60ea7f0c2def461a9ddc20e7af0fc90b68dbe0de",
+      "verified": true
+    },
+    "6fbfca90": {
+      "excerpt": "Send only one Host header in chunked request",
+      "kind": "git",
+      "label": "hodbn · 6fbfca90",
+      "locator": "6fbfca90b6029c22da90902e950edd9f6d37a838",
+      "verified": true
+    },
+    "70a13e2a": {
+      "excerpt": "Fix syntax error in lock action (#5912)",
+      "kind": "git",
+      "label": "Nate Prewitt · 70a13e2a",
+      "locator": "70a13e2a263983ac3a3e93591e8cebcf8a2169b1",
+      "verified": true
+    },
+    "7556ea42": {
+      "excerpt": "Merge pull request #5391 from hodbn/fix-5274",
+      "kind": "git",
+      "label": "Nate Prewitt · 7556ea42",
+      "locator": "7556ea421387e7738464b88e0a8c67e0d953ea11",
+      "verified": true
+    },
+    "77d1e9aa": {
+      "excerpt": "Merge pull request #5894 from dbaxa/do-not-re-build-proxies-when-proxies-have-been-provided",
+      "kind": "git",
+      "label": "Nate Prewitt · 77d1e9aa",
+      "locator": "77d1e9aa3e000b40fdf93cfc355e1fe7cc52b6ac",
+      "verified": true
+    },
+    "7adb8686": {
+      "excerpt": "Add thread locker workflow (#5909)",
+      "kind": "git",
+      "label": "Ian Stapleton Cordasco · 7adb8686",
+      "locator": "7adb8686ac011d2172a47d2e777ee1d9b5b9907b",
+      "verified": true
+    },
+    "827b87b9": {
+      "excerpt": "Formatting (#5910)",
+      "kind": "git",
+      "label": "Борис Верховский · 827b87b9",
+      "locator": "827b87b9bee88793051b6c7bb6639bb6d72a0654",
+      "verified": true
+    },
+    "86bbee71": {
+      "excerpt": "Update 3.10-dev to 3.10 and add pypy-3.7",
+      "kind": "git",
+      "label": "Nate Prewitt · 86bbee71",
+      "locator": "86bbee71b286d6d6e968381a7a49a0831d3ab67b",
+      "verified": true
+    },
+    "8c211a96": {
+      "excerpt": "Merge pull request #5681 from mateusduboli/5677",
+      "kind": "git",
+      "label": "Ian Stapleton Cordasco · 8c211a96",
+      "locator": "8c211a96cdbe9fe320d63d9e1ae15c5c07e179f8",
+      "verified": true
+    },
+    "8e764f35": {
+      "excerpt": "Run tox in parallel using -p instead of detox",
+      "kind": "git",
+      "label": "David Glick · 8e764f35",
+      "locator": "8e764f355da30bbbb5906fc5927d77d1a636fe37",
+      "verified": true
+    },
+    "8ea90a5c": {
+      "excerpt": "Shorten the window before we lock threads",
+      "kind": "git",
+      "label": "Ian Stapleton Cordasco · 8ea90a5c",
+      "locator": "8ea90a5ce7b085449a2b5c61743574bf911733ee",
+      "verified": true
+    },
+    "94f9f735": {
+      "excerpt": "Don't mention pip as the reason for supporting py2 (#5940)",
+      "kind": "git",
+      "label": "Борис Верховский · 94f9f735",
+      "locator": "94f9f7357e50f6accf1ec1a87fd3223981e68003",
+      "verified": true
+    },
+    "99b3b492": {
+      "excerpt": "Refactor rebuild_proxies to allow proxy resolution (#5924)",
+      "kind": "git",
+      "label": "Nate Prewitt · 99b3b492",
+      "locator": "99b3b492418d0751ca960178d274f89805095e4c",
+      "verified": true
+    },
+    "a1a6a549": {
+      "excerpt": "v2.26.0",
+      "kind": "git",
+      "label": "Nate Prewitt · a1a6a549",
+      "locator": "a1a6a549a0143d9b32717dbe3d75cd543ae5a4f6",
+      "verified": true
+    },
+    "a5b45edf": {
+      "excerpt": "Update api.rst (#5877)",
+      "kind": "git",
+      "label": "Steve Berdy · a5b45edf",
+      "locator": "a5b45edf2f02e5c91daf0ff779bd5e48cf098a15",
+      "verified": true
+    },
+    "aae78010": {
+      "excerpt": "Time out requests' tests after 10 minutes. (#5916)",
+      "kind": "git",
+      "label": "Ben Li-Sauerwine · aae78010",
+      "locator": "aae78010e987a414c176bddbf474cd554505219c",
+      "verified": true
+    },
+    "ab38e2c7": {
+      "excerpt": "Make the `data` vs `json` parameters more clear (#5382)",
+      "kind": "git",
+      "label": "Greg Dubicki · ab38e2c7",
+      "locator": "ab38e2c72608b95b047b05ccfaca833edb9db1b1",
+      "verified": true
+    },
+    "atomic-write": {
+      "excerpt": "replacer(tmp_name, filename)",
+      "kind": "git",
+      "label": "Bernát Gábor · requests/utils.py",
+      "locator": "24630743cecd3d0e9db7bee7e47381dbadf2d789:requests/utils.py#L275-L275",
+      "verified": true
+    },
+    "b0829a86": {
+      "excerpt": "Merge pull request #6020 from nateprewitt/pypy_37",
+      "kind": "git",
+      "label": "Ian Stapleton Cordasco · b0829a86",
+      "locator": "b0829a869081c2a6180db2cdc41a5676922becd0",
+      "verified": true
+    },
+    "b227e3cb": {
+      "excerpt": "Fix creating non-listening sockets in tests on some platforms (#5890)",
+      "kind": "git",
+      "label": "Michał Górny · b227e3cb",
+      "locator": "b227e3cb82c8d42ea27790d615ecafe12528d3bc",
+      "verified": true
+    },
+    "b351e906": {
+      "excerpt": "Update codeql branch target (#5913)",
+      "kind": "git",
+      "label": "Nate Prewitt · b351e906",
+      "locator": "b351e906b62083b1dcfdb7a6c8aa8a4d3fb55ff4",
+      "verified": true
+    },
+    "c193d974": {
+      "excerpt": "Merge pull request #5993 from davisagli/tox-parallel",
+      "kind": "git",
+      "label": "Ian Stapleton Cordasco · c193d974",
+      "locator": "c193d9742ed58d41252e65a4f57a936683bb8dbd",
+      "verified": true
+    },
+    "ci-matrix": {
+      "excerpt": "python-version: [\"2.7\", \"3.6\", \"3.7\", \"3.8\", \"3.9\", \"3.10\"]",
+      "kind": "git",
+      "label": "Nate Prewitt · .github/workflows/run-tests.yml",
+      "locator": "0192aac24123735b3eaf9b08df46429bb770c283:.github/workflows/run-tests.yml#L12-L12",
+      "verified": true
+    },
+    "ci-timeout": {
+      "excerpt": "timeout-minutes: 10",
+      "kind": "git",
+      "label": "Nate Prewitt · .github/workflows/run-tests.yml",
+      "locator": "0192aac24123735b3eaf9b08df46429bb770c283:.github/workflows/run-tests.yml#L8-L8",
+      "verified": true
+    },
+    "d8829f9f": {
+      "excerpt": "Fix extract_zipped_paths infinite loop when provided invalid unc path (#5851)",
+      "kind": "git",
+      "label": "Thomas Lam · d8829f9f",
+      "locator": "d8829f9f242149174e50f45e021ffb81fbbced70",
+      "verified": true
+    },
+    "db575eee": {
+      "excerpt": "Fix inconsistent exception type in response.json() method (#5856)",
+      "kind": "git",
+      "label": "Steve Berdy · db575eee",
+      "locator": "db575eeedcfdb03bf31285afd3033e301df8b685",
+      "verified": true
+    },
+    "decoder-wrapper": {
+      "excerpt": "class JSONDecodeError(InvalidJSONError, CompatJSONDecodeError):",
+      "kind": "git",
+      "label": "Steve Berdy · requests/exceptions.py",
+      "locator": "db575eeedcfdb03bf31285afd3033e301df8b685:requests/exceptions.py#L34-L34",
+      "verified": true
+    },
+    "e253eba5": {
+      "excerpt": "Stop abusing pytest-httpbin to test commonName support",
+      "kind": "git",
+      "label": "Quentin Pradet · e253eba5",
+      "locator": "e253eba5ed8922affe50089548a15fbda298fefd",
+      "verified": true
+    },
+    "e77dd8de": {
+      "excerpt": "Merge pull request #5990 from mgorny/trustme-test-dep",
+      "kind": "git",
+      "label": "Ian Stapleton Cordasco · e77dd8de",
+      "locator": "e77dd8de6e3b8df024550c02cd041823c4243043",
+      "verified": true
+    },
+    "ef59aa02": {
+      "excerpt": "Move from urlparse to parse_url for prepending schemes",
+      "kind": "git",
+      "label": "Nate Prewitt · ef59aa02",
+      "locator": "ef59aa0227bf463f0ed3d752b26db9b3acc64afb",
+      "verified": true
+    },
+    "explicit-guard": {
+      "excerpt": "if 'proxies' not in kwargs:",
+      "kind": "git",
+      "label": "Nate Prewitt · requests/sessions.py",
+      "locator": "99b3b492418d0751ca960178d274f89805095e4c:requests/sessions.py#L623-L623",
+      "verified": true
+    },
+    "f6c0619d": {
+      "excerpt": "Disable requests[security] and remove 3.5 support references",
+      "kind": "git",
+      "label": "Nate Prewitt · f6c0619d",
+      "locator": "f6c0619d892a41dcf84933810ffda89e9f6b10d4",
+      "verified": true
+    },
+    "f79d1ef4": {
+      "excerpt": "Also update requests.models.Response",
+      "kind": "git",
+      "label": "Christian Clauss · f79d1ef4",
+      "locator": "f79d1ef42f646a1835eda6b1a50c54e7afe56784",
+      "verified": true
+    },
+    "header-deletion": {
+      "excerpt": "del headers['Proxy-Authorization']",
+      "kind": "git",
+      "label": "Nate Prewitt · requests/sessions.py",
+      "locator": "99b3b492418d0751ca960178d274f89805095e4c:requests/sessions.py#L289-L289",
+      "verified": true
+    },
+    "host-guard": {
+      "excerpt": "skip_host = 'Host' in request.headers",
+      "kind": "git",
+      "label": "Nate Prewitt · requests/adapters.py",
+      "locator": "4ab2550d667651e11229cf7e0489755fe6d998cc:requests/adapters.py#L461-L461",
+      "verified": true
+    },
+    "json-writer": {
+      "excerpt": "body = complexjson.dumps(json, allow_nan=False)",
+      "kind": "git",
+      "label": "tallalnparis4ev · requests/models.py",
+      "locator": "05a1a21593c9c8e79393d35fae12c9c27a6f7605:requests/models.py#L471-L471",
+      "verified": true
+    },
+    "proxy-call": {
+      "excerpt": "kwargs.setdefault('proxies', self.rebuild_proxies(request, self.proxies))",
+      "kind": "git",
+      "label": "Mateus Dubiela Oliveira · requests/sessions.py",
+      "locator": "60ea7f0c2def461a9ddc20e7af0fc90b68dbe0de:requests/sessions.py#L636-L636",
+      "verified": true
+    },
+    "readme-purpose": {
+      "excerpt": "**Requests** is a simple, yet elegant, HTTP library.",
+      "kind": "git",
+      "label": "Nate Prewitt · README.md",
+      "locator": "0192aac24123735b3eaf9b08df46429bb770c283:README.md#L3-L3",
+      "verified": true
+    },
+    "release-header": {
+      "excerpt": "2.27.0 (2022-01-03)",
+      "kind": "git",
+      "label": "Nate Prewitt · HISTORY.md",
+      "locator": "0192aac24123735b3eaf9b08df46429bb770c283:HISTORY.md#L9-L9",
+      "verified": true
+    },
+    "text-decoder": {
+      "excerpt": "return complexjson.loads(self.text, **kwargs)",
+      "kind": "git",
+      "label": "Steve Berdy · requests/models.py",
+      "locator": "db575eeedcfdb03bf31285afd3033e301df8b685:requests/models.py#L910-L910",
+      "verified": true
+    },
+    "thread-clock": {
+      "excerpt": "issue-lock-inactive-days: 90",
+      "kind": "git",
+      "label": "Nate Prewitt · .github/workflows/lock-issues.yml",
+      "locator": "0192aac24123735b3eaf9b08df46429bb770c283:.github/workflows/lock-issues.yml#L17-L17",
+      "verified": true
+    },
+    "trust-guard": {
+      "excerpt": "if trust_env and not should_bypass_proxies(url, no_proxy=no_proxy):",
+      "kind": "git",
+      "label": "Nate Prewitt · requests/utils.py",
+      "locator": "0d5347e6281c85059be176fe650b0aa7128f1dcb:requests/utils.py#L853-L853",
+      "verified": true
+    }
+  },
+  "transfers": {
+    "release-27": {
+      "evidence": [
+        "0192aac2",
+        "release-header",
+        "readme-purpose"
+      ],
+      "routes": [
+        "proxy",
+        "runtime"
+      ]
+    }
+  }
+}

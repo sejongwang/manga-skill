@@ -1,0 +1,132 @@
+{
+  "cells": [
+    {
+      "area": [
+        83,
+        237,
+        858,
+        157
+      ],
+      "band": [
+        "top",
+        0.4664
+      ],
+      "frame": [
+        24,
+        69,
+        976,
+        336
+      ],
+      "guide": [
+        24,
+        226,
+        976,
+        179
+      ],
+      "kind": "pic",
+      "node": "cut:event:test-fixtures",
+      "output": [
+        24,
+        226,
+        976,
+        179
+      ],
+      "picture": "test-fixtures/face",
+      "rect": [
+        24,
+        226,
+        976,
+        179
+      ],
+      "speakers": []
+    },
+    {
+      "area": [
+        83,
+        673,
+        858,
+        402
+      ],
+      "band": [
+        "top",
+        0.3171
+      ],
+      "frame": [
+        24,
+        433,
+        976,
+        670
+      ],
+      "guide": [
+        24,
+        645,
+        976,
+        458
+      ],
+      "kind": "pic",
+      "node": "cut:event:test-budget",
+      "output": [
+        24,
+        645,
+        976,
+        458
+      ],
+      "picture": "test-budget/face",
+      "rect": [
+        24,
+        645,
+        976,
+        458
+      ],
+      "speakers": []
+    },
+    {
+      "area": [
+        83,
+        1299,
+        858,
+        157
+      ],
+      "band": [
+        "top",
+        0.4664
+      ],
+      "frame": [
+        24,
+        1131,
+        976,
+        336
+      ],
+      "guide": [
+        24,
+        1288,
+        976,
+        179
+      ],
+      "kind": "pic",
+      "node": "cut:event:thread-lock",
+      "output": [
+        24,
+        1288,
+        976,
+        179
+      ],
+      "picture": "thread-lock/face",
+      "rect": [
+        24,
+        1288,
+        976,
+        179
+      ],
+      "speakers": []
+    }
+  ],
+  "lettering": "overlay",
+  "node": "cut:route:workbench",
+  "registration": "red-frames/v1",
+  "sheet": "cut_route_workbench-80452850",
+  "size": [
+    1024,
+    1536
+  ]
+}

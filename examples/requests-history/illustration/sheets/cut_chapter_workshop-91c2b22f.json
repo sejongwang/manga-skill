@@ -1,0 +1,132 @@
+{
+  "cells": [
+    {
+      "area": [
+        46,
+        514,
+        317,
+        240
+      ],
+      "band": [
+        "top",
+        0.472
+      ],
+      "frame": [
+        24,
+        253,
+        361,
+        518
+      ],
+      "guide": [
+        24,
+        497,
+        361,
+        274
+      ],
+      "kind": "pic",
+      "node": "cut:route:files",
+      "output": [
+        24,
+        497,
+        361,
+        274
+      ],
+      "picture": "cut:route:files/cover",
+      "rect": [
+        24,
+        497,
+        361,
+        274
+      ],
+      "speakers": []
+    },
+    {
+      "area": [
+        451,
+        435,
+        634,
+        314
+      ],
+      "band": [
+        "top",
+        0.3087
+      ],
+      "frame": [
+        407,
+        253,
+        722,
+        518
+      ],
+      "guide": [
+        407,
+        413,
+        722,
+        358
+      ],
+      "kind": "pic",
+      "node": "cut:route:runtime",
+      "output": [
+        407,
+        413,
+        722,
+        358
+      ],
+      "picture": "cut:route:runtime/cover",
+      "rect": [
+        407,
+        413,
+        722,
+        358
+      ],
+      "speakers": []
+    },
+    {
+      "area": [
+        1173,
+        514,
+        317,
+        240
+      ],
+      "band": [
+        "top",
+        0.472
+      ],
+      "frame": [
+        1151,
+        253,
+        361,
+        518
+      ],
+      "guide": [
+        1151,
+        497,
+        361,
+        274
+      ],
+      "kind": "pic",
+      "node": "cut:route:workbench",
+      "output": [
+        1151,
+        497,
+        361,
+        274
+      ],
+      "picture": "cut:route:workbench/cover",
+      "rect": [
+        1151,
+        497,
+        361,
+        274
+      ],
+      "speakers": []
+    }
+  ],
+  "lettering": "overlay",
+  "node": "cut:chapter:workshop",
+  "registration": "red-frames/v1",
+  "sheet": "cut_chapter_workshop-91c2b22f",
+  "size": [
+    1536,
+    1024
+  ]
+}

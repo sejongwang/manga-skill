@@ -1,0 +1,95 @@
+{
+  "cells": [
+    {
+      "area": [
+        211,
+        232,
+        602,
+        142
+      ],
+      "band": [
+        "top",
+        0.55
+      ],
+      "frame": [
+        169,
+        24,
+        686,
+        360
+      ],
+      "guide": [
+        169,
+        222,
+        686,
+        162
+      ],
+      "kind": "talk",
+      "node": "cut:event:proxy-entry/why",
+      "output": [
+        169,
+        222,
+        686,
+        162
+      ],
+      "picture": "proxy-entry/why",
+      "rect": [
+        169,
+        222,
+        686,
+        162
+      ],
+      "speakers": [
+        "A",
+        "B"
+      ]
+    },
+    {
+      "area": [
+        211,
+        620,
+        602,
+        835
+      ],
+      "band": [
+        "top",
+        0.14
+      ],
+      "frame": [
+        169,
+        408,
+        686,
+        1104
+      ],
+      "guide": [
+        169,
+        563,
+        686,
+        949
+      ],
+      "kind": "pic",
+      "node": "cut:event:proxy-entry/defaults",
+      "output": [
+        169,
+        563,
+        686,
+        949
+      ],
+      "picture": "proxy-entry/defaults",
+      "rect": [
+        169,
+        563,
+        686,
+        949
+      ],
+      "speakers": []
+    }
+  ],
+  "lettering": "overlay",
+  "node": "cut:event:proxy-entry",
+  "registration": "red-frames/v1",
+  "sheet": "cut_event_proxy-entry-5164d52c",
+  "size": [
+    1024,
+    1536
+  ]
+}

@@ -1,0 +1,92 @@
+{
+  "cells": [
+    {
+      "area": [
+        99,
+        282,
+        396,
+        672
+      ],
+      "band": [
+        "top",
+        0.2174
+      ],
+      "frame": [
+        72,
+        24,
+        450,
+        976
+      ],
+      "guide": [
+        72,
+        236,
+        450,
+        764
+      ],
+      "kind": "pic",
+      "node": "cut:event:archive-write/collision",
+      "output": [
+        72,
+        236,
+        450,
+        764
+      ],
+      "picture": "archive-write/collision",
+      "rect": [
+        72,
+        236,
+        450,
+        764
+      ],
+      "speakers": []
+    },
+    {
+      "area": [
+        605,
+        282,
+        804,
+        672
+      ],
+      "band": [
+        "top",
+        0.2174
+      ],
+      "frame": [
+        550,
+        24,
+        914,
+        976
+      ],
+      "guide": [
+        550,
+        236,
+        914,
+        764
+      ],
+      "kind": "pic",
+      "node": "cut:event:archive-write/replace",
+      "output": [
+        550,
+        236,
+        914,
+        764
+      ],
+      "picture": "archive-write/replace",
+      "rect": [
+        550,
+        236,
+        914,
+        764
+      ],
+      "speakers": []
+    }
+  ],
+  "lettering": "overlay",
+  "node": "cut:event:archive-write",
+  "registration": "red-frames/v1",
+  "sheet": "cut_event_archive-write-e56a5e92",
+  "size": [
+    1536,
+    1024
+  ]
+}

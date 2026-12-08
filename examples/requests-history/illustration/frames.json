@@ -1,0 +1,4555 @@
+{
+  "layoutFingerprint": {
+    "chooseFramesSha256": "a93d1f103a95e69d4cb70088f6b69e31d4a20202e767f34f5f058536ec3cd50c",
+    "pageMode": "in-place",
+    "planSha256": "f05937b4875fbc85bc9e82499fdab43f62ebee2bb5c201ff4d89ad4d45934873",
+    "scriptSha256": "763e79abb6197c80458a6dbcc2bda8bc5cfcbc3b4c5e257fa93e319502984884",
+    "visualScriptSha256": "1829467803baf3fe417b011c8d3a36212a160cb2fefe80a58d697a4aa2958519"
+  },
+  "lettering": "overlay",
+  "nodes": {
+    "cut:chapter:network": {
+      "ar": 0.9324,
+      "artAr": 1.172,
+      "box": [
+        0,
+        0,
+        276,
+        296
+      ],
+      "depth": 1,
+      "emphasisType": "gi",
+      "frame": "r0(Lc0(LL))",
+      "gap": 8,
+      "grade": "large",
+      "how": {
+        "cost": 0.15,
+        "dist": 0,
+        "inferredType": "gi",
+        "inversions": 0,
+        "monoOk": true,
+        "nbPen": 0,
+        "pool": 46,
+        "shapePenalty": 0,
+        "source": "inner",
+        "stretch": 0,
+        "ties": 0,
+        "typeMatch": true
+      },
+      "kids": [
+        "cut:route:proxy",
+        "cut:route:json",
+        "cut:route:wire"
+      ],
+      "localGap": 6.8819,
+      "marks": [
+        0
+      ],
+      "pageMode": "in-place",
+      "parent": "cut:root",
+      "preferShape": "any",
+      "requestedType": "gi",
+      "shapeBucket": "square",
+      "sig": "211",
+      "stage": [
+        320.84,
+        344.09
+      ],
+      "stageBox": [
+        0,
+        0,
+        276,
+        296
+      ]
+    },
+    "cut:chapter:workshop": {
+      "ar": 2.875,
+      "artAr": 6.389,
+      "box": [
+        0,
+        304,
+        276,
+        96
+      ],
+      "depth": 1,
+      "emphasisType": "jeon",
+      "frame": "c8(LLL)",
+      "gap": 8,
+      "grade": "medium",
+      "how": {
+        "cost": 0.15,
+        "dist": 0,
+        "inferredType": "jeon",
+        "inversions": 0,
+        "monoOk": true,
+        "nbPen": 0,
+        "pool": 13,
+        "shapePenalty": 0,
+        "source": "inner",
+        "stretch": 0,
+        "ties": 0,
+        "typeMatch": true
+      },
+      "kids": [
+        "cut:route:files",
+        "cut:route:runtime",
+        "cut:route:workbench"
+      ],
+      "localGap": 3.9192,
+      "marks": [
+        1
+      ],
+      "pageMode": "in-place",
+      "parent": "cut:root",
+      "preferShape": "any",
+      "requestedType": "jeon",
+      "shapeBucket": "wide",
+      "sig": "121",
+      "stage": [
+        563.38,
+        195.96
+      ],
+      "stageBox": [
+        0,
+        304,
+        276,
+        96
+      ]
+    },
+    "cut:event:archive-length": {
+      "ar": 0.6921,
+      "artAr": 1.318,
+      "box": [
+        34.486,
+        352.9658,
+        32.5544,
+        47.0342
+      ],
+      "depth": 3,
+      "grade": "medium",
+      "kids": [],
+      "pageMode": "in-place",
+      "parent": "cut:route:files",
+      "preferShape": "any",
+      "requestedType": "gyeol",
+      "shapeBucket": "square",
+      "stageBox": [
+        142.83,
+        202.805,
+        134.83,
+        194.805
+      ]
+    },
+    "cut:event:archive-walk": {
+      "ar": 0.6921,
+      "artAr": 1.318,
+      "box": [
+        0,
+        352.9658,
+        32.5544,
+        47.0342
+      ],
+      "depth": 3,
+      "grade": "medium",
+      "kids": [],
+      "pageMode": "in-place",
+      "parent": "cut:route:files",
+      "preferShape": "any",
+      "requestedType": "gyeol",
+      "shapeBucket": "square",
+      "stageBox": [
+        0,
+        202.805,
+        134.83,
+        194.805
+      ]
+    },
+    "cut:event:archive-write": {
+      "ar": 1.4254,
+      "artAr": 1.847,
+      "box": [
+        0,
+        304,
+        67.0404,
+        47.0342
+      ],
+      "depth": 3,
+      "emphasisType": "gyeol",
+      "frame": "c1(LL)",
+      "gap": 8,
+      "grade": "large",
+      "how": {
+        "cost": 0.681,
+        "dist": 1,
+        "inferredType": "gyeol",
+        "inversions": 0,
+        "monoOk": true,
+        "nbPen": 0,
+        "pool": 4,
+        "shapePenalty": 0,
+        "source": "inner",
+        "stretch": 0,
+        "ties": 0,
+        "typeMatch": true
+      },
+      "kids": [
+        "cut:event:archive-write/collision",
+        "cut:event:archive-write/replace"
+      ],
+      "localGap": 1.352,
+      "marks": [
+        1
+      ],
+      "pageMode": "in-place",
+      "parent": "cut:route:files",
+      "preferShape": "any",
+      "requestedType": "gyeol",
+      "shapeBucket": "wide",
+      "sig": "22",
+      "stage": [
+        396.69,
+        278.31
+      ],
+      "stageBox": [
+        0,
+        0,
+        277.66,
+        194.805
+      ]
+    },
+    "cut:event:archive-write/collision": {
+      "ar": 0.4607,
+      "artAr": 0.589,
+      "box": [
+        0,
+        304,
+        21.6708,
+        47.0342
+      ],
+      "depth": 4,
+      "grade": "medium",
+      "kids": [],
+      "pageMode": "in-place",
+      "parent": "cut:event:archive-write",
+      "preferShape": "any",
+      "requestedType": null,
+      "shapeBucket": "tall",
+      "stageBox": [
+        0,
+        0,
+        128.23,
+        278.31
+      ]
+    },
+    "cut:event:archive-write/replace": {
+      "ar": 0.9359,
+      "artAr": 1.196,
+      "box": [
+        23.0228,
+        304,
+        44.0176,
+        47.0342
+      ],
+      "depth": 4,
+      "grade": "large",
+      "kids": [],
+      "pageMode": "in-place",
+      "parent": "cut:event:archive-write",
+      "preferShape": "any",
+      "requestedType": null,
+      "shapeBucket": "square",
+      "stageBox": [
+        136.23,
+        0,
+        260.46,
+        278.31
+      ]
+    },
+    "cut:event:json-docs": {
+      "ar": 0.9292,
+      "artAr": 1.704,
+      "box": [
+        68.9585,
+        151.441,
+        65.6005,
+        70.6005
+      ],
+      "depth": 3,
+      "grade": "medium",
+      "kids": [],
+      "pageMode": "in-place",
+      "parent": "cut:route:json",
+      "preferShape": "any",
+      "requestedType": "gyeol",
+      "shapeBucket": "wide",
+      "stageBox": [
+        164.285,
+        0,
+        156.285,
+        168.195
+      ]
+    },
+    "cut:event:json-error": {
+      "ar": 1.9059,
+      "artAr": 2.977,
+      "box": [
+        0,
+        225.3995,
+        134.559,
+        70.6005
+      ],
+      "depth": 3,
+      "emphasisType": "gyeol",
+      "frame": "c3(LL)",
+      "gap": 8,
+      "grade": "large",
+      "how": {
+        "cost": 0.687,
+        "dist": 0,
+        "inferredType": "gyeol",
+        "inversions": 0,
+        "monoOk": true,
+        "nbPen": 0,
+        "pool": 5,
+        "shapePenalty": 0,
+        "source": "inner",
+        "stretch": 0,
+        "ties": 0,
+        "typeMatch": true
+      },
+      "kids": [
+        "cut:event:json-error/invalid",
+        "cut:event:json-error/catch"
+      ],
+      "localGap": 2.3467,
+      "marks": [
+        1
+      ],
+      "pageMode": "in-place",
+      "parent": "cut:route:json",
+      "preferShape": "any",
+      "requestedType": "gyeol",
+      "shapeBucket": "wide",
+      "sig": "12",
+      "stage": [
+        458.71,
+        240.68
+      ],
+      "stageBox": [
+        0,
+        176.195,
+        320.57,
+        168.195
+      ]
+    },
+    "cut:event:json-error/catch": {
+      "ar": 1.4128,
+      "artAr": 1.733,
+      "box": [
+        34.8131,
+        225.3995,
+        99.7459,
+        70.6005
+      ],
+      "depth": 4,
+      "emphasisType": "gyeol",
+      "frame": "c1(LL)",
+      "gap": 8,
+      "grade": "large",
+      "how": {
+        "cost": 0.708,
+        "dist": 1,
+        "inferredType": "gyeol",
+        "inversions": 0,
+        "monoOk": true,
+        "nbPen": 0,
+        "pool": 4,
+        "shapePenalty": 0,
+        "source": "inner",
+        "stretch": 0,
+        "ties": 0,
+        "typeMatch": true
+      },
+      "kids": [
+        "cut:event:json-error/catch/selected",
+        "cut:event:json-error/catch/inherit"
+      ],
+      "localGap": 2.0205,
+      "marks": [
+        1
+      ],
+      "pageMode": "in-place",
+      "parent": "cut:event:json-error",
+      "preferShape": "any",
+      "requestedType": "gyeol",
+      "shapeBucket": "wide",
+      "sig": "22",
+      "stage": [
+        394.94,
+        279.54
+      ],
+      "stageBox": [
+        118.6775,
+        0,
+        340.0325,
+        240.68
+      ]
+    },
+    "cut:event:json-error/catch/inherit": {
+      "ar": 0.9276,
+      "artAr": 1.103,
+      "box": [
+        69.072,
+        225.3995,
+        65.487,
+        70.6005
+      ],
+      "depth": 5,
+      "grade": "large",
+      "kids": [],
+      "pageMode": "in-place",
+      "parent": "cut:event:json-error/catch",
+      "preferShape": "any",
+      "requestedType": null,
+      "shapeBucket": "square",
+      "stageBox": [
+        135.6467,
+        0,
+        259.2933,
+        279.54
+      ]
+    },
+    "cut:event:json-error/catch/selected": {
+      "ar": 0.4566,
+      "artAr": 0.629,
+      "box": [
+        34.8131,
+        225.3995,
+        32.2384,
+        70.6005
+      ],
+      "depth": 5,
+      "grade": "medium",
+      "kids": [],
+      "pageMode": "in-place",
+      "parent": "cut:event:json-error/catch",
+      "preferShape": "any",
+      "requestedType": null,
+      "shapeBucket": "tall",
+      "stageBox": [
+        0,
+        0,
+        127.6467,
+        279.54
+      ]
+    },
+    "cut:event:json-error/invalid": {
+      "ar": 0.4599,
+      "artAr": 0.674,
+      "box": [
+        0,
+        225.3995,
+        32.4664,
+        70.6005
+      ],
+      "depth": 4,
+      "grade": "medium",
+      "kids": [],
+      "pageMode": "in-place",
+      "parent": "cut:event:json-error",
+      "preferShape": "any",
+      "requestedType": null,
+      "shapeBucket": "tall",
+      "stageBox": [
+        0,
+        0,
+        110.6775,
+        240.68
+      ]
+    },
+    "cut:event:json-input": {
+      "ar": 0.9292,
+      "artAr": 1.704,
+      "box": [
+        0,
+        151.441,
+        65.6005,
+        70.6005
+      ],
+      "depth": 3,
+      "emphasisType": "gyeol",
+      "frame": "r1(LL)",
+      "gap": 8,
+      "grade": "medium",
+      "how": {
+        "cost": 0.555,
+        "dist": 1,
+        "inferredType": "gyeol",
+        "inversions": 0,
+        "monoOk": true,
+        "nbPen": 0,
+        "pool": 4,
+        "shapePenalty": 0,
+        "source": "inner",
+        "stretch": 0,
+        "ties": 0,
+        "typeMatch": true
+      },
+      "kids": [
+        "cut:event:json-input/numbers",
+        "cut:event:json-input/reject"
+      ],
+      "localGap": 1.6386,
+      "marks": [
+        1
+      ],
+      "pageMode": "in-place",
+      "parent": "cut:route:json",
+      "preferShape": "any",
+      "requestedType": "gyeol",
+      "shapeBucket": "wide",
+      "sig": "22",
+      "stage": [
+        320.28,
+        344.69
+      ],
+      "stageBox": [
+        0,
+        0,
+        156.285,
+        168.195
+      ]
+    },
+    "cut:event:json-input/numbers": {
+      "ar": 2.8881,
+      "artAr": 4.824,
+      "box": [
+        0,
+        151.441,
+        65.6005,
+        22.7142
+      ],
+      "depth": 4,
+      "grade": "medium",
+      "kids": [],
+      "pageMode": "in-place",
+      "parent": "cut:event:json-input",
+      "preferShape": "any",
+      "requestedType": null,
+      "shapeBucket": "wide",
+      "stageBox": [
+        0,
+        0,
+        320.28,
+        110.8967
+      ]
+    },
+    "cut:event:json-input/reject": {
+      "ar": 1.4185,
+      "artAr": 1.767,
+      "box": [
+        0,
+        175.7938,
+        65.6005,
+        46.2477
+      ],
+      "depth": 4,
+      "grade": "large",
+      "kids": [],
+      "pageMode": "in-place",
+      "parent": "cut:event:json-input",
+      "preferShape": "any",
+      "requestedType": null,
+      "shapeBucket": "wide",
+      "stageBox": [
+        0,
+        118.8967,
+        320.28,
+        225.7933
+      ]
+    },
+    "cut:event:proxy-entry": {
+      "ar": 0.4607,
+      "artAr": 0.616,
+      "box": [
+        0,
+        0,
+        66.5953,
+        144.559
+      ],
+      "depth": 3,
+      "emphasisType": "gyeol",
+      "frame": "r3(LL)",
+      "gap": 8,
+      "grade": "medium",
+      "how": {
+        "cost": 0,
+        "dist": 0,
+        "inferredType": "gyeol",
+        "inversions": 0,
+        "monoOk": true,
+        "nbPen": 0,
+        "pool": 5,
+        "shapePenalty": 0,
+        "source": "inner",
+        "stretch": 0,
+        "ties": 0,
+        "typeMatch": true
+      },
+      "kids": [
+        "cut:event:proxy-entry/why",
+        "cut:event:proxy-entry/defaults"
+      ],
+      "localGap": 2.3624,
+      "marks": [
+        1
+      ],
+      "pageMode": "in-place",
+      "parent": "cut:route:proxy",
+      "preferShape": "any",
+      "requestedType": "gyeol",
+      "shapeBucket": "tall",
+      "sig": "12",
+      "stage": [
+        225.52,
+        489.54
+      ],
+      "stageBox": [
+        0,
+        0,
+        110.7775,
+        240.47
+      ]
+    },
+    "cut:event:proxy-entry/defaults": {
+      "ar": 0.621,
+      "artAr": 0.722,
+      "box": [
+        0,
+        37.3209,
+        66.5953,
+        107.2381
+      ],
+      "depth": 4,
+      "grade": "large",
+      "kids": [],
+      "pageMode": "in-place",
+      "parent": "cut:event:proxy-entry",
+      "preferShape": "any",
+      "requestedType": null,
+      "shapeBucket": "square",
+      "stageBox": [
+        0,
+        126.385,
+        225.52,
+        363.155
+      ]
+    },
+    "cut:event:proxy-entry/why": {
+      "ar": 1.905,
+      "artAr": 4.233,
+      "box": [
+        0,
+        0,
+        66.5953,
+        34.9586
+      ],
+      "depth": 4,
+      "grade": "medium",
+      "kids": [],
+      "pageMode": "in-place",
+      "parent": "cut:event:proxy-entry",
+      "preferShape": "any",
+      "requestedType": null,
+      "shapeBucket": "wide",
+      "stageBox": [
+        0,
+        0,
+        225.52,
+        118.385
+      ]
+    },
+    "cut:event:proxy-split": {
+      "ar": 0.9214,
+      "artAr": 1.351,
+      "box": [
+        71.4047,
+        0,
+        133.1907,
+        144.559
+      ],
+      "depth": 3,
+      "emphasisType": "gyeol",
+      "frame": "r1(LL)",
+      "gap": 8,
+      "grade": "large",
+      "how": {
+        "cost": 0.53,
+        "dist": 1,
+        "inferredType": "gyeol",
+        "inversions": 0,
+        "monoOk": true,
+        "nbPen": 0,
+        "pool": 3,
+        "shapePenalty": 0,
+        "source": "inner",
+        "stretch": 0,
+        "ties": 0,
+        "typeMatch": true
+      },
+      "kids": [
+        "cut:event:proxy-split/eager",
+        "cut:event:proxy-split/split"
+      ],
+      "localGap": 3.3409,
+      "marks": [
+        1
+      ],
+      "pageMode": "in-place",
+      "parent": "cut:route:proxy",
+      "preferShape": "any",
+      "requestedType": "gyeol",
+      "shapeBucket": "square",
+      "sig": "22",
+      "stage": [
+        318.93,
+        346.15
+      ],
+      "stageBox": [
+        118.7775,
+        0,
+        221.555,
+        240.47
+      ]
+    },
+    "cut:event:proxy-split/eager": {
+      "ar": 2.8633,
+      "artAr": 4.768,
+      "box": [
+        71.4047,
+        0,
+        133.1907,
+        46.5159
+      ],
+      "depth": 4,
+      "grade": "medium",
+      "kids": [],
+      "pageMode": "in-place",
+      "parent": "cut:event:proxy-split",
+      "preferShape": "any",
+      "requestedType": null,
+      "shapeBucket": "wide",
+      "stageBox": [
+        0,
+        0,
+        318.93,
+        111.3833
+      ]
+    },
+    "cut:event:proxy-split/split": {
+      "ar": 1.4064,
+      "artAr": 1.75,
+      "box": [
+        71.4047,
+        49.8568,
+        133.1907,
+        94.7022
+      ],
+      "depth": 4,
+      "emphasisType": "gyeol",
+      "frame": "c1(LL)",
+      "gap": 8,
+      "grade": "large",
+      "how": {
+        "cost": 0.722,
+        "dist": 1,
+        "inferredType": "gyeol",
+        "inversions": 0,
+        "monoOk": true,
+        "nbPen": 0,
+        "pool": 4,
+        "shapePenalty": 0,
+        "source": "inner",
+        "stretch": 0,
+        "ties": 0,
+        "typeMatch": true
+      },
+      "kids": [
+        "cut:event:proxy-split/split/given",
+        "cut:event:proxy-split/split/absent"
+      ],
+      "localGap": 2.7041,
+      "marks": [
+        1
+      ],
+      "pageMode": "in-place",
+      "parent": "cut:event:proxy-split",
+      "preferShape": "any",
+      "requestedType": "gyeol",
+      "shapeBucket": "wide",
+      "sig": "22",
+      "stage": [
+        394.04,
+        280.17
+      ],
+      "stageBox": [
+        0,
+        119.3833,
+        318.93,
+        226.7667
+      ]
+    },
+    "cut:event:proxy-split/split/absent": {
+      "ar": 0.9233,
+      "artAr": 1.178,
+      "box": [
+        117.1537,
+        49.8568,
+        87.4417,
+        94.7022
+      ],
+      "depth": 5,
+      "grade": "large",
+      "kids": [],
+      "pageMode": "in-place",
+      "parent": "cut:event:proxy-split/split",
+      "preferShape": "any",
+      "requestedType": null,
+      "shapeBucket": "square",
+      "stageBox": [
+        135.3467,
+        0,
+        258.6933,
+        280.17
+      ]
+    },
+    "cut:event:proxy-split/split/given": {
+      "ar": 0.4545,
+      "artAr": 0.625,
+      "box": [
+        71.4047,
+        49.8568,
+        43.0448,
+        94.7022
+      ],
+      "depth": 5,
+      "grade": "medium",
+      "kids": [],
+      "pageMode": "in-place",
+      "parent": "cut:event:proxy-split/split",
+      "preferShape": "any",
+      "requestedType": null,
+      "shapeBucket": "tall",
+      "stageBox": [
+        0,
+        0,
+        127.3467,
+        280.17
+      ]
+    },
+    "cut:event:proxy-url": {
+      "ar": 0.7087,
+      "artAr": 1.575,
+      "box": [
+        209.4047,
+        0,
+        66.5953,
+        93.9681
+      ],
+      "depth": 3,
+      "grade": "medium",
+      "kids": [],
+      "pageMode": "in-place",
+      "parent": "cut:route:proxy",
+      "preferShape": "any",
+      "requestedType": "gyeol",
+      "shapeBucket": "wide",
+      "stageBox": [
+        348.3325,
+        0,
+        110.7775,
+        156.3133
+      ]
+    },
+    "cut:event:release-27": {
+      "ar": 1.8875,
+      "artAr": 4.194,
+      "box": [
+        117.019,
+        353.3658,
+        88.0214,
+        46.6342
+      ],
+      "depth": 3,
+      "grade": "large",
+      "kids": [],
+      "pageMode": "in-place",
+      "parent": "cut:route:runtime",
+      "preferShape": "any",
+      "requestedType": "gyeol",
+      "shapeBucket": "wide",
+      "stageBox": [
+        134.89,
+        144.575,
+        257.78,
+        136.575
+      ]
+    },
+    "cut:event:runtime-26": {
+      "ar": 1.4083,
+      "artAr": 3.129,
+      "box": [
+        139.3658,
+        304,
+        65.6746,
+        46.6342
+      ],
+      "depth": 3,
+      "grade": "medium",
+      "kids": [],
+      "pageMode": "in-place",
+      "parent": "cut:route:runtime",
+      "preferShape": "any",
+      "requestedType": "gyeol",
+      "shapeBucket": "wide",
+      "stageBox": [
+        200.335,
+        0,
+        192.335,
+        136.575
+      ]
+    },
+    "cut:event:runtime-codecs": {
+      "ar": 1.4083,
+      "artAr": 2.528,
+      "box": [
+        70.9596,
+        304,
+        65.6746,
+        46.6342
+      ],
+      "depth": 3,
+      "grade": "medium",
+      "kids": [],
+      "pageMode": "in-place",
+      "parent": "cut:route:runtime",
+      "preferShape": "any",
+      "requestedType": "gyeol",
+      "shapeBucket": "wide",
+      "stageBox": [
+        0,
+        0,
+        192.335,
+        136.575
+      ]
+    },
+    "cut:event:runtime-matrix": {
+      "ar": 0.9291,
+      "artAr": 2.065,
+      "box": [
+        70.9596,
+        353.3658,
+        43.3278,
+        46.6342
+      ],
+      "depth": 3,
+      "grade": "medium",
+      "kids": [],
+      "pageMode": "in-place",
+      "parent": "cut:route:runtime",
+      "preferShape": "any",
+      "requestedType": "gyeol",
+      "shapeBucket": "wide",
+      "stageBox": [
+        0,
+        144.575,
+        126.89,
+        136.575
+      ]
+    },
+    "cut:event:test-budget": {
+      "ar": 1.4552,
+      "artAr": 2.131,
+      "box": [
+        208.9596,
+        328.9658,
+        67.0404,
+        46.0685
+      ],
+      "depth": 3,
+      "grade": "large",
+      "kids": [],
+      "pageMode": "in-place",
+      "parent": "cut:route:workbench",
+      "preferShape": "any",
+      "requestedType": "gyeol",
+      "shapeBucket": "wide",
+      "stageBox": [
+        0,
+        103.4025,
+        277.66,
+        190.805
+      ]
+    },
+    "cut:event:test-fixtures": {
+      "ar": 2.9105,
+      "artAr": 5.454,
+      "box": [
+        208.9596,
+        304,
+        67.0404,
+        23.0342
+      ],
+      "depth": 3,
+      "grade": "medium",
+      "kids": [],
+      "pageMode": "in-place",
+      "parent": "cut:route:workbench",
+      "preferShape": "any",
+      "requestedType": "gyeol",
+      "shapeBucket": "wide",
+      "stageBox": [
+        0,
+        0,
+        277.66,
+        95.4025
+      ]
+    },
+    "cut:event:thread-lock": {
+      "ar": 2.9105,
+      "artAr": 5.454,
+      "box": [
+        208.9596,
+        376.9658,
+        67.0404,
+        23.0342
+      ],
+      "depth": 3,
+      "grade": "medium",
+      "kids": [],
+      "pageMode": "in-place",
+      "parent": "cut:route:workbench",
+      "preferShape": "any",
+      "requestedType": "gyeol",
+      "shapeBucket": "wide",
+      "stageBox": [
+        0,
+        302.2075,
+        277.66,
+        95.4025
+      ]
+    },
+    "cut:event:wire-chunks": {
+      "ar": 0.5877,
+      "artAr": 1.306,
+      "box": [
+        187.973,
+        151.441,
+        41.495,
+        70.6005
+      ],
+      "depth": 3,
+      "grade": "medium",
+      "kids": [],
+      "pageMode": "in-place",
+      "parent": "cut:route:wire",
+      "preferShape": "any",
+      "requestedType": "gyeol",
+      "shapeBucket": "square",
+      "stageBox": [
+        110.8567,
+        0,
+        98.8567,
+        168.195
+      ]
+    },
+    "cut:event:wire-compress": {
+      "ar": 0.6115,
+      "artAr": 1.122,
+      "box": [
+        141.441,
+        151.441,
+        43.174,
+        70.6005
+      ],
+      "depth": 3,
+      "grade": "medium",
+      "kids": [],
+      "pageMode": "in-place",
+      "parent": "cut:route:wire",
+      "preferShape": "any",
+      "requestedType": "gyeol",
+      "shapeBucket": "square",
+      "stageBox": [
+        0,
+        0,
+        102.8567,
+        168.195
+      ]
+    },
+    "cut:event:wire-header": {
+      "ar": 0.6115,
+      "artAr": 1.359,
+      "box": [
+        232.826,
+        151.441,
+        43.174,
+        70.6005
+      ],
+      "depth": 3,
+      "grade": "medium",
+      "kids": [],
+      "pageMode": "in-place",
+      "parent": "cut:route:wire",
+      "preferShape": "any",
+      "requestedType": "gyeol",
+      "shapeBucket": "square",
+      "stageBox": [
+        217.7133,
+        0,
+        102.8567,
+        168.195
+      ]
+    },
+    "cut:event:wire-host": {
+      "ar": 1.9059,
+      "artAr": 2.977,
+      "box": [
+        141.441,
+        225.3995,
+        134.559,
+        70.6005
+      ],
+      "depth": 3,
+      "emphasisType": "gyeol",
+      "frame": "c3(LL)",
+      "gap": 8,
+      "grade": "large",
+      "how": {
+        "cost": 0.687,
+        "dist": 0,
+        "inferredType": "gyeol",
+        "inversions": 0,
+        "monoOk": true,
+        "nbPen": 0,
+        "pool": 5,
+        "shapePenalty": 0,
+        "source": "inner",
+        "stretch": 0,
+        "ties": 0,
+        "typeMatch": true
+      },
+      "kids": [
+        "cut:event:wire-host/default",
+        "cut:event:wire-host/explicit"
+      ],
+      "localGap": 2.3467,
+      "marks": [
+        1
+      ],
+      "pageMode": "in-place",
+      "parent": "cut:route:wire",
+      "preferShape": "any",
+      "requestedType": "gyeol",
+      "shapeBucket": "wide",
+      "sig": "12",
+      "stage": [
+        458.71,
+        240.68
+      ],
+      "stageBox": [
+        0,
+        176.195,
+        320.57,
+        168.195
+      ]
+    },
+    "cut:event:wire-host/default": {
+      "ar": 0.4599,
+      "artAr": 0.747,
+      "box": [
+        141.441,
+        225.3995,
+        32.4664,
+        70.6005
+      ],
+      "depth": 4,
+      "grade": "medium",
+      "kids": [],
+      "pageMode": "in-place",
+      "parent": "cut:event:wire-host",
+      "preferShape": "any",
+      "requestedType": null,
+      "shapeBucket": "square",
+      "stageBox": [
+        0,
+        0,
+        110.6775,
+        240.68
+      ]
+    },
+    "cut:event:wire-host/explicit": {
+      "ar": 1.4128,
+      "artAr": 1.733,
+      "box": [
+        176.2541,
+        225.3995,
+        99.7459,
+        70.6005
+      ],
+      "depth": 4,
+      "grade": "large",
+      "kids": [],
+      "pageMode": "in-place",
+      "parent": "cut:event:wire-host",
+      "preferShape": "any",
+      "requestedType": null,
+      "shapeBucket": "wide",
+      "stageBox": [
+        118.6775,
+        0,
+        340.0325,
+        240.68
+      ]
+    },
+    "cut:link:proxy:release-27": {
+      "ar": 1.4546,
+      "artAr": 2.324,
+      "box": [
+        209.4047,
+        98.7773,
+        66.5953,
+        45.7817
+      ],
+      "depth": 3,
+      "grade": "small",
+      "kids": [],
+      "pageMode": "in-place",
+      "parent": "cut:route:proxy",
+      "preferShape": "any",
+      "requestedType": null,
+      "shapeBucket": "wide",
+      "stageBox": [
+        348.3325,
+        164.3133,
+        110.7775,
+        76.1567
+      ]
+    },
+    "cut:root": {
+      "ar": 0.69,
+      "artAr": 0.813,
+      "box": [
+        0,
+        0,
+        276,
+        400
+      ],
+      "depth": 0,
+      "emphasisType": "gi",
+      "frame": "r4(LL)",
+      "gap": 8,
+      "grade": "large",
+      "how": {
+        "cost": 0.542,
+        "dist": 0,
+        "inferredType": "gi",
+        "inversions": 0,
+        "monoOk": true,
+        "nbPen": 0,
+        "pool": 5,
+        "shapePenalty": 0,
+        "source": "inner",
+        "stretch": 0,
+        "ties": 0,
+        "typeMatch": null
+      },
+      "kids": [
+        "cut:chapter:network",
+        "cut:chapter:workshop"
+      ],
+      "localGap": 8,
+      "marks": [
+        0
+      ],
+      "pageMode": "in-place",
+      "parent": null,
+      "preferShape": "any",
+      "requestedType": null,
+      "shapeBucket": "square",
+      "sig": "21",
+      "stage": [
+        276,
+        400
+      ],
+      "stageBox": [
+        0,
+        0,
+        276,
+        400
+      ]
+    },
+    "cut:route:files": {
+      "ar": 0.6983,
+      "artAr": 1.323,
+      "box": [
+        0,
+        304,
+        67.0404,
+        96
+      ],
+      "depth": 2,
+      "emphasisType": "gi",
+      "frame": "r0(Lc0(LL))",
+      "gap": 8,
+      "grade": "medium",
+      "how": {
+        "cost": 0.15,
+        "dist": 0,
+        "inferredType": "gi",
+        "inversions": 0,
+        "monoOk": true,
+        "nbPen": 0,
+        "pool": 35,
+        "shapePenalty": 0,
+        "source": "inner",
+        "stretch": 0,
+        "ties": 0,
+        "typeMatch": true
+      },
+      "kids": [
+        "cut:event:archive-write",
+        "cut:event:archive-walk",
+        "cut:event:archive-length"
+      ],
+      "localGap": 1.9315,
+      "marks": [
+        0
+      ],
+      "pageMode": "in-place",
+      "parent": "cut:chapter:workshop",
+      "preferShape": "any",
+      "requestedType": "gi",
+      "shapeBucket": "square",
+      "sig": "211",
+      "stage": [
+        277.66,
+        397.61
+      ],
+      "stageBox": [
+        0,
+        0,
+        136.845,
+        195.96
+      ]
+    },
+    "cut:route:json": {
+      "ar": 0.9308,
+      "artAr": 2.068,
+      "box": [
+        0,
+        151.441,
+        134.559,
+        144.559
+      ],
+      "depth": 2,
+      "emphasisType": "gyeol",
+      "frame": "r0(c0(LL)L)",
+      "gap": 8,
+      "grade": "medium",
+      "how": {
+        "cost": 0.15,
+        "dist": 0,
+        "inferredType": "gyeol",
+        "inversions": 0,
+        "monoOk": true,
+        "nbPen": 0,
+        "pool": 46,
+        "shapePenalty": 0,
+        "source": "inner",
+        "stretch": 0,
+        "ties": 0,
+        "typeMatch": true
+      },
+      "kids": [
+        "cut:event:json-input",
+        "cut:event:json-docs",
+        "cut:event:json-error"
+      ],
+      "localGap": 3.358,
+      "marks": [
+        2
+      ],
+      "pageMode": "in-place",
+      "parent": "cut:chapter:network",
+      "preferShape": "any",
+      "requestedType": "gyeol",
+      "shapeBucket": "wide",
+      "sig": "112",
+      "stage": [
+        320.57,
+        344.39
+      ],
+      "stageBox": [
+        0,
+        176.045,
+        156.42,
+        168.045
+      ]
+    },
+    "cut:route:proxy": {
+      "ar": 1.9093,
+      "artAr": 2.983,
+      "box": [
+        0,
+        0,
+        276,
+        144.559
+      ],
+      "depth": 2,
+      "emphasisType": "seung",
+      "frame": "c8(LLr2(LL))",
+      "gap": 8,
+      "grade": "large",
+      "how": {
+        "cost": 0.682,
+        "dist": 0,
+        "inferredType": "seung",
+        "inversions": 0,
+        "monoOk": true,
+        "nbPen": 0,
+        "pool": 170,
+        "shapePenalty": 0,
+        "source": "inner",
+        "stretch": 0,
+        "ties": 0,
+        "typeMatch": true
+      },
+      "kids": [
+        "cut:event:proxy-entry",
+        "cut:event:proxy-split",
+        "cut:event:proxy-url",
+        "cut:link:proxy:release-27"
+      ],
+      "localGap": 4.8092,
+      "marks": [
+        1
+      ],
+      "pageMode": "in-place",
+      "parent": "cut:chapter:network",
+      "preferShape": "any",
+      "requestedType": "seung",
+      "shapeBucket": "wide",
+      "sig": "1210",
+      "stage": [
+        459.11,
+        240.47
+      ],
+      "stageBox": [
+        0,
+        0,
+        320.84,
+        168.045
+      ]
+    },
+    "cut:route:runtime": {
+      "ar": 1.3967,
+      "artAr": 2.02,
+      "box": [
+        70.9596,
+        304,
+        134.0808,
+        96
+      ],
+      "depth": 2,
+      "emphasisType": "gyeol",
+      "frame": "r0(c0(LL)c1(LL))",
+      "gap": 8,
+      "grade": "large",
+      "how": {
+        "cost": 0.3,
+        "dist": 0,
+        "inferredType": "gyeol",
+        "inversions": 0,
+        "monoOk": true,
+        "nbPen": 0,
+        "pool": 188,
+        "shapePenalty": 0,
+        "source": "inner",
+        "stretch": 0,
+        "ties": 0,
+        "typeMatch": true
+      },
+      "kids": [
+        "cut:event:runtime-codecs",
+        "cut:event:runtime-26",
+        "cut:event:runtime-matrix",
+        "cut:event:release-27"
+      ],
+      "localGap": 2.7316,
+      "marks": [
+        3
+      ],
+      "pageMode": "in-place",
+      "parent": "cut:chapter:workshop",
+      "preferShape": "any",
+      "requestedType": "gyeol",
+      "shapeBucket": "wide",
+      "sig": "1112",
+      "stage": [
+        392.67,
+        281.15
+      ],
+      "stageBox": [
+        144.845,
+        0,
+        273.69,
+        195.96
+      ]
+    },
+    "cut:route:wire": {
+      "ar": 0.9308,
+      "artAr": 2.068,
+      "box": [
+        141.441,
+        151.441,
+        134.559,
+        144.559
+      ],
+      "depth": 2,
+      "emphasisType": "gyeol",
+      "frame": "r0(c5(LLL)L)",
+      "gap": 8,
+      "grade": "medium",
+      "how": {
+        "cost": 0.15,
+        "dist": 0,
+        "inferredType": "gyeol",
+        "inversions": 0,
+        "monoOk": true,
+        "nbPen": 0,
+        "pool": 204,
+        "shapePenalty": 0,
+        "source": "inner",
+        "stretch": 0,
+        "ties": 0,
+        "typeMatch": true
+      },
+      "kids": [
+        "cut:event:wire-compress",
+        "cut:event:wire-chunks",
+        "cut:event:wire-header",
+        "cut:event:wire-host"
+      ],
+      "localGap": 3.358,
+      "marks": [
+        3
+      ],
+      "pageMode": "in-place",
+      "parent": "cut:chapter:network",
+      "preferShape": "any",
+      "requestedType": "gyeol",
+      "shapeBucket": "wide",
+      "sig": "1112",
+      "stage": [
+        320.57,
+        344.39
+      ],
+      "stageBox": [
+        164.42,
+        176.045,
+        156.42,
+        168.045
+      ]
+    },
+    "cut:route:workbench": {
+      "ar": 0.6983,
+      "artAr": 1.323,
+      "box": [
+        208.9596,
+        304,
+        67.0404,
+        96
+      ],
+      "depth": 2,
+      "emphasisType": "jeon",
+      "frame": "r8(LLL)",
+      "gap": 8,
+      "grade": "medium",
+      "how": {
+        "cost": 1.157,
+        "dist": 0,
+        "inferredType": "jeon",
+        "inversions": 0,
+        "monoOk": true,
+        "nbPen": 0,
+        "pool": 35,
+        "shapePenalty": 0,
+        "source": "inner",
+        "stretch": 0,
+        "ties": 0,
+        "typeMatch": true
+      },
+      "kids": [
+        "cut:event:test-fixtures",
+        "cut:event:test-budget",
+        "cut:event:thread-lock"
+      ],
+      "localGap": 1.9315,
+      "marks": [
+        1
+      ],
+      "pageMode": "in-place",
+      "parent": "cut:chapter:workshop",
+      "preferShape": "any",
+      "requestedType": "jeon",
+      "shapeBucket": "square",
+      "sig": "121",
+      "stage": [
+        277.66,
+        397.61
+      ],
+      "stageBox": [
+        426.535,
+        0,
+        136.845,
+        195.96
+      ]
+    }
+  },
+  "page": {
+    "h": 400,
+    "w": 276
+  },
+  "pageMode": "in-place",
+  "panels": {
+    "cut:chapter:network": {
+      "asset": "cut:chapter:network/cover",
+      "caption": "Pack a body, pick a route, and send it over the wire.",
+      "dialogue": [],
+      "emphasisType": "gi",
+      "facts": [
+        "event:proxy-entry",
+        "event:json-input",
+        "event:wire-host"
+      ],
+      "goto": null,
+      "grade": "large",
+      "head": "The HTTP trip",
+      "kind": "chapter",
+      "labels": [],
+      "legs": [],
+      "letters": [
+        null,
+        "The HTTP trip",
+        "Pack a body, pick a route, and send it over the wire."
+      ],
+      "marks": [],
+      "preferShape": "any",
+      "question": "What changed between preparing a request and reading the reply?",
+      "route": null,
+      "routeQuestion": null,
+      "tag": null
+    },
+    "cut:chapter:workshop": {
+      "asset": "cut:chapter:workshop/cover",
+      "caption": "Files, Python, and the test bench.",
+      "dialogue": [],
+      "emphasisType": "jeon",
+      "facts": [
+        "event:archive-write",
+        "event:runtime-codecs",
+        "event:test-fixtures"
+      ],
+      "goto": null,
+      "grade": "medium",
+      "head": "Release bench",
+      "kind": "chapter",
+      "labels": [],
+      "legs": [],
+      "letters": [
+        null,
+        "Release bench",
+        "Files, Python, and the test bench."
+      ],
+      "marks": [],
+      "preferShape": "any",
+      "question": "What did the project change outside the HTTP exchange?",
+      "route": null,
+      "routeQuestion": null,
+      "tag": null
+    },
+    "cut:event:archive-length": {
+      "asset": "archive-length/face",
+      "caption": "A tar member also needs a measurable length.",
+      "details": {
+        "cards": [
+          {
+            "assets": [],
+            "excerpt": "/sources/2d2447e2/excerpt",
+            "facts": [
+              "source:2d2447e2"
+            ],
+            "id": "card:2d2447e2",
+            "locator": "2d2447e210cf0b9e8c7484bfc6f158de9b24c171",
+            "source": "2d2447e2",
+            "url": null
+          }
+        ],
+        "unknown": null
+      },
+      "dialogue": [],
+      "emphasisType": "gyeol",
+      "grade": "medium",
+      "head": "File length",
+      "kind": "pic",
+      "labels": [],
+      "legs": [
+        {
+          "evidence": [
+            "d8829f9f",
+            "2d2447e2"
+          ],
+          "from": "archive-walk",
+          "kind": "same_surface",
+          "to": "archive-length"
+        }
+      ],
+      "letters": [
+        "16 weeks later:",
+        "A tar member also needs a measurable length."
+      ],
+      "marks": [],
+      "preferShape": "any",
+      "route": "files",
+      "routeQuestion": "Where did file handling stall or race?",
+      "tag": "16 weeks later:"
+    },
+    "cut:event:archive-walk": {
+      "asset": "archive-walk/face",
+      "caption": "Before writing, the search could stall at a root.",
+      "details": {
+        "cards": [
+          {
+            "assets": [],
+            "excerpt": "/sources/d8829f9f/excerpt",
+            "facts": [
+              "source:d8829f9f"
+            ],
+            "id": "card:d8829f9f",
+            "locator": "d8829f9f242149174e50f45e021ffb81fbbced70",
+            "source": "d8829f9f",
+            "url": null
+          }
+        ],
+        "unknown": null
+      },
+      "dialogue": [],
+      "emphasisType": "gyeol",
+      "grade": "medium",
+      "head": "Path search",
+      "kind": "pic",
+      "labels": [],
+      "legs": [
+        {
+          "evidence": [
+            "24630743",
+            "d8829f9f"
+          ],
+          "from": "archive-write",
+          "kind": "same_surface",
+          "to": "archive-walk"
+        },
+        {
+          "evidence": [
+            "d8829f9f",
+            "2d2447e2"
+          ],
+          "from": "archive-walk",
+          "kind": "same_surface",
+          "to": "archive-length"
+        }
+      ],
+      "letters": [
+        "3 weeks later:",
+        "Before writing, the search could stall at a root."
+      ],
+      "marks": [],
+      "preferShape": "any",
+      "route": "files",
+      "routeQuestion": "Where did file handling stall or race?",
+      "tag": "3 weeks later:"
+    },
+    "cut:event:archive-write": {
+      "asset": "archive-write/face",
+      "caption": "Two workers could race to make the same extraction folder.",
+      "details": {
+        "cards": [
+          {
+            "assets": [],
+            "excerpt": "/sources/24630743/excerpt",
+            "facts": [
+              "source:24630743"
+            ],
+            "id": "card:24630743",
+            "locator": "24630743cecd3d0e9db7bee7e47381dbadf2d789",
+            "source": "24630743",
+            "url": null
+          },
+          {
+            "assets": [],
+            "excerpt": "/sources/atomic-write/excerpt",
+            "facts": [
+              "source:atomic-write"
+            ],
+            "id": "card:atomic-write",
+            "locator": "24630743cecd3d0e9db7bee7e47381dbadf2d789:requests/utils.py#L275-L275",
+            "source": "atomic-write",
+            "url": null
+          }
+        ],
+        "unknown": null
+      },
+      "dialogue": [],
+      "emphasisType": "gyeol",
+      "grade": "large",
+      "head": "Two workers",
+      "kind": "pic",
+      "labels": [],
+      "legs": [
+        {
+          "evidence": [
+            "24630743",
+            "d8829f9f"
+          ],
+          "from": "archive-write",
+          "kind": "same_surface",
+          "to": "archive-walk"
+        }
+      ],
+      "letters": [
+        null,
+        "Two workers could race to make the same extraction folder."
+      ],
+      "marks": [],
+      "preferShape": "any",
+      "question": "How did extraction stop two workers racing to make a folder?",
+      "route": "files",
+      "routeQuestion": "Where did file handling stall or race?",
+      "tag": null
+    },
+    "cut:event:archive-write/collision": {
+      "asset": "archive-write/collision",
+      "caption": "The caller needs a plain file path.",
+      "dialogue": [],
+      "facts": [
+        "event:archive-write"
+      ],
+      "grade": "medium",
+      "kind": "pic",
+      "labels": [],
+      "legs": [
+        {
+          "evidence": [
+            "24630743",
+            "d8829f9f"
+          ],
+          "from": "archive-write",
+          "kind": "same_surface",
+          "to": "archive-walk"
+        }
+      ],
+      "letters": [
+        null,
+        "The caller needs a plain file path."
+      ],
+      "marks": [],
+      "preferShape": "any",
+      "route": "files",
+      "routeQuestion": "Where did file handling stall or race?",
+      "tag": null,
+      "text": null,
+      "why": null
+    },
+    "cut:event:archive-write/replace": {
+      "asset": "archive-write/replace",
+      "caption": "Each worker writes a temporary file before moving it into place.",
+      "dialogue": [],
+      "facts": [
+        "event:archive-write",
+        "source:atomic-write"
+      ],
+      "grade": "large",
+      "kind": "pic",
+      "labels": [],
+      "legs": [
+        {
+          "evidence": [
+            "24630743",
+            "d8829f9f"
+          ],
+          "from": "archive-write",
+          "kind": "same_surface",
+          "to": "archive-walk"
+        }
+      ],
+      "letters": [
+        null,
+        "Each worker writes a temporary file before moving it into place."
+      ],
+      "marks": [],
+      "preferShape": "any",
+      "route": "files",
+      "routeQuestion": "Where did file handling stall or race?",
+      "tag": null,
+      "text": null,
+      "why": null
+    },
+    "cut:event:json-docs": {
+      "asset": "json-docs/face",
+      "caption": "On the way back, invalid JSON could raise different errors.",
+      "details": {
+        "cards": [
+          {
+            "assets": [],
+            "excerpt": "/sources/f79d1ef4/excerpt",
+            "facts": [
+              "source:f79d1ef4"
+            ],
+            "id": "card:f79d1ef4",
+            "locator": "f79d1ef42f646a1835eda6b1a50c54e7afe56784",
+            "source": "f79d1ef4",
+            "url": null
+          },
+          {
+            "assets": [],
+            "excerpt": "/sources/06462a6e/excerpt",
+            "facts": [
+              "source:06462a6e"
+            ],
+            "id": "card:06462a6e",
+            "locator": "06462a6e794b2d016368959e4efe72eb86b2baea",
+            "source": "06462a6e",
+            "url": null
+          },
+          {
+            "assets": [],
+            "excerpt": "/sources/4193b95d/excerpt",
+            "facts": [
+              "source:4193b95d"
+            ],
+            "id": "card:4193b95d",
+            "locator": "4193b95db0e24b298b2c41d404c8b6e45c977ff5",
+            "source": "4193b95d",
+            "url": null
+          },
+          {
+            "assets": [],
+            "excerpt": "/sources/54336568/excerpt",
+            "facts": [
+              "source:54336568"
+            ],
+            "id": "card:54336568",
+            "locator": "54336568789e0ec41f70c800a96384e4fac58dd9",
+            "source": "54336568",
+            "url": null
+          },
+          {
+            "assets": [],
+            "excerpt": "/sources/a5b45edf/excerpt",
+            "facts": [
+              "source:a5b45edf"
+            ],
+            "id": "card:a5b45edf",
+            "locator": "a5b45edf2f02e5c91daf0ff779bd5e48cf098a15",
+            "source": "a5b45edf",
+            "url": null
+          },
+          {
+            "assets": [],
+            "excerpt": "/sources/827b87b9/excerpt",
+            "facts": [
+              "source:827b87b9"
+            ],
+            "id": "card:827b87b9",
+            "locator": "827b87b9bee88793051b6c7bb6639bb6d72a0654",
+            "source": "827b87b9",
+            "url": null
+          }
+        ],
+        "unknown": null
+      },
+      "dialogue": [],
+      "emphasisType": "gyeol",
+      "grade": "medium",
+      "head": "Reading JSON",
+      "kind": "pic",
+      "labels": [],
+      "legs": [
+        {
+          "evidence": [
+            "05a1a215",
+            "f79d1ef4"
+          ],
+          "from": "json-input",
+          "kind": "same_surface",
+          "to": "json-docs"
+        },
+        {
+          "evidence": [
+            "f79d1ef4",
+            "db575eee"
+          ],
+          "from": "json-docs",
+          "kind": "fixes",
+          "to": "json-error"
+        }
+      ],
+      "letters": [
+        null,
+        "On the way back, invalid JSON could raise different errors."
+      ],
+      "marks": [],
+      "preferShape": "any",
+      "route": "json",
+      "routeQuestion": "What can a caller catch when JSON goes wrong?",
+      "tag": null
+    },
+    "cut:event:json-error": {
+      "asset": "json-error/face",
+      "caption": "Requests gave those decoding failures a shared name.",
+      "details": {
+        "cards": [
+          {
+            "assets": [],
+            "excerpt": "/sources/db575eee/excerpt",
+            "facts": [
+              "source:db575eee"
+            ],
+            "id": "card:db575eee",
+            "locator": "db575eeedcfdb03bf31285afd3033e301df8b685",
+            "source": "db575eee",
+            "url": null
+          },
+          {
+            "assets": [],
+            "excerpt": "/sources/decoder-wrapper/excerpt",
+            "facts": [
+              "source:decoder-wrapper"
+            ],
+            "id": "card:decoder-wrapper",
+            "locator": "db575eeedcfdb03bf31285afd3033e301df8b685:requests/exceptions.py#L34-L34",
+            "source": "decoder-wrapper",
+            "url": null
+          },
+          {
+            "assets": [],
+            "excerpt": "/sources/text-decoder/excerpt",
+            "facts": [
+              "source:text-decoder"
+            ],
+            "id": "card:text-decoder",
+            "locator": "db575eeedcfdb03bf31285afd3033e301df8b685:requests/models.py#L910-L910",
+            "source": "text-decoder",
+            "url": null
+          }
+        ],
+        "unknown": "The committed test and inheritance are visible. This audit did not run the historical interpreter and decoder matrix."
+      },
+      "dialogue": [],
+      "emphasisType": "gyeol",
+      "grade": "large",
+      "head": "Common error",
+      "kind": "pic",
+      "labels": [],
+      "legs": [
+        {
+          "evidence": [
+            "f79d1ef4",
+            "db575eee"
+          ],
+          "from": "json-docs",
+          "kind": "fixes",
+          "to": "json-error"
+        }
+      ],
+      "letters": [
+        "18 weeks later:",
+        "Requests gave those decoding failures a shared name."
+      ],
+      "marks": [],
+      "preferShape": "any",
+      "question": "How can the caller catch one error and preserve older catches?",
+      "route": "json",
+      "routeQuestion": "What can a caller catch when JSON goes wrong?",
+      "tag": "18 weeks later:"
+    },
+    "cut:event:json-error/catch": {
+      "asset": "json-error/catch",
+      "caption": "Callers can catch a Requests JSONDecodeError.",
+      "dialogue": [],
+      "emphasisType": "gyeol",
+      "facts": [
+        "event:json-error",
+        "source:decoder-wrapper"
+      ],
+      "grade": "large",
+      "kind": "pic",
+      "labels": [],
+      "legs": [
+        {
+          "evidence": [
+            "f79d1ef4",
+            "db575eee"
+          ],
+          "from": "json-docs",
+          "kind": "fixes",
+          "to": "json-error"
+        }
+      ],
+      "letters": [
+        null,
+        "Callers can catch a Requests JSONDecodeError."
+      ],
+      "marks": [],
+      "preferShape": "any",
+      "question": "How did existing decoder catches keep working?",
+      "route": "json",
+      "routeQuestion": "What can a caller catch when JSON goes wrong?",
+      "tag": null,
+      "text": null,
+      "why": null
+    },
+    "cut:event:json-error/catch/inherit": {
+      "asset": "json-error/catch/inherit",
+      "caption": "The wrapper inherits that error type and a Requests error type.",
+      "dialogue": [],
+      "facts": [
+        "event:json-error",
+        "source:decoder-wrapper"
+      ],
+      "grade": "large",
+      "kind": "pic",
+      "labels": [],
+      "legs": [
+        {
+          "evidence": [
+            "f79d1ef4",
+            "db575eee"
+          ],
+          "from": "json-docs",
+          "kind": "fixes",
+          "to": "json-error"
+        }
+      ],
+      "letters": [
+        null,
+        "The wrapper inherits that error type and a Requests error type."
+      ],
+      "marks": [],
+      "preferShape": "any",
+      "route": "json",
+      "routeQuestion": "What can a caller catch when JSON goes wrong?",
+      "tag": null,
+      "text": null,
+      "why": null
+    },
+    "cut:event:json-error/catch/selected": {
+      "asset": "json-error/catch/selected",
+      "caption": "The active decoder picks the base error.",
+      "dialogue": [],
+      "facts": [
+        "event:json-error",
+        "source:decoder-wrapper"
+      ],
+      "grade": "medium",
+      "kind": "pic",
+      "labels": [],
+      "legs": [
+        {
+          "evidence": [
+            "f79d1ef4",
+            "db575eee"
+          ],
+          "from": "json-docs",
+          "kind": "fixes",
+          "to": "json-error"
+        }
+      ],
+      "letters": [
+        null,
+        "The active decoder picks the base error."
+      ],
+      "marks": [],
+      "preferShape": "any",
+      "route": "json",
+      "routeQuestion": "What can a caller catch when JSON goes wrong?",
+      "tag": null,
+      "text": null,
+      "why": null
+    },
+    "cut:event:json-error/invalid": {
+      "asset": "json-error/invalid",
+      "caption": "The reply can contain invalid JSON.",
+      "dialogue": [],
+      "facts": [
+        "event:json-error",
+        "source:text-decoder"
+      ],
+      "grade": "medium",
+      "kind": "pic",
+      "labels": [],
+      "legs": [
+        {
+          "evidence": [
+            "f79d1ef4",
+            "db575eee"
+          ],
+          "from": "json-docs",
+          "kind": "fixes",
+          "to": "json-error"
+        }
+      ],
+      "letters": [
+        null,
+        "The reply can contain invalid JSON."
+      ],
+      "marks": [],
+      "preferShape": "any",
+      "route": "json",
+      "routeQuestion": "What can a caller catch when JSON goes wrong?",
+      "tag": null,
+      "text": null,
+      "why": null
+    },
+    "cut:event:json-input": {
+      "asset": "json-input/face",
+      "caption": "A Python object becomes text before Requests can send it.",
+      "details": {
+        "cards": [
+          {
+            "assets": [],
+            "excerpt": "/sources/05a1a215/excerpt",
+            "facts": [
+              "source:05a1a215"
+            ],
+            "id": "card:05a1a215",
+            "locator": "05a1a21593c9c8e79393d35fae12c9c27a6f7605",
+            "source": "05a1a215",
+            "url": null
+          },
+          {
+            "assets": [],
+            "excerpt": "/sources/ab38e2c7/excerpt",
+            "facts": [
+              "source:ab38e2c7"
+            ],
+            "id": "card:ab38e2c7",
+            "locator": "ab38e2c72608b95b047b05ccfaca833edb9db1b1",
+            "source": "ab38e2c7",
+            "url": null
+          },
+          {
+            "assets": [],
+            "excerpt": "/sources/json-writer/excerpt",
+            "facts": [
+              "source:json-writer"
+            ],
+            "id": "card:json-writer",
+            "locator": "05a1a21593c9c8e79393d35fae12c9c27a6f7605:requests/models.py#L471-L471",
+            "source": "json-writer",
+            "url": null
+          }
+        ],
+        "unknown": null
+      },
+      "dialogue": [],
+      "emphasisType": "gyeol",
+      "grade": "medium",
+      "head": "JSON out",
+      "kind": "pic",
+      "labels": [],
+      "legs": [
+        {
+          "evidence": [
+            "05a1a215",
+            "f79d1ef4"
+          ],
+          "from": "json-input",
+          "kind": "same_surface",
+          "to": "json-docs"
+        }
+      ],
+      "letters": [
+        null,
+        "A Python object becomes text before Requests can send it."
+      ],
+      "marks": [],
+      "preferShape": "any",
+      "question": "What happens to a payload containing NaN?",
+      "route": "json",
+      "routeQuestion": "What can a caller catch when JSON goes wrong?",
+      "tag": null
+    },
+    "cut:event:json-input/numbers": {
+      "asset": "json-input/numbers",
+      "caption": "Requests turns the numbers in your object into JSON text.",
+      "dialogue": [],
+      "facts": [
+        "event:json-input"
+      ],
+      "grade": "medium",
+      "kind": "pic",
+      "labels": [],
+      "legs": [
+        {
+          "evidence": [
+            "05a1a215",
+            "f79d1ef4"
+          ],
+          "from": "json-input",
+          "kind": "same_surface",
+          "to": "json-docs"
+        }
+      ],
+      "letters": [
+        null,
+        "Requests turns the numbers in your object into JSON text."
+      ],
+      "marks": [],
+      "preferShape": "any",
+      "route": "json",
+      "routeQuestion": "What can a caller catch when JSON goes wrong?",
+      "tag": null,
+      "text": null,
+      "why": null
+    },
+    "cut:event:json-input/reject": {
+      "asset": "json-input/reject",
+      "caption": "A value such as NaN now stops the body before it goes out.",
+      "dialogue": [],
+      "facts": [
+        "event:json-input",
+        "source:json-writer"
+      ],
+      "grade": "large",
+      "kind": "pic",
+      "labels": [],
+      "legs": [
+        {
+          "evidence": [
+            "05a1a215",
+            "f79d1ef4"
+          ],
+          "from": "json-input",
+          "kind": "same_surface",
+          "to": "json-docs"
+        }
+      ],
+      "letters": [
+        null,
+        "A value such as NaN now stops the body before it goes out."
+      ],
+      "marks": [],
+      "preferShape": "any",
+      "route": "json",
+      "routeQuestion": "What can a caller catch when JSON goes wrong?",
+      "tag": null,
+      "text": null,
+      "why": null
+    },
+    "cut:event:proxy-entry": {
+      "asset": "proxy-entry/face",
+      "caption": "Direct sends could miss the proxy.",
+      "details": {
+        "cards": [
+          {
+            "assets": [],
+            "excerpt": "/sources/60ea7f0c/excerpt",
+            "facts": [
+              "source:60ea7f0c"
+            ],
+            "id": "card:60ea7f0c",
+            "locator": "60ea7f0c2def461a9ddc20e7af0fc90b68dbe0de",
+            "source": "60ea7f0c",
+            "url": null
+          },
+          {
+            "assets": [],
+            "excerpt": "/sources/8c211a96/excerpt",
+            "facts": [
+              "source:8c211a96"
+            ],
+            "id": "card:8c211a96",
+            "locator": "8c211a96cdbe9fe320d63d9e1ae15c5c07e179f8",
+            "source": "8c211a96",
+            "url": null
+          },
+          {
+            "assets": [],
+            "excerpt": "/sources/proxy-call/excerpt",
+            "facts": [
+              "source:proxy-call"
+            ],
+            "id": "card:proxy-call",
+            "locator": "60ea7f0c2def461a9ddc20e7af0fc90b68dbe0de:requests/sessions.py#L636-L636",
+            "source": "proxy-call",
+            "url": null
+          }
+        ],
+        "unknown": null
+      },
+      "dialogue": [],
+      "emphasisType": "gyeol",
+      "grade": "medium",
+      "head": "Proxy detour",
+      "kind": "pic",
+      "labels": [],
+      "legs": [
+        {
+          "evidence": [
+            "60ea7f0c",
+            "99b3b492"
+          ],
+          "from": "proxy-entry",
+          "kind": "fixes",
+          "to": "proxy-split"
+        }
+      ],
+      "letters": [
+        null,
+        "Direct sends could miss the proxy."
+      ],
+      "marks": [],
+      "preferShape": "any",
+      "question": "What did a caller lose by sending a prepared request directly?",
+      "route": "proxy",
+      "routeQuestion": "How did a prepared request get the right detour?",
+      "tag": null
+    },
+    "cut:event:proxy-entry/defaults": {
+      "asset": "proxy-entry/defaults",
+      "caption": "In v2.26.0, direct sends also looked up the proxy.",
+      "dialogue": [],
+      "facts": [
+        "event:proxy-entry",
+        "source:proxy-call"
+      ],
+      "grade": "large",
+      "kind": "pic",
+      "labels": [],
+      "legs": [
+        {
+          "evidence": [
+            "60ea7f0c",
+            "99b3b492"
+          ],
+          "from": "proxy-entry",
+          "kind": "fixes",
+          "to": "proxy-split"
+        }
+      ],
+      "letters": [
+        null,
+        "In v2.26.0, direct sends also looked up the proxy."
+      ],
+      "marks": [],
+      "preferShape": "any",
+      "route": "proxy",
+      "routeQuestion": "How did a prepared request get the right detour?",
+      "tag": null,
+      "text": null,
+      "why": null
+    },
+    "cut:event:proxy-entry/why": {
+      "asset": "proxy-entry/why",
+      "caption": null,
+      "dialogue": [
+        {
+          "facts": [
+            "event:proxy-entry"
+          ],
+          "say": "Why send this through a proxy?",
+          "who": "A"
+        },
+        {
+          "facts": [
+            "event:proxy-entry"
+          ],
+          "say": "It passes your request on to the server.",
+          "who": "B"
+        }
+      ],
+      "facts": [
+        "event:proxy-entry"
+      ],
+      "grade": "medium",
+      "kind": "talk",
+      "labels": [],
+      "legs": [
+        {
+          "evidence": [
+            "60ea7f0c",
+            "99b3b492"
+          ],
+          "from": "proxy-entry",
+          "kind": "fixes",
+          "to": "proxy-split"
+        }
+      ],
+      "letters": [
+        null,
+        null,
+        "Why send this through a proxy?",
+        "It passes your request on to the server."
+      ],
+      "marks": [],
+      "preferShape": "any",
+      "route": "proxy",
+      "routeQuestion": "How did a prepared request get the right detour?",
+      "tag": null,
+      "text": null,
+      "why": null
+    },
+    "cut:event:proxy-split": {
+      "asset": "proxy-split/face",
+      "caption": "The new lookup also ran when the caller supplied a proxy.",
+      "details": {
+        "cards": [
+          {
+            "assets": [],
+            "excerpt": "/sources/99b3b492/excerpt",
+            "facts": [
+              "source:99b3b492"
+            ],
+            "id": "card:99b3b492",
+            "locator": "99b3b492418d0751ca960178d274f89805095e4c",
+            "source": "99b3b492",
+            "url": null
+          },
+          {
+            "assets": [],
+            "excerpt": "/sources/0d5347e6/excerpt",
+            "facts": [
+              "source:0d5347e6"
+            ],
+            "id": "card:0d5347e6",
+            "locator": "0d5347e6281c85059be176fe650b0aa7128f1dcb",
+            "source": "0d5347e6",
+            "url": null
+          },
+          {
+            "assets": [],
+            "excerpt": "/sources/77d1e9aa/excerpt",
+            "facts": [
+              "source:77d1e9aa"
+            ],
+            "id": "card:77d1e9aa",
+            "locator": "77d1e9aa3e000b40fdf93cfc355e1fe7cc52b6ac",
+            "source": "77d1e9aa",
+            "url": null
+          },
+          {
+            "assets": [],
+            "excerpt": "/sources/explicit-guard/excerpt",
+            "facts": [
+              "source:explicit-guard"
+            ],
+            "id": "card:explicit-guard",
+            "locator": "99b3b492418d0751ca960178d274f89805095e4c:requests/sessions.py#L623-L623",
+            "source": "explicit-guard",
+            "url": null
+          },
+          {
+            "assets": [],
+            "excerpt": "/sources/header-deletion/excerpt",
+            "facts": [
+              "source:header-deletion"
+            ],
+            "id": "card:header-deletion",
+            "locator": "99b3b492418d0751ca960178d274f89805095e4c:requests/sessions.py#L289-L289",
+            "source": "header-deletion",
+            "url": null
+          },
+          {
+            "assets": [],
+            "excerpt": "/sources/trust-guard/excerpt",
+            "facts": [
+              "source:trust-guard"
+            ],
+            "id": "card:trust-guard",
+            "locator": "0d5347e6281c85059be176fe650b0aa7128f1dcb:requests/utils.py#L853-L853",
+            "source": "trust-guard",
+            "url": null
+          }
+        ],
+        "unknown": "The window contains regression tests and release notes. Throughput on large proxy maps is unmeasured here."
+      },
+      "dialogue": [],
+      "emphasisType": "gyeol",
+      "grade": "large",
+      "head": "Missing key",
+      "kind": "pic",
+      "labels": [],
+      "legs": [
+        {
+          "evidence": [
+            "60ea7f0c",
+            "99b3b492"
+          ],
+          "from": "proxy-entry",
+          "kind": "fixes",
+          "to": "proxy-split"
+        },
+        {
+          "evidence": [
+            "99b3b492",
+            "ef59aa02"
+          ],
+          "from": "proxy-split",
+          "kind": "same_surface",
+          "to": "proxy-url"
+        }
+      ],
+      "letters": [
+        "50 weeks later:",
+        "The new lookup also ran when the caller supplied a proxy."
+      ],
+      "marks": [],
+      "preferShape": "any",
+      "question": "Why did adding a lookup also change an existing header?",
+      "route": "proxy",
+      "routeQuestion": "How did a prepared request get the right detour?",
+      "tag": "50 weeks later:"
+    },
+    "cut:event:proxy-split/eager": {
+      "asset": "proxy-split/eager",
+      "caption": "The default was computed before checking for a supplied map.",
+      "dialogue": [],
+      "facts": [
+        "event:proxy-split",
+        "source:header-deletion"
+      ],
+      "grade": "medium",
+      "kind": "pic",
+      "labels": [],
+      "legs": [
+        {
+          "evidence": [
+            "60ea7f0c",
+            "99b3b492"
+          ],
+          "from": "proxy-entry",
+          "kind": "fixes",
+          "to": "proxy-split"
+        },
+        {
+          "evidence": [
+            "99b3b492",
+            "ef59aa02"
+          ],
+          "from": "proxy-split",
+          "kind": "same_surface",
+          "to": "proxy-url"
+        }
+      ],
+      "letters": [
+        null,
+        "The default was computed before checking for a supplied map."
+      ],
+      "marks": [],
+      "preferShape": "any",
+      "route": "proxy",
+      "routeQuestion": "How did a prepared request get the right detour?",
+      "tag": null,
+      "text": null,
+      "why": null
+    },
+    "cut:event:proxy-split/split": {
+      "asset": "proxy-split/split",
+      "caption": "The fix gave direct sends a lookup that leaves the key alone.",
+      "dialogue": [],
+      "emphasisType": "gyeol",
+      "facts": [
+        "event:proxy-split",
+        "source:explicit-guard"
+      ],
+      "grade": "large",
+      "kind": "pic",
+      "labels": [],
+      "legs": [
+        {
+          "evidence": [
+            "60ea7f0c",
+            "99b3b492"
+          ],
+          "from": "proxy-entry",
+          "kind": "fixes",
+          "to": "proxy-split"
+        },
+        {
+          "evidence": [
+            "99b3b492",
+            "ef59aa02"
+          ],
+          "from": "proxy-split",
+          "kind": "same_surface",
+          "to": "proxy-url"
+        }
+      ],
+      "letters": [
+        null,
+        "The fix gave direct sends a lookup that leaves the key alone."
+      ],
+      "marks": [],
+      "preferShape": "any",
+      "question": "When does a direct send look up a proxy?",
+      "route": "proxy",
+      "routeQuestion": "How did a prepared request get the right detour?",
+      "tag": null,
+      "text": null,
+      "why": null
+    },
+    "cut:event:proxy-split/split/absent": {
+      "asset": "proxy-split/split/absent",
+      "caption": "With no map, the lookup consults the environment if trusted.",
+      "dialogue": [],
+      "facts": [
+        "event:proxy-split",
+        "source:trust-guard"
+      ],
+      "grade": "large",
+      "kind": "pic",
+      "labels": [],
+      "legs": [
+        {
+          "evidence": [
+            "60ea7f0c",
+            "99b3b492"
+          ],
+          "from": "proxy-entry",
+          "kind": "fixes",
+          "to": "proxy-split"
+        },
+        {
+          "evidence": [
+            "99b3b492",
+            "ef59aa02"
+          ],
+          "from": "proxy-split",
+          "kind": "same_surface",
+          "to": "proxy-url"
+        }
+      ],
+      "letters": [
+        null,
+        "With no map, the lookup consults the environment if trusted."
+      ],
+      "marks": [],
+      "preferShape": "any",
+      "route": "proxy",
+      "routeQuestion": "How did a prepared request get the right detour?",
+      "tag": null,
+      "text": null,
+      "why": null
+    },
+    "cut:event:proxy-split/split/given": {
+      "asset": "proxy-split/split/given",
+      "caption": "A caller’s proxy map goes straight through.",
+      "dialogue": [],
+      "facts": [
+        "event:proxy-split",
+        "source:explicit-guard"
+      ],
+      "grade": "medium",
+      "kind": "pic",
+      "labels": [],
+      "legs": [
+        {
+          "evidence": [
+            "60ea7f0c",
+            "99b3b492"
+          ],
+          "from": "proxy-entry",
+          "kind": "fixes",
+          "to": "proxy-split"
+        },
+        {
+          "evidence": [
+            "99b3b492",
+            "ef59aa02"
+          ],
+          "from": "proxy-split",
+          "kind": "same_surface",
+          "to": "proxy-url"
+        }
+      ],
+      "letters": [
+        null,
+        "A caller’s proxy map goes straight through."
+      ],
+      "marks": [],
+      "preferShape": "any",
+      "route": "proxy",
+      "routeQuestion": "How did a prepared request get the right detour?",
+      "tag": null,
+      "text": null,
+      "why": null
+    },
+    "cut:event:proxy-url": {
+      "asset": "proxy-url/face",
+      "caption": "A bare address still needed a scheme.",
+      "details": {
+        "cards": [
+          {
+            "assets": [],
+            "excerpt": "/sources/ef59aa02/excerpt",
+            "facts": [
+              "source:ef59aa02"
+            ],
+            "id": "card:ef59aa02",
+            "locator": "ef59aa0227bf463f0ed3d752b26db9b3acc64afb",
+            "source": "ef59aa02",
+            "url": null
+          },
+          {
+            "assets": [],
+            "excerpt": "/sources/28d537dd/excerpt",
+            "facts": [
+              "source:28d537dd"
+            ],
+            "id": "card:28d537dd",
+            "locator": "28d537dde33b35c3b7071afd99122eff3538b42c",
+            "source": "28d537dd",
+            "url": null
+          }
+        ],
+        "unknown": null
+      },
+      "dialogue": [],
+      "emphasisType": "gyeol",
+      "grade": "medium",
+      "head": "Bare address",
+      "kind": "pic",
+      "labels": [],
+      "legs": [
+        {
+          "evidence": [
+            "99b3b492",
+            "ef59aa02"
+          ],
+          "from": "proxy-split",
+          "kind": "same_surface",
+          "to": "proxy-url"
+        },
+        {
+          "evidence": [
+            "ef59aa02",
+            "0192aac2"
+          ],
+          "from": "proxy-url",
+          "kind": "published_in",
+          "to": "release-27"
+        }
+      ],
+      "letters": [
+        "4 weeks later:",
+        "A bare address still needed a scheme."
+      ],
+      "marks": [],
+      "preferShape": "any",
+      "route": "proxy",
+      "routeQuestion": "How did a prepared request get the right detour?",
+      "tag": "4 weeks later:"
+    },
+    "cut:event:release-27": {
+      "asset": "release-27/face",
+      "caption": "January’s notes confirmed 3.10 support and flagged older versions.",
+      "details": {
+        "cards": [
+          {
+            "assets": [],
+            "excerpt": "/sources/0192aac2/excerpt",
+            "facts": [
+              "source:0192aac2"
+            ],
+            "id": "card:0192aac2",
+            "locator": "0192aac24123735b3eaf9b08df46429bb770c283",
+            "source": "0192aac2",
+            "url": null
+          },
+          {
+            "assets": [],
+            "excerpt": "/sources/release-header/excerpt",
+            "facts": [
+              "source:release-header"
+            ],
+            "id": "card:release-header",
+            "locator": "0192aac24123735b3eaf9b08df46429bb770c283:HISTORY.md#L9-L9",
+            "source": "release-header",
+            "url": null
+          },
+          {
+            "assets": [],
+            "excerpt": "/sources/readme-purpose/excerpt",
+            "facts": [
+              "source:readme-purpose"
+            ],
+            "id": "card:readme-purpose",
+            "locator": "0192aac24123735b3eaf9b08df46429bb770c283:README.md#L3-L3",
+            "source": "readme-purpose",
+            "url": null
+          }
+        ],
+        "unknown": "Package publication, hosted workflow outcomes, and downstream uptake were outside the local records."
+      },
+      "dialogue": [],
+      "emphasisType": "gyeol",
+      "grade": "large",
+      "head": "v2.27.0",
+      "kind": "pic",
+      "labels": [],
+      "legs": [
+        {
+          "evidence": [
+            "248122a6",
+            "0192aac2"
+          ],
+          "from": "runtime-matrix",
+          "kind": "published_in",
+          "to": "release-27"
+        }
+      ],
+      "letters": [
+        "17 weeks later:",
+        "January’s notes confirmed 3.10 support and flagged older versions."
+      ],
+      "marks": [],
+      "preferShape": "any",
+      "route": "runtime",
+      "routeQuestion": "Which Python versions and dependencies did the releases support?",
+      "tag": "17 weeks later:"
+    },
+    "cut:event:runtime-26": {
+      "asset": "runtime-26/face",
+      "caption": "The July release changed the detector and dropped Python 3.5.",
+      "details": {
+        "cards": [
+          {
+            "assets": [],
+            "excerpt": "/sources/a1a6a549/excerpt",
+            "facts": [
+              "source:a1a6a549"
+            ],
+            "id": "card:a1a6a549",
+            "locator": "a1a6a549a0143d9b32717dbe3d75cd543ae5a4f6",
+            "source": "a1a6a549",
+            "url": null
+          },
+          {
+            "assets": [],
+            "excerpt": "/sources/f6c0619d/excerpt",
+            "facts": [
+              "source:f6c0619d"
+            ],
+            "id": "card:f6c0619d",
+            "locator": "f6c0619d892a41dcf84933810ffda89e9f6b10d4",
+            "source": "f6c0619d",
+            "url": null
+          },
+          {
+            "assets": [],
+            "excerpt": "/sources/94f9f735/excerpt",
+            "facts": [
+              "source:94f9f735"
+            ],
+            "id": "card:94f9f735",
+            "locator": "94f9f7357e50f6accf1ec1a87fd3223981e68003",
+            "source": "94f9f735",
+            "url": null
+          }
+        ],
+        "unknown": null
+      },
+      "dialogue": [],
+      "emphasisType": "gyeol",
+      "grade": "medium",
+      "head": "v2.26.0",
+      "kind": "pic",
+      "labels": [],
+      "legs": [
+        {
+          "evidence": [
+            "2ed84f55",
+            "a1a6a549"
+          ],
+          "from": "runtime-codecs",
+          "kind": "published_in",
+          "to": "runtime-26"
+        },
+        {
+          "evidence": [
+            "a1a6a549",
+            "248122a6"
+          ],
+          "from": "runtime-26",
+          "kind": "followup",
+          "to": "runtime-matrix"
+        }
+      ],
+      "letters": [
+        "7 days later:",
+        "The July release changed the detector and dropped Python 3.5."
+      ],
+      "marks": [],
+      "preferShape": "any",
+      "route": "runtime",
+      "routeQuestion": "Which Python versions and dependencies did the releases support?",
+      "tag": "7 days later:"
+    },
+    "cut:event:runtime-codecs": {
+      "asset": "runtime-codecs/face",
+      "caption": "A detector guesses the text encoding when the server is silent.",
+      "details": {
+        "cards": [
+          {
+            "assets": [],
+            "excerpt": "/sources/2ed84f55/excerpt",
+            "facts": [
+              "source:2ed84f55"
+            ],
+            "id": "card:2ed84f55",
+            "locator": "2ed84f55b22f19a1e1e8eea2e50963dce62052d3",
+            "source": "2ed84f55",
+            "url": null
+          },
+          {
+            "assets": [],
+            "excerpt": "/sources/33cf965f/excerpt",
+            "facts": [
+              "source:33cf965f"
+            ],
+            "id": "card:33cf965f",
+            "locator": "33cf965f7271ab4978ed551754db37865c4085db",
+            "source": "33cf965f",
+            "url": null
+          },
+          {
+            "assets": [],
+            "excerpt": "/sources/2c2138e8/excerpt",
+            "facts": [
+              "source:2c2138e8"
+            ],
+            "id": "card:2c2138e8",
+            "locator": "2c2138e811487b13020eb331482fb991fd399d4e",
+            "source": "2c2138e8",
+            "url": null
+          }
+        ],
+        "unknown": null
+      },
+      "dialogue": [],
+      "emphasisType": "gyeol",
+      "grade": "medium",
+      "head": "Text detector",
+      "kind": "pic",
+      "labels": [],
+      "legs": [
+        {
+          "evidence": [
+            "2ed84f55",
+            "a1a6a549"
+          ],
+          "from": "runtime-codecs",
+          "kind": "published_in",
+          "to": "runtime-26"
+        }
+      ],
+      "letters": [
+        null,
+        "A detector guesses the text encoding when the server is silent."
+      ],
+      "marks": [],
+      "preferShape": "any",
+      "route": "runtime",
+      "routeQuestion": "Which Python versions and dependencies did the releases support?",
+      "tag": null
+    },
+    "cut:event:runtime-matrix": {
+      "asset": "runtime-matrix/face",
+      "caption": "The next test matrix made room for Python 3.10.",
+      "details": {
+        "cards": [
+          {
+            "assets": [],
+            "excerpt": "/sources/248122a6/excerpt",
+            "facts": [
+              "source:248122a6"
+            ],
+            "id": "card:248122a6",
+            "locator": "248122a69787651ce157ba3b4cac49c3e827ed98",
+            "source": "248122a6",
+            "url": null
+          },
+          {
+            "assets": [],
+            "excerpt": "/sources/b0829a86/excerpt",
+            "facts": [
+              "source:b0829a86"
+            ],
+            "id": "card:b0829a86",
+            "locator": "b0829a869081c2a6180db2cdc41a5676922becd0",
+            "source": "b0829a86",
+            "url": null
+          },
+          {
+            "assets": [],
+            "excerpt": "/sources/86bbee71/excerpt",
+            "facts": [
+              "source:86bbee71"
+            ],
+            "id": "card:86bbee71",
+            "locator": "86bbee71b286d6d6e968381a7a49a0831d3ab67b",
+            "source": "86bbee71",
+            "url": null
+          },
+          {
+            "assets": [],
+            "excerpt": "/sources/17e6e27a/excerpt",
+            "facts": [
+              "source:17e6e27a"
+            ],
+            "id": "card:17e6e27a",
+            "locator": "17e6e27a93131b7295165408e69b4cadb098b0d7",
+            "source": "17e6e27a",
+            "url": null
+          },
+          {
+            "assets": [],
+            "excerpt": "/sources/ci-matrix/excerpt",
+            "facts": [
+              "source:ci-matrix"
+            ],
+            "id": "card:ci-matrix",
+            "locator": "0192aac24123735b3eaf9b08df46429bb770c283:.github/workflows/run-tests.yml#L12-L12",
+            "source": "ci-matrix",
+            "url": null
+          }
+        ],
+        "unknown": "This is the configured matrix, and no hosted job logs were examined."
+      },
+      "dialogue": [],
+      "emphasisType": "gyeol",
+      "grade": "medium",
+      "head": "Python 3.10",
+      "kind": "pic",
+      "labels": [],
+      "legs": [
+        {
+          "evidence": [
+            "a1a6a549",
+            "248122a6"
+          ],
+          "from": "runtime-26",
+          "kind": "followup",
+          "to": "runtime-matrix"
+        },
+        {
+          "evidence": [
+            "248122a6",
+            "0192aac2"
+          ],
+          "from": "runtime-matrix",
+          "kind": "published_in",
+          "to": "release-27"
+        }
+      ],
+      "letters": [
+        "7 weeks later:",
+        "The next test matrix made room for Python 3.10."
+      ],
+      "marks": [],
+      "preferShape": "any",
+      "route": "runtime",
+      "routeQuestion": "Which Python versions and dependencies did the releases support?",
+      "tag": "7 weeks later:"
+    },
+    "cut:event:test-budget": {
+      "asset": "test-budget/face",
+      "caption": "The workflow gave those tests a ten-minute limit per job.",
+      "details": {
+        "cards": [
+          {
+            "assets": [],
+            "excerpt": "/sources/aae78010/excerpt",
+            "facts": [
+              "source:aae78010"
+            ],
+            "id": "card:aae78010",
+            "locator": "aae78010e987a414c176bddbf474cd554505219c",
+            "source": "aae78010",
+            "url": null
+          },
+          {
+            "assets": [],
+            "excerpt": "/sources/b351e906/excerpt",
+            "facts": [
+              "source:b351e906"
+            ],
+            "id": "card:b351e906",
+            "locator": "b351e906b62083b1dcfdb7a6c8aa8a4d3fb55ff4",
+            "source": "b351e906",
+            "url": null
+          },
+          {
+            "assets": [],
+            "excerpt": "/sources/8e764f35/excerpt",
+            "facts": [
+              "source:8e764f35"
+            ],
+            "id": "card:8e764f35",
+            "locator": "8e764f355da30bbbb5906fc5927d77d1a636fe37",
+            "source": "8e764f35",
+            "url": null
+          },
+          {
+            "assets": [],
+            "excerpt": "/sources/c193d974/excerpt",
+            "facts": [
+              "source:c193d974"
+            ],
+            "id": "card:c193d974",
+            "locator": "c193d9742ed58d41252e65a4f57a936683bb8dbd",
+            "source": "c193d974",
+            "url": null
+          },
+          {
+            "assets": [],
+            "excerpt": "/sources/ci-timeout/excerpt",
+            "facts": [
+              "source:ci-timeout"
+            ],
+            "id": "card:ci-timeout",
+            "locator": "0192aac24123735b3eaf9b08df46429bb770c283:.github/workflows/run-tests.yml#L8-L8",
+            "source": "ci-timeout",
+            "url": null
+          }
+        ],
+        "unknown": "The configuration shows the limits. The window contains no hosted elapsed-time data."
+      },
+      "dialogue": [],
+      "emphasisType": "gyeol",
+      "grade": "large",
+      "head": "Test timer",
+      "kind": "pic",
+      "labels": [],
+      "legs": [
+        {
+          "evidence": [
+            "e253eba5",
+            "aae78010"
+          ],
+          "from": "test-fixtures",
+          "kind": "same_surface",
+          "to": "test-budget"
+        },
+        {
+          "evidence": [
+            "aae78010",
+            "7adb8686"
+          ],
+          "from": "test-budget",
+          "kind": "cross_reference",
+          "to": "thread-lock"
+        }
+      ],
+      "letters": [
+        "6 weeks later:",
+        "The workflow gave those tests a ten-minute limit per job."
+      ],
+      "marks": [],
+      "preferShape": "any",
+      "route": "workbench",
+      "routeQuestion": "How did the project make recurring work more predictable?",
+      "tag": "6 weeks later:"
+    },
+    "cut:event:test-fixtures": {
+      "asset": "test-fixtures/face",
+      "caption": "TLS tests need to control which certificate a test server serves.",
+      "details": {
+        "cards": [
+          {
+            "assets": [],
+            "excerpt": "/sources/e253eba5/excerpt",
+            "facts": [
+              "source:e253eba5"
+            ],
+            "id": "card:e253eba5",
+            "locator": "e253eba5ed8922affe50089548a15fbda298fefd",
+            "source": "e253eba5",
+            "url": null
+          },
+          {
+            "assets": [],
+            "excerpt": "/sources/33d448eb/excerpt",
+            "facts": [
+              "source:33d448eb"
+            ],
+            "id": "card:33d448eb",
+            "locator": "33d448eb21bbbf643cc1f61493b0b606d8352aea",
+            "source": "33d448eb",
+            "url": null
+          },
+          {
+            "assets": [],
+            "excerpt": "/sources/b227e3cb/excerpt",
+            "facts": [
+              "source:b227e3cb"
+            ],
+            "id": "card:b227e3cb",
+            "locator": "b227e3cb82c8d42ea27790d615ecafe12528d3bc",
+            "source": "b227e3cb",
+            "url": null
+          },
+          {
+            "assets": [],
+            "excerpt": "/sources/55da533a/excerpt",
+            "facts": [
+              "source:55da533a"
+            ],
+            "id": "card:55da533a",
+            "locator": "55da533a87afe188282b7f8dfbadeb30c21743d8",
+            "source": "55da533a",
+            "url": null
+          },
+          {
+            "assets": [],
+            "excerpt": "/sources/e77dd8de/excerpt",
+            "facts": [
+              "source:e77dd8de"
+            ],
+            "id": "card:e77dd8de",
+            "locator": "e77dd8de6e3b8df024550c02cd041823c4243043",
+            "source": "e77dd8de",
+            "url": null
+          }
+        ],
+        "unknown": null
+      },
+      "dialogue": [],
+      "emphasisType": "gyeol",
+      "grade": "medium",
+      "head": "TLS test bench",
+      "kind": "pic",
+      "labels": [],
+      "legs": [
+        {
+          "evidence": [
+            "e253eba5",
+            "aae78010"
+          ],
+          "from": "test-fixtures",
+          "kind": "same_surface",
+          "to": "test-budget"
+        }
+      ],
+      "letters": [
+        null,
+        "TLS tests need to control which certificate a test server serves."
+      ],
+      "marks": [],
+      "preferShape": "any",
+      "route": "workbench",
+      "routeQuestion": "How did the project make recurring work more predictable?",
+      "tag": null
+    },
+    "cut:event:thread-lock": {
+      "asset": "thread-lock/face",
+      "caption": "A separate clock was set for idle issues and pull requests.",
+      "details": {
+        "cards": [
+          {
+            "assets": [],
+            "excerpt": "/sources/7adb8686/excerpt",
+            "facts": [
+              "source:7adb8686"
+            ],
+            "id": "card:7adb8686",
+            "locator": "7adb8686ac011d2172a47d2e777ee1d9b5b9907b",
+            "source": "7adb8686",
+            "url": null
+          },
+          {
+            "assets": [],
+            "excerpt": "/sources/8ea90a5c/excerpt",
+            "facts": [
+              "source:8ea90a5c"
+            ],
+            "id": "card:8ea90a5c",
+            "locator": "8ea90a5ce7b085449a2b5c61743574bf911733ee",
+            "source": "8ea90a5c",
+            "url": null
+          },
+          {
+            "assets": [],
+            "excerpt": "/sources/70a13e2a/excerpt",
+            "facts": [
+              "source:70a13e2a"
+            ],
+            "id": "card:70a13e2a",
+            "locator": "70a13e2a263983ac3a3e93591e8cebcf8a2169b1",
+            "source": "70a13e2a",
+            "url": null
+          },
+          {
+            "assets": [],
+            "excerpt": "/sources/1e5fad74/excerpt",
+            "facts": [
+              "source:1e5fad74"
+            ],
+            "id": "card:1e5fad74",
+            "locator": "1e5fad7433772b648fcbc921e2a79de5c4c6be8b",
+            "source": "1e5fad74",
+            "url": null
+          },
+          {
+            "assets": [],
+            "excerpt": "/sources/thread-clock/excerpt",
+            "facts": [
+              "source:thread-clock"
+            ],
+            "id": "card:thread-clock",
+            "locator": "0192aac24123735b3eaf9b08df46429bb770c283:.github/workflows/lock-issues.yml#L17-L17",
+            "source": "thread-clock",
+            "url": null
+          }
+        ],
+        "unknown": "No historical action runs or lock outcomes were reviewed."
+      },
+      "dialogue": [],
+      "emphasisType": "gyeol",
+      "grade": "medium",
+      "head": "Thread timer",
+      "kind": "pic",
+      "labels": [],
+      "legs": [
+        {
+          "evidence": [
+            "aae78010",
+            "7adb8686"
+          ],
+          "from": "test-budget",
+          "kind": "cross_reference",
+          "to": "thread-lock"
+        }
+      ],
+      "letters": [
+        null,
+        "A separate clock was set for idle issues and pull requests."
+      ],
+      "marks": [],
+      "preferShape": "any",
+      "route": "workbench",
+      "routeQuestion": "How did the project make recurring work more predictable?",
+      "tag": null
+    },
+    "cut:event:wire-chunks": {
+      "asset": "wire-chunks/face",
+      "caption": "Bad framing can break a reply.",
+      "details": {
+        "cards": [
+          {
+            "assets": [],
+            "excerpt": "/sources/2d30aeb7/excerpt",
+            "facts": [
+              "source:2d30aeb7"
+            ],
+            "id": "card:2d30aeb7",
+            "locator": "2d30aeb7c6d7180b67e2bb01962f3383739a1c62",
+            "source": "2d30aeb7",
+            "url": null
+          }
+        ],
+        "unknown": null
+      },
+      "dialogue": [],
+      "emphasisType": "gyeol",
+      "grade": "medium",
+      "head": "Chunk frames",
+      "kind": "pic",
+      "labels": [],
+      "legs": [
+        {
+          "evidence": [
+            "53514694",
+            "2d30aeb7"
+          ],
+          "from": "wire-compress",
+          "kind": "same_surface",
+          "to": "wire-chunks"
+        },
+        {
+          "evidence": [
+            "2d30aeb7",
+            "10968357"
+          ],
+          "from": "wire-chunks",
+          "kind": "same_surface",
+          "to": "wire-header"
+        }
+      ],
+      "letters": [
+        "6 weeks later:",
+        "Bad framing can break a reply."
+      ],
+      "marks": [],
+      "preferShape": "any",
+      "route": "wire",
+      "routeQuestion": "What changed when Requests handed bytes to the network?",
+      "tag": "6 weeks later:"
+    },
+    "cut:event:wire-compress": {
+      "asset": "wire-compress/face",
+      "caption": "The client lists readable formats.",
+      "details": {
+        "cards": [
+          {
+            "assets": [],
+            "excerpt": "/sources/53514694/excerpt",
+            "facts": [
+              "source:53514694"
+            ],
+            "id": "card:53514694",
+            "locator": "5351469472eccee7ed1a6cae53341446c520d807",
+            "source": "53514694",
+            "url": null
+          }
+        ],
+        "unknown": null
+      },
+      "dialogue": [],
+      "emphasisType": "gyeol",
+      "grade": "medium",
+      "head": "Compression",
+      "kind": "pic",
+      "labels": [],
+      "legs": [
+        {
+          "evidence": [
+            "53514694",
+            "2d30aeb7"
+          ],
+          "from": "wire-compress",
+          "kind": "same_surface",
+          "to": "wire-chunks"
+        }
+      ],
+      "letters": [
+        null,
+        "The client lists readable formats."
+      ],
+      "marks": [],
+      "preferShape": "any",
+      "route": "wire",
+      "routeQuestion": "What changed when Requests handed bytes to the network?",
+      "tag": null
+    },
+    "cut:event:wire-header": {
+      "asset": "wire-header/face",
+      "caption": "Bad headers get a Requests error.",
+      "details": {
+        "cards": [
+          {
+            "assets": [],
+            "excerpt": "/sources/10968357/excerpt",
+            "facts": [
+              "source:10968357"
+            ],
+            "id": "card:10968357",
+            "locator": "10968357a19a146332c8dfd8e6d17006d746e580",
+            "source": "10968357",
+            "url": null
+          }
+        ],
+        "unknown": null
+      },
+      "dialogue": [],
+      "emphasisType": "gyeol",
+      "grade": "medium",
+      "head": "Header error",
+      "kind": "pic",
+      "labels": [],
+      "legs": [
+        {
+          "evidence": [
+            "2d30aeb7",
+            "10968357"
+          ],
+          "from": "wire-chunks",
+          "kind": "same_surface",
+          "to": "wire-header"
+        },
+        {
+          "evidence": [
+            "10968357",
+            "7556ea42"
+          ],
+          "from": "wire-header",
+          "kind": "same_surface",
+          "to": "wire-host"
+        }
+      ],
+      "letters": [
+        "2 days later:",
+        "Bad headers get a Requests error."
+      ],
+      "marks": [],
+      "preferShape": "any",
+      "route": "wire",
+      "routeQuestion": "What changed when Requests handed bytes to the network?",
+      "tag": "2 days later:"
+    },
+    "cut:event:wire-host": {
+      "asset": "wire-host/face",
+      "caption": "On the way out, a chunked request now gets a single Host label.",
+      "details": {
+        "cards": [
+          {
+            "assets": [],
+            "excerpt": "/sources/7556ea42/excerpt",
+            "facts": [
+              "source:7556ea42"
+            ],
+            "id": "card:7556ea42",
+            "locator": "7556ea421387e7738464b88e0a8c67e0d953ea11",
+            "source": "7556ea42",
+            "url": null
+          },
+          {
+            "assets": [],
+            "excerpt": "/sources/6fbfca90/excerpt",
+            "facts": [
+              "source:6fbfca90"
+            ],
+            "id": "card:6fbfca90",
+            "locator": "6fbfca90b6029c22da90902e950edd9f6d37a838",
+            "source": "6fbfca90",
+            "url": null
+          },
+          {
+            "assets": [],
+            "excerpt": "/sources/4ab2550d/excerpt",
+            "facts": [
+              "source:4ab2550d"
+            ],
+            "id": "card:4ab2550d",
+            "locator": "4ab2550d667651e11229cf7e0489755fe6d998cc",
+            "source": "4ab2550d",
+            "url": null
+          },
+          {
+            "assets": [],
+            "excerpt": "/sources/host-guard/excerpt",
+            "facts": [
+              "source:host-guard"
+            ],
+            "id": "card:host-guard",
+            "locator": "4ab2550d667651e11229cf7e0489755fe6d998cc:requests/adapters.py#L461-L461",
+            "source": "host-guard",
+            "url": null
+          }
+        ],
+        "unknown": null
+      },
+      "dialogue": [],
+      "emphasisType": "gyeol",
+      "grade": "large",
+      "head": "One Host",
+      "kind": "pic",
+      "labels": [],
+      "legs": [
+        {
+          "evidence": [
+            "10968357",
+            "7556ea42"
+          ],
+          "from": "wire-header",
+          "kind": "same_surface",
+          "to": "wire-host"
+        }
+      ],
+      "letters": [
+        "13 weeks later:",
+        "On the way out, a chunked request now gets a single Host label."
+      ],
+      "marks": [],
+      "preferShape": "any",
+      "question": "Who supplies Host when a request body is sent in chunks?",
+      "route": "wire",
+      "routeQuestion": "What changed when Requests handed bytes to the network?",
+      "tag": "13 weeks later:"
+    },
+    "cut:event:wire-host/default": {
+      "asset": "wire-host/default",
+      "caption": "The connection supplies Host by default.",
+      "dialogue": [],
+      "facts": [
+        "event:wire-host",
+        "source:host-guard"
+      ],
+      "grade": "medium",
+      "kind": "pic",
+      "labels": [],
+      "legs": [
+        {
+          "evidence": [
+            "10968357",
+            "7556ea42"
+          ],
+          "from": "wire-header",
+          "kind": "same_surface",
+          "to": "wire-host"
+        }
+      ],
+      "letters": [
+        null,
+        "The connection supplies Host by default."
+      ],
+      "marks": [],
+      "preferShape": "any",
+      "route": "wire",
+      "routeQuestion": "What changed when Requests handed bytes to the network?",
+      "tag": null,
+      "text": null,
+      "why": null
+    },
+    "cut:event:wire-host/explicit": {
+      "asset": "wire-host/explicit",
+      "caption": "When the caller supplies Host, the dispenser stays shut.",
+      "dialogue": [],
+      "facts": [
+        "event:wire-host",
+        "source:host-guard"
+      ],
+      "grade": "large",
+      "kind": "pic",
+      "labels": [],
+      "legs": [
+        {
+          "evidence": [
+            "10968357",
+            "7556ea42"
+          ],
+          "from": "wire-header",
+          "kind": "same_surface",
+          "to": "wire-host"
+        }
+      ],
+      "letters": [
+        null,
+        "When the caller supplies Host, the dispenser stays shut."
+      ],
+      "marks": [],
+      "preferShape": "any",
+      "route": "wire",
+      "routeQuestion": "What changed when Requests handed bytes to the network?",
+      "tag": null,
+      "text": null,
+      "why": null
+    },
+    "cut:link:proxy:release-27": {
+      "caption": null,
+      "dialogue": [],
+      "goto": "cut:event:release-27",
+      "grade": "small",
+      "head": "v2.27.0",
+      "kind": "link",
+      "legs": [
+        {
+          "evidence": [
+            "ef59aa02",
+            "0192aac2"
+          ],
+          "from": "proxy-url",
+          "kind": "published_in",
+          "to": "release-27"
+        }
+      ],
+      "letters": [
+        null,
+        "v2.27.0",
+        null
+      ],
+      "preferShape": "any",
+      "route": "proxy",
+      "routeQuestion": "How did a prepared request get the right detour?",
+      "tag": null
+    },
+    "cut:root": {
+      "caption": "Follow Requests from v2.25.1 to v2.27.0.",
+      "dialogue": [],
+      "goto": null,
+      "grade": "large",
+      "head": "Requests",
+      "kind": "root",
+      "legs": [],
+      "letters": [
+        null,
+        "Requests",
+        "Follow Requests from v2.25.1 to v2.27.0."
+      ],
+      "preferShape": "any",
+      "route": null,
+      "routeQuestion": null,
+      "tag": null
+    },
+    "cut:route:files": {
+      "asset": "cut:route:files/cover",
+      "caption": "Archive members need to become files the caller can use.",
+      "dialogue": [],
+      "emphasisType": "gi",
+      "facts": [
+        "event:archive-write",
+        "event:archive-length"
+      ],
+      "goto": null,
+      "grade": "medium",
+      "head": "Archive files",
+      "kind": "route",
+      "labels": [],
+      "legs": [
+        {
+          "evidence": [
+            "24630743",
+            "d8829f9f"
+          ],
+          "from": "archive-write",
+          "kind": "same_surface",
+          "to": "archive-walk"
+        },
+        {
+          "evidence": [
+            "d8829f9f",
+            "2d2447e2"
+          ],
+          "from": "archive-walk",
+          "kind": "same_surface",
+          "to": "archive-length"
+        }
+      ],
+      "letters": [
+        null,
+        "Archive files",
+        "Archive members need to become files the caller can use."
+      ],
+      "marks": [],
+      "preferShape": "any",
+      "question": "Where did file handling stall or race?",
+      "route": "files",
+      "routeQuestion": "Where did file handling stall or race?",
+      "tag": null
+    },
+    "cut:route:json": {
+      "asset": "cut:route:json/cover",
+      "caption": "JSON lets a Python program send and receive structured data.",
+      "dialogue": [],
+      "emphasisType": "gyeol",
+      "facts": [
+        "event:json-input",
+        "event:json-error"
+      ],
+      "goto": null,
+      "grade": "medium",
+      "head": "JSON both ways",
+      "kind": "route",
+      "labels": [],
+      "legs": [
+        {
+          "evidence": [
+            "05a1a215",
+            "f79d1ef4"
+          ],
+          "from": "json-input",
+          "kind": "same_surface",
+          "to": "json-docs"
+        },
+        {
+          "evidence": [
+            "f79d1ef4",
+            "db575eee"
+          ],
+          "from": "json-docs",
+          "kind": "fixes",
+          "to": "json-error"
+        }
+      ],
+      "letters": [
+        null,
+        "JSON both ways",
+        "JSON lets a Python program send and receive structured data."
+      ],
+      "marks": [],
+      "preferShape": "any",
+      "question": "What can a caller catch when JSON goes wrong?",
+      "route": "json",
+      "routeQuestion": "What can a caller catch when JSON goes wrong?",
+      "tag": null
+    },
+    "cut:route:proxy": {
+      "asset": "cut:route:proxy/cover",
+      "caption": "A proxy relays your request. The dotted path bypasses it.",
+      "dialogue": [],
+      "emphasisType": "seung",
+      "facts": [
+        "event:proxy-entry",
+        "event:proxy-split"
+      ],
+      "goto": null,
+      "grade": "large",
+      "head": "Proxy detour",
+      "kind": "route",
+      "labels": [],
+      "legs": [
+        {
+          "evidence": [
+            "60ea7f0c",
+            "99b3b492"
+          ],
+          "from": "proxy-entry",
+          "kind": "fixes",
+          "to": "proxy-split"
+        },
+        {
+          "evidence": [
+            "99b3b492",
+            "ef59aa02"
+          ],
+          "from": "proxy-split",
+          "kind": "same_surface",
+          "to": "proxy-url"
+        },
+        {
+          "evidence": [
+            "ef59aa02",
+            "0192aac2"
+          ],
+          "from": "proxy-url",
+          "kind": "published_in",
+          "to": "release-27"
+        }
+      ],
+      "letters": [
+        null,
+        "Proxy detour",
+        "A proxy relays your request. The dotted path bypasses it."
+      ],
+      "marks": [],
+      "preferShape": "any",
+      "question": "How did a prepared request get the right detour?",
+      "route": "proxy",
+      "routeQuestion": "How did a prepared request get the right detour?",
+      "tag": null
+    },
+    "cut:route:runtime": {
+      "asset": "cut:route:runtime/cover",
+      "caption": "Each release has to say which Python versions can run it.",
+      "dialogue": [],
+      "emphasisType": "gyeol",
+      "facts": [
+        "event:runtime-26",
+        "event:runtime-matrix",
+        "event:release-27"
+      ],
+      "goto": null,
+      "grade": "large",
+      "head": "Python support",
+      "kind": "route",
+      "labels": [],
+      "legs": [
+        {
+          "evidence": [
+            "2ed84f55",
+            "a1a6a549"
+          ],
+          "from": "runtime-codecs",
+          "kind": "published_in",
+          "to": "runtime-26"
+        },
+        {
+          "evidence": [
+            "a1a6a549",
+            "248122a6"
+          ],
+          "from": "runtime-26",
+          "kind": "followup",
+          "to": "runtime-matrix"
+        },
+        {
+          "evidence": [
+            "248122a6",
+            "0192aac2"
+          ],
+          "from": "runtime-matrix",
+          "kind": "published_in",
+          "to": "release-27"
+        }
+      ],
+      "letters": [
+        null,
+        "Python support",
+        "Each release has to say which Python versions can run it."
+      ],
+      "marks": [],
+      "preferShape": "any",
+      "question": "Which Python versions and dependencies did the releases support?",
+      "route": "runtime",
+      "routeQuestion": "Which Python versions and dependencies did the releases support?",
+      "tag": null
+    },
+    "cut:route:wire": {
+      "asset": "cut:route:wire/cover",
+      "caption": "Requests hands bytes to an adapter on their way to the server.",
+      "dialogue": [],
+      "emphasisType": "gyeol",
+      "facts": [
+        "event:wire-compress",
+        "event:wire-host"
+      ],
+      "goto": null,
+      "grade": "medium",
+      "head": "On the wire",
+      "kind": "route",
+      "labels": [],
+      "legs": [
+        {
+          "evidence": [
+            "53514694",
+            "2d30aeb7"
+          ],
+          "from": "wire-compress",
+          "kind": "same_surface",
+          "to": "wire-chunks"
+        },
+        {
+          "evidence": [
+            "2d30aeb7",
+            "10968357"
+          ],
+          "from": "wire-chunks",
+          "kind": "same_surface",
+          "to": "wire-header"
+        },
+        {
+          "evidence": [
+            "10968357",
+            "7556ea42"
+          ],
+          "from": "wire-header",
+          "kind": "same_surface",
+          "to": "wire-host"
+        }
+      ],
+      "letters": [
+        null,
+        "On the wire",
+        "Requests hands bytes to an adapter on their way to the server."
+      ],
+      "marks": [],
+      "preferShape": "any",
+      "question": "What changed when Requests handed bytes to the network?",
+      "route": "wire",
+      "routeQuestion": "What changed when Requests handed bytes to the network?",
+      "tag": null
+    },
+    "cut:route:workbench": {
+      "asset": "cut:route:workbench/cover",
+      "caption": "A test bench and a project inbox both need a schedule.",
+      "dialogue": [],
+      "emphasisType": "jeon",
+      "facts": [
+        "event:test-fixtures",
+        "event:thread-lock"
+      ],
+      "goto": null,
+      "grade": "medium",
+      "head": "Maintenance",
+      "kind": "route",
+      "labels": [],
+      "legs": [
+        {
+          "evidence": [
+            "e253eba5",
+            "aae78010"
+          ],
+          "from": "test-fixtures",
+          "kind": "same_surface",
+          "to": "test-budget"
+        },
+        {
+          "evidence": [
+            "aae78010",
+            "7adb8686"
+          ],
+          "from": "test-budget",
+          "kind": "cross_reference",
+          "to": "thread-lock"
+        }
+      ],
+      "letters": [
+        null,
+        "Maintenance",
+        "A test bench and a project inbox both need a schedule."
+      ],
+      "marks": [],
+      "preferShape": "any",
+      "question": "How did the project make recurring work more predictable?",
+      "route": "workbench",
+      "routeQuestion": "How did the project make recurring work more predictable?",
+      "tag": null
+    }
+  },
+  "pictures": {
+    "archive-length/face": {
+      "area": [
+        555,
+        1129,
+        416,
+        316
+      ],
+      "node": "cut:event:archive-length",
+      "sheet": "cut_route_files-0f1700c3"
+    },
+    "archive-walk/face": {
+      "area": [
+        53,
+        1129,
+        416,
+        316
+      ],
+      "node": "cut:event:archive-walk",
+      "sheet": "cut_route_files-0f1700c3"
+    },
+    "archive-write/collision": {
+      "area": [
+        99,
+        282,
+        396,
+        672
+      ],
+      "node": "cut:event:archive-write/collision",
+      "sheet": "cut_event_archive-write-e56a5e92"
+    },
+    "archive-write/face": {
+      "area": [
+        83,
+        257,
+        858,
+        465
+      ],
+      "node": "cut:event:archive-write",
+      "sheet": "cut_route_files-0f1700c3"
+    },
+    "archive-write/replace": {
+      "area": [
+        605,
+        282,
+        804,
+        672
+      ],
+      "node": "cut:event:archive-write/replace",
+      "sheet": "cut_event_archive-write-e56a5e92"
+    },
+    "cut:chapter:network/cover": {
+      "area": [
+        83,
+        325,
+        858,
+        732
+      ],
+      "node": "cut:chapter:network",
+      "sheet": "cut_root-3f6f1067"
+    },
+    "cut:chapter:workshop/cover": {
+      "area": [
+        83,
+        1332,
+        858,
+        133
+      ],
+      "node": "cut:chapter:workshop",
+      "sheet": "cut_root-3f6f1067"
+    },
+    "cut:route:files/cover": {
+      "area": [
+        46,
+        514,
+        317,
+        240
+      ],
+      "node": "cut:route:files",
+      "sheet": "cut_chapter_workshop-91c2b22f"
+    },
+    "cut:route:json/cover": {
+      "area": [
+        53,
+        1075,
+        418,
+        202
+      ],
+      "node": "cut:route:json",
+      "sheet": "cut_chapter_network-e9f537fd"
+    },
+    "cut:route:proxy/cover": {
+      "area": [
+        83,
+        449,
+        858,
+        287
+      ],
+      "node": "cut:route:proxy",
+      "sheet": "cut_chapter_network-e9f537fd"
+    },
+    "cut:route:runtime/cover": {
+      "area": [
+        451,
+        435,
+        634,
+        314
+      ],
+      "node": "cut:route:runtime",
+      "sheet": "cut_chapter_workshop-91c2b22f"
+    },
+    "cut:route:wire/cover": {
+      "area": [
+        553,
+        1075,
+        418,
+        202
+      ],
+      "node": "cut:route:wire",
+      "sheet": "cut_chapter_network-e9f537fd"
+    },
+    "cut:route:workbench/cover": {
+      "area": [
+        1173,
+        514,
+        317,
+        240
+      ],
+      "node": "cut:route:workbench",
+      "sheet": "cut_chapter_workshop-91c2b22f"
+    },
+    "json-docs/face": {
+      "area": [
+        553,
+        494,
+        418,
+        245
+      ],
+      "node": "cut:event:json-docs",
+      "sheet": "cut_route_json-8bb18303"
+    },
+    "json-error/catch": {
+      "area": [
+        476,
+        305,
+        969,
+        558
+      ],
+      "node": "cut:event:json-error/catch",
+      "sheet": "cut_event_json-error-cad7642b"
+    },
+    "json-error/catch/inherit": {
+      "area": [
+        607,
+        229,
+        795,
+        721
+      ],
+      "node": "cut:event:json-error/catch/inherit",
+      "sheet": "cut_event_json-error_catch-dc0ef9a4"
+    },
+    "json-error/catch/selected": {
+      "area": [
+        106,
+        334,
+        391,
+        623
+      ],
+      "node": "cut:event:json-error/catch/selected",
+      "sheet": "cut_event_json-error_catch-dc0ef9a4"
+    },
+    "json-error/face": {
+      "area": [
+        83,
+        984,
+        858,
+        288
+      ],
+      "node": "cut:event:json-error",
+      "sheet": "cut_route_json-8bb18303"
+    },
+    "json-error/invalid": {
+      "area": [
+        46,
+        402,
+        315,
+        468
+      ],
+      "node": "cut:event:json-error/invalid",
+      "sheet": "cut_event_json-error-cad7642b"
+    },
+    "json-input/face": {
+      "area": [
+        53,
+        494,
+        418,
+        245
+      ],
+      "node": "cut:event:json-input",
+      "sheet": "cut_route_json-8bb18303"
+    },
+    "json-input/numbers": {
+      "area": [
+        83,
+        392,
+        858,
+        176
+      ],
+      "node": "cut:event:json-input/numbers",
+      "sheet": "cut_event_json-input-5a7ace76"
+    },
+    "json-input/reject": {
+      "area": [
+        83,
+        775,
+        858,
+        484
+      ],
+      "node": "cut:event:json-input/reject",
+      "sheet": "cut_event_json-input-5a7ace76"
+    },
+    "proxy-entry/defaults": {
+      "area": [
+        211,
+        620,
+        602,
+        835
+      ],
+      "node": "cut:event:proxy-entry/defaults",
+      "sheet": "cut_event_proxy-entry-5164d52c"
+    },
+    "proxy-entry/face": {
+      "area": [
+        46,
+        354,
+        315,
+        512
+      ],
+      "node": "cut:event:proxy-entry",
+      "sheet": "cut_route_proxy-eeae687f"
+    },
+    "proxy-entry/why": {
+      "area": [
+        211,
+        232,
+        602,
+        142
+      ],
+      "node": "cut:event:proxy-entry/why",
+      "sheet": "cut_event_proxy-entry-5164d52c"
+    },
+    "proxy-split/eager": {
+      "area": [
+        83,
+        387,
+        858,
+        179
+      ],
+      "node": "cut:event:proxy-split/eager",
+      "sheet": "cut_event_proxy-split-9fb9585e"
+    },
+    "proxy-split/face": {
+      "area": [
+        453,
+        402,
+        630,
+        468
+      ],
+      "node": "cut:event:proxy-split",
+      "sheet": "cut_route_proxy-eeae687f"
+    },
+    "proxy-split/split": {
+      "area": [
+        83,
+        774,
+        858,
+        490
+      ],
+      "node": "cut:event:proxy-split/split",
+      "sheet": "cut_event_proxy-split-9fb9585e"
+    },
+    "proxy-split/split/absent": {
+      "area": [
+        608,
+        281,
+        791,
+        673
+      ],
+      "node": "cut:event:proxy-split/split/absent",
+      "sheet": "cut_event_proxy-split_split-0a5b9c84"
+    },
+    "proxy-split/split/given": {
+      "area": [
+        109,
+        333,
+        389,
+        624
+      ],
+      "node": "cut:event:proxy-split/split/given",
+      "sheet": "cut_event_proxy-split_split-0a5b9c84"
+    },
+    "proxy-url/face": {
+      "area": [
+        1175,
+        415,
+        315,
+        200
+      ],
+      "node": "cut:event:proxy-url",
+      "sheet": "cut_route_proxy-eeae687f"
+    },
+    "release-27/face": {
+      "area": [
+        609,
+        800,
+        787,
+        187
+      ],
+      "node": "cut:event:release-27",
+      "sheet": "cut_route_runtime-76674bd9"
+    },
+    "runtime-26/face": {
+      "area": [
+        823,
+        298,
+        586,
+        187
+      ],
+      "node": "cut:event:runtime-26",
+      "sheet": "cut_route_runtime-76674bd9"
+    },
+    "runtime-codecs/face": {
+      "area": [
+        127,
+        250,
+        586,
+        232
+      ],
+      "node": "cut:event:runtime-codecs",
+      "sheet": "cut_route_runtime-76674bd9"
+    },
+    "runtime-matrix/face": {
+      "area": [
+        113,
+        800,
+        387,
+        187
+      ],
+      "node": "cut:event:runtime-matrix",
+      "sheet": "cut_route_runtime-76674bd9"
+    },
+    "test-budget/face": {
+      "area": [
+        83,
+        673,
+        858,
+        402
+      ],
+      "node": "cut:event:test-budget",
+      "sheet": "cut_route_workbench-80452850"
+    },
+    "test-fixtures/face": {
+      "area": [
+        83,
+        237,
+        858,
+        157
+      ],
+      "node": "cut:event:test-fixtures",
+      "sheet": "cut_route_workbench-80452850"
+    },
+    "thread-lock/face": {
+      "area": [
+        83,
+        1299,
+        858,
+        157
+      ],
+      "node": "cut:event:thread-lock",
+      "sheet": "cut_route_workbench-80452850"
+    },
+    "wire-chunks/face": {
+      "area": [
+        380,
+        540,
+        264,
+        202
+      ],
+      "node": "cut:event:wire-chunks",
+      "sheet": "cut_route_wire-81a77d6f"
+    },
+    "wire-compress/face": {
+      "area": [
+        43,
+        494,
+        275,
+        245
+      ],
+      "node": "cut:event:wire-compress",
+      "sheet": "cut_route_wire-81a77d6f"
+    },
+    "wire-header/face": {
+      "area": [
+        706,
+        540,
+        275,
+        202
+      ],
+      "node": "cut:event:wire-header",
+      "sheet": "cut_route_wire-81a77d6f"
+    },
+    "wire-host/default": {
+      "area": [
+        46,
+        451,
+        315,
+        422
+      ],
+      "node": "cut:event:wire-host/default",
+      "sheet": "cut_event_wire-host-bfc534a9"
+    },
+    "wire-host/explicit": {
+      "area": [
+        476,
+        305,
+        969,
+        558
+      ],
+      "node": "cut:event:wire-host/explicit",
+      "sheet": "cut_event_wire-host-bfc534a9"
+    },
+    "wire-host/face": {
+      "area": [
+        83,
+        984,
+        858,
+        288
+      ],
+      "node": "cut:event:wire-host",
+      "sheet": "cut_route_wire-81a77d6f"
+    }
+  },
+  "schema": "manga/metro-comic-frames/v1",
+  "warnings": []
+}

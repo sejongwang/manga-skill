@@ -1,0 +1,174 @@
+{
+  "stages": {
+    "wire": {
+      "props": [
+        {
+          "id": "packet",
+          "name": "Packet",
+          "look": "Rectangle with a narrow band across one end.",
+          "states": {
+            "packed": "A row of compressed folds.",
+            "streamed": "Three distinct rectangular pieces."
+          }
+        },
+        {
+          "id": "adapter",
+          "name": "Adapter",
+          "look": "Arch with one square notch.",
+          "states": {
+            "normal": "Packet goes through.",
+            "error": "Diamond slips from its side opening."
+          }
+        },
+        {
+          "id": "host",
+          "name": "Host",
+          "look": "Rectangular tag with a hole on the left.",
+          "states": {
+            "one": "Exactly one tag attached.",
+            "duplicate": "Two tags hang from the same slot."
+          }
+        },
+        {
+          "id": "error",
+          "name": "Error",
+          "look": "Open diamond with a short vertical stroke.",
+          "states": {
+            "internal": "Below the arch.",
+            "mapped": "Above the arch on the Requests side."
+          }
+        }
+      ],
+      "cast": []
+    }
+  },
+  "events": {
+    "wire-compress": {
+      "change": "The advertised compression list can include Brotli when its decoder is installed.",
+      "face": {
+        "cap": "The client lists readable formats.",
+        "pic": "An orange Packet with compact accordion folds sits under an Adapter arch. A small empty decoder slot accepts an optional square block from below. Center the focal relationship and balance its parts on both sides.",
+        "facts": [
+          "event:wire-compress"
+        ],
+        "preferShape": "any",
+        "labels": []
+      },
+      "grade": "medium",
+      "beats": [],
+      "emphasisType": "gyeol"
+    },
+    "wire-chunks": {
+      "change": "A test locked down the Requests error for a malformed chunk.",
+      "face": {
+        "cap": "Bad framing can break a reply.",
+        "pic": "Three orange Packet pieces enter the Adapter arch in a row. The middle piece has a distinctly ragged edge and stops against the frame. Center the focal relationship and balance its parts on both sides.",
+        "facts": [
+          "event:wire-chunks"
+        ],
+        "preferShape": "any",
+        "labels": []
+      },
+      "grade": "medium",
+      "beats": [],
+      "emphasisType": "gyeol"
+    },
+    "wire-header": {
+      "change": "The adapter maps urllib3 InvalidHeader to Requests InvalidHeader.",
+      "face": {
+        "cap": "Bad headers get a Requests error.",
+        "pic": "A large orange Packet passes through the notch of the Adapter. A small outlined diamond exits a side chute and settles into a Requests-side pocket. Center the focal relationship and balance its parts on both sides.",
+        "facts": [
+          "event:wire-header"
+        ],
+        "preferShape": "any",
+        "labels": []
+      },
+      "grade": "medium",
+      "beats": [],
+      "emphasisType": "gyeol"
+    },
+    "wire-host": {
+      "change": "The chunked send path suppresses the default Host when an explicit one is present.",
+      "face": {
+        "cap": "On the way out, a chunked request now gets a single Host label.",
+        "pic": "An orange Packet with one rectangular Host tag passes through the Adapter arch. The automatic tag dispenser has a visible shut gate. Stage left to right across the full width. Keep the important objects and their handoff on a shared horizontal axis.",
+        "facts": [
+          "event:wire-host"
+        ],
+        "preferShape": "any",
+        "labels": []
+      },
+      "grade": "large",
+      "beats": [
+        {
+          "cap": "The connection supplies Host by default.",
+          "pic": "A three-piece outgoing orange Packet rolls along a rail to a simple tag dispenser. Its mouth is open and one plain Host tag drops down. Center the focal relationship and balance its parts on both sides.",
+          "facts": [
+            "event:wire-host",
+            "source:host-guard"
+          ],
+          "grade": "medium",
+          "preferShape": "any",
+          "kind": "pic",
+          "id": "default"
+        },
+        {
+          "cap": "When the caller supplies Host, the dispenser stays shut.",
+          "pic": "An orange Packet already wearing a single Host tag exits the rail. In close-up, the dispenser mouth has a distinct horizontal shutter across it. Stage left to right across the full width. Keep the important objects and their handoff on a shared horizontal axis.",
+          "facts": [
+            "event:wire-host",
+            "source:host-guard"
+          ],
+          "grade": "large",
+          "preferShape": "any",
+          "kind": "pic",
+          "id": "explicit"
+        }
+      ],
+      "emphasisType": "gyeol",
+      "featuredBeat": 2
+    }
+  },
+  "covers": {
+    "cut:route:wire": {
+      "cap": "Requests hands bytes to an adapter on their way to the server.",
+      "pic": "An orange Packet crosses an Adapter arch, with an incoming folded packet on one side and outgoing sequence of three packet pieces on the other. Draw a single strip tying both directions together. Stage left to right across the full width. Keep the important objects and their handoff on a shared horizontal axis.",
+      "facts": [
+        "event:wire-compress",
+        "event:wire-host"
+      ],
+      "grade": "medium",
+      "preferShape": "any",
+      "route": "wire",
+      "emphasisType": "gyeol",
+      "question": "What changed when Requests handed bytes to the network?"
+    }
+  },
+  "texts": {
+    "cut:event:wire-compress#head": {
+      "text": "Compression",
+      "facts": [
+        "event:wire-compress"
+      ]
+    },
+    "cut:event:wire-chunks#head": {
+      "text": "Chunk frames",
+      "facts": [
+        "event:wire-chunks"
+      ]
+    },
+    "cut:event:wire-header#head": {
+      "text": "Header error",
+      "facts": [
+        "event:wire-header"
+      ]
+    },
+    "cut:event:wire-host#head": {
+      "text": "One Host",
+      "facts": [
+        "event:wire-host"
+      ]
+    }
+  }
+}

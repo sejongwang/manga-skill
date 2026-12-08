@@ -1,0 +1,132 @@
+{
+  "cells": [
+    {
+      "area": [
+        83,
+        257,
+        858,
+        465
+      ],
+      "band": [
+        "top",
+        0.2284
+      ],
+      "frame": [
+        24,
+        69,
+        976,
+        685
+      ],
+      "guide": [
+        24,
+        225,
+        976,
+        529
+      ],
+      "kind": "pic",
+      "node": "cut:event:archive-write",
+      "output": [
+        24,
+        225,
+        976,
+        529
+      ],
+      "picture": "archive-write/face",
+      "rect": [
+        24,
+        225,
+        976,
+        529
+      ],
+      "speakers": []
+    },
+    {
+      "area": [
+        53,
+        1129,
+        416,
+        316
+      ],
+      "band": [
+        "top",
+        0.4748
+      ],
+      "frame": [
+        24,
+        782,
+        474,
+        685
+      ],
+      "guide": [
+        24,
+        1107,
+        474,
+        360
+      ],
+      "kind": "pic",
+      "node": "cut:event:archive-walk",
+      "output": [
+        24,
+        1107,
+        474,
+        360
+      ],
+      "picture": "archive-walk/face",
+      "rect": [
+        24,
+        1107,
+        474,
+        360
+      ],
+      "speakers": []
+    },
+    {
+      "area": [
+        555,
+        1129,
+        416,
+        316
+      ],
+      "band": [
+        "top",
+        0.4748
+      ],
+      "frame": [
+        526,
+        782,
+        474,
+        685
+      ],
+      "guide": [
+        526,
+        1107,
+        474,
+        360
+      ],
+      "kind": "pic",
+      "node": "cut:event:archive-length",
+      "output": [
+        526,
+        1107,
+        474,
+        360
+      ],
+      "picture": "archive-length/face",
+      "rect": [
+        526,
+        1107,
+        474,
+        360
+      ],
+      "speakers": []
+    }
+  ],
+  "lettering": "overlay",
+  "node": "cut:route:files",
+  "registration": "red-frames/v1",
+  "sheet": "cut_route_files-0f1700c3",
+  "size": [
+    1024,
+    1536
+  ]
+}

@@ -1,0 +1,155 @@
+{
+  "cells": [
+    {
+      "area": [
+        46,
+        354,
+        315,
+        512
+      ],
+      "band": [
+        "top",
+        0.2516
+      ],
+      "frame": [
+        24,
+        122,
+        359,
+        780
+      ],
+      "guide": [
+        24,
+        318,
+        359,
+        584
+      ],
+      "kind": "pic",
+      "node": "cut:event:proxy-entry",
+      "output": [
+        24,
+        318,
+        359,
+        584
+      ],
+      "picture": "proxy-entry/face",
+      "rect": [
+        24,
+        318,
+        359,
+        584
+      ],
+      "speakers": []
+    },
+    {
+      "area": [
+        453,
+        402,
+        630,
+        468
+      ],
+      "band": [
+        "top",
+        0.3181
+      ],
+      "frame": [
+        409,
+        122,
+        718,
+        780
+      ],
+      "guide": [
+        409,
+        370,
+        718,
+        532
+      ],
+      "kind": "pic",
+      "node": "cut:event:proxy-split",
+      "output": [
+        409,
+        370,
+        718,
+        532
+      ],
+      "picture": "proxy-split/face",
+      "rect": [
+        409,
+        370,
+        718,
+        532
+      ],
+      "speakers": []
+    },
+    {
+      "area": [
+        1175,
+        415,
+        315,
+        200
+      ],
+      "band": [
+        "top",
+        0.55
+      ],
+      "frame": [
+        1153,
+        122,
+        359,
+        507
+      ],
+      "guide": [
+        1153,
+        401,
+        359,
+        228
+      ],
+      "kind": "pic",
+      "node": "cut:event:proxy-url",
+      "output": [
+        1153,
+        401,
+        359,
+        228
+      ],
+      "picture": "proxy-url/face",
+      "rect": [
+        1153,
+        401,
+        359,
+        228
+      ],
+      "speakers": []
+    },
+    {
+      "frame": [
+        1153,
+        655,
+        359,
+        247
+      ],
+      "guide": [
+        1153,
+        655,
+        359,
+        247
+      ],
+      "kind": "blank",
+      "node": "cut:link:proxy:release-27",
+      "picture": null,
+      "rect": [
+        1153,
+        655,
+        359,
+        247
+      ]
+    }
+  ],
+  "lettering": "overlay",
+  "node": "cut:route:proxy",
+  "registration": "red-frames/v1",
+  "sheet": "cut_route_proxy-eeae687f",
+  "size": [
+    1536,
+    1024
+  ]
+}

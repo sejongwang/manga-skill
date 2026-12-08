@@ -1,0 +1,178 @@
+{
+  "stages": {
+    "files": {
+      "props": [
+        {
+          "id": "archive",
+          "name": "Archive",
+          "look": "Folder with three zipper teeth.",
+          "states": {
+            "closed": "Zipper teeth meet at its center.",
+            "open": "One page extends from the opening."
+          }
+        },
+        {
+          "id": "page",
+          "name": "File",
+          "look": "Rectangle with a folded corner.",
+          "states": {
+            "temporary": "Rests inside a dotted tray.",
+            "visible": "Rests in an outlined destination tray."
+          }
+        },
+        {
+          "id": "tray",
+          "name": "Tray",
+          "look": "Shallow box with a label lip.",
+          "states": {
+            "empty": "Unfilled outline.",
+            "ready": "One complete file inside."
+          }
+        },
+        {
+          "id": "ruler",
+          "name": "Ruler",
+          "look": "Straight bar with three evenly spaced ticks.",
+          "states": {
+            "blocked": "Stops at a broken round socket.",
+            "measures": "Aligned along the file edge."
+          }
+        }
+      ],
+      "cast": []
+    }
+  },
+  "events": {
+    "archive-write": {
+      "change": "Zip extraction switched to a basename destination with a temporary write and rename.",
+      "face": {
+        "cap": "Two workers could race to make the same extraction folder.",
+        "pic": "Two thin rails from one Archive converge at the same Tray. Both carry orange File copies, with a narrow shared entrance plainly visible. Stage left to right across the full width. Keep the important objects and their handoff on a shared horizontal axis.",
+        "facts": [
+          "event:archive-write"
+        ],
+        "preferShape": "any",
+        "labels": []
+      },
+      "grade": "large",
+      "beats": [
+        {
+          "cap": "The caller needs a plain file path.",
+          "pic": "An orange File pokes out of a zip folder while a small empty Tray sits across a gap, with one narrow rail waiting between them. Stage from top to bottom across the height. Stack the important objects and their handoff along the vertical axis.",
+          "facts": [
+            "event:archive-write"
+          ],
+          "grade": "medium",
+          "preferShape": "any",
+          "kind": "pic",
+          "id": "collision"
+        },
+        {
+          "cap": "Each worker writes a temporary file before moving it into place.",
+          "pic": "Two complete pages rest in separate dotted trays. A single orange File moves along a bold short motion path to the final solid-outline Tray. Center the focal relationship and balance its parts on both sides.",
+          "facts": [
+            "event:archive-write",
+            "source:atomic-write"
+          ],
+          "grade": "large",
+          "preferShape": "any",
+          "kind": "pic",
+          "id": "replace"
+        }
+      ],
+      "emphasisType": "gyeol",
+      "featuredBeat": 2
+    },
+    "archive-walk": {
+      "change": "The parent-path search now stops when another split cannot shorten the path.",
+      "face": {
+        "cap": "Before writing, the search could stall at a root.",
+        "pic": "Three folder Archive outlines recede in a sequence. The last folder has a circular loop arrow around it interrupted by one firm stop bar. Center the focal relationship and balance its parts on both sides.",
+        "facts": [
+          "event:archive-walk"
+        ],
+        "preferShape": "any",
+        "labels": []
+      },
+      "grade": "medium",
+      "beats": [],
+      "emphasisType": "gyeol"
+    },
+    "archive-length": {
+      "change": "Length calculation catches a descriptor failure and can fall back.",
+      "face": {
+        "cap": "A tar member also needs a measurable length.",
+        "pic": "An orange File from an open Archive lies beside an aligned Ruler, with a broken round descriptor socket drawn off the measurement lane. Center the focal relationship and balance its parts on both sides.",
+        "facts": [
+          "event:archive-length"
+        ],
+        "preferShape": "any",
+        "labels": []
+      },
+      "grade": "medium",
+      "beats": [],
+      "emphasisType": "gyeol"
+    }
+  },
+  "covers": {
+    "cut:chapter:workshop": {
+      "cap": "Files, Python, and the test bench.",
+      "pic": "An Archive zipper folder rests beside a rack of square Python tiles and a small test clock. Join them using one continuous workbench, with the orange File moving across it. Stage left to right across the full width. Keep the important objects and their handoff on a shared horizontal axis.",
+      "facts": [
+        "event:archive-write",
+        "event:runtime-codecs",
+        "event:test-fixtures"
+      ],
+      "grade": "medium",
+      "preferShape": "any",
+      "route": "files",
+      "emphasisType": "jeon",
+      "question": "What did the project change outside the HTTP exchange?"
+    },
+    "cut:route:files": {
+      "cap": "Archive members need to become files the caller can use.",
+      "pic": "An orange File page slides out of a wide open Archive zipper and crosses to a single rectangular Tray, viewed slightly from above as unshaded outlines. Center the focal relationship and balance its parts on both sides.",
+      "facts": [
+        "event:archive-write",
+        "event:archive-length"
+      ],
+      "grade": "medium",
+      "preferShape": "any",
+      "route": "files",
+      "emphasisType": "gi",
+      "question": "Where did file handling stall or race?"
+    }
+  },
+  "texts": {
+    "cut:chapter:workshop#head": {
+      "text": "Release bench",
+      "facts": [
+        "event:archive-write"
+      ]
+    },
+    "cut:event:archive-write#head": {
+      "text": "Two workers",
+      "facts": [
+        "event:archive-write"
+      ]
+    },
+    "cut:event:archive-walk#head": {
+      "text": "Path search",
+      "facts": [
+        "event:archive-walk"
+      ]
+    },
+    "cut:event:archive-length#head": {
+      "text": "File length",
+      "facts": [
+        "event:archive-length"
+      ]
+    },
+    "cut:route:files#head": {
+      "text": "Archive files",
+      "facts": [
+        "event:archive-write"
+      ]
+    }
+  }
+}

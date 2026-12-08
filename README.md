@@ -1,10 +1,10 @@
 # Manga
 
-<p align="center"><img src="examples/requests/media/page.png" alt="A comic page about psf/requests: a sorting machine drops a key badge in 2.26.0, and a new booth keeps it in 2.27.0" width="420"></p>
+<p align="center"><img src="examples/requests-history/media/page.png" alt="A comic page about psf/requests with two chapter covers: a letter passing a proxy arch on its way to a packet, and a release bench holding an archive, Python versions, a file and a clock" width="420"></p>
 
-**[psf/requests](https://github.com/psf/requests) `v2.25.1..v2.27.0`** · How did a proxy fix in 2.26.0 start removing the Proxy-Authorization header, and how was it kept, tested and released in 2.27.0? · [Open the reader](https://sejongwang.github.io/manga-skill/examples/requests/reader/) · [Edition](examples/requests)
+**[psf/requests](https://github.com/psf/requests) `v2.25.1..v2.27.0`** · Generated from a four-line request: what changed between preparing a request and reading the reply, and what the project changed around it. · [Open the reader](https://sejongwang.github.io/manga-skill/examples/requests-history/reader/) · [Edition](examples/requests-history) · [One thread of the same range as a single story](examples/requests)
 
-<p align="center"><img src="examples/requests/media/open-and-sources.gif" alt="Opening a route cut, then an event cut, then its Sources dialog" width="640"></p>
+<p align="center"><img src="examples/requests-history/media/open-and-sources.gif" alt="Opening a chapter cut, then a route cut, then an event cut, then its Sources dialog" width="640"></p>
 
 Manga is a Codex skill for reviewing how software was built. It turns a repository’s development records into an interactive comic so people who read code and people who don’t can review the same changes together. See what changed, what was tested or shipped, and what the available records leave open. Open a panel to see what happened in more detail, then follow its sources to the original records.
 
