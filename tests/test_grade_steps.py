@@ -80,6 +80,15 @@ class ChooserTest(unittest.TestCase):
         self.assertEqual(unstepped(["medium", "large", "small"], areas), [], areas)
         self.assertEqual(frames["nodes"]["r"]["how"]["ties"], 0)
 
+    def test_an_order_only_the_gutters_separate_gets_its_frame_without_a_warning(self):
+        # r3(c0(LL)c3(Lr1(Lc0(Lr4(LL))))) gives the large cut and the first two mediums the same ratio share; the
+        # gutters it draws make the large cut over 2% larger than each medium, and every medium larger than each small.
+        grades = ["small", "small", "large", "medium", "medium", "medium", "small"]
+        frames = choose_frames(page(grades))
+        areas = [frames["nodes"][f"k{i}"]["box"][2] * frames["nodes"][f"k{i}"]["box"][3] for i in range(len(grades))]
+        self.assertEqual(unstepped(grades, areas), [], frames["nodes"]["r"])
+        self.assertEqual(frames["warnings"], [])
+
     def test_an_order_no_ratio_draws_still_gets_a_frame_and_a_warning(self):
         # Four large cuts after a small and two mediums: no frame the dictionary's ratios write keeps every large cut
         # above both mediums on the page. The chooser frames the page anyway, with the fewest broken pairs, and says so;
