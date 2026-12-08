@@ -79,7 +79,7 @@ python3 "$skill/scripts/check_reader.py" --edition "$edition" --min-px 16 \
   --viewport 390x844 --viewport 320x568 --screenshots "$edition/review"
 ```
 
-- `check_invariants.py` fails on any Metro loss (omitted route questions, legs, transfers, claims, unknowns, or `coverage`), parent/child art cloning, in-place tiling errors, illegal `cutdict` Z-order framing, `small > medium > large` area inversions, or severe Dead-Band waste.
+- `check_invariants.py` fails on any Metro loss (omitted route questions, legs, transfers, claims, unknowns, or `coverage`), parent/child art cloning, in-place tiling errors, illegal `cutdict` Z-order framing, `small > medium > large` area inversions, a higher grade drawn no larger than a lower-graded sibling whose parent did not ask for `flat`, or severe Dead-Band waste.
 - `check_reader.py` clicks every openable cut with real pointer events at every viewport, checks `Escape` round-trip, verifies dynamic zoom and dimmed neighbor context, and fails on parent-face show-through, HUD collisions, text clipping, or desktop reading text under 16 px (and mobile focused-cut text under 16 px).
 
 Before delivering, [review the composed screenshots](references/illustration.md#review-the-composed-reader) for visual clarity, Z-order eye flow, and size-importance alignment. Deliver the reader, the covered range, and any material gaps. Keep the metro, script, placement plan, frames, and generated artwork with the edition.

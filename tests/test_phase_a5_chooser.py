@@ -127,15 +127,20 @@ class PreferShapeTest(unittest.TestCase):
 
     def test_every_hard_rule_ties_with_the_shapeless_choice_for_every_wish(self):
         # Every single-band page of 2 to 5 cuts and every grouped page below, under four wishes: the chosen frame
-        # is a legal dictionary frame and matches the shapeless choice on every key ranked above the wish.
+        # draws every higher grade visibly larger, is a legal dictionary frame unless no legal frame does that, and
+        # matches the shapeless choice on every key ranked above the wish.
         stats = node("""
           const offMark = (marks, want) => {
             const top = Math.max(...want), wanted = top > Math.min(...want) ? want.map((v, i) => (v === top ? i : -1)).filter((i) => i >= 0) : [];
             return wanted.filter((i) => !marks.includes(i)).length + marks.filter((i) => !wanted.includes(i)).length;
           };
           const wishes = {wide: () => 'wide', tall: () => 'tall', square: () => 'square', mixed: i => ['tall', 'wide', 'square'][i % 3]};
-          const hard = (rec, grades) => [rec.how.inversions, rec.how.typeMatch, rec.how.dist, rec.how.hierarchy,
-            rec.emphasisType === rec.how.inferredType, offMark(rec.marks, grades)];
+          const hard = (rec, grades) => [rec.how.inversions, rec.how.ties, rec.how.stretch, rec.how.typeMatch, rec.how.dist,
+            rec.how.hierarchy, rec.emphasisType === rec.how.inferredType, offMark(rec.marks, grades)];
+          const steps = (code, grades) => {
+            const a = CF.pageCells(dict, code).map(c => c.w * c.h);
+            return !CF.inversions(a, grades) && !CF.ties(a, grades);
+          };
           const trees = [];
           for (let n = 2; n <= 5; n++) for (let m = 0; m < 3 ** n; m++)
             trees.push([Array.from({length: n}, (_, i) => Math.floor(m / 3 ** i) % 3)]);
@@ -160,8 +165,9 @@ class PreferShapeTest(unittest.TestCase):
                 continue;
               }
               if (rec.frame !== base.frame) out.changed++;
-              if (rec.how.inversions !== 0 || CF.nestingViolations(CF.parseCode(rec.frame, K.RAT)).length ||
-                  (bands.length === 1 && !poolOf(grades.length).includes(rec.frame) && !nested.has(rec.frame)))
+              const legalPool = poolOf(grades.length).concat([...nested].filter(code => code.split('L').length - 1 === grades.length));
+              if (rec.how.inversions !== 0 || rec.how.ties !== 0 || CF.nestingViolations(CF.parseCode(rec.frame, K.RAT)).length ||
+                  (bands.length === 1 && !legalPool.includes(rec.frame) && legalPool.some(code => steps(code, grades))))
                 out.illegal.push([bands, name, rec.frame]);
               if (JSON.stringify(hard(rec, grades)) !== JSON.stringify(hard(base, grades)))
                 out.harder.push([bands, name, base.frame, rec.frame, hard(base, grades), hard(rec, grades)]);
@@ -319,10 +325,10 @@ class PreferShapeTest(unittest.TestCase):
         self.assertEqual(clamped, [[575.5, 191.83], [222.89, 495.31]])
 
     def test_every_stage_keeps_the_dictionarys_hard_rules(self):
-        # On stages from the tallest to the widest the dictionary allows: the frame is a legal dictionary frame at that
-        # stage (its reading-order grammar, and every cell within AMIN..AMAX as innerOptions measures cells), no frame
-        # of the stage's pool keeps importance order when the chosen one breaks it, and a requested emphasis wins
-        # whenever the pool has a frame of it.
+        # On stages from the tallest to the widest the dictionary allows: the frame keeps the dictionary's
+        # reading-order grammar and draws every higher grade visibly larger; it is a legal dictionary frame at that
+        # stage (every cell within AMIN..AMAX as innerOptions measures cells) whenever one of those does that; and a
+        # requested emphasis wins whenever the pool has a frame of it.
         stats = node("""
           const legal = (at, code) => !CF.nestingViolations(CF.parseCode(code, K.RAT)).length
             && at.L.cellsOf(code, at.L.PW, at.L.PH, at.L.PG[0]).every(([, , w, h]) => w / h >= K.AMIN && w / h <= K.AMAX);
@@ -342,8 +348,9 @@ class PreferShapeTest(unittest.TestCase):
                   out.avoidable.push([ar, grades, pick.how]);
                 continue;
               }
-              if (!legal(at, pick.frame) || pick.how.inversions) out.illegal.push([ar, grades, pick.frame]);
-              if (!pools[n].includes(pick.frame)) out.outside.push([ar, grades, pick.frame]);
+              const steps = code => { const a = CF.pageCells(at, code).map(c => c.w * c.h); return !CF.inversions(a, grades) && !CF.ties(a, grades); };
+              if (CF.nestingViolations(CF.parseCode(pick.frame, K.RAT)).length || pick.how.inversions || pick.how.ties) out.illegal.push([ar, grades, pick.frame]);
+              if ((!pools[n].includes(pick.frame) || !legal(at, pick.frame)) && pools[n].some(steps)) out.outside.push([ar, grades, pick.frame]);
               if (pick.how.inversions && pools[n].some(code => CF.inversions(CF.pageCells(at, code).map(c => c.w * c.h), grades) === 0))
                 out.avoidable.push([ar, grades, pick.frame]);
             }
@@ -362,13 +369,15 @@ class PreferShapeTest(unittest.TestCase):
         self.assertGreater(stats["cases"], 6 * (9 + 27 + 81))
         self.assertGreaterEqual(stats["typed"], 6 * 10)
 
-    def test_artwork_reports_an_unframeable_grade_order(self):
+    def test_an_order_no_legal_frame_keeps_takes_the_least_stretched_frame_that_does(self):
+        # No frame within the dictionary's leaf aspect draws three mediums between a large and a small cut.
         tree = page(["medium", "medium", "medium", "large", "small"])
-        frames, _ = choose(tree)
-        self.assertIsNone(frames["nodes"]["r"]["frame"])
-        self.assertTrue(frames["warnings"][0]["unframed"])
-        with self.assertRaisesRegex(ValueError, "preserves grade order"):
-            choose_frames(tree)
+        frames = choose_frames(tree)
+        rec = frames["nodes"]["r"]
+        self.assertEqual((rec["how"]["inversions"], rec["how"]["ties"]), (0, 0), rec["how"])
+        self.assertGreater(rec["how"]["stretch"], 0)
+        self.assertIn("+stretched", rec["how"]["source"])
+        self.assertEqual(frames["warnings"], [])
 
     def test_neighbor_edges_are_scored_in_the_opened_cuts_stage(self):
         # The lower two neighbors meet underneath the open upper cut. Continuing their seam

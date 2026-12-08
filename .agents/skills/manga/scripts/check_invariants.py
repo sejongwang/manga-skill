@@ -22,6 +22,9 @@ BOX_TOL = 0.05
 # A four-decimal origin and extent can round independently at a shared edge.
 EDGE_TOL = 0.0002
 GRADES = ("small", "medium", "large")
+# A cut graded above a sibling is drawn more than this many times its area unless the parent asks for flat
+# emphasis (choose_frames.cjs TIE_SHARE).
+TIE_SHARE = 1.02
 # Integer weights of cutdict RAT[0..9], in dictionary order.
 RAT = ((1, 1), (1, 2), (2, 1), (1, 3), (3, 1), (1, 1, 1),
        (2, 1, 1), (1, 1, 2), (1, 2, 1), (1, 1, 1, 1))
@@ -426,11 +429,17 @@ def size_importance(frames, data, script):
         local_areas = [w*h for _, _, w, h in local_boxes]
         world_areas = [records[kid]["box"][2] * records[kid]["box"][3] for kid in kids]
         require(len(local_areas) == len(kids), at + ".kids", "frame slot count differs from child count")
+        flat = row.get("requestedType") == "flat"
         for space, areas in (("world", world_areas), ("local", local_areas)):
             for i, area in enumerate(areas):
                 for j, other in enumerate(areas):
-                    require(grades[i] <= grades[j] or area >= other-0.001, at + ".grade",
+                    if grades[i] <= grades[j]:
+                        continue
+                    require(area >= other-0.001, at + ".grade",
                             f"{kids[i]} has higher grade but smaller area ({area:g} < {other:g}, {space}) than {kids[j]}")
+                    require(flat or area > other*TIE_SHARE, at + ".grade",
+                            f"{kids[i]} has a higher grade but is not drawn larger than {kids[j]} "
+                            f"({area:g} vs {other:g}, {space}); only a parent that asks for flat emphasis keeps them equal")
         if row.get("requestedType") is not None:
             require(row["requestedType"] == row.get("emphasisType"), at + ".emphasisType",
                     f"requested {row['requestedType']!r}, found {row.get('emphasisType')!r}")
