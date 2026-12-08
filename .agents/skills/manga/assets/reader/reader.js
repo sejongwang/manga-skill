@@ -327,14 +327,14 @@ const goButton = (parent, text, id, cls) => {
 // is silent.
 const COVERS = new Set(['root', 'route', 'chapter', 'group']);
 // A cover with no caption of its own shows its question instead, and a station whose picture is missing shows its
-// summary. That stand-in is "spare": shown whole when it fits, else left out (the opened cut still asks the question,
-// the sources still hold the summary), never clipped.
-const spare = (c, text) => text && (text === c.routeQuestion || text === c.question) ? ' spare' : '';
+// summary. The build marks that stand-in (c.spare): shown whole when it fits, else left out (the opened cut still
+// asks the question, the sources still hold the summary), never clipped. A caption the writer wrote never gives way.
+const spare = c => c.spare ? ' spare' : '';
 function drawPicture(b, c, n) {
   const L = letterBand(b), cover = COVERS.has(n.node.kind);
   addTag(L, c.tag);
   if (cover && c.head && c.head !== c.cap) h('h2', 'head', c.head, L);
-  if (c.cap || (n.node.kind === 'link' && c.head)) h('p', 'cap' + (cover ? spare(c, c.cap) : ''), c.cap || c.head, L);
+  if (c.cap || (n.node.kind === 'link' && c.head)) h('p', 'cap' + (cover ? spare(c) : ''), c.cap || c.head, L);
   if (c.beat === 'talk') {
     const say = (c.lines || []).map(l => h('p', 'say who' + l.who, l.say, b));
     n.talk = {say, tails: mkEl('svg', 'tails', b)};
@@ -342,15 +342,15 @@ function drawPicture(b, c, n) {
 }
 // What a cell shows, by kind (contracts.md section 7, "cell by kind").
 const DRAW = {
-  root: (b, c) => { h('h2', 'head big', c.head, b); if (c.body) h('p', 'body' + spare(c, c.body), c.body, b); },
+  root: (b, c) => { h('h2', 'head big', c.head, b); if (c.body) h('p', 'body' + spare(c), c.body, b); },
   chapter: (b, c) => {
-    h('h2', 'head big', c.head, b); if (c.body) h('p', 'body' + spare(c, c.body), c.body, b);
+    h('h2', 'head big', c.head, b); if (c.body) h('p', 'body' + spare(c), c.body, b);
     const ul = h('ul', 'routes', null, b);
     (c.routes || []).forEach(r => { const li = h('li', null, null, ul); const sw = h('i', 'sw', null, li); sw.style.background = r.color || 'var(--ink)'; h('b', null, r.title, li); if (r.question) h('span', null, r.question, li); });
   },
-  route: (b, c) => { h('h2', 'head', c.head, b); if (c.body) h('p', 'body' + spare(c, c.body), c.body, b); addMetro(b, c); },
+  route: (b, c) => { h('h2', 'head', c.head, b); if (c.body) h('p', 'body' + spare(c), c.body, b); addMetro(b, c); },
   event: (b, c) => {
-    addTag(b, c.tag); const L = h('div', 'letter', null, b); h('p', 'lead', c.head, L); if (c.body) h('p', c.body === c.cap ? null : 'spare', c.body, L);
+    addTag(b, c.tag); const L = h('div', 'letter', null, b); h('p', 'lead', c.head, L); if (c.body) h('p', c.spare ? 'spare' : null, c.body, L);
   },
   beat: (b, c, n) => {
     addTag(b, c.tag);

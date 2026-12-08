@@ -228,7 +228,11 @@ def frame_tree(plan, script, metro=None):
         if cover or node["kind"] == "route":
             subject = routes.get(cover.get("route"), route)
             result["head"] = result["head"] or subject.get("title")
-            result["caption"] = result["caption"] or cover.get("question") or subject.get("question")
+            # A cover without a caption of its own letters its question in its place.
+            asked = None if result["caption"] else cover.get("question") or subject.get("question")
+            result["caption"] = result["caption"] or asked
+            if asked:
+                result["standIn"] = True
         result["tag"] = cover.get("tag")
         result["dialogue"] = cover.get("lines", [])
         result["letters"] = [result["tag"], result["head"], result["caption"],
@@ -274,7 +278,8 @@ def panel_entries(by_id, nodes):
         art = assets.get(asset, {})
         entry = {key: node[key] for key in ("kind", "letters", "head", "tag", "caption", "dialogue",
                                              "text", "why", "details", "facts", "goto", "grade", "question",
-                                             "route", "routeQuestion", "legs", "emphasisType", "preferShape") if key in node}
+                                             "route", "routeQuestion", "legs", "emphasisType", "preferShape", "standIn")
+                 if key in node}
         if asset:
             entry.update(asset=asset, marks=art.get("marks", []), labels=art.get("labels", []))
         if node["reuse"]:

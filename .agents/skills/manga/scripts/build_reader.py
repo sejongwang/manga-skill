@@ -355,6 +355,9 @@ def reader_data(plan, metro, script, frames, manifest, art, root):
             "routeQuestion": route.get("question"), "legs": legs,
             "question": panel.get("question") or plan_node.get("question"),
         }
+        if panel.get("standIn") or (body and not panel.get("caption")):
+            # What the cut letters stands in for a missing caption: a cover's question, or its station's summary.
+            entry["spare"] = True
         kind = panel.get("kind", "event")
         if kind in ("pic", "talk"):
             if node_id in plan["nodes"]:
