@@ -1,6 +1,7 @@
 """What a writer sees: one drawing style on every sheet, covers that explain, and dialogue where it explains."""
 
 import re
+import subprocess
 import sys
 import unittest
 from pathlib import Path
@@ -118,6 +119,15 @@ class StoryFixesTest(unittest.TestCase):
             {"id": "files", "routes": ["export", "verification", "sync"]},
             {"id": "app", "routes": ["search", "themes", "backup"]}]})
         self.assertNotIn("too crowded", self.pipe.prepare("--editorial", editorial))
+
+    def test_prepare_still_writes_briefs_when_no_layout_can_be_tried_yet(self):
+        write(self.pipe.draft_path, self.pipe.draft)
+        command = [sys.executable, str(test_pipeline.SKILL / "scripts" / "manga.py"), "prepare",
+                   "--draft", str(self.pipe.draft_path), "--out", str(self.out)]
+        result = subprocess.run(command, cwd=self.pipe.root, capture_output=True, text=True, env={"PATH": ""})
+        self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
+        self.assertIn("Ready for writing", result.stdout)
+        self.assertTrue(list((self.out / "briefs").glob("*.md")))
 
     def test_finish_suggests_dialogue_until_one_cut_explains_through_an_exchange(self):
         self.pipe.prepare()

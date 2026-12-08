@@ -25,6 +25,16 @@ def show_checks(result):
     return result["ok"]
 
 
+def crowded_before_writing(out, plan, script, lang):
+    """Covers the unwritten script's layout already starves. A hint only: the scaffold often has no legal layout
+    until faces and grades are written, and `finish` holds the line on the written script."""
+    try:
+        frames, _ = plan_frames(out, plan, script)
+    except (OSError, ValueError):
+        return []
+    return cover_room_problems(frames, lang)
+
+
 def prepare(args):
     draft = load_json(args.draft)
     git_index = load_json(args.git_index) if args.git_index else None
@@ -54,11 +64,11 @@ def prepare(args):
     write_json(out / "placement-plan.json", plan)
     script = scaffold(plan, metro, sha256_file(out / "placement-plan.json"), metro_sha, strings, args.lang)
     write_json(out / "script.scaffold.json", script)
-    for problem in cover_room_problems(plan_frames(out, plan, script)[0], args.lang):
-        print(f"WARN {problem}: its page is too crowded for this cover. Before writing, group the routes into "
-              "chapters in an editorial file and prepare again with --editorial.")
     write_briefs(plan, metro, strings, args.lang, out / "briefs")
     (out / "script.parts").mkdir(exist_ok=True)
+    for problem in crowded_before_writing(out, plan, script, args.lang):
+        print(f"WARN {problem}: its page is too crowded for this cover. Before writing, group the routes into "
+              "chapters in an editorial file and prepare again with --editorial.")
     print(f"Ready for writing: {out / 'briefs'}")
     print(f"Placement includes {len(plan['nodes'])} cuts and {len(plan['positions'])} fact positions.")
     for key in ("unplaced", "collapsedAtCap", "editorialRejected"):
