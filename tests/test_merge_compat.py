@@ -12,7 +12,8 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / ".agents" / "skills" / "manga" / "scripts"))
 
 import test_lettering
-from test_pipeline import SKILL, PipelineTest, read, write
+import test_pipeline
+from test_pipeline import SKILL, read, write
 
 
 def reader_images(out):
@@ -87,7 +88,7 @@ class CoverCaptionTest(unittest.TestCase):
     """A cover caption's length is counted on its words, not on padding."""
 
     def finish_with_caption(self, caption):
-        pipe = PipelineTest("test_shared_station_keeps_one_home_and_finishes")
+        pipe = test_pipeline.PipelineTest("test_shared_station_keeps_one_home_and_finishes")
         pipe.setUp()
         self.addCleanup(pipe.doCleanups)
         pipe.prepare()
@@ -116,7 +117,7 @@ class WithoutNodeTest(unittest.TestCase):
                               env=dict(os.environ, PATH=str(empty)))
 
     def test_prepare_and_finish_skip_only_the_cover_room_check(self):
-        pipe = PipelineTest("test_shared_station_keeps_one_home_and_finishes")
+        pipe = test_pipeline.PipelineTest("test_shared_station_keeps_one_home_and_finishes")
         pipe.setUp()
         self.addCleanup(pipe.doCleanups)
         write(pipe.draft_path, pipe.draft)
@@ -158,7 +159,7 @@ class DocsMatchCodeTest(unittest.TestCase):
         guide = (SKILL / "references" / "script.md").read_text(encoding="utf-8")
         self.assertIn("`questions` entry in `metro-draft.json`", guide)
         self.assertIn("`question` on its cover", guide)
-        pipe = PipelineTest("test_shared_station_keeps_one_home_and_finishes")
+        pipe = test_pipeline.PipelineTest("test_shared_station_keeps_one_home_and_finishes")
         pipe.setUp()
         self.addCleanup(pipe.doCleanups)
         pipe.draft["questions"] = [{"cut": "cut:event:partial-file", "question": "Why did the export lose the file?"}]
