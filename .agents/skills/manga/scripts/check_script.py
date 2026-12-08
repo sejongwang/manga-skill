@@ -12,7 +12,7 @@ from scaffold_script import WRITING_MODE, cover_owners, scaffold, writer_slots
 
 SCHEMA = SKILL / "assets" / "script.schema.json"
 NAMES = ["shape", "code-owned", "citations", "scope", "length", "dramatized", "texts", "stages", "beats",
-         "text-share", "visual-first"]
+         "text-share", "visual-first", "dialogue"]
 CODE_FIELDS = ("route", "lead", "avoid")
 # Lettering lengths (caption, say, tag, textBeat) come from lettering.limits for the script's language.
 TEXT_BEAT_LINES, SAY_LINES, SPEAKERS, LABELS, LABEL, PIC = 4, 3, 2, 4, 14, 400
@@ -414,10 +414,23 @@ def check_visual_first(script, ctx):
     return failures
 
 
+def check_dialogue(script, ctx):
+    """List a whole visual-first comic with opened events in which no cut uses dialogue."""
+    events = [event for _, event in items(script, "events")]
+    if not ctx.visual_first or ctx.routes or not any(event.get("beats") for event in events):
+        return []
+    rows = [cover for _, cover in items(script, "covers")] + [event.get("face") or {} for event in events]
+    if any(row.get("lines") for row in rows + [beat for _, _, beat in beats_of(script)]):
+        return []
+    return ["no cut uses dialogue. Where a newcomer's question and a short answer would introduce a term, explain "
+            "why a bug happened, show a user interaction, or weigh a tradeoff faster than narration, write that "
+            "cut as kind \"talk\" with dramatized: true, anonymous figures from the stage cast, and a cited line each"]
+
+
 CHECKS = [check_shape, check_code_owned, check_citations, check_scope, check_length, check_dramatized, check_texts,
-          check_stages, check_beats, check_text_share, check_visual_first]
+          check_stages, check_beats, check_text_share, check_visual_first, check_dialogue]
 ADVISORY = {"texts"}  # listed always, failing only with strict
-WARNINGS = {"text-share"}  # listed always, never failing
+WARNINGS = {"text-share", "dialogue"}  # listed always, never failing
 
 
 UNFINISHED = {check_stages, check_beats}  # rules that fail only because a route is not written yet

@@ -114,6 +114,30 @@ class StoryFixesTest(unittest.TestCase):
             {"id": "app", "routes": ["search", "themes", "backup"]}]})
         self.assertNotIn("too crowded", self.pipe.prepare("--editorial", editorial))
 
+    def test_finish_suggests_dialogue_until_one_cut_explains_through_an_exchange(self):
+        self.pipe.prepare()
+        self.pipe.write_parts()
+        result = self.finish()
+        self.assertIn("WARN dialogue", result)
+        self.assertIn('no cut uses dialogue. Where a newcomer\'s question and a short answer', result)
+        self.assertIn('write that cut as kind "talk" with dramatized: true', result)
+
+        path = self.out / "script.parts" / "export.json"
+        part = read(path)
+        part["stages"]["export"]["cast"] = [{"id": "A", "look": "Round bare head."},
+                                            {"id": "B", "look": "Round bare head and a lanyard."}]
+        cites = ["event:partial-file"]
+        part["events"]["partial-file"]["beats"][1] = {
+            "kind": "talk", "pic": "A holds a half page up to B beside the editor.", "dramatized": True, "facts": cites,
+            "visual": {"kind": "dialogue", "props": ["page"], "accent": "The torn edge.",
+                       "readWithoutCaption": "Only half of the held page is there."},
+            "lines": [{"who": "A", "say": "Why is half my export missing?", "facts": cites},
+                      {"who": "B", "say": "The editor closed before the write finished.", "facts": cites}]}
+        write(path, part)
+        result = self.finish()
+        self.assertIn("PASS dialogue", result)
+        self.assertNotIn("no cut uses dialogue", result)
+
 
 if __name__ == "__main__":
     unittest.main()

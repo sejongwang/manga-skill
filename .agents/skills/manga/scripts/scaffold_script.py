@@ -28,8 +28,9 @@ Use the optional `visual` fields when they help direct the illustration:
 - `pic`: draw concrete objects and their arrangement. `labels` names the parts. Optional `marks`
   carry exact label text. Their coordinates are useful when editing or reusing the panel.
 - `face.cap`: the caption shown with the closed face. An event's body text goes here, not in `texts`.
-- `cast`: at most two anonymous figures, each `{"id": "A", "look": "<fixed appearance>"}`. Use an
-  empty list when no figure appears. Delete any optional field you leave empty.
+- `cast`: at most two anonymous figures, each `{"id": "A", "look": "<fixed appearance>"}`. Add them
+  when a person uses the thing or a question and answer explains it; otherwise use an empty list.
+  Delete any optional field you leave empty.
 
 `covers` can add a new drawing to a chapter or route. Give `route`, `pic`, `visual`, and `facts`.
 Use a dated timeline or a representative scene that has its own composition.
@@ -70,6 +71,14 @@ narrative flow—rewrite them to connect. Reuse at least one stage prop or visua
 cuts on a route so the drawings also read as one evolving world.
 Connectors such as "But" introduce concrete actions or observations. Existing storyboard captions
 and lines can carry forward when the records support them.
+Introduce before you change: the first cut on a route where a domain term appears (a module, a
+protocol, a setting) says in plain words what it does for the user, the next what went wrong for
+them, and only then what changed. A route never opens on the change itself.
+Dramatized dialogue is an explanation device, not a transcript. Use a `talk` cut when a newcomer's
+question and a short answer would introduce an unfamiliar term, explain why a bug happened, show a
+user interaction, or weigh a tradeoff faster than narration. Mark it `dramatized: true`, cite the
+facts each line rests on, keep the figures anonymous, and never put an invented claim in a named
+real person's mouth.
 Caption: at most {caption} code points in up to three lines. Dialogue: up to two lines of {say} each. A short `tag`
 is at most {tag} code points. The event face can show the gap from the previous stop. Give a beat
 its own tag only when the record dates the step it depicts.
