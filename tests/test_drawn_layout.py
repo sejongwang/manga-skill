@@ -166,6 +166,36 @@ class DrawnLayoutTest(unittest.TestCase):
         self.assert_layout_kept(out, before, lambda: edit_parts(
             lambda event: event["beats"][1]["facts"].append("source:partial-report")))
 
+    def test_geometry_right_after_finish_reports_the_current_words_on_the_drawn_layout(self):
+        edition = test_lettering.Edition(self)
+        edition.script("en")
+        path = edition.out / "script.parts" / "verification.json"
+        doc = json.loads(path.read_text(encoding="utf-8"))
+        doc["events"]["verify-save"]["featuredBeat"] = 1
+        talk = doc["events"]["verify-save"]["beats"][1]
+        lines = [dict(line) for line in talk["lines"]]
+        for line in talk["lines"]:
+            line["say"] = "Why?"
+        path.write_text(json.dumps(doc), encoding="utf-8")
+        run("manga.py", "finish", "--out", edition.out)
+        art = edition.illustrate()
+        node = "cut:event:verify-save/beat1"
+
+        def capacity():
+            run("artwork.py", "geometry", "--edition", edition.out, "--out", art)
+            rows = json.loads((art / "panel-geometry.json").read_text(encoding="utf-8"))
+            return next(row["estMaxChars"] for row in rows if row["node"] == node)
+
+        short = capacity()
+        talk["lines"] = lines
+        path.write_text(json.dumps(doc), encoding="utf-8")
+        run("manga.py", "finish", "--out", edition.out)
+        after_finish = capacity()
+        run("build_reader.py", "--edition", edition.out, "--require-art")
+        after_build = capacity()
+        self.assertLess(after_build, short, "the longer dialogue takes caption room")
+        self.assertEqual(after_finish, after_build)
+
 
 if __name__ == "__main__":
     unittest.main()
