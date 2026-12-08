@@ -106,43 +106,49 @@ function nestingViolations(tpl, parentDir = null, out = []) {
 
 // Frames the dictionary's grammar writes for cuts of these grades (layout-logic.js innerOptions without its size and
 // aspect limits: ratios from RAT, a split never nests the same direction, inside a column split only the last cell
-// holds stacked rows) whose ratios alone draw every cut graded above a sibling more than TIE_SHARE times its area.
-// Walked depth first in reading order, a branch dropped as soon as a placed cell breaks that; stops after `limit`
-// frames or `budget` placed cells.
-function separatingFrames(grades, RAT, limit = 2000, budget = 4e6) {
-  const out = [], shares = [];
+// holds stacked rows) whose cells, drawn on L's page with its gutters as cutCells draws them, show every cut graded
+// above a sibling more than TIE_SHARE times its area. Walked depth first in reading order, a branch dropped as soon
+// as a placed cell breaks that; stops after `limit` frames or `budget` placed cells.
+function separatingFrames(grades, L, RAT, limit = 2000, budget = 4e6) {
+  const out = [], areas = [], gap = pageGap(L);
   const fits = () => {
-    const j = shares.length - 1, s = shares[j];
+    const j = areas.length - 1, s = areas[j];
     for (let i = 0; i < j; i++) {
-      if (grades[i] > grades[j] && !(shares[i] > s * TIE_SHARE)) return false;
-      if (grades[i] < grades[j] && !(s > shares[i] * TIE_SHARE)) return false;
+      if (grades[i] > grades[j] && !(areas[i] > s * TIE_SHARE)) return false;
+      if (grades[i] < grades[j] && !(s > areas[i] * TIE_SHARE)) return false;
     }
     return true;
   };
-  // The codes of a subtree of n cells under a split in direction `last`; while one is yielded its cells' shares
-  // of the page sit on top of `shares`.
-  function* tree(n, last, share) {
+  // The codes of a subtree of n cells in the cell R under a split in direction `last`; while one is yielded its
+  // cells' drawn areas sit on top of `areas`.
+  function* tree(n, last, R) {
     if (n === 1) {
       budget--;
-      shares.push(share);
+      const c = vis(R);
+      areas.push(c.w * c.h);
       if (fits()) yield 'L';
-      shares.pop();
+      areas.pop();
       return;
     }
     for (const d of ['r', 'c']) {
       if (d === last) continue;
-      for (let ri = 0; ri < RAT.length; ri++) if (RAT[ri].length <= n) yield* kids(d, ri, 0, n, share, `${d}${ri}(`);
+      for (let ri = 0; ri < RAT.length; ri++) if (RAT[ri].length <= n) yield* kids(d, ri, 0, n, R, 0, `${d}${ri}(`);
     }
   }
-  function* kids(d, ri, j, left, share, code) {
-    const r = RAT[ri];
-    if (j === r.length) { if (!left) yield `${code})`; return; }
-    for (let m = 1; m <= left - (r.length - 1 - j) && budget > 0; m++) {
-      if (d === 'c' && m > 1 && j < r.length - 1) continue;
-      for (const sub of tree(m, d, share * r[j])) yield* kids(d, ri, j + 1, left - m, share, code + sub);
+  // Child j of R split in direction d by ratio ri onward, the children before it taking `o` of R.
+  function* kids(d, ri, j, left, R, o, code) {
+    const r = RAT[ri], end = r.length - 1;
+    if (j > end) { if (!left) yield `${code})`; return; }
+    const c = d === 'r'
+      ? { x: R.x, y: R.y + o, w: R.w, h: R.h * r[j], eg: [R.eg[0], j ? gap : R.eg[1], R.eg[2], j < end ? gap : R.eg[3]] }
+      : { x: R.x + o, y: R.y, w: R.w * r[j], h: R.h, eg: [j ? gap : R.eg[0], R.eg[1], j < end ? gap : R.eg[2], R.eg[3]] };
+    const next = o + (d === 'r' ? c.h : c.w);
+    for (let m = 1; m <= left - (end - j) && budget > 0; m++) {
+      if (d === 'c' && m > 1 && j < end) continue;
+      for (const sub of tree(m, d, c)) yield* kids(d, ri, j + 1, left - m, R, next, code + sub);
     }
   }
-  for (const code of tree(grades.length, null, 1)) {
+  for (const code of tree(grades.length, null, pageRect(L))) {
     out.push(code);
     if (out.length >= limit || budget <= 0) break;
   }
@@ -442,7 +448,7 @@ function chooseFrame(dict, bands, bandGrades, requested = null, wants = [], neig
   }
   // No frame within the leaf aspect draws every higher grade larger: let the grammar's other frames compete.
   if (!ranked.some(c => !c.inv && !c.ties)) {
-    extend(separatingFrames(target, K.RAT), '+stretched');
+    extend(separatingFrames(target, L, K.RAT), '+stretched');
   }
   how.pool = ranked.length;
   const flat = first(ranked, ['inv', 'ties', 'stretch', 'typeMiss', 'split', 'dist', 'inferredMiss', 'marks', 'shape', 'cost']);
@@ -516,7 +522,7 @@ function chooseAll(tree, dict = loadDictionary()) {
     }
     Object.assign(rec, { gap: pick.gap, localGap: round4(pick.gap * Math.min(sx, sy)), emphasisType: pick.type, marks: pick.marks, sig: pick.sig });
     if (pick.how.hierarchy === 'relaxed') warnings.push({ id: n.id, note: 'no frame keeps every group together' });
-    if (pick.how.inversions || pick.how.ties) warnings.push({ id: n.id, note: 'no frame the dictionary\'s ratios write draws every higher grade visibly larger; regrade or regroup these cuts' });
+    if (pick.how.inversions || pick.how.ties) warnings.push({ id: n.id, note: 'the chooser found no frame that draws every higher grade visibly larger; regrade or regroup these cuts' });
     if (pick.how.typeMatch === false) warnings.push({ id: n.id, note: `no frame gives the requested emphasis "${requested}"; chose "${pick.type}"` });
     const cells = pageCells(at, pick.frame);
     rec.kids = kids.map((kid) => kid.id);   // the frame's leaves in reading order
