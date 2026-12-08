@@ -103,6 +103,30 @@ class ArtworkIdentityTest(unittest.TestCase):
 
 
 
+    def test_ingest_refuses_to_mix_lettering_modes_in_one_manifest(self):
+        for legacy in (False, True):
+            with self.subTest(legacy=legacy):
+                ed = test_lettering.Edition(self)
+                ed.script("en")
+                archive = ed.illustrate().rename(ed.pipe.root / "archive")
+                # An archive of published overlay crops whose job index is gone, prepared again for integrated
+                # lettering. A manifest from before visual fingerprints names only its script file.
+                (archive / "image-jobs.json").unlink()
+                if legacy:
+                    manifest = read(archive / "art" / "manifest.json")
+                    del manifest["visualScriptSha256"]
+                    write(archive / "art" / "manifest.json", manifest)
+                manifest = read(archive / "art" / "manifest.json")
+                fresh = ed.illustrate("--lettering", "integrated")
+                picture = "cut:route:export/cover"
+                raw = fresh / read(fresh / "art" / "manifest.json")["pictures"][picture]["original"]
+                ed.run("artwork.py", "prepare", "--edition", ed.out, "--out", archive, "--lettering", "integrated")
+                job = next(job["id"] for job in read(archive / "image-jobs.json")["jobs"]
+                           if any(cell["picture"] == picture for cell in read(archive / job["layout"])["cells"]))
+                error = ed.run("artwork.py", "ingest", "--out", archive, "--job", job, "--image", raw, status=2)
+                self.assertIn("--lettering overlay", error)
+                self.assertEqual(read(archive / "art" / "manifest.json"), manifest)
+
 # Fields that fix where a cut sits in the tree, and so where its picture is drawn, without changing the prompts of a
 # saved layout, and the keys that name a cut, its picture or its stage.
 PLACEMENT = {"grade", "emphasisType", "preferShape", "featuredBeat", "id", "route"}
