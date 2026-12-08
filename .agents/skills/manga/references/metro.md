@@ -65,6 +65,8 @@ Use `examples/metro-draft.json` in the distribution as a worked example. The top
 | `routes` | Ordered array of `{id, title, question, stops, legs}`. Each stop appears once per route. The route has one leg per adjacent pair, in order. |
 | `sources` | ID-keyed records with `kind`, `label`, `locator`, and a short `excerpt`. Use an optional `url` where the record has a useful permalink. |
 | `claims` | Optional ID-keyed records with `level` (`observed` or `narrated`), `text`, `evidence`, and optional supporting `claims`. Attach them to their stations. |
+| `mode`, `depthProfile`, `leafGrain` | Optional. `mode` is `history` (default) or `design`; `depthProfile` is `shallow`, `asymmetric` or `deep`; `leafGrain` names the finest detail a leaf cut shows. |
+| `questions` | Optional array of `{cut, question}`, with optional `facts`, giving a cut such as `cut:event:<id>` the question it opens on. |
 | `entry` | Optional start station ID. Defaults to the first stop of the first route. |
 | `window`, `coverage` | Optional objects recording the selected time or revision range, observations examined, known gaps, and why material was omitted. Include them for editions with known scope limits. Given a coverage object, preparation fills a missing `commitCount` from the selected Git index or, with only a repository, the history reachable from its current HEAD. |
 | `revision` | Optional object identifying the observed revision. A supplied Git index provides `head`, `baseExclusive`, and `shallow`. |
