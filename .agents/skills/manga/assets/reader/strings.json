@@ -57,7 +57,11 @@
     "cov_examined": "Examined",
     "cov_gap": "Gap",
     "cov_omitted": "Omitted",
-    "depthBadge": "+{n}"
+    "depthBadge": "+{n}",
+    "connected": "⇄ {route}",
+    "connectedTitle": "Connected to {route} · jump to the same station there",
+    "connectedNote": "Connected with {route}",
+    "viewInRoute": "⇄ View in {route}"
   },
   "legs": {
     "calls": "calls",

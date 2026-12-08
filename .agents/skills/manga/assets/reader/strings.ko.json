@@ -57,7 +57,11 @@
     "cov_examined": "살펴본 것",
     "cov_gap": "빈 곳",
     "cov_omitted": "뺀 것",
-    "depthBadge": "+{n}"
+    "depthBadge": "+{n}",
+    "connected": "⇄ {route}",
+    "connectedTitle": "{route} 노선의 같은 역으로 이동",
+    "connectedNote": "{route} 노선과 연결된 역",
+    "viewInRoute": "⇄ {route}에서 보기"
   },
   "legs": {
     "calls": "호출",

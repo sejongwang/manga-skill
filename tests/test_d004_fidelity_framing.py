@@ -150,10 +150,34 @@ class CutNamesTest(unittest.TestCase):
     def test_a_transfer_names_its_destination_station_exactly(self):
         plan, script, metro = requests_edition()
         link = "cut:link:repair:header-stripped"
+        home = "cut:event:header-stripped"
         self.assertEqual(script["texts"][link + "#head"]["text"], "Lost key")
-        cell = reader_nodes(plan, script, metro)[link]["cell"]
+        nodes = reader_nodes(plan, script, metro)
+        cell, home_cell = nodes[link]["cell"], nodes[home]["cell"]
         self.assertEqual(cell["head"], metro["events"]["header-stripped"]["title"])
         self.assertEqual(cell["linkRoute"], metro["routes"][0]["title"])
+        self.assertEqual(cell["cap"], home_cell["cap"])
+        self.assertEqual(cell["links"], [{"route": metro["routes"][0]["title"], "goto": home}])
+        self.assertEqual(home_cell["links"], [{"route": metro["routes"][1]["title"], "goto": link}])
+
+    def test_connected_station_reuses_illustrated_face_without_transfer_card(self):
+        plan, script, metro = requests_edition()
+        tree = frame_tree(plan, script, metro)
+        by_id = {node["id"]: node for node in walk(tree)}
+        frames = choose_frames(tree)
+        frames["panels"] = panel_entries(by_id, frames["nodes"])
+        asset = frames["panels"]["cut:event:header-stripped"]["asset"]
+        with tempfile.TemporaryDirectory() as tmp:
+            art = Path(tmp)
+            Image.new("RGB", (320, 240), "white").save(art / "face.png", format="PNG")
+            manifest = {"pictures": {asset: {"file": "face.png"}}}
+            data, missing = reader_data(plan, metro, script, frames, manifest, art, plan["root"])
+        self.assertNotIn(asset, missing)
+        nodes = {node["id"]: node for node in walk(data["root"])}
+        link_cell = nodes["cut:link:repair:header-stripped"]["cell"]
+        self.assertIn("pic", link_cell)
+        self.assertIn(link_cell["pic"], data["images"])
+        self.assertGreater(link_cell.get("letter", 0), 0)
 
     def test_claims_a_scene_cites_come_before_its_stations(self):
         sources = {key: {"label": key, "locator": key, "excerpt": key} for key in ("mine", "shared", "theirs")}

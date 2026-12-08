@@ -324,7 +324,7 @@ function drawPicture(b, c, n) {
   const L = letterBand(b);
   addTag(L, c.tag);
   if (COVERS.has(n.node.kind) && c.head && c.head !== c.cap) h('h2', 'head', c.head, L);
-  if (c.cap) h('p', 'cap', c.cap, L);
+  if (c.cap || (n.node.kind === 'link' && c.head)) h('p', 'cap', c.cap || c.head, L);
   if (c.beat === 'talk') {
     const say = (c.lines || []).map(l => h('p', 'say who' + l.who, l.say, b));
     n.talk = {say, tails: mkEl('svg', 'tails', b)};
@@ -347,20 +347,31 @@ const DRAW = {
     if (c.beat === 'talk') { b.parentNode.classList.add('script'); if (c.cap) h('p', 'cap', c.cap, b); (c.lines || []).forEach(l => h('p', 'say who' + l.who, l.say, b)); n.talk = null; }
     else addLettering(b, c.beat === 'text' ? c.text : c.cap);
   },
-  // A transfer on a dashed card: the route it changes onto, the stop it leads to, then what waits there. The route
-  // line, the summary and the question are extras that give way when the cut is small.
+  // A connected station without its own drawing still reads like a regular comic cut; its bottom-right pill
+  // links across to the sibling route.
   link: (b, c) => {
-    h('div', 'transfer-card', null, b).setAttribute('aria-hidden', 'true');
-    if (c.linkRoute) {
-      const t = h('p', 'transfer-head extra', null, b);
-      h('span', 'transfer-kind', UI[c.linkKind] || '', t); h('span', 'transfer-arrow', '→', t); h('span', 'transfer-route', c.linkRoute, t);
-    }
+    addTag(b, c.tag);
     const L = h('div', 'letter', null, b); h('p', 'lead', c.head, L);
-    if (c.linkSummary) h('p', 'body extra', c.linkSummary, b);
+    const copy = c.cap || c.linkSummary;
+    if (copy && copy !== c.head) h('p', 'body extra', copy, b);
     if (c.linkQuestion) h('p', 'body extra', fmt(UI.question, {q: c.linkQuestion}), b);
   },
   scene: (b, c) => { h('h2', 'head', c.head || fmt(STR.sceneHead, {n: (c.rows || []).length}), b); const rows = h('div', 'rows', null, b); (c.rows || []).forEach(r => r.goto ? goButton(rows, r.text, r.goto, 'row') : h('p', 'row', r.text, rows)); },
 };
+function linksOf(node) {
+  const c = cellOf(node), list = Array.isArray(c.links) ? c.links.filter(l => l && l.goto) : [];
+  if (list.length) return list;
+  if (node.goto) return [{route: c.linkRoute || '', goto: node.goto}];
+  return [];
+}
+let chipHov = null;
+function linkedIdsOf(cut) {
+  const src = cut && cut.node;
+  if (!src) return new Set();
+  const ids = new Set(linksOf(src).map(l => l.goto));
+  CUTS.forEach((_, node) => { if (linksOf(node).some(l => l.goto === src.id)) ids.add(node.id); });
+  return ids;
+}
 function makeCell(n) {
   const d = n.node, c = {...d.cell, pic: DATA.images[(d.cell || {}).pic]}, el = h('div', 'cell k-' + d.kind + (d.kind === 'beat' ? ' b-' + c.beat : ''), null, txtEl), body = h('div', 'in', null, el);
   el.dataset.id = d.id; el.style.setProperty('--b', PX + 'px');
@@ -368,7 +379,19 @@ function makeCell(n) {
   else (DRAW[d.kind] || DRAW.root)(body, c, n);
   const C = {el, body, n, key: '', chip: null, band: body.querySelector('.band')};
   if (C.band) { el.classList.add('lettered'); el.style.setProperty('--letter', letterOf(c)); if (c.side === 'left' && c.beat !== 'talk') el.classList.add('side-left'); }
-  if (d.goto && !canOpen(d)) C.chip = h('span', 'chip', UI.goto, el);
+  const conns = linksOf(d);
+  if (conns.length) {
+    const primary = conns[0], label = primary.route ? fmt(UI.connected || '⇄ {route}', {route: primary.route}) : UI.goto;
+    const chip = h('button', 'chip conn-chip', conns.length > 1 ? label + ' +' + (conns.length - 1) : label, el);
+    chip.type = 'button';
+    chip.title = primary.route ? fmt(UI.connectedTitle || UI.goto, {route: primary.route}) : UI.goto;
+    chip.setAttribute('aria-label', chip.title);
+    chip.addEventListener('pointerdown', e => e.stopPropagation());
+    chip.addEventListener('click', e => { e.stopPropagation(); jump(primary.goto); });
+    chip.addEventListener('pointerenter', () => { chipHov = n; miniDirty = true; kick(); });
+    chip.addEventListener('pointerleave', () => { if (chipHov === n) { chipHov = null; miniDirty = true; kick(); } });
+    C.chip = chip;
+  }
   return C;
 }
 // Talk cells: lines sit in the lettering band, under the tag and the caption when the cell has them; each speaker keeps to a lane that no other speaker's line crosses,
@@ -557,7 +580,8 @@ function emit(n, a, e, now) {
   r.fr = fr; r.alpha = a; const v = n.r; let dx = 0;
   if (shake && shake.id === id) { const u = (now - shake.t0) / 300; if (u > 0 && u < 1) dx = Math.sin(u * Math.PI * 5) * (1 - u) * 5 / e.s; }
   setRect(r.frame, v.x + dx, v.y, v.w, v.h);
-  const cls = 'pn' + (r.image ? ' panel-outline' : '') + (openable(n.node) ? ' opens' : '') + (n === hov ? ' hov' : '');
+  const linkedSet = linkedIdsOf(chipHov || hov);
+  const cls = 'pn' + (r.image ? ' panel-outline' : '') + (openable(n.node) ? ' opens' : '') + (n === hov ? ' hov' : '') + (linkedSet.has(id) ? ' linked-hov' : '');
   if (cls !== r.cls) { r.frame.setAttribute('class', cls); r.cls = cls; }
   r.el.style.opacity = a.toFixed(3);
   const c = n.node.cell || {}, C = c.baked ? null : paint(n, a, e), dimmed = isDim(n.node);
@@ -566,7 +590,8 @@ function emit(n, a, e, now) {
   if (r.image) {
     const letter = c.baked ? 0 : C && C.band ? C.letter : c.letter || 0;
     const left = c.side === 'left' ? v.w * letter : 0, top = c.side !== 'left' ? v.h * letter : 0;
-    setRect(r.image, v.x + dx + left, v.y + top, v.w - left, v.h - top);
+    const bottom = !c.baked && C && C.chip && !C.chip.hidden ? Math.min((v.h - top) * .28, fontWorld(n) * 1.7) : 0;
+    setRect(r.image, v.x + dx + left, v.y + top, v.w - left, Math.max(0, v.h - top - bottom));
     if (r.paper) setRect(r.paper, v.x + dx, v.y, v.w, v.h);
   }
 }
@@ -651,6 +676,7 @@ function render(now) {
   act.forEach(n => drawCorner(n, e));
   panelCorners.forEach((corner, id) => { if (corner.fr !== fr) { corner.el.remove(); panelCorners.delete(id); } });
   // The Z reading path runs through every cut on the page in order, into an opened cut and out to the next one.
+  const linkedSetMini = linkedIdsOf(chipHov || hov);
   let d = '', hd = '', pv = null, mh = ''; const gp = 14 / s, ah = 4.5 / s, f = x => x.toFixed(4);
   ls.forEach((n, i) => {
     const v = n.r, cx = v.x + v.w / 2, cy = v.y + v.h / 2, dim = !act.has(n);
@@ -670,7 +696,7 @@ function render(now) {
     t.c.setAttribute('cx', f(cx)); t.c.setAttribute('cy', f(cy)); t.c.setAttribute('r', f(11 / s));
     t.tx.setAttribute('x', f(cx)); t.tx.setAttribute('y', f(cy + 4.5 / s)); t.tx.setAttribute('font-size', f(13 / s));
     pv = {x: cx, y: cy};
-    if (miniDirty) mh += '<rect class="mpn' + (dim ? '' : ' on') + '" x="' + f(v.x) + '" y="' + f(v.y) + '" width="' + f(v.w) + '" height="' + f(v.h) + '"/>';
+    if (miniDirty) mh += '<rect class="mpn' + (dim ? '' : ' on') + (linkedSetMini.has(n.node.id) ? ' linked' : '') + '" x="' + f(v.x) + '" y="' + f(v.y) + '" width="' + f(v.w) + '" height="' + f(v.h) + '"/>';
   });
   nums.forEach((t, id) => { if (t.fr !== fr) { t.g.remove(); nums.delete(id); } });
   pathEl.setAttribute('d', d); headEl.setAttribute('d', hd);
@@ -890,7 +916,14 @@ function openPath(id) {
   kick();
   return focus() === target || !!leaf;
 }
-function jump(id) { if (openPath(id)) { const d = findPath(ROOT, id); say(fmt(UI.jumped, {head: headOf(d[d.length - 1])})); } }
+function jump(id) {
+  if (openPath(id)) {
+    const d = findPath(ROOT, id), target = d[d.length - 1];
+    say(fmt(UI.jumped, {head: headOf(target)}));
+    const r = rects.get(target.id);
+    if (r && !reduce) { r.frame.classList.remove('mg'); void r.frame.getBoundingClientRect(); r.frame.classList.add('mg'); }
+  }
+}
 function reset() { finishTransition(); closeFocus(); if (stack.length > 1) popTo(0); else flyTo({...frameCam}); describe(); }
 function togglePath() { showPath = !showPath; $('path').setAttribute('aria-pressed', showPath); kick(); }
 function fullscreen() {
@@ -913,7 +946,11 @@ function focusCard(node) {
   addTag(card, c.tag);
   const lead = node.kind === 'beat' ? '' : c.head;
   if (lead) h('h2', 'head', lead, card);
-  if (c.linkRoute) h('p', 'body ftransfer', [UI[c.linkKind], '→', c.linkRoute].filter(Boolean).join(' '), card);
+  const conns = linksOf(node);
+  if (conns.length) {
+    const names = conns.map(l => l.route).filter(Boolean);
+    if (names.length) h('p', 'body ftransfer', fmt(UI.connectedNote || '⇄ {route}', {route: names.join(', ')}), card);
+  }
   // the cut's own question, else the question of the cut it sits in, the one opened last
   const q = questionOf(node, focus());
   if (q) h('p', 'body fq', fmt(UI.question, {q}), card);
@@ -930,7 +967,11 @@ function focusCard(node) {
     const b = h('button', 'fopen', fmt(UI.openCut, {n: kidsOf(node).length}), acts); b.type = 'button';
     b.addEventListener('click', () => { closeFocus(); openNode(node); });
   }
-  if (node.goto && !canOpen(node)) { const b = h('button', 'fopen', UI.goto, acts); b.type = 'button'; b.addEventListener('click', () => { closeFocus(); jump(node.goto); }); }
+  conns.forEach(link => {
+    const label = link.route ? fmt(UI.viewInRoute || '⇄ {route}', {route: link.route}) : UI.goto;
+    const b = h('button', 'fopen', label, acts); b.type = 'button';
+    b.addEventListener('click', () => { closeFocus(); jump(link.goto); });
+  });
   if (c.details) { const b = h('button', 'fsrc', UI.details, acts); b.type = 'button'; b.addEventListener('click', () => showSources(node)); }
 }
 // Reads one cut of the opened cut; a cut elsewhere on the page first brings its own opened cut into focus.
@@ -1028,7 +1069,12 @@ function hoverAt(x, y) {
   if (hovLock) { if (Math.hypot(x - hovLock.x, y - hovLock.y) < 5) return; hovLock = null; }
   const n = cutAt(x, y);
   svg.style.cursor = n ? 'pointer' : '';
-  if (n !== hov) { hov = n; kick(); }
+  if (n !== hov) {
+    const hadLinks = linkedIdsOf(hov).size > 0;
+    hov = n;
+    if (hadLinks || linkedIdsOf(hov).size > 0) miniDirty = true;
+    kick();
+  }
 }
 function toPan() { const b = bounds(cam.s); g.type = 'pan'; g.rx = unband(cam.x, b.x0, b.x1, vw / cam.s); g.ry = unband(cam.y, b.y0, b.y1, vh / cam.s); hov = null; svg.classList.add('grabbing'); }
 function startPinch() { const [a, b] = [...ptrs.values()], mx = (a.x + b.x) / 2, my = (a.y + b.y) / 2; g = {type: 'pinch', d0: Math.max(10, Math.hypot(a.x - b.x, a.y - b.y)), z0: unbandZ(Math.log(cam.s)), w: [cam.x + mx / cam.s, cam.y + my / cam.s], mx, my}; svg.classList.remove('grabbing'); }
@@ -1135,7 +1181,7 @@ let rt = 0; addEventListener('resize', () => { clearTimeout(rt); rt = setTimeout
 // Lettering roles as reader.css sizes them; state() reports each in screen px so siblings can be compared.
 // BODY_ROLES are the reading text that check_reader.py holds to its minimum size; tags and labels are metadata.
 const ROLES = {title: '.head.big', head: '.head:not(.big), .letter .lead', cap: '.cap, .letter p:not(.lead)', say: '.say',
-  body: '.body, .lab, .row, .routes li', tag: '.tag', label: '.chip, .time, .conn, .transfer-head'};
+  body: '.body, .lab, .row, .routes li', tag: '.tag', label: '.chip, .time, .conn'};
 const BODY_ROLES = ['title', 'head', 'cap', 'say', 'body'];
 // The families the lettering uses: the first name of each element's computed font-family, over all drawn text.
 function fontsUsed() {

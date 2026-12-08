@@ -27,6 +27,7 @@ body{margin:0;min-height:100vh;background:var(--desk);color:var(--ink);font:15px
 .pn.panel-outline{fill:none}
 .pn.opens{stroke-width:3.6}
 .pn.hov{stroke:var(--accent)}
+.pn.linked-hov{stroke:var(--accent);stroke-width:3.6;stroke-dasharray:6 3}
 .panel-paper{fill:var(--paper)}
 .pn.mg{animation:flash .9s ease-out}
 /* the cuts outside the opened one stay as quiet grey context, with no colour pulling the eye */
@@ -74,7 +75,9 @@ body{margin:0;min-height:100vh;background:var(--desk);color:var(--ink);font:15px
 /* a badge step is first tried with no word broken inside */
 .cell.whole-words .band{overflow-wrap:normal}
 .cell.lettered.has-badge.side-left .band{padding-top:calc(var(--b)*1.7)}
-.chip{position:absolute;right:calc(var(--b)*.35);bottom:calc(var(--b)*.3);background:var(--accent);color:#fff;font-family:var(--label-font-role);font-size:calc(var(--b)*var(--label-size));line-height:1.3;padding:0 .45em .05em;border-radius:.25em;letter-spacing:0;white-space:nowrap}
+.chip{position:absolute;right:calc(var(--b)*.3);bottom:calc(var(--b)*.28);background:var(--accent);color:#fff;font-family:var(--label-font-role);font-size:calc(var(--b)*var(--label-size));line-height:1.3;padding:0 .45em .05em;border-radius:.25em;letter-spacing:0;white-space:nowrap;max-width:calc(100% - var(--b)*.6);overflow:hidden;text-overflow:ellipsis}
+.chip.conn-chip{background:#fff8f0f2;color:var(--ink);border:calc(var(--b)*.08) solid var(--accent);border-radius:999px;padding:.04em .48em .08em;font-weight:600;pointer-events:auto;cursor:pointer}
+.chip.conn-chip:hover,.chip.conn-chip:focus-visible{background:var(--accent);color:#fff;outline:none}
 .chip[hidden]{display:none}
 
 /* talk: lines over the figures, thin tails to the heads */
@@ -119,15 +122,8 @@ body{margin:0;min-height:100vh;background:var(--desk);color:var(--ink);font:15px
 button.row{pointer-events:auto;cursor:pointer}
 button.row:hover{color:var(--accent)}
 .arrow{color:var(--accent);margin-right:.3em}
-/* a transfer: a dashed, tinted card; the route line, the stop it leads to and what waits there, centred on it */
-.k-link .in{padding:.9em 1.05em .85em;justify-content:safe center;align-items:center;text-align:center;gap:.3em}
-.cell.k-link.has-chip .in{padding-bottom:calc(var(--b)*1.9)}
-.k-link .transfer-card{position:absolute;inset:calc(var(--b)*.3);border:calc(var(--b)*.1) dashed var(--accent);border-radius:calc(var(--b)*.45);background:var(--tint);z-index:-1}
-.k-link .letter{flex:none}
-.transfer-head{font-family:var(--label-font-role);font-size:calc(var(--b)*var(--label-size));line-height:1.45;color:var(--soft);max-width:100%}
-.transfer-kind{font-weight:400}
-.transfer-arrow{color:var(--accent);margin:0 .3em}
-.transfer-route{background:var(--paper);color:var(--ink);border:calc(var(--b)*.07) solid var(--accent);border-radius:.7em;padding:0 .5em .05em;-webkit-box-decoration-break:clone;box-decoration-break:clone}
+/* a connected station renders like a regular comic cut; only its bottom-right pill links to the sibling route */
+.k-link:not(.lettered) .in{justify-content:safe center;align-items:center;text-align:center;gap:.3em}
 .k-link .body{max-width:100%}
 
 /* sheet header */
@@ -173,6 +169,7 @@ button.crumb:hover{background:var(--tint)}
 .msheet{fill:var(--paper)}
 .mpn{fill:none;stroke:var(--soft);stroke-width:.7;vector-effect:non-scaling-stroke}
 .mpn.on{fill:var(--tint);stroke:var(--accent)}
+.mpn.linked{fill:var(--flash);stroke:var(--accent);stroke-width:1.4}
 .mv{fill:none;stroke:var(--accent);stroke-width:1.6;vector-effect:non-scaling-stroke}
 @media (max-width:760px){.hud kbd{display:none}.sep{display:none}}
 .wide .crumbs{max-width:calc(55% - 24px)}

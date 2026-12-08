@@ -248,18 +248,49 @@ def reader_data(plan, metro, script, frames, manifest, art, root):
     revision = metro.get("revision") or {}
     snapshot = revision.get("head") if design else None
 
+    # Map every shared station's home cut to the sibling cuts in other routes that connect to it,
+    # so both ends of a connection show they are the same station rather than an empty transfer card.
+    reverse_links = {}
+    for cid in scope:
+        p = panels.get(cid) or {}
+        if p.get("kind") != "link":
+            continue
+        dst = p.get("goto")
+        if dst not in scope:
+            continue
+        src_owner = plan["nodes"].get(cid.partition("/")[0], {})
+        src_route = routes.get(src_owner.get("route"), {})
+        if src_route.get("title"):
+            entries = reverse_links.setdefault(dst, [])
+            if not any(item["goto"] == cid for item in entries):
+                entries.append({"route": src_route["title"], "goto": cid})
+
+    def raw_art(source):
+        picture, entry = source
+        buffer = io.BytesIO()
+        picture.save(buffer, format="PNG")
+        result = {"src": "data:image/png;base64," + base64.b64encode(buffer.getvalue()).decode("ascii"),
+                  "w": picture.width, "h": picture.height}
+        speakers, anchors = entry.get("speakers", []), entry.get("heads", [])
+        if len(speakers) == len(anchors):
+            result["headAnchors"] = dict(zip(speakers, anchors))
+        return result
+
     def transfer(target, head, route):
-        """Where a link cut leads: the destination's route, what waits there, and that route's question when it is
-        not the question of the route the link sits on. Empty when the destination is not a planned cut."""
+        """Where a connected cut leads: the destination's route, what waits there, and that route's question when it
+        is not the question of the route the cut sits on. Empty when the destination is not a planned cut."""
         destination = plan["nodes"].get(target)
         if not destination:
             return {}
         home = routes.get(destination.get("route"), {})
         summary = (panels.get(target) or {}).get("caption") or metro["events"].get(destination.get("event"), {}).get("summary")
         question = home.get("question")
-        return {"linkKind": "transfer", "linkRoute": home.get("title"),
-                "linkSummary": summary if summary != head else None,
-                "linkQuestion": question if question != route.get("question") else None}
+        out = {"linkKind": "transfer", "linkRoute": home.get("title"),
+               "linkSummary": summary if summary != head else None,
+               "linkQuestion": question if question != route.get("question") else None}
+        if home.get("title") and target in scope:
+            out["links"] = [{"route": home["title"], "goto": target}]
+        return out
 
     def build(node_id, inherited=None, head_inherited=None):
         panel = panels[node_id]
@@ -279,14 +310,20 @@ def reader_data(plan, metro, script, frames, manifest, art, root):
                     or head_inherited or route.get("title") or metro["repository"])
         else:
             head = panel.get("head") or event.get("title") or route.get("title") or head_inherited or metro["repository"]
+        target_panel, target_event = {}, {}
         if panel.get("kind") == "link":
-            # A transfer names its destination station exactly as that station's own cut does.
-            destination = plan["nodes"].get(panel.get("goto"), {})
-            head = metro["events"].get(destination.get("event"), {}).get("title") or head
-        body = panel.get("caption") or event.get("summary")
+            # A connected cut displays its station's own face (title, caption, tag, details, art) with a connection chip.
+            target_id = panel.get("goto")
+            destination = plan["nodes"].get(target_id, {})
+            target_panel = panels.get(target_id, {})
+            target_event = metro["events"].get(destination.get("event"), {})
+            head = target_event.get("title") or head
+        body = panel.get("caption") or target_panel.get("caption") or event.get("summary") or target_event.get("summary")
         if not body and plan_node:
             body = text_of(plan_node, "body", script)
         details = get_details(panel, event or owner_event, metro)
+        if not details and target_panel:
+            details = get_details(target_panel, target_event, metro)
         if details and snapshot and not any(snapshot in (card.get("locator") or "") and not card.get("url")
                                             for card in details["cards"]):
             details["cards"].append({"title": "검토한 리비전" if script.get("lang") == "ko" else "Examined revision",
@@ -294,12 +331,13 @@ def reader_data(plan, metro, script, frames, manifest, art, root):
         details = details or inherited
         if details and inherited and not details["unknown"]:
             details = dict(details, unknown=inherited["unknown"])
-        tag = panel.get("tag")
+        tag = panel.get("tag") or target_panel.get("tag")
         if tag and station and beat_path:
             # Older cached frames copied the station's time gap into its opening beat.
             tag = asset_row(f"{station}/{beat_path}", script).get("tag")
+        cap = panel.get("caption") or target_panel.get("caption")
         entry = {
-            "head": head, "body": body, "tag": tag, "cap": panel.get("caption"),
+            "head": head, "body": body, "tag": tag, "cap": cap,
             "text": panel.get("text"), "details": details,
             "routeQuestion": route.get("question"), "legs": legs,
             "question": panel.get("question") or plan_node.get("question"),
@@ -338,8 +376,11 @@ def reader_data(plan, metro, script, frames, manifest, art, root):
                 if text:
                     goto = element.get("goto")
                     entry["rows"].append({"text": text, "goto": goto if goto in scope else None})
+        if kind != "link" and node_id in reverse_links:
+            entry["links"] = reverse_links[node_id]
         show_art = not panel.get("reuse") and (node_id != root or not record.get("kids"))
-        asset = panel.get("asset") if show_art else None
+        borrowed_asset = target_panel.get("asset") if kind == "link" and not panel.get("asset") else None
+        asset = (panel.get("asset") or borrowed_asset) if show_art else None
         dialogue = panel.get("dialogue", [])
         if asset:
             if asset not in sources:
@@ -352,7 +393,12 @@ def reader_data(plan, metro, script, frames, manifest, art, root):
                 cover = node_id in script.get("covers", {})
                 baked = integrated and (not cover or source[1].get("bakedCoverText", False))
                 if not baked:
-                    side, share = art_band(manifest["pictures"][asset], art_w, art_h, panel.get("letters", []), bool(dialogue))
+                    if borrowed_asset:
+                        from art_sheets import lettering_band
+                        letters = [line for line in (tag, cap) if line]
+                        side, share = lettering_band(art_w, art_h, letters, False)
+                    else:
+                        side, share = art_band(manifest["pictures"][asset], art_w, art_h, panel.get("letters", []), bool(dialogue))
                     # A pre-D001 cover has a full-frame drawing and no printed heading or caption.
                     if cover and (integrated or not share):
                         from art_sheets import lettering_band
@@ -362,13 +408,21 @@ def reader_data(plan, metro, script, frames, manifest, art, root):
                         aw *= 1 - share
                     else:
                         ah *= 1 - share
-                variant = (asset, aw, ah)
-                if variant not in variants:
-                    image_key = f"image-{len(images)}"
-                    images[image_key] = plot_art(source, aw, ah)
-                    variants[variant] = image_key
+                if borrowed_asset:
+                    # Reuse the clean unpadded illustration directly; SVG meet preserves aspect without dead bands.
+                    variant = (asset, "raw")
+                    if variant not in variants:
+                        image_key = f"image-{len(images)}"
+                        images[image_key] = raw_art(source)
+                        variants[variant] = image_key
+                else:
+                    variant = (asset, aw, ah)
+                    if variant not in variants:
+                        image_key = f"image-{len(images)}"
+                        images[image_key] = plot_art(source, aw, ah)
+                        variants[variant] = image_key
                 entry.update(pic=variants[variant], baked=baked, alt=describe_asset(row, baked) or head)
-            else:
+            elif not borrowed_asset:
                 missing.add(asset)
         if dialogue:
             cast_route = script.get("covers", {}).get(node_id, {}).get("route") or owner.get("route")

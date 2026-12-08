@@ -258,8 +258,8 @@ class ReaderFramingTest(unittest.TestCase):
                 self.assertEqual(leaf["overflow"], [])
                 self.assertIn("head", leaf["sizes"])
                 if leaf["id"] == "cut:root/link":
-                    # the route it changes onto, the stop, and what waits there all show
-                    self.assertEqual(len(leaf["sizes"]["label"]), 2, "the route line and the go-there chip")
+                    # the connected station renders cleanly with its connection chip and summary, without a transfer card box
+                    self.assertEqual(len(leaf["sizes"]["label"]), 1, "the compact connected-route chip")
                     self.assertTrue(leaf["sizes"].get("body"))
         focused = [view for view in self.views if view.get("via") == "focus" and view["focus"] == "cut:root/link"]
         self.assertTrue(focused)
