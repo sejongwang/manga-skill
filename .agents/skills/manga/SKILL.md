@@ -48,6 +48,8 @@ Pass `--git-index "$edition/git-index.json"` and `--repository <checkout>` for G
 python3 "$skill/scripts/manga.py" finish --out "$edition"
 ```
 
+`index_git.py`, `prepare` and `finish` need only Python. The cover-room check in `prepare` and `finish` uses Node.js; without it they print `SKIP cover-room` and go on. `artwork.py`, `build_reader.py`, `check_invariants.py` and `check_reader.py` need Node.js 22+.
+
 ## 3. Draft gate, panel-geometry, then illustrate dedicated cuts
 
 Before generating images, inspect pure art geometry and pass the structural draft gate so layout or framing bugs fail cheaply:

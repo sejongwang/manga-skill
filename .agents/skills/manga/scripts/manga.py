@@ -3,6 +3,7 @@
 import argparse
 import hashlib
 import json
+import shutil
 import sys
 from pathlib import Path
 
@@ -23,6 +24,14 @@ def show_checks(result):
         for line in check["failures"]:
             print(f"  {line}")
     return result["ok"]
+
+
+def node_missing():
+    """True, after saying so, when the frame chooser behind the cover-room check cannot run."""
+    if shutil.which("node"):
+        return False
+    print("SKIP cover-room: Node.js is missing, so no cover was checked for caption room. Install Node.js to run it.")
+    return True
 
 
 def crowded_before_writing(out, plan, script, lang):
@@ -66,7 +75,7 @@ def prepare(args):
     write_json(out / "script.scaffold.json", script)
     write_briefs(plan, metro, strings, args.lang, out / "briefs")
     (out / "script.parts").mkdir(exist_ok=True)
-    for problem in crowded_before_writing(out, plan, script, args.lang):
+    for problem in [] if node_missing() else crowded_before_writing(out, plan, script, args.lang):
         print(f"WARN {problem}: its page is too crowded for this cover. Before writing, group the routes into "
               "chapters in an editorial file and prepare again with --editorial.")
     print(f"Ready for writing: {out / 'briefs'}")
@@ -114,13 +123,14 @@ def finish(args):
         raise ValueError("\n".join(errors))
     if not show_checks(check_script.check(script, plan, metro, sha, strict=True)):
         return 1
-    crowded = cover_room_problems(plan_frames(out, plan, script)[0], script["lang"])
-    print(f"{'FAIL' if crowded else 'PASS'} cover-room")
-    for problem in crowded:
-        print(f"  {problem}. Bring sibling cover grades closer together, or group the routes into chapters "
-              "with prepare --editorial.")
-    if crowded:
-        return 1
+    if not node_missing():
+        crowded = cover_room_problems(plan_frames(out, plan, script)[0], script["lang"])
+        print(f"{'FAIL' if crowded else 'PASS'} cover-room")
+        for problem in crowded:
+            print(f"  {problem}. Bring sibling cover grades closer together, or group the routes into chapters "
+                  "with prepare --editorial.")
+        if crowded:
+            return 1
     path = out / "script.json"
     keep_artwork_fingerprint(out / "illustration" / "art" / "manifest.json", path)
     write_json_atomically(path, script)
