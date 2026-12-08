@@ -30,14 +30,15 @@ def visual_script_sha(tree, stages, lettering="overlay"):
     reaches them: each picture (its direction, visual, marks, labels, avoid list, speakers and route), the copy
     lettering.letter_copy quotes for it under this lettering (for integrated lettering every word its sheet letters,
     wherever frame_tree resolved it from), and the stages the pictures are drawn on. It also covers each cut's place
-    in the tree (ID, planned grade, emphasis type, preferred shape and children), since art is drawn for that
-    place. Words the reader letters over overlay art, citations and cut geometry are not inputs.
+    in the tree (ID, planned grade, whether a tie between equal siblings settles it, emphasis type, preferred shape
+    and children), since art is drawn for that place. Words the reader letters over overlay art, citations and cut geometry are not inputs.
     """
     integrated = lettering == "integrated"
     cuts, pictures = [], {}
     for node in walk(tree):
-        # separate_tie moves the focus between equal siblings by their citations; a cut's place is its planned grade.
-        cuts.append({"id": node["id"], "grade": node.get("tiedGrade", node["grade"]),
+        # separate_tie moves the focus between the unwritten siblings of a tie by their citations, so a cut in a tie
+        # is placed by the grade they share; any other cut by the grade it is drawn at.
+        cuts.append({"id": node["id"], "grade": node.get("tiedGrade", node["grade"]), "inTie": node.get("inTie", False),
                      "bandGrades": node.get("bandGrades"), "emphasisType": node.get("emphasisType"),
                      "preferShape": node.get("preferShape"),
                      "bands": [[kid["id"] for kid in band] for band in node.get("bands", [])]})

@@ -69,11 +69,14 @@ def separate_tie(kids, authored, requested, *, prefer_last):
     or when the parent requests an emphasis type (the dictionary then places the weight, and `flat` keeps them
     equal). A navigation link stays small. Equal heft goes to the last scene of a station or the first cut of a
     page. A changed cut keeps the grade it shared as `tiedGrade`, so the frame chooser draws the focus larger by the
-    smallest step a frame allows rather than by a full grade."""
+    smallest step a frame allows rather than by a full grade. Every unwritten sibling the tie was settled among is
+    marked `inTie`, since heft alone decides which of them changes."""
     content = [kid for kid in kids if kid["kind"] != "link"]
     free = [kid for kid in content if kid["id"] not in authored]
     if requested is not None or len(content) < 2 or len({kid["grade"] for kid in content}) > 1 or not free:
         return
+    for kid in free:
+        kid["inTie"] = True
     focal = max(range(len(free)), key=lambda i: (*heft(free[i]), i if prefer_last else -i))
     changed = [free[focal]] if free[focal]["grade"] != "large" else [kid for i, kid in enumerate(free) if i != focal]
     for kid in changed:
