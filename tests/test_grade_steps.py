@@ -4,6 +4,7 @@ import json
 import shutil
 import subprocess
 import sys
+import tempfile
 import unittest
 from pathlib import Path
 
@@ -12,6 +13,7 @@ SCRIPTS = ROOT / ".agents" / "skills" / "manga" / "scripts"
 sys.path.insert(0, str(SCRIPTS))
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 
+from art_sheets import draw_sheet  # noqa: E402
 from artwork import choose_frames  # noqa: E402
 import test_pipeline  # noqa: E402
 
@@ -31,6 +33,20 @@ def node(script):
 
 def page(grades):
     return {"id": "r", "bands": [[{"id": f"k{i}", "grade": grade} for i, grade in enumerate(grades)]]}
+
+
+def undrawn(frames, parent, letters):
+    """The sheet writer's complaint when it cannot draw every child of `parent` with this lettering over it, else None."""
+    kids = frames["nodes"][parent]["kids"]
+    art = {"route": "r", "kind": "pic", "direction": "A page.", "speakers": [], "avoid": [], "marks": [], "visual": {}}
+    by_id = {kid: {"letters": letters, "picture": dict(art, id=kid)} for kid in kids}
+    with tempfile.TemporaryDirectory() as tmp:
+        try:
+            draw_sheet("s", parent, frames, by_id, set(kids), {"r": {"props": []}}, Path(tmp) / "s.png",
+                       integrated=False)
+        except ValueError as exc:
+            return str(exc)
+    return None
 
 
 def unstepped(grades, areas):
@@ -125,6 +141,26 @@ class ChooserTest(unittest.TestCase):
         root = frames["nodes"]["r"]
         self.assertIsNotNone(root["frame"])
         self.assertEqual(root["how"]["hierarchy"], "kept", root)
+        self.assertTrue(any(w["id"] == "r" and "regrade" in w["note"] for w in frames["warnings"]), frames["warnings"])
+
+    def test_a_frame_beyond_the_leaf_aspect_leaves_every_cut_room_to_draw(self):
+        # With a date tag and a caption over each cut, the frame beyond the leaf aspect that steps every grade of
+        # this order leaves one cut's art too shallow for the sheet writer; a dictionary frame draws them all.
+        letters = ["The next day:", "The page is here."]
+        tree = page(["small", "medium", "large", "small", "large", "small", "large", "large"])
+        for kid in tree["bands"][0]:
+            kid["letters"] = letters
+        frames = choose_frames(tree)
+        self.assertIsNone(undrawn(frames, "r", letters), frames["nodes"]["r"])
+
+    def test_sixteen_grouped_cuts_get_a_drawable_frame_and_a_warning_when_none_steps_every_grade(self):
+        # Four groups of four lettered cuts: every frame the grammar writes that steps every grade leaves some cut
+        # too small to draw, so the chooser keeps the best nested split, which draws them all, and says so.
+        letters = ["The next day:", "The page is here."]
+        grades = [GRADES[int(g)] for g in "2111102021022002"]
+        bands = [[{"id": f"k{i}", "grade": grades[i], "letters": letters} for i in range(j, j + 4)] for j in range(0, 16, 4)]
+        frames = choose_frames({"id": "r", "bands": bands, "bandGrades": ["medium"] * 4})
+        self.assertIsNone(undrawn(frames, "r", letters), frames["nodes"]["r"])
         self.assertTrue(any(w["id"] == "r" and "regrade" in w["note"] for w in frames["warnings"]), frames["warnings"])
 
 
