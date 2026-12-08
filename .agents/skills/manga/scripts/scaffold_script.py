@@ -61,7 +61,13 @@ Write captions and dialogue for a reader who has never opened the repository. Ev
 read as a natural, self-contained sentence stating what problem or situation triggered the step,
 what changed, and what effect it had—never a cryptic commit-title fragment or unexplained code
 token (for example, do not write "cursor -1" or "returns 409"; explain why it resets or rejects).
-Read the captions and dialogue in order to check that the setup, change, and outcome flow cleanly.
+Make every page (both a route's stops and an event's opened beats) read top-to-bottom as ONE
+continuous story, never as isolated changelog bullets. Each caption after the first must visibly
+bridge from the previous cut's state, cause, or shared subsystem thread (for example: "이 병합 직후...",
+"하지만...", "같은 배틀 루프에서 이번엔...", "그 결과...") so a reader feels the handoff between panels.
+Apply the shuffle test: if shuffling the captions on a page leaves every sentence unchanged, they lack
+narrative flow—rewrite them to connect. Reuse at least one stage prop or visual anchor across adjacent
+cuts on a route so the drawings also read as one evolving world.
 Connectors such as "But" introduce concrete actions or observations. Existing storyboard captions
 and lines can carry forward when the records support them.
 Caption: at most {caption} code points in up to three lines. Dialogue: up to two lines of {say} each. A short `tag`
@@ -217,11 +223,24 @@ class Brief:
         if step is None:
             out.append("- lead: none, first stop of the route")
         else:
+            prev_ev = self.metro["events"].get(step["from"], {})
+            prev_title = quote(prev_ev.get("title"))
+            prev_summary = prev_ev.get("summary")
+            home_rid = home_route(self.plan, e)
+            incoming_leg = next((l for l in (route_by_id(self.metro, home_rid) or {}).get("legs", [])
+                                 if l.get("from") == step["from"] and l.get("to") == e), None)
+            leg_q = incoming_leg.get("question") if isinstance(incoming_leg, dict) else None
             leg = f"leg:{step['from']}>{step['legKind']}>{e}"
             leg_ref = f" (`{leg}`)" if leg in self.plan["positions"] else ""
-            out.append(f"- lead: from `{step['from']}`, leg kind {quote(step['legKind'])}{leg_ref}, {step['hours']} hours, "
-                       f"tag \"{quote(step['tag'])}\", connector \"{step['connector']}\" (code letters these; "
-                       f"do not repeat them)")
+            line = (f"- lead: from `{step['from']}` ({prev_title}), leg kind {quote(step['legKind'])}{leg_ref}, "
+                    f"{step['hours']} hours, tag \"{quote(step['tag'])}\" (code letters the date tag; "
+                    f"do not repeat the time gap in the caption — bridge naturally from `{step['from']}` "
+                    f"using a narrative transition such as \"{step['connector']}\")")
+            if prev_summary:
+                line += f"\n  previous stop summary: {quote(prev_summary)}"
+            if leg_q:
+                line += f"\n  incoming leg question: {quote(leg_q)}"
+            out.append(line)
         out += [f"- node `{nid}`, time {quote(ev.get('time'))}, grade {node['grade']}, role {node['role']['value']} "
                 f"({node['role']['basis']}), budget head {scaled(node['budget']['head'], self.lang)} / body {scaled(node['budget']['body'], self.lang)}",
                 f"- planned face {slot_line(node, 'head', lang=self.lang)}",
@@ -308,8 +327,13 @@ class Brief:
                "- path from the top: " + " > ".join(f"`{n}` ({self.node(n)['kind']})" for n in reversed(path)),
                "- stops in order (an `event:` fact of any stop is citable inside this route's events):", ""]
         for e in route["stops"]:
-            where = "home here" if e in mine else f"home on `{home_route(self.plan, e)}`, drawn elsewhere"
+            where = "home here" if e in mine else f"connected cut (home on `{home_route(self.plan, e)}`, shown here with a route link — bridge the next cut from it)"
             out.append(f"  - `event:{e}` {quote(self.metro['events'][e].get('time'))}, {where}: {self.event_title(e)}")
+        other_routes = [r for r in self.metro.get("routes", []) if r.get("id") != rid]
+        if other_routes:
+            out += ["", "- other routes in this comic (for whole-story continuity; cite only facts scoped to this brief):"]
+            for other in other_routes:
+                out.append(f"  - `{other['id']}` ({quote(other.get('title'))}): {quote(other.get('question'))}")
         out += ["", "## Stage and covers", "",
                 f"`stages.{rid}`: define the objects that come back in later cuts. "
                 "`cast` lists anonymous figures in fixed left-to-right order.", ""]

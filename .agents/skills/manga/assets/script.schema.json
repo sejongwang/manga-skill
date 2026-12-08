@@ -447,6 +447,12 @@
               "type": "string",
               "minLength": 1
             },
+            "labels": {
+              "$ref": "#/definitions/labels"
+            },
+            "marks": {
+              "$ref": "#/definitions/marks"
+            },
             "tag": {
               "type": "string",
               "minLength": 1

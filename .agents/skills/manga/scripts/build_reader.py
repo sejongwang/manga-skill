@@ -331,7 +331,13 @@ def reader_data(plan, metro, script, frames, manifest, art, root):
         details = details or inherited
         if details and inherited and not details["unknown"]:
             details = dict(details, unknown=inherited["unknown"])
-        tag = panel.get("tag") or target_panel.get("tag")
+        tag = panel.get("tag")
+        if not tag and target_panel.get("tag"):
+            candidate_tag = str(target_panel.get("tag")).strip()
+            # Keep authored absolute dates (e.g. "Nov 9", "Oct 3 03:11") on connected cuts,
+            # but never carry a relative time-gap tag (e.g. "3시간 뒤", "The next day:") from another route.
+            if not re.fullmatch(r"(The next day:|\d+\s+(?:hours?|days?|weeks?)\s+later:|다음 날|\d+\s*(?:시간|일|주)\s*뒤)", candidate_tag):
+                tag = target_panel.get("tag")
         if tag and station and beat_path:
             # Older cached frames copied the station's time gap into its opening beat.
             tag = asset_row(f"{station}/{beat_path}", script).get("tag")
@@ -388,7 +394,11 @@ def reader_data(plan, metro, script, frames, manifest, art, root):
                 text = station.get("title") or (element.get("text") or {}).get("text")
                 if text:
                     goto = element.get("goto")
-                    entry["rows"].append({"text": text, "goto": goto if goto in scope else None})
+                    if isinstance(goto, list):
+                        goto = next((item for item in goto if item in scope), None)
+                    else:
+                        goto = goto if goto in scope else None
+                    entry["rows"].append({"text": text, "goto": goto})
         if kind != "link" and node_id in reverse_links:
             entry["links"] = reverse_links[node_id]
         show_art = not panel.get("reuse") and (node_id != root or not record.get("kids"))

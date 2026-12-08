@@ -225,6 +225,21 @@ class PipelineTest(unittest.TestCase):
         legs[0]["kind"] = "calls"
         self.assertIn("WARN unknown leg kind 'calls' on 1 leg(s)", self.prepare())
 
+    def test_prepare_warns_when_a_multi_leg_route_uses_only_bare_chronology(self):
+        self.assertNotIn("bare 'chronology'", self.prepare())
+        route = self.draft["routes"][0]
+        route["stops"].append("verify-save")
+        route["legs"][0]["kind"] = "chronology"
+        route["legs"].append({"from": "safe-write", "to": "verify-save", "kind": "chronology", "evidence": ["interrupt-test"]})
+        self.assertIn("WARN route 'export' links all 2 leg(s) with bare 'chronology'", self.prepare())
+
+    def test_brief_encourages_narrative_bridges_instead_of_forbidding_connectors(self):
+        self.prepare()
+        brief = (self.out / "briefs" / "export.md").read_text(encoding="utf-8")
+        self.assertIn("bridge naturally from `partial-file`", brief)
+        self.assertIn("shuffle test", brief.lower())
+        self.assertNotIn("(code letters these; do not repeat them)", brief)
+
     def test_opening_beats_require_new_art(self):
         self.prepare()
         self.write_parts()
@@ -284,7 +299,7 @@ class PipelineTest(unittest.TestCase):
         path = self.out / "script.parts" / "verification.json"
         part = read(path)
         event = part["events"]["verify-save"]
-        event["face"]["cap"] = event["change"]
+        event["face"]["cap"] = event["face"]["visual"]["readWithoutCaption"]
         event["beats"].append({"kind": "text", "text": "No release record.", "reason": "unknown",
                                "why": "The scene changes.", "facts": ["unknown:verify-save"]})
         write(path, part)

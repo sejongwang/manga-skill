@@ -164,7 +164,7 @@ def check_length(script, ctx):
             bad += [f"{at}.lines: {len(speakers)} speakers, over {SPEAKERS}"] if len(speakers) > SPEAKERS else []
             for j, line in enumerate(lines):
                 bad += over(f"{at}.lines[{j}].say", line.get("say"), cap["say"])
-            bad += over(f"{at}.pic", beat.get("pic"), direction_limit)
+            bad += picture(at, beat, direction_limit)
             bad += over(f"{at}.cap", beat.get("cap"), cap["caption"])
         elif kind == "pic":
             bad += over(f"{at}.cap", beat.get("cap"), cap["caption"])
@@ -248,7 +248,7 @@ def caption_problems(row, visual, change, at, cap):
     if prose in {"and", "but", "later", "meanwhile", "so", "then", "그래서", "그런데", "하지만", "일단", "이어서"}:
         failures.append(f"{at}.cap: use the connector to lead into a concrete action or observation")
     labels = row.get("labels", []) + [mark["text"] for mark in row.get("marks", [])]
-    repeated = {normalized(text) for text in (*labels, change, visual.get("readWithoutCaption"), row.get("pic"))
+    repeated = {normalized(text) for text in (*labels, visual.get("readWithoutCaption"), row.get("pic"))
                 if isinstance(text, str)}
     if prose and prose in repeated:
         failures.append(f"{at}.cap: repeats the picture; use a connector, another fact, or no caption")
@@ -272,8 +272,6 @@ def visual_problems(row, at, stage, change, cap, *, talking=False):
         failures.append(f"{at}.visual.readWithoutCaption: name what is physically visible instead of repeating the change")
     if talking:
         failures += dialogue_problems(row, at, cap)
-        if row.get("marks") or row.get("labels"):
-            failures.append(f"{at}: dialogue pictures do not carry part labels")
     failures += caption_problems(row, visual, change, at, cap)
     return failures
 

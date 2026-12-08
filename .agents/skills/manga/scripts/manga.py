@@ -63,6 +63,13 @@ def prepare(args):
     for kind, count in plan["report"]["unmappedKinds"].items():
         print(f"WARN unknown leg kind {kind!r} on {count} leg(s): placed as development in time order. "
               "Use a kind from the leg kind table in references/metro.md.")
+    for route in metro.get("routes", []):
+        legs = route.get("legs") or []
+        if len(legs) >= 2 and all(leg.get("kind") in ("chronology", "cross_reference") for leg in legs):
+            kinds = "/".join(sorted({leg.get("kind") for leg in legs}))
+            print(f"WARN route {route['id']!r} links all {len(legs)} leg(s) with bare '{kinds}': "
+                  "group stops by causal or subsystem arc (fixes, followup, same_surface, etc.) "
+                  "so panels read as one continuous story rather than isolated changelog items.")
     return 0
 
 
