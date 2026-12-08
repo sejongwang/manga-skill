@@ -15,7 +15,8 @@ REMNANT = 0.35       # a row or column along the edge with this share of grey pi
 # this after normalising, so a row that is 35% below it is a border remnant, not paper noise.
 REMNANT_GREY = 245
 # A returned guide pixel counts as #FF0000 when red is within this of 255 and green and blue within this of 0.
-GUIDE_TOLERANCE = 60
+# JPEG quality 95 leaves 0.01% of guide pixels outside it; 0.3px blur and resampling leave none.
+GUIDE_TOLERANCE = 96
 # Codex ImageGen returns redraw each guide edge up to 1px from its place (4 of 4 returns, 2026-12-07), so an edge
 # may sit this far from the guide. A 2px offset is a misregistration.
 GUIDE_SHIFT = 1.0

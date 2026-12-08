@@ -332,7 +332,7 @@ class BackendTest(unittest.TestCase):
                                           (x + 20, y + h // 2)], fill="black")
         for flags in ([], ["--recover-guides"]):
             with self.subTest(flags=flags):
-                raw = self.returned_sheet(art, job, draw, color=(191, 64, 64))
+                raw = self.returned_sheet(art, job, draw, color=(150, 40, 40))
                 output = self.pipe.run_tool("artwork.py", "ingest", "--out", art, "--job", job["id"],
                                             "--image", raw, *flags, status=2)
                 self.assertIn("off colour", output)
