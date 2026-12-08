@@ -234,6 +234,11 @@ def geometry(args):
 
 
 def prepare(args):
+    with folder_lock(args.out):
+        return prepare_run(args)
+
+
+def prepare_run(args):
     from art_sheets import REGISTRATION, draw_sheet
 
     script, plan, script_sha = inputs(args.edition)
@@ -405,8 +410,10 @@ def reject_clones(out, frames, existing, result):
 
 
 @contextmanager
-def ingest_lock(out):
-    """Serialize the clone check and manifest update across jobs in this illustration run."""
+def folder_lock(out):
+    """Let one prepare or ingest at a time write this illustration folder, so its sheets, prompts, frames, job index
+    and manifest stay one run's and the clone check sees every imported picture."""
+    out.mkdir(parents=True, exist_ok=True)
     with (out / ".ingest.lock").open("a+b") as handle:
         handle.seek(0)
         if sys.platform == "win32":
@@ -419,7 +426,7 @@ def ingest_lock(out):
 
 
 def ingest(args):
-    with ingest_lock(args.out):
+    with folder_lock(args.out):
         return ingest_job(args)
 
 
