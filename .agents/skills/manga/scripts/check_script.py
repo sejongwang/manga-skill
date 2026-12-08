@@ -206,17 +206,22 @@ def check_texts(script, ctx):
             if f"{nid}#{slot}" not in written]
 
 
+def checked(ctx, rid):
+    """Whether a route-scoped check covers a cut owned by route `rid`; a cut with no known route is always checked."""
+    return not ctx.routes or rid is None or rid in ctx.routes
+
+
 def check_stages(script, ctx):
     stages = dict(items(script, "stages"))
     bad = []
     for rid in sorted({ctx.plan["homes"][e]["route"] for e in ctx.event_nodes}):
-        if not (stages.get(rid) or {}).get("props"):
+        if checked(ctx, rid) and not (stages.get(rid) or {}).get("props"):
             bad.append(f"stages.{rid}: a home route needs a stage with at least one prop")
     covers = dict(items(script, "covers"))
     for e, nid, at, line in dialogue(script):
         rid = covers[nid].get("route") if nid is not None else ctx.plan["homes"].get(e, {}).get("route")
         cast = {member.get("id") for member in (stages.get(rid) or {}).get("cast") or []}
-        if line.get("who") not in cast:
+        if checked(ctx, rid) and line.get("who") not in cast:
             bad.append(f"{at}.who: {line.get('who')!r} is not in stages.{rid}.cast")
     return bad
 
@@ -226,6 +231,8 @@ def check_beats(script, ctx):
     depths = event_page_depths(ctx.plan)
 
     for e, event in items(script, "events"):
+        if not checked(ctx, ctx.plan["homes"].get(e, {}).get("route")):
+            continue
         if event.get("face") is None:
             bad.append(f"events.{e}.face: missing")
         beats = event.get("beats") or []
@@ -438,21 +445,6 @@ ADVISORY = {"texts"}  # listed always, failing only with strict
 WARNINGS = {"text-share", "dialogue"}  # listed always, never failing
 
 
-UNFINISHED = {check_stages, check_beats}  # rules that fail only because a route is not written yet
-
-
-def in_routes(line, ctx, routes, script):
-    """Whether a rule 8 or 9 failure belongs to one of the routes being checked."""
-    kind, _, rest = line.partition(".")
-    if kind == "stages":
-        return rest.split(":")[0] in routes
-    if kind == "covers":
-        return next((cover.get("route") in routes for nid, cover in items(script, "covers")
-                     if rest.startswith(nid + ".")), True)
-    event = next((e for e in ctx.plan["homes"] if rest.startswith((e + ".", e + ":"))), None)
-    return event is None or ctx.plan["homes"][event].get("route") in routes
-
-
 def check(script, plan, metro, sha, strings=STRINGS, strict=False, routes=None):
     """Run the rules; return {ok, checks: [{number, name, ok, count, failures}], stats}.
 
@@ -468,8 +460,6 @@ def check(script, plan, metro, sha, strings=STRINGS, strict=False, routes=None):
             bad = fn(script, ctx)
         except Exception as exc:  # a malformed script must report, not stop the other rules
             bad = [f"check crashed: {type(exc).__name__}: {exc}"]
-        if routes and fn in UNFINISHED:
-            bad = [line for line in bad if in_routes(line, ctx, routes, script)]
         ok = not bad or name in WARNINGS or (name in ADVISORY and not strict)
         results.append({"number": number, "name": name, "ok": ok, "count": len(bad), "failures": bad[:SHOWN]})
     events = {key: value for key, value in items(script, "events") if isinstance(value, dict)}
