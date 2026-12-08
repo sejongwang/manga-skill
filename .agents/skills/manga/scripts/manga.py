@@ -69,6 +69,7 @@ def prepare(args):
         return 1
     out = args.out
     strings = load_strings(STRINGS, args.lang)
+    keep_fingerprints(out)
     write_json(out / "development-metro.json", metro)
     write_json(out / "placement-plan.json", plan)
     script = scaffold(plan, metro, sha256_file(out / "placement-plan.json"), metro_sha, strings, args.lang)

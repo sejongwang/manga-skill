@@ -179,7 +179,8 @@ class BackendTest(unittest.TestCase):
             self.assertEqual(current["nodes"]["cut:root"]["gap"], 22)
             self.assertEqual(current["layoutFingerprint"], {
                 "chooseFramesSha256": sha256_file(shim), "scriptSha256": sha256_file(self.out / "script.json"),
-                "visualScriptSha256": artwork.visual_script_sha(read(self.out / "script.json")),
+                "visualScriptSha256": artwork.visual_script_sha(
+                    artwork.edition_tree(self.out, read(self.out / "script.json")), read(self.out / "script.json")["stages"]),
                 "planSha256": sha256_file(self.out / "placement-plan.json"), "pageMode": "in-place",
             })
             current.update(pageMode="independent", pictures={"stale": {}})

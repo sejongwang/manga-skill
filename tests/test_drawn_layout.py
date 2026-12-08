@@ -15,7 +15,7 @@ SCRIPTS = ROOT / ".agents" / "skills" / "manga" / "scripts"
 sys.path.insert(0, str(SCRIPTS))
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 
-from artwork import visual_script_sha  # noqa: E402
+from artwork import edition_tree, visual_script_sha  # noqa: E402
 import test_lettering  # noqa: E402
 
 
@@ -62,7 +62,9 @@ class DrawnLayoutTest(unittest.TestCase):
         run("manga.py", "finish", "--out", edition)
         script_after = json.loads((edition / "script.json").read_text(encoding="utf-8"))
         self.assertNotEqual(script_after, script_before)
-        self.assertEqual(visual_script_sha(script_after), visual_script_sha(script_before))
+        def fingerprint(script):
+            return visual_script_sha(edition_tree(edition, script), script["stages"])
+        self.assertEqual(fingerprint(script_after), fingerprint(script_before))
         for flags in ((), ("--rebuild-frames",)):
             with self.subTest(build=flags):
                 run("build_reader.py", "--edition", edition, "--require-art", *flags)

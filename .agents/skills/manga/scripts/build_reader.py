@@ -21,9 +21,9 @@ TEMPLATE_FIELD = re.compile(r"\{\{(lang|title|css|data|js)\}\}")
 def edition_frames(plan, script, script_sha, art, *, metro=None, rebuild=False):
     path = art / "frames.json" if art is not None else None
     cached = load_json(path) if path and path.is_file() else {}
-    fingerprint = layout_fingerprint(script, script_sha, script["input"]["plan"]["sha256"],
-                                     cached.get("lettering", "overlay"))
     tree = frame_tree(plan, script, metro)
+    fingerprint = layout_fingerprint(tree, script, script_sha, script["input"]["plan"]["sha256"],
+                                     cached.get("lettering", "overlay"))
     if kept_layout(cached, fingerprint, rebuild=rebuild):
         frames = cached
     else:

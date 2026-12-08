@@ -103,8 +103,8 @@ class ArtworkIdentityTest(unittest.TestCase):
 
 
 
-# Fields that fix where a picture's cut sits (and so its rectangle on a sheet) without changing a saved layout's
-# prompts, and the keys that name a cut, its picture or its stage.
+# Fields that fix where a cut sits in the tree, and so where its picture is drawn, without changing the prompts of a
+# saved layout, and the keys that name a cut, its picture or its stage.
 PLACEMENT = {"grade", "emphasisType", "preferShape", "featuredBeat", "id", "route"}
 
 
@@ -137,10 +137,11 @@ def put(doc, path, value):
 
 
 class FingerprintFieldsTest(unittest.TestCase):
-    """The visual fingerprint covers every script field that reaches a sheet prompt or a drawn label, and, for overlay
-    lettering, nothing else but the fields that place a cut."""
+    """For every field of the script, and of the metro's routes and questions, the visual fingerprint for a lettering
+    changes exactly when the sheets drawn for that lettering change, apart from the fields that place a cut, which it
+    also covers."""
 
-    def test_every_field_a_sheet_prompt_reads_is_fingerprinted(self):
+    def test_the_fingerprint_changes_exactly_when_a_sheet_does(self):
         ed = test_lettering.Edition(self)
         ed.script("en")
         path = ed.out / "script.parts" / "export.json"
@@ -156,8 +157,8 @@ class FingerprintFieldsTest(unittest.TestCase):
         frames = read(art / "frames.json")
         scratch = ed.pipe.root / "sheet.png"
 
-        def sheets(doc, lettering):
-            tree = frame_tree(plan, doc, metro)
+        def sheets(doc, metro_doc, lettering):
+            tree = frame_tree(plan, doc, metro_doc)
             by_id = {node["id"]: node for node in walk(tree)}
             saved = dict(frames, panels=panel_entries(by_id, frames["nodes"]))
             groups = {}
@@ -172,24 +173,35 @@ class FingerprintFieldsTest(unittest.TestCase):
                                               integrated=lettering == "integrated")
                         for parent, kids in sorted(groups.items())]
 
-        base = {lettering: sheets(script, lettering) for lettering in ("overlay", "integrated")}
+        def fingerprint(doc, metro_doc, lettering):
+            return visual_script_sha(frame_tree(plan, doc, metro_doc), doc["stages"], lettering)
+
+        letterings = ("overlay", "integrated")
+        base = {lettering: sheets(script, metro, lettering) for lettering in letterings}
         self.assertIn("v2", json.dumps(base["overlay"]))
+        self.assertIn(metro["routes"][0]["question"], json.dumps(base["integrated"]))
         self.assertTrue(script["events"]["verify-save"]["avoid"])
-        for path, value in leaves(script):
-            if path[-1] in PLACEMENT:
-                with self.subTest(placement=path):
-                    doc = put(script, path, changed(value))
-                    self.assertNotEqual(visual_script_sha(doc), visual_script_sha(script))
-                continue
-            doc = put(script, path, changed(value))
-            for lettering in ("overlay", "integrated"):
-                drawn = sheets(doc, lettering) != base[lettering]
-                fingerprinted = visual_script_sha(doc, lettering) != visual_script_sha(script, lettering)
-                with self.subTest(field=path, lettering=lettering):
-                    if drawn:
-                        self.assertTrue(fingerprinted, "a field the sheet reads is left out of the fingerprint")
-                    elif lettering == "overlay":
-                        self.assertFalse(fingerprinted, "a field no sheet reads is in the fingerprint")
+        edits = [(("script", *at), put(script, at, changed(value)), metro) for at, value in leaves(script)]
+        routes = {"routes": metro["routes"], "questions": metro.get("questions", [])}
+        edits += [(("metro", *at), script, put(metro, at, changed(value))) for at, value in leaves(routes)]
+        checked = 0
+        for at, doc, metro_doc in edits:
+            try:
+                fingerprinted = {lettering: fingerprint(doc, metro_doc, lettering) != fingerprint(script, metro, lettering)
+                                 for lettering in letterings}
+                drawn = {lettering: sheets(doc, metro_doc, lettering) != base[lettering] for lettering in letterings}
+            except (KeyError, ValueError):
+                continue  # the edit names a stage, cut or frame that does not exist
+            checked += 1
+            for lettering in letterings:
+                with self.subTest(field=at, lettering=lettering):
+                    if at[0] == "script" and at[-1] in PLACEMENT:
+                        self.assertTrue(fingerprinted[lettering], "a field that places a cut is left out")
+                    elif drawn[lettering]:
+                        self.assertTrue(fingerprinted[lettering], "a field the sheet reads is left out of the fingerprint")
+                    else:
+                        self.assertFalse(fingerprinted[lettering], "a field no sheet reads is in the fingerprint")
+        self.assertGreater(checked, len(edits) / 2)
 
 
 if __name__ == "__main__":

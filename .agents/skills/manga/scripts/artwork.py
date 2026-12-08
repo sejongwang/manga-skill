@@ -21,56 +21,42 @@ MANIFEST_SCHEMA = "manga/artwork/v1"
 DRIFT_LIMIT = 0.10
 
 
-def visual_script_sha(script, lettering="overlay"):
-    """Hash the fields of script.json an illustration run draws from, and nothing else.
+def visual_script_sha(tree, stages, lettering="overlay"):
+    """Hash what an illustration run draws for a resolved frame tree (frame_tree.frame_tree), and nothing else.
 
-    Those are the stages, and for each picture (frame_tree.picture, read by art_sheets.draw_sheet) its direction,
-    visual, marks, labels, speakers and its event's avoid list, plus the fields that place its cut on a sheet: IDs,
-    routes, grades, emphasis types, preferred shapes and the featured beat. Integrated lettering draws the words into
-    the art, so there the hash also covers every word a sheet may quote. Overlay prose edits (captions, dialogue
-    lines, texts, linkCaps, change, questions) and the recorded plan and metro hashes leave it unchanged.
+    It reads the objects draw_sheet turns into prompts, so a script or metro field reaches the hash exactly when it
+    reaches them: each picture (its direction, visual, marks, labels, avoid list, speakers and route), the copy
+    art_sheets.letter_copy quotes for it under this lettering (for integrated lettering every word its sheet letters,
+    wherever frame_tree resolved it from), and the stages the pictures are drawn on. It also covers each cut's place
+    in the tree (ID, planned grade, emphasis type, preferred shape and children), since art is drawn for that
+    place. Words the reader letters over overlay art, citations and cut geometry are not inputs.
     """
+    from art_sheets import letter_copy
+
     integrated = lettering == "integrated"
-
-    def _visual_row(row):
-        if not isinstance(row, dict):
-            return None
-        out = {k: row[k] for k in ("id", "route", "pic", "labels", "marks", "visual",
-                                   "grade", "emphasisType", "preferShape")
-               if k in row}
-        if isinstance(row.get("lines"), list):
-            out["speakers"] = [line.get("who") for line in row["lines"] if isinstance(line, dict)]
-        if isinstance(row.get("beats"), list):
-            out["beats"] = [_visual_row(b) for b in row["beats"]]
-        if integrated:
-            out["words"] = [row.get(key) for key in ("tag", "cap", "question")] + [
-                line.get("say") for line in row.get("lines") or [] if isinstance(line, dict)]
-        return out
-
-    payload = {
-        "stages": script.get("stages") or {},
-        "covers": {k: _visual_row(v) for k, v in sorted((script.get("covers") or {}).items())},
-        "events": {
-            k: {
-                "route": v.get("route"),
-                "grade": v.get("grade"),
-                "emphasisType": v.get("emphasisType"),
-                "featuredBeat": v.get("featuredBeat"),
-                "avoid": v.get("avoid"),
-                "face": _visual_row(v.get("face")),
-                "beats": [_visual_row(b) for b in (v.get("beats") or [])],
-                **({"leadTag": (v.get("lead") or {}).get("tag")} if integrated else {}),
-            }
-            for k, v in sorted((script.get("events") or {}).items())
-        },
-    }
-    if integrated:
-        # A cover letters its head and a cut its body from the texts when the row has no caption of its own.
-        payload["writing"] = script.get("writing")
-        payload["texts"] = {key: (entry or {}).get("text") for key, entry in sorted((script.get("texts") or {}).items())
-                            if key.endswith(("#head", "#body"))}
+    cuts, pictures = [], {}
+    for node in walk(tree):
+        # separate_tie moves the focus between equal siblings by their citations; a cut's place is its planned grade.
+        cuts.append({"id": node["id"], "grade": node.get("tiedGrade", node["grade"]),
+                     "bandGrades": node.get("bandGrades"), "emphasisType": node.get("emphasisType"),
+                     "preferShape": node.get("preferShape"),
+                     "bands": [[kid["id"] for kid in band] for band in node.get("bands", [])]})
+        art = node["picture"]
+        if art:
+            # letter_copy quotes the marks and labels as this lettering draws them.
+            drawn = {key: value for key, value in art.items() if key not in ("marks", "labels")}
+            pictures[node["id"]] = dict(drawn, copy=letter_copy(node, art, integrated))
+    routes = sorted({art["route"] for art in pictures.values()})
+    payload = {"lettering": lettering, "cuts": cuts, "pictures": pictures,
+               "stages": {route: stages.get(route) for route in routes}}
     raw = json.dumps(payload, sort_keys=True, ensure_ascii=False, separators=(",", ":")).encode("utf-8")
     return hashlib.sha256(raw).hexdigest()
+
+
+def edition_tree(edition, script, plan=None):
+    """The frame tree an edition's script resolves to with its plan and metro."""
+    plan = plan if plan is not None else load_json(edition / "placement-plan.json")
+    return frame_tree(plan, script, load_json(edition / "development-metro.json"))
 
 
 def drawn_for(record, edition, script, script_sha):
@@ -78,8 +64,8 @@ def drawn_for(record, edition, script, script_sha):
 
     It does when the visual fingerprint the run recorded equals the script's own for the run's lettering. A record
     from before visual fingerprints names only the hash of the script file it was drawn from: that file is the
-    current script, or one `finish` replaced and fingerprinted (keep_fingerprints). A hand-made record may name no
-    script."""
+    current script, or one `finish` or `prepare` replaced and fingerprinted (keep_fingerprints). A hand-made record
+    may name no script."""
     lettering = record.get("lettering", "overlay")
     drawn = record.get("visualScriptSha256")
     if drawn is None:
@@ -87,25 +73,31 @@ def drawn_for(record, edition, script, script_sha):
             return True
         store = edition / FINGERPRINTS
         drawn = (load_json(store) if store.is_file() else {}).get(record["scriptSha256"], {}).get(lettering)
-    return drawn == visual_script_sha(script, lettering)
+    return drawn == visual_script_sha(edition_tree(edition, script), script["stages"], lettering)
 
 
 def keep_fingerprints(edition):
-    """Before script.json is replaced, record its visual fingerprints under its file hash, for drawn_for."""
-    path = edition / "script.json"
-    if not path.is_file():
+    """Before script.json, its plan or its metro is replaced, record the script's visual fingerprints under its file
+    hash, for drawn_for. A script whose plan or metro is already gone was recorded when they were replaced."""
+    if not (edition / "script.json").is_file():
         return
+    try:
+        script, plan, script_sha = inputs(edition)
+    except ValueError:
+        return
+    tree = edition_tree(edition, script, plan)
     store = edition / FINGERPRINTS
     known = load_json(store) if store.is_file() else {}
-    script = load_json(path)
-    known[sha256_file(path)] = {lettering: visual_script_sha(script, lettering) for lettering in ("overlay", "integrated")}
+    known[script_sha] = {lettering: visual_script_sha(tree, script["stages"], lettering)
+                         for lettering in ("overlay", "integrated")}
     write_json_atomically(store, known)
 
 
-def layout_fingerprint(script, script_sha, plan_sha, lettering="overlay"):
+def layout_fingerprint(tree, script, script_sha, plan_sha, lettering="overlay"):
     """What a layout is computed from: the chooser, the whole script and its visual part, and the plan."""
     return {"chooseFramesSha256": sha256_file(CHOOSER), "scriptSha256": script_sha,
-            "visualScriptSha256": visual_script_sha(script, lettering), "planSha256": plan_sha, "pageMode": "in-place"}
+            "visualScriptSha256": visual_script_sha(tree, script["stages"], lettering), "planSha256": plan_sha,
+            "pageMode": "in-place"}
 
 
 def kept_layout(frames, fingerprint, *, rebuild=False):
@@ -210,7 +202,8 @@ def geometry(args):
         script, plan, script_sha = inputs(args.edition)
         lang = script.get("lang", "en")
         lettering = frames.get("lettering", "overlay")
-        fingerprint = layout_fingerprint(script, script_sha, script["input"]["plan"]["sha256"], lettering)
+        fingerprint = layout_fingerprint(edition_tree(args.edition, script, plan), script, script_sha,
+                                         script["input"]["plan"]["sha256"], lettering)
         if kept_layout(frames, fingerprint):
             # The kept layout, lettered from the current script.
             frames, _ = plan_frames(args.edition, plan, script, saved=frames)
@@ -228,7 +221,8 @@ def prepare(args):
     from art_sheets import REGISTRATION, draw_sheet
 
     script, plan, script_sha = inputs(args.edition)
-    fingerprint = layout_fingerprint(script, script_sha, script["input"]["plan"]["sha256"], args.lettering)
+    fingerprint = layout_fingerprint(edition_tree(args.edition, script, plan), script, script_sha,
+                                     script["input"]["plan"]["sha256"], args.lettering)
     sheet_sha = sha256_file(Path(__file__).with_name("art_sheets.py"))
     routes = set(args.route)
     known_routes = {home["route"] for home in plan["homes"].values()}
