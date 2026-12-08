@@ -136,6 +136,41 @@ def lettering_band(w, h, letters, talk=False):
     return "top", round(min(.55, max(.14, band_h / h)), 4)
 
 
+def estimated_band_share(w, h, letters, *, has_badge=False):
+    """Realistic band-height share using measured Gaegu advances (Latin ~0.45em, Hangul ~0.72em)."""
+    lines = [str(line) for line in letters if isinstance(line, str) and line]
+    if not lines:
+        return 0.0
+    pad_w = (3.8 if has_badge else 1.4) * READER_FONT
+    usable_w = max(w - pad_w, 4 * READER_FONT)
+    per_row = max(6.0, usable_w / (0.45 * READER_FONT))
+    rows = sum(wrapped_rows(p, per_row) for line in lines for p in line.splitlines())
+    pad_h = (2.3 if has_badge else 0.7) * READER_FONT
+    band_h = pad_h + rows * (1.24 * READER_FONT)
+    return band_h / max(h, 1.0)
+
+
+def caption_capacity(w, h, *, lang="en", has_badge=False, has_tag=False):
+    """Estimated max caption code points that fit cleanly inside LETTER_MAX (0.58) for this cut's geometry."""
+    from lettering import limits
+    cap_limit = limits(lang)["caption"]
+    max_band_h = 0.56 * h
+    top_pad = 0.7 * READER_FONT + (1.2 * READER_FONT if has_tag else 0.0)
+    # Try beside badge first (3.1em right reserve), then under badge (1.7em top reserve).
+    best = 0
+    attempts = [((3.8 * READER_FONT), top_pad), ((1.4 * READER_FONT), top_pad + 1.7 * READER_FONT)] if has_badge else [((1.4 * READER_FONT), top_pad)]
+    char_em = 0.72 if lang == "ko" else 0.45
+    for pad_w, pad_h in attempts:
+        avail_h = max_band_h - pad_h
+        max_rows = min(3 if lang != "ko" else 4, math.floor(avail_h / (1.24 * READER_FONT)))
+        if max_rows <= 0:
+            continue
+        usable_w = max(0.0, w - pad_w)
+        chars_per_row = max(1, math.floor((usable_w / (char_em * READER_FONT)) * 0.88))
+        best = max(best, max_rows * chars_per_row)
+    return min(cap_limit, max(12, best))
+
+
 def area_for(rect, letters, talk=False):
     x, y, w, h = rect
     _, share = lettering_band(w, h, letters, talk)

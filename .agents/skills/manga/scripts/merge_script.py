@@ -7,7 +7,7 @@ from pathlib import Path
 from comic_lib import load_json, write_json
 
 WRITER_EVENT_FIELDS = ("change", "face", "beats", "featuredBeat", "grade", "emphasisType")
-SECTIONS = ("stages", "events", "texts", "covers")
+SECTIONS = ("stages", "events", "texts", "covers", "linkCaps")
 # Writers may call the cut dictionary's even emphasis "equal"; the script spells it as the dictionary does.
 EMPHASIS_ALIASES = {"equal": "flat"}
 
@@ -61,7 +61,7 @@ def merge(scaffold, fragments):
                     continue
                 if claim(name, f"events.{e}.{field}"):
                     script["events"][e][field] = value
-        for section in ("texts", "covers"):
+        for section in ("texts", "covers", "linkCaps"):
             for key, entry in sections[section].items():
                 if claim(name, f"{section}.{key}"):
                     script.setdefault(section, {})[key] = entry

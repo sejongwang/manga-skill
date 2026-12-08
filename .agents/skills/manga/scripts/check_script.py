@@ -45,6 +45,8 @@ def sentences(script):
         yield None, f"texts.{key}", entry.get("facts"), key.rpartition("#")[0]
     for nid, entry in items(script, "covers"):
         yield None, f"covers.{nid}", entry.get("facts"), nid
+    for nid, entry in items(script, "linkCaps"):
+        yield None, f"linkCaps.{nid}", entry.get("facts"), nid
     for e, event in items(script, "events"):
         if event.get("face") is not None:
             face = event["face"]
@@ -73,6 +75,9 @@ def check_shape(script, ctx):
     writable = {f"{nid}#{slot}" for nid, slot, _ in ctx.needs}
     bad += [f"texts.{key}: names no needsText head or body of a drawn node" for key, _ in items(script, "texts")
             if key not in writable]
+    link_nodes = {nid for nid, node in ctx.plan["nodes"].items() if node.get("kind") == "link"}
+    bad += [f"linkCaps.{nid}: names no link cut in the plan" for nid, _ in items(script, "linkCaps")
+            if nid not in link_nodes]
     routes = {r["id"] for r in ctx.metro["routes"]}
     bad += [f"stages.{rid}: no such route" for rid, _ in items(script, "stages") if rid not in routes]
     return bad
@@ -144,6 +149,11 @@ def check_length(script, ctx):
         node = ctx.plan["nodes"].get(nid)
         if node and slot in node.get("budget", {}):
             bad += over(f"texts.{key}", entry.get("text"), scaled(node["budget"][slot], ctx.lang))
+    for nid, entry in items(script, "linkCaps"):
+        cap_text = entry.get("cap") or ""
+        bad += over(f"linkCaps.{nid}.cap", cap_text, cap["caption"])
+        if len(cap_text.splitlines()) > 3:
+            bad.append(f"linkCaps.{nid}.cap: use at most three lines")
     direction_limit = DIRECTION if ctx.visual_first else PIC
     for nid, cover in items(script, "covers"):
         bad += picture(f"covers.{nid}", cover, direction_limit)

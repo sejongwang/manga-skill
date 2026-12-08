@@ -18,7 +18,7 @@ from test_pipeline import ROOT, SKILL, read, write
 
 SCRIPTS = SKILL / "scripts"
 sys.path.insert(0, str(SCRIPTS))
-from art_sheets import MARGIN, READER_FONT, area_for, draw_sheet, letter_px, lettering_band
+from art_sheets import MARGIN, READER_FONT, area_for, caption_capacity, draw_sheet, letter_px, lettering_band
 from build_reader import reader_data
 from artwork import choose_frames
 from cut_art import cut, ink_fill
@@ -93,6 +93,9 @@ class PhaseA5Tests(unittest.TestCase):
                                    "parentStage": [pw, ph], "sheetSize": [1536, 1024] if pw > ph * 1.15 else [1024, 1536],
                                    "band": list(lettering_band(*box[2:], letters)), "aw": w, "ah": h,
                                    "art_ar": w / h, "bucket": "tall" if w/h < .7 else "wide" if w/h > 1.4 else "square",
+                                   "estMaxChars": caption_capacity(*box[2:], lang="en",
+                                                                   has_badge=bool(frames["nodes"][node].get("kids")),
+                                                                   has_tag=bool(panel.get("tag"))),
                                    "preferShape": "wide" if node == cover else "any"})
             self.assertTrue(any(line.startswith(node + " ") for line in summary.splitlines()))
         for cached in (False, True):

@@ -60,6 +60,26 @@
         }
       }
     },
+    "linkCaps": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "object",
+        "required": [
+          "cap",
+          "facts"
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "cap": {
+            "type": "string",
+            "minLength": 1
+          },
+          "facts": {
+            "$ref": "#/definitions/facts"
+          }
+        }
+      }
+    },
     "stages": {
       "type": "object",
       "additionalProperties": {

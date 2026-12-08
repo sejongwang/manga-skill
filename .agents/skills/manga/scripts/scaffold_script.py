@@ -76,6 +76,8 @@ its own tag only when the record dates the step it depicts.
 Each authored claim or depiction must carry fact IDs. Cite only the brief's scoped facts. Keep
 the do-not-assert boundaries intact even if leaving the outcome unresolved makes the story less tidy.
 A `texts` entry is `{"text":"<text>","facts":["<fact id>"]}` and obeys the budget in the brief.
+When a shared station's home caption does not fit this route's flow, set an optional route-local
+caption in `linkCaps["cut:link:<route>:<station>"] = {"cap":"<text>","facts":["event:<station>"]}`.
 """
 
 

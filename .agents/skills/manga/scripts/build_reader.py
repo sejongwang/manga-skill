@@ -10,7 +10,7 @@ import sys
 from pathlib import Path
 from urllib.parse import urlsplit
 
-from artwork import FRAME_SCHEMA, choose_frames, inputs, layout_fingerprint
+from artwork import FRAME_SCHEMA, choose_frames, inputs, layout_fingerprint, visual_script_sha
 from comic_lib import SKILL, load_json, write_json_atomically
 from frame_tree import frame_tree, panel_entries, scene_key, text_of, walk
 
@@ -341,19 +341,14 @@ def reader_data(plan, metro, script, frames, manifest, art, root):
         if tag and station and beat_path:
             # Older cached frames copied the station's time gap into its opening beat.
             tag = asset_row(f"{station}/{beat_path}", script).get("tag")
-        cap = panel.get("caption") or target_panel.get("caption")
-        if panel.get("kind") == "link" and not panel.get("caption") and target_panel.get("caption"):
-            import math
-            from art_sheets import READER_FONT
-            from lettering import wrapped_rows
+        link_cap_override = (script.get("linkCaps") or {}).get(node_id, {}).get("cap") if panel.get("kind") == "link" else None
+        cap = link_cap_override or panel.get("caption") or target_panel.get("caption")
+        if panel.get("kind") == "link" and not link_cap_override and not panel.get("caption") and target_panel.get("caption"):
+            from art_sheets import estimated_band_share
             stage_w, stage_h = record["stageBox"][2:] if page_mode == "in-place" and "stageBox" in record else (w, h)
-            def _band_share(lines):
-                per_row = max(8, math.floor((stage_w - 1.4 * READER_FONT) / (0.62 * READER_FONT)))
-                rows = sum(wrapped_rows(p, per_row) for line in lines if line for p in str(line).splitlines())
-                return (READER_FONT + rows * (1.28 * READER_FONT)) / max(stage_h, 1)
-            if _band_share([tag, cap]) > 0.58:
+            if estimated_band_share(stage_w, stage_h, [tag, cap], has_badge=bool(record.get("kids"))) > 0.58:
                 cap = head
-                if _band_share([tag, cap]) > 0.58:
+                if estimated_band_share(stage_w, stage_h, [tag, cap], has_badge=bool(record.get("kids"))) > 0.58:
                     tag = None
         entry = {
             "head": head, "body": body, "tag": tag, "cap": cap,
@@ -514,8 +509,12 @@ def build_reader(edition, out, art=None, root=None, *, require_art=False, rebuil
     frames = edition_frames(plan, script, script_sha, art, metro=metro, rebuild=rebuild_frames)
     manifest_path = art / "art" / "manifest.json"
     manifest = load_json(manifest_path) if manifest_path.is_file() else {"pictures": {}}
-    if manifest.get("scriptSha256", script_sha) != script_sha:
-        raise ValueError("The artwork was generated for a different script.")
+    manifest_sha = manifest.get("scriptSha256")
+    manifest_visual = manifest.get("visualScriptSha256")
+    integrated = manifest.get("lettering", frames.get("lettering", "overlay")) == "integrated"
+    if manifest_sha and manifest_sha != script_sha:
+        if integrated or not manifest_visual or manifest_visual != visual_script_sha(script):
+            raise ValueError("The artwork was generated for a different script.")
     data, missing = reader_data(plan, metro, script, frames, manifest, art, root or plan["root"])
     if require_art and missing:
         raise ValueError(f"Missing artwork for {len(missing)} pictures: {', '.join(missing)}")

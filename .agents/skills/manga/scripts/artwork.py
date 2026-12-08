@@ -19,6 +19,44 @@ MANIFEST_SCHEMA = "manga/artwork/v1"
 DRIFT_LIMIT = 0.10
 
 
+def visual_script_sha(script):
+    """Hash only the visual and structural fields of script.json that affect generated artwork.
+
+    Pure overlay prose edits (captions, dialogue lines, texts, linkCaps, change, questions) leave
+    this hash unchanged so authors can polish narrative flow without invalidating illustrations.
+    """
+    def _visual_row(row):
+        if not isinstance(row, dict):
+            return None
+        out = {k: row[k] for k in ("id", "kind", "route", "pic", "labels", "marks", "visual",
+                                   "grade", "emphasisType", "preferShape", "use", "dramatized")
+               if k in row}
+        if isinstance(row.get("lines"), list):
+            out["speakers"] = [line.get("who") for line in row["lines"] if isinstance(line, dict)]
+        if isinstance(row.get("beats"), list):
+            out["beats"] = [_visual_row(b) for b in row["beats"]]
+        return out
+
+    payload = {
+        "plan": (script.get("input") or {}).get("plan", {}).get("sha256"),
+        "stages": script.get("stages") or {},
+        "covers": {k: _visual_row(v) for k, v in sorted((script.get("covers") or {}).items())},
+        "events": {
+            k: {
+                "route": v.get("route"),
+                "grade": v.get("grade"),
+                "emphasisType": v.get("emphasisType"),
+                "featuredBeat": v.get("featuredBeat"),
+                "face": _visual_row(v.get("face")),
+                "beats": [_visual_row(b) for b in (v.get("beats") or [])],
+            }
+            for k, v in sorted((script.get("events") or {}).items())
+        },
+    }
+    raw = json.dumps(payload, sort_keys=True, ensure_ascii=False, separators=(",", ":")).encode("utf-8")
+    return hashlib.sha256(raw).hexdigest()
+
+
 def layout_fingerprint(script_sha, plan_sha):
     return {"chooseFramesSha256": sha256_file(CHOOSER), "scriptSha256": script_sha,
             "planSha256": plan_sha, "pageMode": "in-place"}
@@ -53,8 +91,8 @@ def plan_frames(edition, plan, script):
     return frames, by_id
 
 
-def write_geometry(frames, out):
-    from art_sheets import art_geometry, sheet_box, sheet_stage
+def write_geometry(frames, out, *, lang="en"):
+    from art_sheets import art_geometry, caption_capacity, sheet_box, sheet_stage
 
     integrated = frames.get("lettering") == "integrated"
     rows = []
@@ -63,14 +101,17 @@ def write_geometry(frames, out):
         box = sheet_box(frames, node)
         (_, _, pw, ph), size = sheet_stage(frames, record.get("parent") or node)
         area = art_geometry(box, panel.get("letters", []), panel.get("kind") == "talk", integrated=integrated)
+        est_max = caption_capacity(box[2], box[3], lang=lang,
+                                   has_badge=bool(record.get("kids")),
+                                   has_tag=bool(panel.get("tag")))
         rows.append({"node": node, "asset": panel.get("asset"), "box": record["box"],
                      **({"stageBox": box} if "stageBox" in record else {}), "parentStage": [pw, ph],
-                     "sheetSize": size, **area,
+                     "sheetSize": size, **area, "estMaxChars": est_max,
                      "preferShape": panel.get("preferShape", "any")})
     out.mkdir(parents=True, exist_ok=True)
     write_json_atomically(out / "panel-geometry.json", rows)
     for row in rows:
-        print("{node}  {aw:g} × {ah:g}  {art_ar:.2f}  {bucket}  prefer={preferShape}".format(**row))
+        print("{node}  {aw:g} × {ah:g}  {art_ar:.2f}  {bucket}  prefer={preferShape}  maxCap~{estMaxChars}".format(**row))
 
 
 def geometry(args):
@@ -79,9 +120,12 @@ def geometry(args):
         if path.is_file():
             frames = load_json(path)
             break
+    script_path = args.edition / "script.json"
+    lang = load_json(script_path).get("lang", "en") if script_path.is_file() else "en"
     # Prepared sheets and returns refer to their saved frames. Refresh only a pre-export layout.
     if not frames or ("layoutFingerprint" in frames and not (path.parent / INDEX).is_file()):
         script, plan, script_sha = inputs(args.edition)
+        lang = script.get("lang", "en")
         fingerprint = layout_fingerprint(script_sha, script["input"]["plan"]["sha256"])
         if frames.get("layoutFingerprint") != fingerprint or frames.get("pageMode") != fingerprint["pageMode"]:
             lettering = frames.get("lettering", "overlay")
@@ -89,7 +133,7 @@ def geometry(args):
             frames.update(layoutFingerprint=fingerprint, lettering=lettering)
             args.out.mkdir(parents=True, exist_ok=True)
             write_json_atomically(args.out / "frames.json", frames)
-    write_geometry(frames, args.out)
+    write_geometry(frames, args.out, lang=lang)
     return 0
 
 
@@ -120,7 +164,7 @@ def prepare(args):
             if (cached.get("layoutFingerprint") == fingerprint and cached.get("pageMode") == fingerprint["pageMode"]
                     and "pictures" in cached):
                 print(f"Using existing image jobs: {index_path}")
-                write_geometry(cached, out)
+                write_geometry(cached, out, lang=script.get("lang", "en"))
                 return 0
 
     frames, by_id = plan_frames(args.edition, plan, script)
@@ -161,9 +205,10 @@ def prepare(args):
     frames["pictures"] = pictures
     out.mkdir(parents=True, exist_ok=True)
     write_json_atomically(frames_path, frames)
-    write_geometry(frames, out)
+    write_geometry(frames, out, lang=script.get("lang", "en"))
     write_json_atomically(index_path, {
-        "layoutFingerprint": fingerprint, "scriptSha256": script_sha, "routes": sorted(routes),
+        "layoutFingerprint": fingerprint, "scriptSha256": script_sha,
+        "visualScriptSha256": visual_script_sha(script), "routes": sorted(routes),
         "artSheetsSha256": sheet_sha,
         "parents": sorted(parents), "registration": REGISTRATION, "fullFrameGuides": args.full_frame_guides,
         "jobs": jobs, "unframed": unframed, "lettering": args.lettering,
@@ -312,7 +357,11 @@ def ingest_job(args):
 
     manifest_path = out / "art" / "manifest.json"
     manifest = (load_json(manifest_path) if manifest_path.exists() else
-                {"schema": MANIFEST_SCHEMA, "scriptSha256": index["scriptSha256"], "pictures": {}})
+                {"schema": MANIFEST_SCHEMA, "scriptSha256": index["scriptSha256"],
+                 **({"visualScriptSha256": index["visualScriptSha256"]} if index.get("visualScriptSha256") else {}),
+                 "pictures": {}})
+    if index.get("visualScriptSha256") and "visualScriptSha256" not in manifest:
+        manifest["visualScriptSha256"] = index["visualScriptSha256"]
     if manifest.get("scriptSha256") != index["scriptSha256"]:
         raise ValueError("The artwork manifest belongs to another script")
     pictures = dict(manifest["pictures"])

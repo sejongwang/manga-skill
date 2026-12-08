@@ -448,7 +448,7 @@ const roomy = b => b.scrollHeight <= b.clientHeight + 1 && b.scrollWidth <= b.cl
 function fits(C) { return roomy(C.band || C.body) && metroOk(C); }
 // Lines given up, in this order, when a cell does not fit: a chapter's route questions, excerpts and
 // bodies may go entirely, the rest keep at least one line. Heads go last.
-const CLAMP = [['.routes li span', 0], ['.body', 0], ['.routes li', 1], ['.letter p:not(.lead)', 1], ['.lab', 1], ['.row', 1], ['.lead', 1], ['.head', 1]];
+const CLAMP = [['.routes li span', 0], ['.body', 0], ['.routes li', 1], ['.letter p:not(.lead)', 1], ['.cap', 1], ['.lab', 1], ['.row', 1], ['.lead', 1], ['.head', 1]];
 const linesOf = e => { const lh = parseFloat(getComputedStyle(e).lineHeight); return e.offsetHeight && lh > 0 ? Math.round(e.offsetHeight / lh) : 0; };
 // Gives up an element's lines from the end, down to `least` (0 hides it), until the cell fits; true when it fits.
 function shed(e, least, ok) {
