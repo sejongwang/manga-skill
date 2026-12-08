@@ -72,7 +72,7 @@ Build the illustrated reader with artwork required:
 python3 "$skill/scripts/build_reader.py" --edition "$edition" --require-art --rebuild-frames
 ```
 
-Run both deterministic gates (Node.js 22+ and headless Chromium):
+Run both deterministic gates (Node.js 22+ and headless Chromium; if you built with `--art DIR`, pass the same `--art DIR` to `check_invariants.py`):
 
 ```sh
 python3 "$skill/scripts/check_invariants.py" --edition "$edition"

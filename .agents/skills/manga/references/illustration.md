@@ -30,7 +30,7 @@ Use `--full-frame-guides` with code-set lettering when the model needs the compl
 ## Review the composed reader
 
 1. Build the selected scope with `--require-art --rebuild-frames`. Run both deterministic gates first:
-   - `python3 "$skill/scripts/check_invariants.py" --edition "$edition"` (verifies Metro 100% coverage, dedicated replacement, legal `cutdict` Z-order, and size-importance monotonicity).
+   - `python3 "$skill/scripts/check_invariants.py" --edition "$edition"` (verifies Metro 100% coverage, dedicated replacement, legal `cutdict` Z-order, and size-importance monotonicity; add the build's `--art DIR` when the artwork lives outside `$edition/illustration`).
    - `python3 "$skill/scripts/check_reader.py" --edition "$edition" --min-px 16 --viewport 1280x800 --viewport 1440x900 --viewport 1920x1080 --viewport 390x844 --viewport 320x568 --screenshots "$edition/review"` (clicks every openable cut at every viewport, checks `Escape` round-trip, dynamic zoom, clean dimmed neighbor context, zero parent-face show-through, zero HUD overlap, zero clipping, desktop `>= 16px`, and mobile focused-cut `>= 16px`).
 2. Inspect the rendered screenshots at overview and every opened level:
    - **One style**: every sheet uses the same flat, single-weight outline style. Regenerate with ImageGen any sheet that comes back hatched, shaded, or engraved.

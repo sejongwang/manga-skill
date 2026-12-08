@@ -290,20 +290,20 @@ def clone_mae(first, second):
     return None
 
 
-def panel_pngs(edition, frames, manifest, data):
+def panel_pngs(edition, art, frames, manifest, data):
     """Measure each crop once, falling back to the embedded PNG for panels missing their crop."""
-    art = (edition / "illustration").resolve()
+    art = art.resolve()
     pictures = manifest.get("pictures", {})
     sources, available = {}, set()
     for asset, entry in pictures.items():
         path = (art / entry["file"].replace("\\", "/")).resolve()
-        require(path.is_relative_to(art), asset, "artwork path escapes edition")
+        require(path.is_relative_to(art), asset, "artwork path escapes the illustration folder")
         if path.is_file():
-            sources[str(path.relative_to(edition.resolve()))] = path
+            sources[label(edition, path)] = path
             available.add(asset)
     if not pictures:
         for path in sorted((art / "art").glob("*.png")):
-            sources[str(path.relative_to(edition.resolve()))] = path
+            sources[label(edition, path)] = path
     covered_images = set()
     pending = [data["root"]]
     while pending:
@@ -317,6 +317,11 @@ def panel_pngs(edition, frames, manifest, data):
         if key not in covered_images and src.startswith("data:image/png;base64,"):
             sources[f"reader.images.{key}"] = src
     return sources
+
+
+def label(edition, path):
+    edition = edition.resolve()
+    return str(path.relative_to(edition) if path.is_relative_to(edition) else path)
 
 
 def dead_band(path, source):
@@ -341,7 +346,7 @@ def dead_band(path, source):
             return {"invariant": "DeadBand", "path": path, "reason": f"{reason}, in the 30–48% warning range"}
 
 
-def dedicated(edition, frames, data, manifest):
+def dedicated(art, frames, data, manifest):
     records = frames["nodes"]
     panels = frames.get("panels", {})
     require(frames.get("pageMode") == "in-place", "frames.pageMode", "expected in-place")
@@ -358,7 +363,7 @@ def dedicated(edition, frames, data, manifest):
         reader[key] = node
         pending.extend(reader_children(node))
 
-    art = (edition / "illustration").resolve()
+    art = art.resolve()
     pictures = manifest.get("pictures", {})
     samples = lru_cache(maxsize=128)(artwork_samples)
     by_node = {}
@@ -391,7 +396,7 @@ def dedicated(edition, frames, data, manifest):
                     for parent_asset in sorted(above & pictures.keys()):
                         paths = [(art / pictures[a]["file"].replace("\\", "/")).resolve()
                                  for a in (child_asset, parent_asset)]
-                        require(all(p.is_relative_to(art) for p in paths), key, "artwork path escapes edition")
+                        require(all(p.is_relative_to(art) for p in paths), key, "artwork path escapes the illustration folder")
                         if all(p.is_file() for p in paths):
                             error = clone_mae(*(samples(p) for p in paths))
                             if error is not None:
@@ -508,10 +513,13 @@ def check_tla(spec_dir=SPEC_DIR):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--edition", type=Path, required=True)
+    parser.add_argument("--art", type=Path, help="Illustration folder the reader was built from "
+                        "(default: EDITION/illustration)")
     parser.add_argument("--check-tla", action="store_true")
     parser.add_argument("--json", action="store_true")
     args = parser.parse_args()
     edition = args.edition
+    art = args.art if args.art is not None else edition / "illustration"
     failures, warnings = [], []
     result = {"failures": failures, "warnings": warnings}
 
@@ -523,17 +531,17 @@ def main():
             failures.append({"invariant": name, "path": getattr(error, "path", name), "reason": str(error)})
 
     metro = check("Input", read_json, edition / "development-metro.json")
-    frames = check("Input", read_json, edition / "illustration/frames.json")
+    frames = check("Input", read_json, art / "frames.json")
     script = check("Input", read_json, edition / "script.json")
     data = check("Input", comic_data, edition)
-    manifest_file = edition / "illustration/art/manifest.json"
+    manifest_file = art / "art/manifest.json"
     manifest = check("Input", read_json, manifest_file) if manifest_file.exists() else {}
     if not failures:
         check("MetroLossless", metro_lossless, metro, data)
-        check("DedicatedReplacement", dedicated, edition, frames, data, manifest)
+        check("DedicatedReplacement", dedicated, art, frames, data, manifest)
         check("ZOrderPreserved", z_order, frames, data)
         check("SizeMatchesImportance", size_importance, frames, data, script)
-        sources = check("DeadBand", panel_pngs, edition, frames, manifest, data) or {}
+        sources = check("DeadBand", panel_pngs, edition, art, frames, manifest, data) or {}
         for path, source in sources.items():
             warning = check("DeadBand", dead_band, path, source)
             if warning:
