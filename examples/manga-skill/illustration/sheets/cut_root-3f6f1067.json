@@ -1,0 +1,132 @@
+{
+  "cells": [
+    {
+      "area": [
+        83,
+        304,
+        858,
+        421
+      ],
+      "band": [
+        "top",
+        0.3087
+      ],
+      "frame": [
+        24,
+        61,
+        976,
+        693
+      ],
+      "guide": [
+        24,
+        275,
+        976,
+        479
+      ],
+      "kind": "pic",
+      "node": "cut:route:fit",
+      "output": [
+        24,
+        275,
+        976,
+        479
+      ],
+      "picture": "cut:route:fit/cover",
+      "rect": [
+        24,
+        275,
+        976,
+        479
+      ],
+      "speakers": []
+    },
+    {
+      "area": [
+        53,
+        1182,
+        416,
+        274
+      ],
+      "band": [
+        "top",
+        0.55
+      ],
+      "frame": [
+        24,
+        782,
+        474,
+        693
+      ],
+      "guide": [
+        24,
+        1163,
+        474,
+        312
+      ],
+      "kind": "pic",
+      "node": "cut:route:trust",
+      "output": [
+        24,
+        1163,
+        474,
+        312
+      ],
+      "picture": "cut:route:trust/cover",
+      "rect": [
+        24,
+        1163,
+        474,
+        312
+      ],
+      "speakers": []
+    },
+    {
+      "area": [
+        555,
+        1131,
+        416,
+        322
+      ],
+      "band": [
+        "top",
+        0.4719
+      ],
+      "frame": [
+        526,
+        782,
+        474,
+        693
+      ],
+      "guide": [
+        526,
+        1109,
+        474,
+        366
+      ],
+      "kind": "pic",
+      "node": "cut:route:read",
+      "output": [
+        526,
+        1109,
+        474,
+        366
+      ],
+      "picture": "cut:route:read/cover",
+      "rect": [
+        526,
+        1109,
+        474,
+        366
+      ],
+      "speakers": []
+    }
+  ],
+  "lettering": "overlay",
+  "node": "cut:root",
+  "registration": "red-frames/v1",
+  "sheet": "cut_root-3f6f1067",
+  "size": [
+    1024,
+    1536
+  ]
+}

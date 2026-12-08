@@ -1,0 +1,175 @@
+{
+  "cells": [
+    {
+      "area": [
+        53,
+        82,
+        416,
+        406
+      ],
+      "band": [
+        "top",
+        0
+      ],
+      "frame": [
+        24,
+        54,
+        474,
+        462
+      ],
+      "guide": [
+        24,
+        54,
+        474,
+        462
+      ],
+      "kind": "pic",
+      "node": "cut:event:first-skill",
+      "output": [
+        24,
+        54,
+        474,
+        462
+      ],
+      "picture": "first-skill/face",
+      "rect": [
+        24,
+        54,
+        474,
+        462
+      ],
+      "speakers": []
+    },
+    {
+      "area": [
+        555,
+        177,
+        416,
+        317
+      ],
+      "band": [
+        "top",
+        0.2193
+      ],
+      "frame": [
+        526,
+        54,
+        474,
+        462
+      ],
+      "guide": [
+        526,
+        155,
+        474,
+        361
+      ],
+      "kind": "pic",
+      "node": "cut:event:source-check",
+      "output": [
+        526,
+        155,
+        474,
+        361
+      ],
+      "picture": "source-check/face",
+      "rect": [
+        526,
+        155,
+        474,
+        361
+      ],
+      "speakers": []
+    },
+    {
+      "area": [
+        83,
+        803,
+        858,
+        176
+      ],
+      "band": [
+        "top",
+        0.55
+      ],
+      "frame": [
+        24,
+        544,
+        976,
+        448
+      ],
+      "guide": [
+        24,
+        790,
+        976,
+        202
+      ],
+      "kind": "pic",
+      "node": "cut:event:requests-edition",
+      "output": [
+        24,
+        790,
+        976,
+        202
+      ],
+      "picture": "requests-edition/face",
+      "rect": [
+        24,
+        790,
+        976,
+        202
+      ],
+      "speakers": []
+    },
+    {
+      "area": [
+        83,
+        1197,
+        858,
+        266
+      ],
+      "band": [
+        "top",
+        0.3424
+      ],
+      "frame": [
+        24,
+        1020,
+        976,
+        462
+      ],
+      "guide": [
+        24,
+        1178,
+        976,
+        304
+      ],
+      "kind": "talk",
+      "node": "cut:event:line-fix",
+      "output": [
+        24,
+        1178,
+        976,
+        304
+      ],
+      "picture": "line-fix/face",
+      "rect": [
+        24,
+        1178,
+        976,
+        304
+      ],
+      "speakers": [
+        "A",
+        "B"
+      ]
+    }
+  ],
+  "lettering": "overlay",
+  "node": "cut:route:trust",
+  "registration": "red-frames/v1",
+  "sheet": "cut_route_trust-e178e54e",
+  "size": [
+    1024,
+    1536
+  ]
+}

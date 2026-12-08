@@ -1,0 +1,78 @@
+Use case: precise-object-edit. Edit the supplied reference PNG in place. Return the same portrait canvas at exactly 1024 by 1536 px. Preserve every opaque #FF0000 guide pixel exactly as supplied, including all four edges and corners. Keep all page margins, panel gaps, the white safety margin just inside each red guide, and blank panels white. Use red exclusively for those existing rectangle guides. Do not draw any black frames, extra red marks, additional boxes around panels, or a newly arranged page. Paint only inside the listed paint regions. Each numbered area receives a drawing. Replace the gray numbers with art. Keep reserved areas, blank cells and gutters white.
+
+[Fixed layout] Coordinates are x, y, width, height in reference pixels.
+- Cell (24, 275, 976, 479): picture 1 at (83, 304, 858, 421). Keep the rest reserved.
+- Cell (24, 1163, 474, 312): picture 2 at (53, 1182, 416, 274). Keep the rest reserved.
+- Cell (526, 1109, 474, 366): picture 3 at (555, 1131, 416, 322). Keep the rest reserved.
+
+[Drawing style]
+- One house style on every sheet of this comic: a flat explanatory webcomic drawn with one round-tip black marker on pure white. Every line has the same medium weight. Shapes are closed outlines, left white inside.
+- People are stick figures with a round blank head, a line body and line limbs. Show reactions through posture and gesture.
+- Draw each object as a simple icon: its outline plus the few interior lines that make it recognizable. Flat front or side views only. Leave out material texture, ornament and perspective rendering; a wooden drawer is a box with a handle.
+- Never shade. No hatching, cross-hatching, stippling, engraving or woodcut lines, grey tones, gradients, cast shadows, ground lines or background scenery. Solid black fills only small marks such as an arrowhead.
+- Orange is the only accent. Apply it flat to the single named point of attention in each illustrated cell. Keep all other objects black and white, using shapes or positions to show their states.
+- Omit cute mascot styling, emoji-like icons, check marks, X stamps and sparkle lines.
+- Preserve each named prop's shape, relative proportions and usual position across the route. Show the difference through the named visible change.
+- Every red guide MUST remain a strict 90-degree axis-aligned rectangle with perfectly straight horizontal top/bottom and vertical left/right lines — NEVER slant, tilt, curve, or taper any panel edge into a trapezoid.
+- Compose for each supplied rectangle. Stack related elements in tall areas and arrange them side by side in shallow ones.
+- Keep all ink at least 6% inside every red guide edge, never crop figures or objects against the bottom border, and keep the bottom 12% corners clear of corner controls.
+- Make the figures, props and labels large enough to read on the whole page. Use white space to separate elements and keep the main action prominent.
+
+[Dialogue cells]
+- Leave all speech and speech leaders for the compositor. Only explicitly requested object labels belong in the drawing.
+- Keep the figures apart and give them the same silhouettes in every dialogue cell. Place A on the left and B on the right. Follow the cast descriptions in [Stage].
+- The tops of the heads are the highest ink in the picture area. Leave a little white above them and omit punctuation, effects, or speech balloons around the heads.
+- Keep held objects below the heads and close to the body.
+- Draw only the indicated figures and what they hold. Omit ground lines, shadows, scenery and furniture.
+
+[Stage]
+Stage 1. Keep every recurring silhouette consistent.
+- 그림 시트: A tall rectangle sheet with one smaller rectangle drawn inside it.
+  - blank: The inner rectangle is empty.
+  - drawn: A simple drawing fills the inner rectangle.
+- 빨간 안내선: A thin rectangle outline around the inner area of the sheet.
+  - bent: One side of the outline bulges away from its target line.
+  - exact: The outline sits exactly on its dotted target line.
+  - shifted: The outline sits a hair beside its dotted target line.
+- 검사 문: A plain doorway with a flat bar across it.
+  - closed: The bar is down and the sheet waits outside.
+  - open: The bar is lifted and the sheet passes.
+- 자: A short straight bar with one tick mark in the middle.
+  - measuring: The ruler lies across the gap between outline and target.
+Stage 2. Keep every recurring silhouette consistent.
+- 만화 칸: A square frame with a small tab in its corner.
+  - closed: The tab is shut.
+  - linked: A string runs from the tab to a record card.
+- 기록 카드: A small rectangle card with three short lines on it.
+  - found: The card has a check mark.
+  - missing: The card is an empty dashed outline.
+- 돋보기: A circle on a short straight handle.
+  - looking: The circle rests over one line of a card.
+- 코드 줄: A tall column of short horizontal lines with numbers on the left.
+  - pointed: One numbered line is marked with an arrow.
+- Figure A: Round bare head, small body.
+- Figure B: Round head with a short cap brim.
+Stage 3. Keep every recurring silhouette consistent.
+- 만화 페이지: A tall rectangle divided into four boxes.
+  - whole: All four boxes are visible at the same size.
+- 열린 칸: One box from the page split into three smaller boxes.
+  - closed: One plain box.
+  - split: The same outline holds three smaller boxes.
+- 글자 줄: A short row of thick dashes standing for text.
+  - steady: The dashes stay the same thick size.
+  - tiny: The dashes are thin and cramped.
+- 화면: A wide rectangle on a short stand.
+  - zoomed: One split box fills the screen; the other boxes show faint at the edges.
+- Figure A: Round bare head, small body.
+
+[Cell directions]
+1. Stage 1. Arrange left to right: a blank sheet, a drawn sheet, a doorway with a bar, and drawn sheets lined up neatly past the doorway, each outline sitting on its target. Art region (wide). Use horizontal staging inside the safe 6% white inner margin. Spread the contrast or flow left-to-right across the width — avoid floating a thin ribbon between tall empty bands. Composition: timeline. Recurring props: 그림 시트, 빨간 안내선, 검사 문. Visible cue to preserve: Sheets are drawn, checked at a doorway, and line up. The single orange accent goes on 빨간 안내선.
+2. Stage 2. A row of square frames, each tied by string to a record card; a magnifier hovers over one card next to a column of numbered code lines. Art region (wide). Use horizontal staging inside the safe 6% white inner margin. Spread the contrast or flow left-to-right across the width — avoid floating a thin ribbon between tall empty bands. Composition: structure. Recurring props: 만화 칸, 기록 카드, 돋보기, 코드 줄. Visible cue to preserve: Every panel has a string to a card being checked. The single orange accent goes on 기록 카드.
+3. Stage 3. A tall page of four boxes on the left; on the right a wide screen showing one opened box filled with thick steady text rows. Art region (square). Use a balanced focal composition inside the safe 6% white inner margin with clear silhouettes and bold legible labels (omit tiny unreadable sub-label text). Composition: structure. Recurring props: 만화 페이지, 화면, 글자 줄. Visible cue to preserve: A page box opens on a screen with large text. The single orange accent goes on 글자 줄.
+
+[Lettering]
+Paint only the quoted in-drawing labels listed for the cell. Use clear upright glyphs, copy the exact spelling, and put each word on or beside its object. A thin line to a part and a date printed on a drawn timeline are part of the drawing when specifically requested.
+Leave the reserved strip pure white. The compositor draws all page titles, panel borders, text-only panels, date tags, captions, dialogue and speech leaders. Omit template numbers, bubbles, unquoted writing, signatures, watermarks, and logos.
+
+[Do not assert]
+Show only the visible observations described for each panel. Use the illustrations to represent recorded contrasts, changes, or chronology. Leave the cause, scale, duration, and resolution of an unverified outcome visually open. Omit evidence-free mechanisms, effect arrows, and success or failure marks that would settle an open question.

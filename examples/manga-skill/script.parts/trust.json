@@ -1,0 +1,189 @@
+{
+  "stages": {
+    "trust": {
+      "props": [
+        {
+          "id": "panel",
+          "name": "만화 칸",
+          "look": "A square frame with a small tab in its corner.",
+          "states": {
+            "closed": "The tab is shut.",
+            "linked": "A string runs from the tab to a record card."
+          }
+        },
+        {
+          "id": "card",
+          "name": "기록 카드",
+          "look": "A small rectangle card with three short lines on it.",
+          "states": {
+            "found": "The card has a check mark.",
+            "missing": "The card is an empty dashed outline."
+          }
+        },
+        {
+          "id": "magnifier",
+          "name": "돋보기",
+          "look": "A circle on a short straight handle.",
+          "states": {
+            "looking": "The circle rests over one line of a card."
+          }
+        },
+        {
+          "id": "stack",
+          "name": "코드 줄",
+          "look": "A tall column of short horizontal lines with numbers on the left.",
+          "states": {
+            "pointed": "One numbered line is marked with an arrow."
+          }
+        }
+      ],
+      "cast": [
+        {
+          "id": "A",
+          "look": "Round bare head, small body."
+        },
+        {
+          "id": "B",
+          "look": "Round head with a short cap brim."
+        }
+      ]
+    }
+  },
+  "events": {
+    "first-skill": {
+      "change": "저장소 기록이 기록 카드가 되어 만화 칸 뒤에 묶인다.",
+      "face": {
+        "pic": "Center one square frame with a string from its corner tab to a small record card behind it.",
+        "facts": [
+          "event:first-skill",
+          "source:skill-commit",
+          "source:skill-readme"
+        ],
+        "labels": [],
+        "visual": {
+          "kind": "structure",
+          "props": [
+            "panel",
+            "card"
+          ],
+          "accent": "card",
+          "readWithoutCaption": "A comic panel is tied to a record card."
+        }
+      },
+      "beats": []
+    },
+    "source-check": {
+      "change": "기록 카드마다 돋보기가 지나가며 없는 카드를 한꺼번에 찾아낸다.",
+      "face": {
+        "pic": "Center a two-by-two grid of record cards with a magnifier over the middle. Three cards carry a check mark; one is an empty dashed outline.",
+        "facts": [
+          "event:source-check",
+          "source:source-commit"
+        ],
+        "labels": [],
+        "visual": {
+          "kind": "comparison",
+          "props": [
+            "card",
+            "magnifier"
+          ],
+          "accent": "magnifier",
+          "readWithoutCaption": "One dashed card stands out among checked cards."
+        }
+      },
+      "beats": []
+    },
+    "requests-edition": {
+      "change": "다른 팀의 실제 저장소 기록이 만화 칸과 카드로 바뀐다.",
+      "face": {
+        "pic": "Left: a tall column of numbered code lines labelled requests. Right: a row of three square frames, each tied by string to a card taken from that column.",
+        "cap": "검사를 갖춘 채 남의 저장소로 만화를 만들었다. psf/requests의 Git 기록이다.",
+        "facts": [
+          "event:requests-edition",
+          "source:requests-commit"
+        ],
+        "labels": [
+          "requests"
+        ],
+        "visual": {
+          "kind": "structure",
+          "props": [
+            "stack",
+            "panel",
+            "card"
+          ],
+          "accent": "card",
+          "readWithoutCaption": "Cards are pulled from a real code column into panels."
+        }
+      },
+      "beats": []
+    },
+    "line-fix": {
+      "change": "214번 줄을 가리키던 화살표가 실제 코드가 있는 215번 줄로 옮겨진다.",
+      "face": {
+        "pic": "Spread left to right across the width: figure A on the left, a horizontal strip of numbered code lines in the middle with a magnifier on 214 and an arrow sliding right to 215, figure B on the right.",
+        "facts": [
+          "event:line-fix",
+          "source:line-commit",
+          "source:line-locator"
+        ],
+        "labels": [
+          "214",
+          "215"
+        ],
+        "dramatized": true,
+        "lines": [
+          {
+            "who": "A",
+            "say": "이 줄엔 그 코드가 없는데요?",
+            "facts": [
+              "source:line-commit"
+            ]
+          },
+          {
+            "who": "B",
+            "say": "한 줄 아래, 215번 줄이에요.",
+            "facts": [
+              "source:line-locator"
+            ]
+          }
+        ],
+        "visual": {
+          "kind": "dialogue",
+          "props": [
+            "stack",
+            "magnifier"
+          ],
+          "accent": "stack",
+          "readWithoutCaption": "The arrow moves down one numbered line."
+        }
+      },
+      "beats": []
+    }
+  },
+  "covers": {
+    "cut:route:trust": {
+      "route": "trust",
+      "cap": "칸마다 묶인 기록을 기계가 다시 찾아 확인한다",
+      "pic": "A row of square frames, each tied by string to a record card; a magnifier hovers over one card next to a column of numbered code lines.",
+      "facts": [
+        "event:first-skill",
+        "event:source-check",
+        "event:requests-edition",
+        "event:line-fix"
+      ],
+      "labels": [],
+      "visual": {
+        "kind": "structure",
+        "props": [
+          "panel",
+          "card",
+          "magnifier",
+          "stack"
+        ],
+        "accent": "card",
+        "readWithoutCaption": "Every panel has a string to a card being checked."
+      }
+    }
+  }
+}

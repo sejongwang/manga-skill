@@ -1,0 +1,620 @@
+{
+  "covers": {
+    "cut:route:fit": {
+      "cap": "AI가 그린 그림을 칸 자리에 정확히 끼우는 검사 이야기",
+      "facts": [
+        "event:imagegen",
+        "event:exact-check",
+        "event:tolerance",
+        "event:partial-edge"
+      ],
+      "labels": [],
+      "pic": "Arrange left to right: a blank sheet, a drawn sheet, a doorway with a bar, and drawn sheets lined up neatly past the doorway, each outline sitting on its target.",
+      "route": "fit",
+      "visual": {
+        "accent": "guide",
+        "kind": "timeline",
+        "props": [
+          "sheet",
+          "guide",
+          "gate"
+        ],
+        "readWithoutCaption": "Sheets are drawn, checked at a doorway, and line up."
+      }
+    },
+    "cut:route:read": {
+      "cap": "칸을 열어도 글자가 작아지지 않게 만든 과정",
+      "facts": [
+        "event:panel-expansion",
+        "event:lettering",
+        "event:cover-titles",
+        "event:zoom-reader"
+      ],
+      "labels": [],
+      "pic": "A tall page of four boxes on the left; on the right a wide screen showing one opened box filled with thick steady text rows.",
+      "route": "read",
+      "visual": {
+        "accent": "letters",
+        "kind": "structure",
+        "props": [
+          "page",
+          "screen",
+          "letters"
+        ],
+        "readWithoutCaption": "A page box opens on a screen with large text."
+      }
+    },
+    "cut:route:trust": {
+      "cap": "칸마다 묶인 기록을 기계가 다시 찾아 확인한다",
+      "facts": [
+        "event:first-skill",
+        "event:source-check",
+        "event:requests-edition",
+        "event:line-fix"
+      ],
+      "labels": [],
+      "pic": "A row of square frames, each tied by string to a record card; a magnifier hovers over one card next to a column of numbered code lines.",
+      "route": "trust",
+      "visual": {
+        "accent": "card",
+        "kind": "structure",
+        "props": [
+          "panel",
+          "card",
+          "magnifier",
+          "stack"
+        ],
+        "readWithoutCaption": "Every panel has a string to a card being checked."
+      }
+    }
+  },
+  "depthProfile": "shallow",
+  "events": {
+    "cover-titles": {
+      "avoid": [],
+      "beats": [],
+      "change": "그림만 남았던 표지에 제목 글자 줄이 다시 올라간다.",
+      "face": {
+        "cap": "그림을 넣은 표지에서는 제목이 사라져 있었다. 제목을 다시 넣었다.",
+        "facts": [
+          "event:cover-titles",
+          "source:cover-commit"
+        ],
+        "labels": [],
+        "pic": "Center one page of four boxes. Its top box holds a picture with a thick title row laid over its top edge; a faint ghost of the missing title sits beside it.",
+        "visual": {
+          "accent": "letters",
+          "kind": "before-after",
+          "props": [
+            "page",
+            "letters"
+          ],
+          "readWithoutCaption": "The top box gains a title row."
+        }
+      },
+      "lead": {
+        "connector": "이어서",
+        "from": "lettering",
+        "hours": 8.76,
+        "legKind": "followup",
+        "tag": "다음 날"
+      },
+      "route": "read"
+    },
+    "exact-check": {
+      "avoid": [],
+      "beats": [],
+      "change": "그림 시트가 검사 문 앞에서 안내선이 제자리에 있을 때만 통과한다.",
+      "face": {
+        "cap": "이어서 돌려받은 그림의 빨간 안내선이 칸 자리와 꼭 맞아야 받게 했다.",
+        "facts": [
+          "event:exact-check",
+          "source:exact-commit",
+          "source:exact-code"
+        ],
+        "labels": [],
+        "pic": "Spread left to right across the width: a drawn sheet approaches, passes under a doorway with its bar lifted, and its thin outline sits exactly on a dotted target line.",
+        "visual": {
+          "accent": "guide",
+          "kind": "structure",
+          "props": [
+            "sheet",
+            "guide",
+            "gate"
+          ],
+          "readWithoutCaption": "The outline matches its target line and the bar is up."
+        }
+      },
+      "lead": {
+        "connector": "이어서",
+        "from": "imagegen",
+        "hours": 0.99,
+        "legKind": "followup",
+        "tag": null
+      },
+      "route": "fit"
+    },
+    "first-skill": {
+      "avoid": [],
+      "beats": [],
+      "change": "저장소 기록이 기록 카드가 되어 만화 칸 뒤에 묶인다.",
+      "face": {
+        "facts": [
+          "event:first-skill",
+          "source:skill-commit",
+          "source:skill-readme"
+        ],
+        "labels": [],
+        "pic": "Center one square frame with a string from its corner tab to a small record card behind it.",
+        "visual": {
+          "accent": "card",
+          "kind": "structure",
+          "props": [
+            "panel",
+            "card"
+          ],
+          "readWithoutCaption": "A comic panel is tied to a record card."
+        }
+      },
+      "lead": null,
+      "route": "trust"
+    },
+    "imagegen": {
+      "avoid": [],
+      "beats": [],
+      "change": "빈 그림 시트가 ImageGen을 거쳐 그림이 든 시트로 돌아온다.",
+      "face": {
+        "facts": [
+          "event:imagegen",
+          "source:imagegen-commit"
+        ],
+        "labels": [],
+        "pic": "Center one balanced pair: a blank sheet with an empty inner rectangle above-left and the same sheet with a simple stick drawing inside it below-right, joined by one curved arrow.",
+        "visual": {
+          "accent": "sheet",
+          "kind": "before-after",
+          "props": [
+            "sheet"
+          ],
+          "readWithoutCaption": "The same sheet goes from empty to drawn."
+        }
+      },
+      "lead": null,
+      "route": "fit"
+    },
+    "lettering": {
+      "avoid": [],
+      "beats": [],
+      "change": "칸에 맞춰 줄어들던 글자 줄이 같은 굵기로 고정된다.",
+      "face": {
+        "cap": "그런데 리더가 칸에 맞춰 글자를 줄였다. 줄이지 않고 12px 미만이면 실패시켰다.",
+        "facts": [
+          "event:lettering",
+          "source:lettering-commit",
+          "source:lettering-limit"
+        ],
+        "labels": [
+          "12px"
+        ],
+        "pic": "Left: three boxes, the text dashes inside shrinking from thick to thin. Right: the same boxes, every row of dashes equally thick.",
+        "visual": {
+          "accent": "letters",
+          "kind": "comparison",
+          "props": [
+            "box",
+            "letters"
+          ],
+          "readWithoutCaption": "Shrinking text on the left, steady text on the right."
+        }
+      },
+      "lead": {
+        "connector": "이어서",
+        "from": "panel-expansion",
+        "hours": 16.3,
+        "legKind": "followup",
+        "tag": "16시간 뒤"
+      },
+      "route": "read"
+    },
+    "line-fix": {
+      "avoid": [],
+      "beats": [],
+      "change": "214번 줄을 가리키던 화살표가 실제 코드가 있는 215번 줄로 옮겨진다.",
+      "face": {
+        "dramatized": true,
+        "facts": [
+          "event:line-fix",
+          "source:line-commit",
+          "source:line-locator"
+        ],
+        "labels": [
+          "214",
+          "215"
+        ],
+        "lines": [
+          {
+            "facts": [
+              "source:line-commit"
+            ],
+            "say": "이 줄엔 그 코드가 없는데요?",
+            "who": "A"
+          },
+          {
+            "facts": [
+              "source:line-locator"
+            ],
+            "say": "한 줄 아래, 215번 줄이에요.",
+            "who": "B"
+          }
+        ],
+        "pic": "Spread left to right across the width: figure A on the left, a horizontal strip of numbered code lines in the middle with a magnifier on 214 and an arrow sliding right to 215, figure B on the right.",
+        "visual": {
+          "accent": "stack",
+          "kind": "dialogue",
+          "props": [
+            "stack",
+            "magnifier"
+          ],
+          "readWithoutCaption": "The arrow moves down one numbered line."
+        }
+      },
+      "lead": {
+        "connector": "이어서",
+        "from": "requests-edition",
+        "hours": 0.17,
+        "legKind": "fixes",
+        "tag": null
+      },
+      "route": "trust"
+    },
+    "panel-expansion": {
+      "avoid": [],
+      "beats": [],
+      "change": "닫힌 칸 하나가 눌리면 같은 자리에서 세 칸으로 나뉜다.",
+      "face": {
+        "cap": "칸을 누르면 제자리에서 다음 장면이 열린다.",
+        "facts": [
+          "event:panel-expansion",
+          "source:expansion-commit"
+        ],
+        "labels": [],
+        "pic": "Center one page of four boxes. A fingertip touches the top-right box, which already shows three smaller boxes inside the same outline.",
+        "visual": {
+          "accent": "box",
+          "kind": "before-after",
+          "props": [
+            "page",
+            "box"
+          ],
+          "readWithoutCaption": "One box becomes three smaller boxes in the same place."
+        }
+      },
+      "lead": null,
+      "route": "read"
+    },
+    "partial-edge": {
+      "avoid": [],
+      "beats": [],
+      "change": "한쪽 변이 휜 안내선은 다시 검사 문 앞에서 멈춘다.",
+      "face": {
+        "facts": [
+          "event:partial-edge",
+          "source:partial-commit"
+        ],
+        "labels": [],
+        "pic": "Center one sheet stopped at a closed doorway. Its outline matches the target on three sides, but one side bulges clearly away.",
+        "visual": {
+          "accent": "guide",
+          "kind": "structure",
+          "props": [
+            "sheet",
+            "guide",
+            "gate"
+          ],
+          "readWithoutCaption": "One bulging side keeps the bar down."
+        }
+      },
+      "lead": {
+        "connector": "이어서",
+        "from": "tolerance",
+        "hours": 0.13,
+        "legKind": "followup",
+        "tag": null
+      },
+      "route": "fit"
+    },
+    "requests-edition": {
+      "avoid": [],
+      "beats": [],
+      "change": "다른 팀의 실제 저장소 기록이 만화 칸과 카드로 바뀐다.",
+      "face": {
+        "cap": "검사를 갖춘 채 남의 저장소로 만화를 만들었다. psf/requests의 Git 기록이다.",
+        "facts": [
+          "event:requests-edition",
+          "source:requests-commit"
+        ],
+        "labels": [
+          "requests"
+        ],
+        "pic": "Left: a tall column of numbered code lines labelled requests. Right: a row of three square frames, each tied by string to a card taken from that column.",
+        "visual": {
+          "accent": "card",
+          "kind": "structure",
+          "props": [
+            "stack",
+            "panel",
+            "card"
+          ],
+          "readWithoutCaption": "Cards are pulled from a real code column into panels."
+        }
+      },
+      "lead": {
+        "connector": "이어서",
+        "from": "source-check",
+        "hours": 4.96,
+        "legKind": "followup",
+        "tag": "4시간 뒤"
+      },
+      "route": "trust"
+    },
+    "source-check": {
+      "avoid": [],
+      "beats": [],
+      "change": "기록 카드마다 돋보기가 지나가며 없는 카드를 한꺼번에 찾아낸다.",
+      "face": {
+        "facts": [
+          "event:source-check",
+          "source:source-commit"
+        ],
+        "labels": [],
+        "pic": "Center a two-by-two grid of record cards with a magnifier over the middle. Three cards carry a check mark; one is an empty dashed outline.",
+        "visual": {
+          "accent": "magnifier",
+          "kind": "comparison",
+          "props": [
+            "card",
+            "magnifier"
+          ],
+          "readWithoutCaption": "One dashed card stands out among checked cards."
+        }
+      },
+      "lead": {
+        "connector": "이어서",
+        "from": "first-skill",
+        "hours": 16.62,
+        "legKind": "followup",
+        "tag": "다음 날"
+      },
+      "route": "trust"
+    },
+    "tolerance": {
+      "avoid": [],
+      "beats": [],
+      "change": "검사 문이 1px 비켜나고 색이 조금 번진 안내선도 받아 그림 4장이 모두 통과한다.",
+      "face": {
+        "cap": "그런데 실제 그림 4장이 모두 떨어졌다. 1px 어긋남과 색 번짐을 받자 4장이 통과했다.",
+        "facts": [
+          "event:tolerance",
+          "source:tolerance-commit",
+          "source:tolerance-code"
+        ],
+        "labels": [],
+        "pic": "Left half: four drawn sheets wait outside a closed doorway, each outline a hair beside its dotted target. Right half: the same four sheets past the open doorway, a short ruler showing the tiny gap.",
+        "visual": {
+          "accent": "gate",
+          "kind": "before-after",
+          "props": [
+            "sheet",
+            "guide",
+            "gate",
+            "ruler"
+          ],
+          "readWithoutCaption": "Four sheets blocked on the left, the same four through on the right."
+        }
+      },
+      "lead": {
+        "connector": "이어서",
+        "from": "exact-check",
+        "hours": 2.05,
+        "legKind": "fixes",
+        "tag": "2시간 뒤"
+      },
+      "route": "fit"
+    },
+    "zoom-reader": {
+      "avoid": [],
+      "beats": [],
+      "change": "나뉜 칸이 화면을 채우고 주변 칸은 흐리게 남는다.",
+      "face": {
+        "cap": "이제 연 칸이 화면을 채우고 주변 칸은 흐리게 남는다.",
+        "facts": [
+          "event:zoom-reader",
+          "source:zoom-commit"
+        ],
+        "labels": [],
+        "pic": "A wide screen on a stand. One split box fills the screen at large size; the neighbouring boxes appear faint at the edges. One figure looks at it.",
+        "visual": {
+          "accent": "box",
+          "kind": "structure",
+          "props": [
+            "screen",
+            "box"
+          ],
+          "readWithoutCaption": "The opened box fills the screen while the rest fades."
+        }
+      },
+      "lead": {
+        "connector": "이어서",
+        "from": "cover-titles",
+        "hours": 21.56,
+        "legKind": "followup",
+        "tag": "21시간 뒤"
+      },
+      "route": "read"
+    }
+  },
+  "input": {
+    "metro": {
+      "sha256": "da43f29482f5f96320de65fb8cb4df813b54d064eb82c451062be2d753dfd9c1"
+    },
+    "plan": {
+      "sha256": "0c96339c5f645ea9b0f271aa4fd11f909e9f2e7f7830af51d5131f23b8597c57"
+    }
+  },
+  "lang": "ko",
+  "leafGrain": "한 커밋이 바꾼 검사 하나",
+  "mode": "history",
+  "schema": "manga/metro-comic-script/v1",
+  "stages": {
+    "fit": {
+      "cast": [],
+      "props": [
+        {
+          "id": "sheet",
+          "look": "A tall rectangle sheet with one smaller rectangle drawn inside it.",
+          "name": "그림 시트",
+          "states": {
+            "blank": "The inner rectangle is empty.",
+            "drawn": "A simple drawing fills the inner rectangle."
+          }
+        },
+        {
+          "id": "guide",
+          "look": "A thin rectangle outline around the inner area of the sheet.",
+          "name": "빨간 안내선",
+          "states": {
+            "bent": "One side of the outline bulges away from its target line.",
+            "exact": "The outline sits exactly on its dotted target line.",
+            "shifted": "The outline sits a hair beside its dotted target line."
+          }
+        },
+        {
+          "id": "gate",
+          "look": "A plain doorway with a flat bar across it.",
+          "name": "검사 문",
+          "states": {
+            "closed": "The bar is down and the sheet waits outside.",
+            "open": "The bar is lifted and the sheet passes."
+          }
+        },
+        {
+          "id": "ruler",
+          "look": "A short straight bar with one tick mark in the middle.",
+          "name": "자",
+          "states": {
+            "measuring": "The ruler lies across the gap between outline and target."
+          }
+        }
+      ]
+    },
+    "read": {
+      "cast": [
+        {
+          "id": "A",
+          "look": "Round bare head, small body."
+        }
+      ],
+      "props": [
+        {
+          "id": "page",
+          "look": "A tall rectangle divided into four boxes.",
+          "name": "만화 페이지",
+          "states": {
+            "whole": "All four boxes are visible at the same size."
+          }
+        },
+        {
+          "id": "box",
+          "look": "One box from the page split into three smaller boxes.",
+          "name": "열린 칸",
+          "states": {
+            "closed": "One plain box.",
+            "split": "The same outline holds three smaller boxes."
+          }
+        },
+        {
+          "id": "letters",
+          "look": "A short row of thick dashes standing for text.",
+          "name": "글자 줄",
+          "states": {
+            "steady": "The dashes stay the same thick size.",
+            "tiny": "The dashes are thin and cramped."
+          }
+        },
+        {
+          "id": "screen",
+          "look": "A wide rectangle on a short stand.",
+          "name": "화면",
+          "states": {
+            "zoomed": "One split box fills the screen; the other boxes show faint at the edges."
+          }
+        }
+      ]
+    },
+    "trust": {
+      "cast": [
+        {
+          "id": "A",
+          "look": "Round bare head, small body."
+        },
+        {
+          "id": "B",
+          "look": "Round head with a short cap brim."
+        }
+      ],
+      "props": [
+        {
+          "id": "panel",
+          "look": "A square frame with a small tab in its corner.",
+          "name": "만화 칸",
+          "states": {
+            "closed": "The tab is shut.",
+            "linked": "A string runs from the tab to a record card."
+          }
+        },
+        {
+          "id": "card",
+          "look": "A small rectangle card with three short lines on it.",
+          "name": "기록 카드",
+          "states": {
+            "found": "The card has a check mark.",
+            "missing": "The card is an empty dashed outline."
+          }
+        },
+        {
+          "id": "magnifier",
+          "look": "A circle on a short straight handle.",
+          "name": "돋보기",
+          "states": {
+            "looking": "The circle rests over one line of a card."
+          }
+        },
+        {
+          "id": "stack",
+          "look": "A tall column of short horizontal lines with numbers on the left.",
+          "name": "코드 줄",
+          "states": {
+            "pointed": "One numbered line is marked with an arrow."
+          }
+        }
+      ]
+    }
+  },
+  "texts": {
+    "cut:root#body": {
+      "facts": [
+        "event:first-skill",
+        "event:zoom-reader"
+      ],
+      "text": "이 도구를 만든 이틀을 이 도구로 그렸다."
+    },
+    "cut:root#head": {
+      "facts": [
+        "event:first-skill",
+        "event:zoom-reader"
+      ],
+      "text": "만화가 된 만화 도구"
+    }
+  },
+  "writing": "visual-first"
+}

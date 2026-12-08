@@ -1,0 +1,1510 @@
+{
+  "layoutFingerprint": {
+    "chooseFramesSha256": "c1750e6c6a79c59234d6c548e967b018b61b4bd40dd94b2534f0809f3f5b0eca",
+    "pageMode": "in-place",
+    "planSha256": "7b3f18b6c212d900c9abf29ef7f52a0c1d61098e3752663a658ad948bb42476f",
+    "scriptSha256": "ab7110ff35a9aa6776324ec00f6e57bcffde71e633cd5578ae32a9cd8d1a6282",
+    "visualScriptSha256": "v3:914f0d0354196b7dc78f9dbcbe1fdd51c1452665136a021ce9f494ab692ef769"
+  },
+  "lettering": "overlay",
+  "nodes": {
+    "cut:event:cover-titles": {
+      "ar": 0.6772,
+      "artAr": 1.277,
+      "box": [
+        142,
+        303.951,
+        65.049,
+        96.049
+      ],
+      "depth": 2,
+      "grade": "medium",
+      "kids": [],
+      "pageMode": "in-place",
+      "parent": "cut:route:read",
+      "preferShape": "any",
+      "requestedType": null,
+      "shapeBucket": "square",
+      "stageBox": [
+        0,
+        204.925,
+        133.365,
+        196.925
+      ]
+    },
+    "cut:event:exact-check": {
+      "ar": 1.9034,
+      "artAr": 2.829,
+      "box": [
+        94.8,
+        0,
+        181.2,
+        95.2
+      ],
+      "depth": 2,
+      "grade": "medium",
+      "kids": [],
+      "pageMode": "in-place",
+      "parent": "cut:route:fit",
+      "preferShape": "any",
+      "requestedType": null,
+      "shapeBucket": "wide",
+      "stageBox": [
+        135.43,
+        0,
+        258.86,
+        136
+      ]
+    },
+    "cut:event:first-skill": {
+      "ar": 1.0263,
+      "artAr": 1.026,
+      "box": [
+        0,
+        204,
+        65.049,
+        63.3824
+      ],
+      "depth": 2,
+      "grade": "small",
+      "kids": [],
+      "pageMode": "in-place",
+      "parent": "cut:route:trust",
+      "preferShape": "any",
+      "requestedType": null,
+      "shapeBucket": "square",
+      "stageBox": [
+        0,
+        0,
+        133.365,
+        129.95
+      ]
+    },
+    "cut:event:imagegen": {
+      "ar": 0.937,
+      "artAr": 0.937,
+      "box": [
+        0,
+        0,
+        89.2,
+        95.2
+      ],
+      "depth": 2,
+      "grade": "small",
+      "kids": [],
+      "pageMode": "in-place",
+      "parent": "cut:route:fit",
+      "preferShape": "any",
+      "requestedType": null,
+      "shapeBucket": "square",
+      "stageBox": [
+        0,
+        0,
+        127.43,
+        136
+      ]
+    },
+    "cut:event:lettering": {
+      "ar": 0.9098,
+      "artAr": 1.716,
+      "box": [
+        188.6177,
+        204,
+        87.3823,
+        96.049
+      ],
+      "depth": 2,
+      "grade": "large",
+      "kids": [],
+      "pageMode": "in-place",
+      "parent": "cut:route:read",
+      "preferShape": "any",
+      "requestedType": null,
+      "shapeBucket": "wide",
+      "stageBox": [
+        95.5767,
+        0,
+        179.1533,
+        196.925
+      ]
+    },
+    "cut:event:line-fix": {
+      "ar": 2.1142,
+      "artAr": 3.215,
+      "box": [
+        0,
+        336.6176,
+        134,
+        63.3824
+      ],
+      "depth": 2,
+      "grade": "medium",
+      "kids": [],
+      "pageMode": "in-place",
+      "parent": "cut:route:trust",
+      "preferShape": "any",
+      "requestedType": null,
+      "shapeBucket": "wide",
+      "stageBox": [
+        0,
+        271.9,
+        274.73,
+        129.95
+      ]
+    },
+    "cut:event:panel-expansion": {
+      "ar": 0.4447,
+      "artAr": 0.988,
+      "box": [
+        142,
+        204,
+        42.7157,
+        96.049
+      ],
+      "depth": 2,
+      "grade": "medium",
+      "kids": [],
+      "pageMode": "in-place",
+      "parent": "cut:route:read",
+      "preferShape": "any",
+      "requestedType": null,
+      "shapeBucket": "square",
+      "stageBox": [
+        0,
+        0,
+        87.5767,
+        196.925
+      ]
+    },
+    "cut:event:partial-edge": {
+      "ar": 0.937,
+      "artAr": 0.937,
+      "box": [
+        186.8,
+        100.8,
+        89.2,
+        95.2
+      ],
+      "depth": 2,
+      "grade": "small",
+      "kids": [],
+      "pageMode": "in-place",
+      "parent": "cut:route:fit",
+      "preferShape": "any",
+      "requestedType": null,
+      "shapeBucket": "square",
+      "stageBox": [
+        266.86,
+        144,
+        127.43,
+        136
+      ]
+    },
+    "cut:event:requests-edition": {
+      "ar": 2.1813,
+      "artAr": 4.847,
+      "box": [
+        0,
+        271.2843,
+        134,
+        61.4314
+      ],
+      "depth": 2,
+      "grade": "medium",
+      "kids": [],
+      "pageMode": "in-place",
+      "parent": "cut:route:trust",
+      "preferShape": "any",
+      "requestedType": null,
+      "shapeBucket": "wide",
+      "stageBox": [
+        0,
+        137.95,
+        274.73,
+        125.95
+      ]
+    },
+    "cut:event:source-check": {
+      "ar": 1.0263,
+      "artAr": 1.315,
+      "box": [
+        68.951,
+        204,
+        65.049,
+        63.3824
+      ],
+      "depth": 2,
+      "grade": "small",
+      "kids": [],
+      "pageMode": "in-place",
+      "parent": "cut:route:trust",
+      "preferShape": "any",
+      "requestedType": null,
+      "shapeBucket": "square",
+      "stageBox": [
+        141.365,
+        0,
+        133.365,
+        129.95
+      ]
+    },
+    "cut:event:tolerance": {
+      "ar": 1.9034,
+      "artAr": 4.23,
+      "box": [
+        0,
+        100.8,
+        181.2,
+        95.2
+      ],
+      "depth": 2,
+      "grade": "medium",
+      "kids": [],
+      "pageMode": "in-place",
+      "parent": "cut:route:fit",
+      "preferShape": "any",
+      "requestedType": null,
+      "shapeBucket": "wide",
+      "stageBox": [
+        0,
+        144,
+        258.86,
+        136
+      ]
+    },
+    "cut:event:zoom-reader": {
+      "ar": 0.6772,
+      "artAr": 1.277,
+      "box": [
+        210.951,
+        303.951,
+        65.049,
+        96.049
+      ],
+      "depth": 2,
+      "grade": "medium",
+      "kids": [],
+      "pageMode": "in-place",
+      "parent": "cut:route:read",
+      "preferShape": "any",
+      "requestedType": null,
+      "shapeBucket": "square",
+      "stageBox": [
+        141.365,
+        204.925,
+        133.365,
+        196.925
+      ]
+    },
+    "cut:root": {
+      "ar": 0.69,
+      "artAr": 0.813,
+      "box": [
+        0,
+        0,
+        276,
+        400
+      ],
+      "depth": 0,
+      "emphasisType": "gi",
+      "frame": "r0(Lc0(LL))",
+      "gap": 8,
+      "grade": "large",
+      "how": {
+        "cost": 0.15,
+        "dist": 1,
+        "inferredType": "gi",
+        "inversions": 0,
+        "monoOk": true,
+        "nbPen": 0,
+        "pool": 34,
+        "shapePenalty": 0,
+        "source": "inner",
+        "stretch": 0,
+        "ties": 0,
+        "typeMatch": null
+      },
+      "kids": [
+        "cut:route:fit",
+        "cut:route:trust",
+        "cut:route:read"
+      ],
+      "localGap": 8,
+      "marks": [
+        0
+      ],
+      "pageMode": "in-place",
+      "parent": null,
+      "preferShape": "any",
+      "requestedType": null,
+      "shapeBucket": "square",
+      "sig": "211",
+      "stage": [
+        276,
+        400
+      ],
+      "stageBox": [
+        0,
+        0,
+        276,
+        400
+      ]
+    },
+    "cut:route:fit": {
+      "ar": 1.4082,
+      "artAr": 2.037,
+      "box": [
+        0,
+        0,
+        276,
+        196
+      ],
+      "depth": 1,
+      "emphasisType": "alt",
+      "frame": "r0(c1(LL)c2(LL))",
+      "gap": 8,
+      "grade": "large",
+      "how": {
+        "cost": 0.3,
+        "dist": 0,
+        "inferredType": "alt",
+        "inversions": 0,
+        "monoOk": true,
+        "nbPen": 0,
+        "pool": 189,
+        "shapePenalty": 0,
+        "source": "inner",
+        "stretch": 0,
+        "ties": 0,
+        "typeMatch": null
+      },
+      "kids": [
+        "cut:event:imagegen",
+        "cut:event:exact-check",
+        "cut:event:tolerance",
+        "cut:event:partial-edge"
+      ],
+      "localGap": 5.5999,
+      "marks": [],
+      "pageMode": "in-place",
+      "parent": "cut:root",
+      "preferShape": "any",
+      "requestedType": null,
+      "shapeBucket": "wide",
+      "sig": "1221",
+      "stage": [
+        394.29,
+        280
+      ],
+      "stageBox": [
+        0,
+        0,
+        276,
+        196
+      ]
+    },
+    "cut:route:read": {
+      "ar": 0.6837,
+      "artAr": 1.295,
+      "box": [
+        142,
+        204,
+        134,
+        196
+      ],
+      "depth": 1,
+      "emphasisType": "seung",
+      "frame": "r0(c1(LL)c0(LL))",
+      "gap": 8,
+      "grade": "medium",
+      "how": {
+        "cost": 0.937,
+        "dist": 1,
+        "inferredType": "seung",
+        "inversions": 0,
+        "monoOk": true,
+        "nbPen": 0,
+        "pool": 215,
+        "shapePenalty": 0,
+        "source": "inner",
+        "stretch": 0,
+        "ties": 0,
+        "typeMatch": null
+      },
+      "kids": [
+        "cut:event:panel-expansion",
+        "cut:event:lettering",
+        "cut:event:cover-titles",
+        "cut:event:zoom-reader"
+      ],
+      "localGap": 3.902,
+      "marks": [
+        1
+      ],
+      "pageMode": "in-place",
+      "parent": "cut:root",
+      "preferShape": "any",
+      "requestedType": null,
+      "shapeBucket": "square",
+      "sig": "1211",
+      "stage": [
+        274.73,
+        401.85
+      ],
+      "stageBox": [
+        142,
+        204,
+        134,
+        196
+      ]
+    },
+    "cut:route:trust": {
+      "ar": 0.6837,
+      "artAr": 1.519,
+      "box": [
+        0,
+        204,
+        134,
+        196
+      ],
+      "depth": 1,
+      "emphasisType": "up",
+      "frame": "r5(c0(LL)LL)",
+      "gap": 8,
+      "grade": "medium",
+      "how": {
+        "cost": 0.15,
+        "dist": 0,
+        "inferredType": "up",
+        "inversions": 0,
+        "monoOk": true,
+        "nbPen": 0,
+        "pool": 215,
+        "shapePenalty": 0,
+        "source": "inner",
+        "stretch": 0,
+        "ties": 0,
+        "typeMatch": null
+      },
+      "kids": [
+        "cut:event:first-skill",
+        "cut:event:source-check",
+        "cut:event:requests-edition",
+        "cut:event:line-fix"
+      ],
+      "localGap": 3.902,
+      "marks": [
+        3
+      ],
+      "pageMode": "in-place",
+      "parent": "cut:root",
+      "preferShape": "any",
+      "requestedType": null,
+      "shapeBucket": "wide",
+      "sig": "1122",
+      "stage": [
+        274.73,
+        401.85
+      ],
+      "stageBox": [
+        0,
+        204,
+        134,
+        196
+      ]
+    }
+  },
+  "page": {
+    "h": 400,
+    "w": 276
+  },
+  "pageMode": "in-place",
+  "panels": {
+    "cut:event:cover-titles": {
+      "asset": "cover-titles/face",
+      "caption": "그림을 넣은 표지에서는 제목이 사라져 있었다. 제목을 다시 넣었다.",
+      "details": {
+        "cards": [
+          {
+            "assets": [],
+            "excerpt": "/sources/cover-commit/excerpt",
+            "facts": [
+              "source:cover-commit"
+            ],
+            "id": "card:cover-commit",
+            "locator": "bc60eeef54700fbe342452e3c1888b7353fc9a27b7db246604277876ea723d35",
+            "source": "cover-commit",
+            "url": null
+          }
+        ],
+        "unknown": null
+      },
+      "dialogue": [],
+      "grade": "medium",
+      "head": "표지 제목",
+      "kind": "pic",
+      "labels": [],
+      "legs": [
+        {
+          "evidence": [
+            "cover-commit"
+          ],
+          "from": "lettering",
+          "kind": "followup",
+          "to": "cover-titles"
+        },
+        {
+          "evidence": [
+            "zoom-commit"
+          ],
+          "from": "cover-titles",
+          "kind": "followup",
+          "to": "zoom-reader"
+        }
+      ],
+      "letters": [
+        "다음 날",
+        "그림을 넣은 표지에서는 제목이 사라져 있었다. 제목을 다시 넣었다."
+      ],
+      "marks": [],
+      "preferShape": "any",
+      "route": "read",
+      "routeQuestion": "작은 글자와 제목 없는 표지는 어떻게 사라졌을까?",
+      "tag": "다음 날"
+    },
+    "cut:event:exact-check": {
+      "asset": "exact-check/face",
+      "caption": "이어서 돌려받은 그림의 빨간 안내선이 칸 자리와 꼭 맞아야 받게 했다.",
+      "details": {
+        "cards": [
+          {
+            "assets": [],
+            "excerpt": "/sources/exact-commit/excerpt",
+            "facts": [
+              "source:exact-commit"
+            ],
+            "id": "card:exact-commit",
+            "locator": "077fe62c4ed4bb9d69a092cee56a93cbd6f62bc01c7c888d19d6705a88bec5ec",
+            "source": "exact-commit",
+            "url": null
+          },
+          {
+            "assets": [],
+            "excerpt": "/sources/exact-code/excerpt",
+            "facts": [
+              "source:exact-code"
+            ],
+            "id": "card:exact-code",
+            "locator": "077fe62c4ed4bb9d69a092cee56a93cbd6f62bc01c7c888d19d6705a88bec5ec:.agents/skills/manga/scripts/cut_art.py#L195-L195",
+            "source": "exact-code",
+            "url": null
+          }
+        ],
+        "unknown": null
+      },
+      "dialogue": [],
+      "grade": "medium",
+      "head": "빨간 안내선 검사",
+      "kind": "pic",
+      "labels": [],
+      "legs": [
+        {
+          "evidence": [
+            "exact-commit"
+          ],
+          "from": "imagegen",
+          "kind": "followup",
+          "to": "exact-check"
+        },
+        {
+          "evidence": [
+            "tolerance-commit"
+          ],
+          "from": "exact-check",
+          "kind": "fixes",
+          "to": "tolerance"
+        }
+      ],
+      "letters": [
+        null,
+        "이어서 돌려받은 그림의 빨간 안내선이 칸 자리와 꼭 맞아야 받게 했다."
+      ],
+      "marks": [],
+      "preferShape": "any",
+      "route": "fit",
+      "routeQuestion": "AI가 그린 그림은 어떻게 만화 칸에 딱 맞게 들어가게 됐을까?",
+      "tag": null
+    },
+    "cut:event:first-skill": {
+      "asset": "first-skill/face",
+      "caption": null,
+      "details": {
+        "cards": [
+          {
+            "assets": [],
+            "excerpt": "/sources/skill-commit/excerpt",
+            "facts": [
+              "source:skill-commit"
+            ],
+            "id": "card:skill-commit",
+            "locator": "b02d1bab18d5332a4f686799219431af9e8319586d6fa26af861f231fc28f38a",
+            "source": "skill-commit",
+            "url": null
+          },
+          {
+            "assets": [],
+            "excerpt": "/sources/skill-readme/excerpt",
+            "facts": [
+              "source:skill-readme"
+            ],
+            "id": "card:skill-readme",
+            "locator": "b02d1bab18d5332a4f686799219431af9e8319586d6fa26af861f231fc28f38a:README.md#L3-L3",
+            "source": "skill-readme",
+            "url": null
+          }
+        ],
+        "unknown": null
+      },
+      "dialogue": [],
+      "grade": "small",
+      "head": "근거로 만드는 만화",
+      "kind": "pic",
+      "labels": [],
+      "legs": [
+        {
+          "evidence": [
+            "source-commit"
+          ],
+          "from": "first-skill",
+          "kind": "followup",
+          "to": "source-check"
+        }
+      ],
+      "letters": [
+        null,
+        null
+      ],
+      "marks": [],
+      "preferShape": "any",
+      "route": "trust",
+      "routeQuestion": "만화 속 이야기가 지어낸 것이 아니라는 걸 어떻게 확인할까?",
+      "tag": null
+    },
+    "cut:event:imagegen": {
+      "asset": "imagegen/face",
+      "caption": null,
+      "details": {
+        "cards": [
+          {
+            "assets": [],
+            "excerpt": "/sources/imagegen-commit/excerpt",
+            "facts": [
+              "source:imagegen-commit"
+            ],
+            "id": "card:imagegen-commit",
+            "locator": "9e5300528b5f9d18605239ea7b47b92acd3539b7a098e40990e93cd459ecad15",
+            "source": "imagegen-commit",
+            "url": null
+          }
+        ],
+        "unknown": null
+      },
+      "dialogue": [],
+      "grade": "small",
+      "head": "그림 생성",
+      "kind": "pic",
+      "labels": [],
+      "legs": [
+        {
+          "evidence": [
+            "exact-commit"
+          ],
+          "from": "imagegen",
+          "kind": "followup",
+          "to": "exact-check"
+        }
+      ],
+      "letters": [
+        null,
+        null
+      ],
+      "marks": [],
+      "preferShape": "any",
+      "route": "fit",
+      "routeQuestion": "AI가 그린 그림은 어떻게 만화 칸에 딱 맞게 들어가게 됐을까?",
+      "tag": null
+    },
+    "cut:event:lettering": {
+      "asset": "lettering/face",
+      "caption": "그런데 리더가 칸에 맞춰 글자를 줄였다. 줄이지 않고 12px 미만이면 실패시켰다.",
+      "details": {
+        "cards": [
+          {
+            "assets": [],
+            "excerpt": "/sources/lettering-commit/excerpt",
+            "facts": [
+              "source:lettering-commit"
+            ],
+            "id": "card:lettering-commit",
+            "locator": "6e5c5e0ca6d78bab8cfc5c458113e41de75cebf7b0cc9542c61e091fc960d70f",
+            "source": "lettering-commit",
+            "url": null
+          },
+          {
+            "assets": [],
+            "excerpt": "/sources/lettering-limit/excerpt",
+            "facts": [
+              "source:lettering-limit"
+            ],
+            "id": "card:lettering-limit",
+            "locator": "6e5c5e0ca6d78bab8cfc5c458113e41de75cebf7b0cc9542c61e091fc960d70f:.agents/skills/manga/scripts/lettering.py#L14-L14",
+            "source": "lettering-limit",
+            "url": null
+          }
+        ],
+        "unknown": null
+      },
+      "dialogue": [],
+      "grade": "large",
+      "head": "글자 크기 고정",
+      "kind": "pic",
+      "labels": [
+        "12px"
+      ],
+      "legs": [
+        {
+          "evidence": [
+            "lettering-commit"
+          ],
+          "from": "panel-expansion",
+          "kind": "followup",
+          "to": "lettering"
+        },
+        {
+          "evidence": [
+            "cover-commit"
+          ],
+          "from": "lettering",
+          "kind": "followup",
+          "to": "cover-titles"
+        }
+      ],
+      "letters": [
+        "16시간 뒤",
+        "그런데 리더가 칸에 맞춰 글자를 줄였다. 줄이지 않고 12px 미만이면 실패시켰다."
+      ],
+      "marks": [],
+      "preferShape": "any",
+      "route": "read",
+      "routeQuestion": "작은 글자와 제목 없는 표지는 어떻게 사라졌을까?",
+      "tag": "16시간 뒤"
+    },
+    "cut:event:line-fix": {
+      "asset": "line-fix/face",
+      "caption": null,
+      "details": {
+        "cards": [
+          {
+            "assets": [],
+            "excerpt": "/sources/line-commit/excerpt",
+            "facts": [
+              "source:line-commit"
+            ],
+            "id": "card:line-commit",
+            "locator": "2f37940926b9e19e88a0f57161fb87264261a21a5f3d96ce08eba5002b01d6d9",
+            "source": "line-commit",
+            "url": null
+          },
+          {
+            "assets": [],
+            "excerpt": "/sources/line-locator/excerpt",
+            "facts": [
+              "source:line-locator"
+            ],
+            "id": "card:line-locator",
+            "locator": "2f37940926b9e19e88a0f57161fb87264261a21a5f3d96ce08eba5002b01d6d9:examples/requests/metro-draft.json#L290-L290",
+            "source": "line-locator",
+            "url": null
+          }
+        ],
+        "unknown": null
+      },
+      "dialogue": [
+        {
+          "facts": [
+            "source:line-commit"
+          ],
+          "say": "이 줄엔 그 코드가 없는데요?",
+          "who": "A"
+        },
+        {
+          "facts": [
+            "source:line-locator"
+          ],
+          "say": "한 줄 아래, 215번 줄이에요.",
+          "who": "B"
+        }
+      ],
+      "grade": "medium",
+      "head": "한 줄 어긋난 인용",
+      "kind": "talk",
+      "labels": [
+        "214",
+        "215"
+      ],
+      "legs": [
+        {
+          "evidence": [
+            "line-commit"
+          ],
+          "from": "requests-edition",
+          "kind": "fixes",
+          "to": "line-fix"
+        }
+      ],
+      "letters": [
+        null,
+        null,
+        "이 줄엔 그 코드가 없는데요?",
+        "한 줄 아래, 215번 줄이에요."
+      ],
+      "marks": [],
+      "preferShape": "any",
+      "route": "trust",
+      "routeQuestion": "만화 속 이야기가 지어낸 것이 아니라는 걸 어떻게 확인할까?",
+      "tag": null
+    },
+    "cut:event:panel-expansion": {
+      "asset": "panel-expansion/face",
+      "caption": "칸을 누르면 제자리에서 다음 장면이 열린다.",
+      "details": {
+        "cards": [
+          {
+            "assets": [],
+            "excerpt": "/sources/expansion-commit/excerpt",
+            "facts": [
+              "source:expansion-commit"
+            ],
+            "id": "card:expansion-commit",
+            "locator": "36e811807bdeb0cbdb6ae4d0afeb8227a7fd4604586df59855304e8258210968",
+            "source": "expansion-commit",
+            "url": null
+          }
+        ],
+        "unknown": null
+      },
+      "dialogue": [],
+      "grade": "medium",
+      "head": "칸을 열면 다음 장면",
+      "kind": "pic",
+      "labels": [],
+      "legs": [
+        {
+          "evidence": [
+            "lettering-commit"
+          ],
+          "from": "panel-expansion",
+          "kind": "followup",
+          "to": "lettering"
+        }
+      ],
+      "letters": [
+        null,
+        "칸을 누르면 제자리에서 다음 장면이 열린다."
+      ],
+      "marks": [],
+      "preferShape": "any",
+      "route": "read",
+      "routeQuestion": "작은 글자와 제목 없는 표지는 어떻게 사라졌을까?",
+      "tag": null
+    },
+    "cut:event:partial-edge": {
+      "asset": "partial-edge/face",
+      "caption": null,
+      "details": {
+        "cards": [
+          {
+            "assets": [],
+            "excerpt": "/sources/partial-commit/excerpt",
+            "facts": [
+              "source:partial-commit"
+            ],
+            "id": "card:partial-commit",
+            "locator": "1361b6ca524b480e2c19d04a6266b53f09b9c3c07890e303de59f15a54517e7e",
+            "source": "partial-commit",
+            "url": null
+          }
+        ],
+        "unknown": null
+      },
+      "dialogue": [],
+      "grade": "small",
+      "head": "일부만 어긋난 변",
+      "kind": "pic",
+      "labels": [],
+      "legs": [
+        {
+          "evidence": [
+            "partial-commit"
+          ],
+          "from": "tolerance",
+          "kind": "followup",
+          "to": "partial-edge"
+        }
+      ],
+      "letters": [
+        null,
+        null
+      ],
+      "marks": [],
+      "preferShape": "any",
+      "route": "fit",
+      "routeQuestion": "AI가 그린 그림은 어떻게 만화 칸에 딱 맞게 들어가게 됐을까?",
+      "tag": null
+    },
+    "cut:event:requests-edition": {
+      "asset": "requests-edition/face",
+      "caption": "검사를 갖춘 채 남의 저장소로 만화를 만들었다. psf/requests의 Git 기록이다.",
+      "details": {
+        "cards": [
+          {
+            "assets": [],
+            "excerpt": "/sources/requests-commit/excerpt",
+            "facts": [
+              "source:requests-commit"
+            ],
+            "id": "card:requests-commit",
+            "locator": "9c21169e7f896fd8d1fa19621034c1e8fd593d635871e5a11073a6eacdf4a835",
+            "source": "requests-commit",
+            "url": null
+          }
+        ],
+        "unknown": null
+      },
+      "dialogue": [],
+      "grade": "medium",
+      "head": "실제 저장소로 시험",
+      "kind": "pic",
+      "labels": [
+        "requests"
+      ],
+      "legs": [
+        {
+          "evidence": [
+            "requests-commit"
+          ],
+          "from": "source-check",
+          "kind": "followup",
+          "to": "requests-edition"
+        },
+        {
+          "evidence": [
+            "line-commit"
+          ],
+          "from": "requests-edition",
+          "kind": "fixes",
+          "to": "line-fix"
+        }
+      ],
+      "letters": [
+        "4시간 뒤",
+        "검사를 갖춘 채 남의 저장소로 만화를 만들었다. psf/requests의 Git 기록이다."
+      ],
+      "marks": [],
+      "preferShape": "any",
+      "route": "trust",
+      "routeQuestion": "만화 속 이야기가 지어낸 것이 아니라는 걸 어떻게 확인할까?",
+      "tag": "4시간 뒤"
+    },
+    "cut:event:source-check": {
+      "asset": "source-check/face",
+      "caption": null,
+      "details": {
+        "cards": [
+          {
+            "assets": [],
+            "excerpt": "/sources/source-commit/excerpt",
+            "facts": [
+              "source:source-commit"
+            ],
+            "id": "card:source-commit",
+            "locator": "1077280bab7fdfd8fe37e3f02ed1776651277f5b6953352a682c1c5ea966023b",
+            "source": "source-commit",
+            "url": null
+          }
+        ],
+        "unknown": null
+      },
+      "dialogue": [],
+      "grade": "small",
+      "head": "출처 검사",
+      "kind": "pic",
+      "labels": [],
+      "legs": [
+        {
+          "evidence": [
+            "source-commit"
+          ],
+          "from": "first-skill",
+          "kind": "followup",
+          "to": "source-check"
+        },
+        {
+          "evidence": [
+            "requests-commit"
+          ],
+          "from": "source-check",
+          "kind": "followup",
+          "to": "requests-edition"
+        }
+      ],
+      "letters": [
+        "다음 날",
+        null
+      ],
+      "marks": [],
+      "preferShape": "any",
+      "route": "trust",
+      "routeQuestion": "만화 속 이야기가 지어낸 것이 아니라는 걸 어떻게 확인할까?",
+      "tag": "다음 날"
+    },
+    "cut:event:tolerance": {
+      "asset": "tolerance/face",
+      "caption": "그런데 실제 그림 4장이 모두 떨어졌다. 1px 어긋남과 색 번짐을 받자 4장이 통과했다.",
+      "details": {
+        "cards": [
+          {
+            "assets": [],
+            "excerpt": "/sources/tolerance-commit/excerpt",
+            "facts": [
+              "source:tolerance-commit"
+            ],
+            "id": "card:tolerance-commit",
+            "locator": "dfd74c37f415feafc5aaecf30bebc5b3927749141f2d6c43f0116fbcc8642bec",
+            "source": "tolerance-commit",
+            "url": null
+          },
+          {
+            "assets": [],
+            "excerpt": "/sources/tolerance-code/excerpt",
+            "facts": [
+              "source:tolerance-code"
+            ],
+            "id": "card:tolerance-code",
+            "locator": "dfd74c37f415feafc5aaecf30bebc5b3927749141f2d6c43f0116fbcc8642bec:.agents/skills/manga/scripts/cut_art.py#L22-L22",
+            "source": "tolerance-code",
+            "url": null
+          }
+        ],
+        "unknown": null
+      },
+      "dialogue": [],
+      "grade": "medium",
+      "head": "1px 허용 오차",
+      "kind": "pic",
+      "labels": [],
+      "legs": [
+        {
+          "evidence": [
+            "tolerance-commit"
+          ],
+          "from": "exact-check",
+          "kind": "fixes",
+          "to": "tolerance"
+        },
+        {
+          "evidence": [
+            "partial-commit"
+          ],
+          "from": "tolerance",
+          "kind": "followup",
+          "to": "partial-edge"
+        }
+      ],
+      "letters": [
+        "2시간 뒤",
+        "그런데 실제 그림 4장이 모두 떨어졌다. 1px 어긋남과 색 번짐을 받자 4장이 통과했다."
+      ],
+      "marks": [],
+      "preferShape": "any",
+      "route": "fit",
+      "routeQuestion": "AI가 그린 그림은 어떻게 만화 칸에 딱 맞게 들어가게 됐을까?",
+      "tag": "2시간 뒤"
+    },
+    "cut:event:zoom-reader": {
+      "asset": "zoom-reader/face",
+      "caption": "이제 연 칸이 화면을 채우고 주변 칸은 흐리게 남는다.",
+      "details": {
+        "cards": [
+          {
+            "assets": [],
+            "excerpt": "/sources/zoom-commit/excerpt",
+            "facts": [
+              "source:zoom-commit"
+            ],
+            "id": "card:zoom-commit",
+            "locator": "1bb88adb1309eab133b2e530fce7473f02b7ca94ee8a86b4da7d10a728828dba",
+            "source": "zoom-commit",
+            "url": null
+          }
+        ],
+        "unknown": null
+      },
+      "dialogue": [],
+      "grade": "medium",
+      "head": "제자리 확대 리더",
+      "kind": "pic",
+      "labels": [],
+      "legs": [
+        {
+          "evidence": [
+            "zoom-commit"
+          ],
+          "from": "cover-titles",
+          "kind": "followup",
+          "to": "zoom-reader"
+        }
+      ],
+      "letters": [
+        "21시간 뒤",
+        "이제 연 칸이 화면을 채우고 주변 칸은 흐리게 남는다."
+      ],
+      "marks": [],
+      "preferShape": "any",
+      "route": "read",
+      "routeQuestion": "작은 글자와 제목 없는 표지는 어떻게 사라졌을까?",
+      "tag": "21시간 뒤"
+    },
+    "cut:root": {
+      "caption": "이 도구를 만든 이틀을 이 도구로 그렸다.",
+      "dialogue": [],
+      "goto": null,
+      "grade": "large",
+      "head": "만화가 된 만화 도구",
+      "kind": "root",
+      "legs": [],
+      "letters": [
+        null,
+        "만화가 된 만화 도구",
+        "이 도구를 만든 이틀을 이 도구로 그렸다."
+      ],
+      "preferShape": "any",
+      "route": null,
+      "routeQuestion": null,
+      "tag": null
+    },
+    "cut:route:fit": {
+      "asset": "cut:route:fit/cover",
+      "caption": "AI가 그린 그림을 칸 자리에 정확히 끼우는 검사 이야기",
+      "dialogue": [],
+      "facts": [
+        "event:imagegen",
+        "event:exact-check",
+        "event:tolerance",
+        "event:partial-edge"
+      ],
+      "goto": null,
+      "grade": "large",
+      "head": "그림이 칸에 맞게",
+      "kind": "route",
+      "labels": [],
+      "legs": [
+        {
+          "evidence": [
+            "exact-commit"
+          ],
+          "from": "imagegen",
+          "kind": "followup",
+          "to": "exact-check"
+        },
+        {
+          "evidence": [
+            "tolerance-commit"
+          ],
+          "from": "exact-check",
+          "kind": "fixes",
+          "to": "tolerance"
+        },
+        {
+          "evidence": [
+            "partial-commit"
+          ],
+          "from": "tolerance",
+          "kind": "followup",
+          "to": "partial-edge"
+        }
+      ],
+      "letters": [
+        null,
+        "그림이 칸에 맞게",
+        "AI가 그린 그림을 칸 자리에 정확히 끼우는 검사 이야기"
+      ],
+      "marks": [],
+      "preferShape": "any",
+      "question": "AI가 그린 그림은 어떻게 만화 칸에 딱 맞게 들어가게 됐을까?",
+      "route": "fit",
+      "routeQuestion": "AI가 그린 그림은 어떻게 만화 칸에 딱 맞게 들어가게 됐을까?",
+      "tag": null
+    },
+    "cut:route:read": {
+      "asset": "cut:route:read/cover",
+      "caption": "칸을 열어도 글자가 작아지지 않게 만든 과정",
+      "dialogue": [],
+      "facts": [
+        "event:panel-expansion",
+        "event:lettering",
+        "event:cover-titles",
+        "event:zoom-reader"
+      ],
+      "goto": null,
+      "grade": "medium",
+      "head": "누구나 읽을 수 있게",
+      "kind": "route",
+      "labels": [],
+      "legs": [
+        {
+          "evidence": [
+            "lettering-commit"
+          ],
+          "from": "panel-expansion",
+          "kind": "followup",
+          "to": "lettering"
+        },
+        {
+          "evidence": [
+            "cover-commit"
+          ],
+          "from": "lettering",
+          "kind": "followup",
+          "to": "cover-titles"
+        },
+        {
+          "evidence": [
+            "zoom-commit"
+          ],
+          "from": "cover-titles",
+          "kind": "followup",
+          "to": "zoom-reader"
+        }
+      ],
+      "letters": [
+        null,
+        "누구나 읽을 수 있게",
+        "칸을 열어도 글자가 작아지지 않게 만든 과정"
+      ],
+      "marks": [],
+      "preferShape": "any",
+      "question": "작은 글자와 제목 없는 표지는 어떻게 사라졌을까?",
+      "route": "read",
+      "routeQuestion": "작은 글자와 제목 없는 표지는 어떻게 사라졌을까?",
+      "tag": null
+    },
+    "cut:route:trust": {
+      "asset": "cut:route:trust/cover",
+      "caption": "칸마다 묶인 기록을 기계가 다시 찾아 확인한다",
+      "dialogue": [],
+      "facts": [
+        "event:first-skill",
+        "event:source-check",
+        "event:requests-edition",
+        "event:line-fix"
+      ],
+      "goto": null,
+      "grade": "medium",
+      "head": "근거를 믿을 수 있게",
+      "kind": "route",
+      "labels": [],
+      "legs": [
+        {
+          "evidence": [
+            "source-commit"
+          ],
+          "from": "first-skill",
+          "kind": "followup",
+          "to": "source-check"
+        },
+        {
+          "evidence": [
+            "requests-commit"
+          ],
+          "from": "source-check",
+          "kind": "followup",
+          "to": "requests-edition"
+        },
+        {
+          "evidence": [
+            "line-commit"
+          ],
+          "from": "requests-edition",
+          "kind": "fixes",
+          "to": "line-fix"
+        }
+      ],
+      "letters": [
+        null,
+        "근거를 믿을 수 있게",
+        "칸마다 묶인 기록을 기계가 다시 찾아 확인한다"
+      ],
+      "marks": [],
+      "preferShape": "any",
+      "question": "만화 속 이야기가 지어낸 것이 아니라는 걸 어떻게 확인할까?",
+      "route": "trust",
+      "routeQuestion": "만화 속 이야기가 지어낸 것이 아니라는 걸 어떻게 확인할까?",
+      "tag": null
+    }
+  },
+  "pictures": {
+    "cover-titles/face": {
+      "area": [
+        53,
+        1134,
+        416,
+        325
+      ],
+      "node": "cut:event:cover-titles",
+      "sheet": "cut_route_read-dbf061bc"
+    },
+    "cut:route:fit/cover": {
+      "area": [
+        83,
+        304,
+        858,
+        421
+      ],
+      "node": "cut:route:fit",
+      "sheet": "cut_root-3f6f1067"
+    },
+    "cut:route:read/cover": {
+      "area": [
+        555,
+        1131,
+        416,
+        322
+      ],
+      "node": "cut:route:read",
+      "sheet": "cut_root-3f6f1067"
+    },
+    "cut:route:trust/cover": {
+      "area": [
+        53,
+        1182,
+        416,
+        274
+      ],
+      "node": "cut:route:trust",
+      "sheet": "cut_root-3f6f1067"
+    },
+    "exact-check/face": {
+      "area": [
+        608,
+        199,
+        792,
+        279
+      ],
+      "node": "cut:event:exact-check",
+      "sheet": "cut_route_fit-a2bf3a2a"
+    },
+    "first-skill/face": {
+      "area": [
+        53,
+        82,
+        416,
+        406
+      ],
+      "node": "cut:event:first-skill",
+      "sheet": "cut_route_trust-e178e54e"
+    },
+    "imagegen/face": {
+      "area": [
+        108,
+        53,
+        390,
+        416
+      ],
+      "node": "cut:event:imagegen",
+      "sheet": "cut_route_fit-a2bf3a2a"
+    },
+    "lettering/face": {
+      "area": [
+        403,
+        406,
+        558,
+        325
+      ],
+      "node": "cut:event:lettering",
+      "sheet": "cut_route_read-dbf061bc"
+    },
+    "line-fix/face": {
+      "area": [
+        83,
+        1197,
+        858,
+        266
+      ],
+      "node": "cut:event:line-fix",
+      "sheet": "cut_route_trust-e178e54e"
+    },
+    "panel-expansion/face": {
+      "area": [
+        43,
+        458,
+        273,
+        277
+      ],
+      "node": "cut:event:panel-expansion",
+      "sheet": "cut_route_read-dbf061bc"
+    },
+    "partial-edge/face": {
+      "area": [
+        1038,
+        555,
+        390,
+        416
+      ],
+      "node": "cut:event:partial-edge",
+      "sheet": "cut_route_fit-a2bf3a2a"
+    },
+    "requests-edition/face": {
+      "area": [
+        83,
+        803,
+        858,
+        176
+      ],
+      "node": "cut:event:requests-edition",
+      "sheet": "cut_route_trust-e178e54e"
+    },
+    "source-check/face": {
+      "area": [
+        555,
+        177,
+        416,
+        317
+      ],
+      "node": "cut:event:source-check",
+      "sheet": "cut_route_trust-e178e54e"
+    },
+    "tolerance/face": {
+      "area": [
+        136,
+        800,
+        792,
+        187
+      ],
+      "node": "cut:event:tolerance",
+      "sheet": "cut_route_fit-a2bf3a2a"
+    },
+    "zoom-reader/face": {
+      "area": [
+        555,
+        1134,
+        416,
+        325
+      ],
+      "node": "cut:event:zoom-reader",
+      "sheet": "cut_route_read-dbf061bc"
+    }
+  },
+  "schema": "manga/metro-comic-frames/v1",
+  "warnings": []
+}

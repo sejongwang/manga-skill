@@ -1,0 +1,172 @@
+{
+  "cells": [
+    {
+      "area": [
+        108,
+        53,
+        390,
+        416
+      ],
+      "band": [
+        "top",
+        0
+      ],
+      "frame": [
+        81,
+        24,
+        444,
+        474
+      ],
+      "guide": [
+        81,
+        24,
+        444,
+        474
+      ],
+      "kind": "pic",
+      "node": "cut:event:imagegen",
+      "output": [
+        81,
+        24,
+        444,
+        474
+      ],
+      "picture": "imagegen/face",
+      "rect": [
+        81,
+        24,
+        444,
+        474
+      ],
+      "speakers": []
+    },
+    {
+      "area": [
+        608,
+        199,
+        792,
+        279
+      ],
+      "band": [
+        "top",
+        0.3272
+      ],
+      "frame": [
+        553,
+        24,
+        902,
+        474
+      ],
+      "guide": [
+        553,
+        179,
+        902,
+        319
+      ],
+      "kind": "pic",
+      "node": "cut:event:exact-check",
+      "output": [
+        553,
+        179,
+        902,
+        319
+      ],
+      "picture": "exact-check/face",
+      "rect": [
+        553,
+        179,
+        902,
+        319
+      ],
+      "speakers": []
+    },
+    {
+      "area": [
+        136,
+        800,
+        792,
+        187
+      ],
+      "band": [
+        "top",
+        0.55
+      ],
+      "frame": [
+        81,
+        526,
+        902,
+        474
+      ],
+      "guide": [
+        81,
+        787,
+        902,
+        213
+      ],
+      "kind": "pic",
+      "node": "cut:event:tolerance",
+      "output": [
+        81,
+        787,
+        902,
+        213
+      ],
+      "picture": "tolerance/face",
+      "rect": [
+        81,
+        787,
+        902,
+        213
+      ],
+      "speakers": []
+    },
+    {
+      "area": [
+        1038,
+        555,
+        390,
+        416
+      ],
+      "band": [
+        "top",
+        0
+      ],
+      "frame": [
+        1011,
+        526,
+        444,
+        474
+      ],
+      "guide": [
+        1011,
+        526,
+        444,
+        474
+      ],
+      "kind": "pic",
+      "node": "cut:event:partial-edge",
+      "output": [
+        1011,
+        526,
+        444,
+        474
+      ],
+      "picture": "partial-edge/face",
+      "rect": [
+        1011,
+        526,
+        444,
+        474
+      ],
+      "speakers": []
+    }
+  ],
+  "lettering": "overlay",
+  "node": "cut:route:fit",
+  "registration": "red-frames/v1",
+  "sheet": "cut_route_fit-a2bf3a2a",
+  "size": [
+    1536,
+    1024
+  ]
+}

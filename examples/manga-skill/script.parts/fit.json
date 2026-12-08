@@ -1,0 +1,178 @@
+{
+  "stages": {
+    "fit": {
+      "props": [
+        {
+          "id": "sheet",
+          "name": "그림 시트",
+          "look": "A tall rectangle sheet with one smaller rectangle drawn inside it.",
+          "states": {
+            "blank": "The inner rectangle is empty.",
+            "drawn": "A simple drawing fills the inner rectangle."
+          }
+        },
+        {
+          "id": "guide",
+          "name": "빨간 안내선",
+          "look": "A thin rectangle outline around the inner area of the sheet.",
+          "states": {
+            "exact": "The outline sits exactly on its dotted target line.",
+            "shifted": "The outline sits a hair beside its dotted target line.",
+            "bent": "One side of the outline bulges away from its target line."
+          }
+        },
+        {
+          "id": "gate",
+          "name": "검사 문",
+          "look": "A plain doorway with a flat bar across it.",
+          "states": {
+            "open": "The bar is lifted and the sheet passes.",
+            "closed": "The bar is down and the sheet waits outside."
+          }
+        },
+        {
+          "id": "ruler",
+          "name": "자",
+          "look": "A short straight bar with one tick mark in the middle.",
+          "states": {
+            "measuring": "The ruler lies across the gap between outline and target."
+          }
+        }
+      ],
+      "cast": []
+    }
+  },
+  "events": {
+    "imagegen": {
+      "change": "빈 그림 시트가 ImageGen을 거쳐 그림이 든 시트로 돌아온다.",
+      "face": {
+        "pic": "Center one balanced pair: a blank sheet with an empty inner rectangle above-left and the same sheet with a simple stick drawing inside it below-right, joined by one curved arrow.",
+        "facts": [
+          "event:imagegen",
+          "source:imagegen-commit"
+        ],
+        "labels": [],
+        "visual": {
+          "kind": "before-after",
+          "props": [
+            "sheet"
+          ],
+          "accent": "sheet",
+          "readWithoutCaption": "The same sheet goes from empty to drawn."
+        }
+      },
+      "beats": []
+    },
+    "exact-check": {
+      "change": "그림 시트가 검사 문 앞에서 안내선이 제자리에 있을 때만 통과한다.",
+      "face": {
+        "pic": "Spread left to right across the width: a drawn sheet approaches, passes under a doorway with its bar lifted, and its thin outline sits exactly on a dotted target line.",
+        "cap": "이어서 돌려받은 그림의 빨간 안내선이 칸 자리와 꼭 맞아야 받게 했다.",
+        "facts": [
+          "event:exact-check",
+          "source:exact-commit",
+          "source:exact-code"
+        ],
+        "labels": [],
+        "visual": {
+          "kind": "structure",
+          "props": [
+            "sheet",
+            "guide",
+            "gate"
+          ],
+          "accent": "guide",
+          "readWithoutCaption": "The outline matches its target line and the bar is up."
+        }
+      },
+      "beats": []
+    },
+    "tolerance": {
+      "change": "검사 문이 1px 비켜나고 색이 조금 번진 안내선도 받아 그림 4장이 모두 통과한다.",
+      "face": {
+        "pic": "Left half: four drawn sheets wait outside a closed doorway, each outline a hair beside its dotted target. Right half: the same four sheets past the open doorway, a short ruler showing the tiny gap.",
+        "cap": "그런데 실제 그림 4장이 모두 떨어졌다. 1px 어긋남과 색 번짐을 받자 4장이 통과했다.",
+        "facts": [
+          "event:tolerance",
+          "source:tolerance-commit",
+          "source:tolerance-code"
+        ],
+        "labels": [],
+        "visual": {
+          "kind": "before-after",
+          "props": [
+            "sheet",
+            "guide",
+            "gate",
+            "ruler"
+          ],
+          "accent": "gate",
+          "readWithoutCaption": "Four sheets blocked on the left, the same four through on the right."
+        }
+      },
+      "beats": []
+    },
+    "partial-edge": {
+      "change": "한쪽 변이 휜 안내선은 다시 검사 문 앞에서 멈춘다.",
+      "face": {
+        "pic": "Center one sheet stopped at a closed doorway. Its outline matches the target on three sides, but one side bulges clearly away.",
+        "facts": [
+          "event:partial-edge",
+          "source:partial-commit"
+        ],
+        "labels": [],
+        "visual": {
+          "kind": "structure",
+          "props": [
+            "sheet",
+            "guide",
+            "gate"
+          ],
+          "accent": "guide",
+          "readWithoutCaption": "One bulging side keeps the bar down."
+        }
+      },
+      "beats": []
+    }
+  },
+  "covers": {
+    "cut:route:fit": {
+      "route": "fit",
+      "cap": "AI가 그린 그림을 칸 자리에 정확히 끼우는 검사 이야기",
+      "pic": "Arrange left to right: a blank sheet, a drawn sheet, a doorway with a bar, and drawn sheets lined up neatly past the doorway, each outline sitting on its target.",
+      "facts": [
+        "event:imagegen",
+        "event:exact-check",
+        "event:tolerance",
+        "event:partial-edge"
+      ],
+      "labels": [],
+      "visual": {
+        "kind": "timeline",
+        "props": [
+          "sheet",
+          "guide",
+          "gate"
+        ],
+        "accent": "guide",
+        "readWithoutCaption": "Sheets are drawn, checked at a doorway, and line up."
+      }
+    }
+  },
+  "texts": {
+    "cut:root#head": {
+      "text": "만화가 된 만화 도구",
+      "facts": [
+        "event:first-skill",
+        "event:zoom-reader"
+      ]
+    },
+    "cut:root#body": {
+      "text": "이 도구를 만든 이틀을 이 도구로 그렸다.",
+      "facts": [
+        "event:first-skill",
+        "event:zoom-reader"
+      ]
+    }
+  }
+}

@@ -1,0 +1,449 @@
+{
+  "head": "1bb88adb1309eab133b2e530fce7473f02b7ca94ee8a86b4da7d10a728828dba",
+  "baseExclusive": null,
+  "shallow": false,
+  "firstParent": [
+    "b02d1bab18d5332a4f686799219431af9e8319586d6fa26af861f231fc28f38a",
+    "9e5300528b5f9d18605239ea7b47b92acd3539b7a098e40990e93cd459ecad15",
+    "36e811807bdeb0cbdb6ae4d0afeb8227a7fd4604586df59855304e8258210968",
+    "077fe62c4ed4bb9d69a092cee56a93cbd6f62bc01c7c888d19d6705a88bec5ec",
+    "cd4911a8ac463329b5e7c613aa981c932ec92600482a8d9ab23b259042999e32",
+    "082f1bcec90da784b4c303d0fd859fdfa470c140174ac3c37831f7222c386ea8",
+    "dfd74c37f415feafc5aaecf30bebc5b3927749141f2d6c43f0116fbcc8642bec",
+    "1361b6ca524b480e2c19d04a6266b53f09b9c3c07890e303de59f15a54517e7e",
+    "ee18229739315eba9a1b40d0c133e1534e3fd86e1b900c0d953040edd1e68a24",
+    "6e5c5e0ca6d78bab8cfc5c458113e41de75cebf7b0cc9542c61e091fc960d70f",
+    "974ef9cebe0cbeb2e4703088dfa610ec0f05f9c3f2d212ed0e58cdb67faa8195",
+    "920f83565ea75bde7e9973be0e1be4c7a0393b4a62f1151d099ac9c15ef86f4f",
+    "d2ea3d9c9977f6ee1a12a8a59e7aaa590c7cbd5b637f8f3f0007ec1e1773815c",
+    "9c21169e7f896fd8d1fa19621034c1e8fd593d635871e5a11073a6eacdf4a835",
+    "4710cea84613d0aba0724bebee84321f8d3139e958998e495942b7394ff6f03c",
+    "2f37940926b9e19e88a0f57161fb87264261a21a5f3d96ce08eba5002b01d6d9",
+    "0668be51101bae0ae64bc3bba975ce44e7131a5a33e1913449fb53602abf6297",
+    "bc60eeef54700fbe342452e3c1888b7353fc9a27b7db246604277876ea723d35",
+    "1bb88adb1309eab133b2e530fce7473f02b7ca94ee8a86b4da7d10a728828dba"
+  ],
+  "records": [
+    {
+      "id": "git:b02d1bab18d5332a4f686799219431af9e8319586d6fa26af861f231fc28f38a",
+      "locator": "b02d1bab18d5332a4f686799219431af9e8319586d6fa26af861f231fc28f38a",
+      "parents": [],
+      "authorDate": "2026-12-06T23:59:34+09:00",
+      "committerDate": "2026-12-06T23:59:34+09:00",
+      "author": "sejongwang",
+      "subject": "Add the Manga repository storytelling skill",
+      "body": ""
+    },
+    {
+      "id": "git:9e5300528b5f9d18605239ea7b47b92acd3539b7a098e40990e93cd459ecad15",
+      "locator": "9e5300528b5f9d18605239ea7b47b92acd3539b7a098e40990e93cd459ecad15",
+      "parents": [
+        "b02d1bab18d5332a4f686799219431af9e8319586d6fa26af861f231fc28f38a"
+      ],
+      "authorDate": "2026-12-07T00:02:35+09:00",
+      "committerDate": "2026-12-07T00:02:35+09:00",
+      "author": "sejongwang",
+      "subject": "Make Codex the primary Manga host and add ImageGen artwork",
+      "body": ""
+    },
+    {
+      "id": "git:36e811807bdeb0cbdb6ae4d0afeb8227a7fd4604586df59855304e8258210968",
+      "locator": "36e811807bdeb0cbdb6ae4d0afeb8227a7fd4604586df59855304e8258210968",
+      "parents": [
+        "9e5300528b5f9d18605239ea7b47b92acd3539b7a098e40990e93cd459ecad15"
+      ],
+      "authorDate": "2026-12-07T00:46:58+09:00",
+      "committerDate": "2026-12-07T00:46:58+09:00",
+      "author": "sejongwang",
+      "subject": "Build illustrated comics with in-place panel expansion",
+      "body": ""
+    },
+    {
+      "id": "git:077fe62c4ed4bb9d69a092cee56a93cbd6f62bc01c7c888d19d6705a88bec5ec",
+      "locator": "077fe62c4ed4bb9d69a092cee56a93cbd6f62bc01c7c888d19d6705a88bec5ec",
+      "parents": [
+        "36e811807bdeb0cbdb6ae4d0afeb8227a7fd4604586df59855304e8258210968"
+      ],
+      "authorDate": "2026-12-07T01:01:49+09:00",
+      "committerDate": "2026-12-07T01:01:49+09:00",
+      "author": "sejongwang",
+      "subject": "Check exact comic registration and review composition at reading size",
+      "body": ""
+    },
+    {
+      "id": "git:cd4911a8ac463329b5e7c613aa981c932ec92600482a8d9ab23b259042999e32",
+      "locator": "cd4911a8ac463329b5e7c613aa981c932ec92600482a8d9ab23b259042999e32",
+      "parents": [
+        "077fe62c4ed4bb9d69a092cee56a93cbd6f62bc01c7c888d19d6705a88bec5ec"
+      ],
+      "authorDate": "2026-12-07T01:34:32+09:00",
+      "committerDate": "2026-12-07T01:34:32+09:00",
+      "author": "sejongwang",
+      "subject": "docs(readme): explain Manga’s review workflow",
+      "body": ""
+    },
+    {
+      "id": "git:082f1bcec90da784b4c303d0fd859fdfa470c140174ac3c37831f7222c386ea8",
+      "locator": "082f1bcec90da784b4c303d0fd859fdfa470c140174ac3c37831f7222c386ea8",
+      "parents": [
+        "cd4911a8ac463329b5e7c613aa981c932ec92600482a8d9ab23b259042999e32"
+      ],
+      "authorDate": "2026-12-07T02:35:07+09:00",
+      "committerDate": "2026-12-07T02:35:07+09:00",
+      "author": "J1SE0K",
+      "subject": "fix: write LF and read UTF-8 explicitly so the pipeline works on Windows",
+      "body": "On Windows, text-mode writes turn \"\\n\" into \"\\r\\n\". prepare hashed the\nmetro text in memory while finish hashed the written file, so every\nfinish failed with \"The metro changed since preparation\". Pass\nnewline=\"\\n\" to every text write.\n\nReads without an encoding used the locale codec (cp949 on Korean\nWindows) and failed on UTF-8 output. Pass encoding=\"utf-8\" to those\nreads.\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>\n"
+    },
+    {
+      "id": "git:dfd74c37f415feafc5aaecf30bebc5b3927749141f2d6c43f0116fbcc8642bec",
+      "locator": "dfd74c37f415feafc5aaecf30bebc5b3927749141f2d6c43f0116fbcc8642bec",
+      "parents": [
+        "082f1bcec90da784b4c303d0fd859fdfa470c140174ac3c37831f7222c386ea8"
+      ],
+      "authorDate": "2026-12-07T03:05:00+09:00",
+      "committerDate": "2026-12-07T03:05:00+09:00",
+      "author": "J1SE0K",
+      "subject": "fix: tolerate ImageGen guide noise and correct brief, skeleton and leg kinds",
+      "body": "Handoff work item 4 (a-f):\n\na. Registration keeps each guide edge within 1px of its place and accepts\n   red within 96 per channel of #FF0000. A 2px offset or a missing edge is\n   a position error; a reddish guide outside the tolerance gets its own\n   \"off colour\" message. Only near-#FF0000 red away from every guide is\n   refused, so deep red drawing stays. Four real Codex ImageGen returns of\n   the example edition: 0/4 passed before, 4/4 pass now.\nb. In visual-first mode the brief sends an event body to face.cap, capped\n   at the visual caption limit check_script enforces (VISUAL_CAP 48).\nc/d. The skeleton shows face.cap and a {id, look} cast entry; LIMITS and\n   references/script.md give the cast format (at most two).\ne. Leg kinds are spelled with underscores in both tables; a hyphenated\n   spelling names the same kind. prepare warns about unknown kinds, and\n   references/metro.md lists every kind with its role and link.\nf. An accent that names a prop ID is drawn with the prop's name.\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>\n"
+    },
+    {
+      "id": "git:1361b6ca524b480e2c19d04a6266b53f09b9c3c07890e303de59f15a54517e7e",
+      "locator": "1361b6ca524b480e2c19d04a6266b53f09b9c3c07890e303de59f15a54517e7e",
+      "parents": [
+        "dfd74c37f415feafc5aaecf30bebc5b3927749141f2d6c43f0116fbcc8642bec"
+      ],
+      "authorDate": "2026-12-07T03:12:36+09:00",
+      "committerDate": "2026-12-07T03:12:36+09:00",
+      "author": "J1SE0K",
+      "subject": "fix: refuse a partly misdrawn guide edge and document the new registration",
+      "body": "A guide edge whose median sits in place could still have a long stretch\ndrawn far off in tolerated red; that stretch passed and stayed in the crop.\nRefuse an edge when more than 2% of the lines across it put the guide\nover 2px from its place. Report a side too short to sample instead of\nskipping it, word the colour message by what was measured, and record\neach picture's largest edge offset as guideOffsetPx instead of 0.\n\nreferences/illustration.md now describes the tolerant check, and\nreferences/metro.md no longer states the unknown-kind warning twice.\nThe four real ImageGen returns still pass.\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>\n"
+    },
+    {
+      "id": "git:ee18229739315eba9a1b40d0c133e1534e3fd86e1b900c0d953040edd1e68a24",
+      "locator": "ee18229739315eba9a1b40d0c133e1534e3fd86e1b900c0d953040edd1e68a24",
+      "parents": [
+        "1361b6ca524b480e2c19d04a6266b53f09b9c3c07890e303de59f15a54517e7e"
+      ],
+      "authorDate": "2026-12-07T03:14:08+09:00",
+      "committerDate": "2026-12-07T03:14:08+09:00",
+      "author": "J1SE0K",
+      "subject": "docs(illustration): state the registration position limits exactly",
+      "body": "Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>\n"
+    },
+    {
+      "id": "git:6e5c5e0ca6d78bab8cfc5c458113e41de75cebf7b0cc9542c61e091fc960d70f",
+      "locator": "6e5c5e0ca6d78bab8cfc5c458113e41de75cebf7b0cc9542c61e091fc960d70f",
+      "parents": [
+        "ee18229739315eba9a1b40d0c133e1534e3fd86e1b900c0d953040edd1e68a24"
+      ],
+      "authorDate": "2026-12-07T17:05:06+09:00",
+      "committerDate": "2026-12-07T17:05:06+09:00",
+      "author": "J1SE0K",
+      "subject": "feat: one lettering system with fixed role sizes and a reader check",
+      "body": "- lettering.py holds the code-point budget in one place; the brief and\n  check_script read it, and a Korean edition gets 60% of each English\n  count (Gaegu sets a Hangul syllable about 1.7 times as wide).\n- reader.css gathers every lettering role (sheet title, title, head,\n  caption, dialogue, tag, prose, label) into one family and one size\n  variable; overlay uses Gaegu for the comic's words and the system face\n  for prose and labels, two families per page.\n- reader.js no longer shrinks or grows text to fit, nor the sheet\n  header; overflowing text is clipped and reported in state().\n- check_reader.py (with measure_reader.cjs over the DevTools protocol)\n  measures the built reader in a headless Chromium and fails clipped\n  cells, mixed sizes within a role, more than two families, and reading\n  text under 12 px at page fit in a 1280 x 800 viewport.\n- artwork prepare defaults to --lettering overlay; integrated prompts\n  state one pixel size per role.\n- The lettering band estimate counts wide characters by their width.\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>\n"
+    },
+    {
+      "id": "git:974ef9cebe0cbeb2e4703088dfa610ec0f05f9c3f2d212ed0e58cdb67faa8195",
+      "locator": "974ef9cebe0cbeb2e4703088dfa610ec0f05f9c3f2d212ed0e58cdb67faa8195",
+      "parents": [
+        "6e5c5e0ca6d78bab8cfc5c458113e41de75cebf7b0cc9542c61e091fc960d70f"
+      ],
+      "authorDate": "2026-12-07T17:15:22+09:00",
+      "committerDate": "2026-12-07T17:15:22+09:00",
+      "author": "J1SE0K",
+      "subject": "fix: keep drawn bands, check opened cuts, and fit generated subtitles",
+      "body": "- The sheet stores each picture's lettering band; ingest keeps it in the\n  manifest and build_reader reuses it, falling back to the drawn aspect\n  for older editions, so a new estimate never squeezes imported art.\n- check_reader compares role sizes and the 12 px floor over the page-fit\n  cells and the children of every opened cut, per viewport; the header\n  is reported once.\n- The generated subtitle keeps to one line with an ellipsis and a\n  tooltip, so only an authored title can overflow the header.\n- check_script treats a non-string lang as unset instead of crashing.\n- measure_reader times out each DevTools reply and the whole run, and\n  cleans up the browser on every exit; check_reader needs Node.js 22 and\n  refuses a named browser that does not exist.\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>\n"
+    },
+    {
+      "id": "git:1077280bab7fdfd8fe37e3f02ed1776651277f5b6953352a682c1c5ea966023b",
+      "locator": "1077280bab7fdfd8fe37e3f02ed1776651277f5b6953352a682c1c5ea966023b",
+      "parents": [
+        "082f1bcec90da784b4c303d0fd859fdfa470c140174ac3c37831f7222c386ea8"
+      ],
+      "authorDate": "2026-12-07T16:36:46+09:00",
+      "committerDate": "2026-12-07T16:36:46+09:00",
+      "author": "J1SE0K",
+      "subject": "feat: check every commit-like source against the Git index and repository",
+      "body": "Handoff work item 2:\n\n1. With a Git index, every locator that looks like a commit ID (7-64 hex\n   digits, optional git: prefix) is checked whatever its kind. An\n   abbreviated ID becomes the full ID only when exactly one indexed\n   commit starts with it.\n2. A :path must exist in that commit and a :path#Lm-Ln range must fit\n   the file. This needs prepare --repository <checkout>; without it a\n   path locator is refused. The repository must contain the index head.\n3. A commit source's excerpt is compared with the commit message, and\n   with the diff and the named file when the repository is given. A\n   mismatch is a warning; excerptTruncated ignores a trailing ellipsis.\n4. compile_metro reports every source problem in one error.\n5. The example draft cites a git source; references/metro.md documents\n   source kinds and locator formats; SKILL.md passes --repository.\n6. A source url must be http(s) with a host. Checked commit sources are\n   marked verified, and the reader labels other linked sources as not\n   checked against the host.\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>\n"
+    },
+    {
+      "id": "git:b8f0788869a0e4209c3323efee8476927a12c37ade1578da4fb00bbc1d6decdd",
+      "locator": "b8f0788869a0e4209c3323efee8476927a12c37ade1578da4fb00bbc1d6decdd",
+      "parents": [
+        "1077280bab7fdfd8fe37e3f02ed1776651277f5b6953352a682c1c5ea966023b"
+      ],
+      "authorDate": "2026-12-07T16:42:19+09:00",
+      "committerDate": "2026-12-07T16:42:19+09:00",
+      "author": "J1SE0K",
+      "subject": "fix: check the repository up front and label every source link unchecked",
+      "body": "Review fixes for the source checks:\n- A --repository that lacks the Git index head is reported once, up front,\n  even when no locator names a path; the cause of a Git failure is named.\n- A path must name a file (blob), not a directory; the line count read is\n  guarded; git show runs with --no-textconv.\n- Excerpt warnings collected before a compile error are still printed.\n- Links are never compared with their hosts, so the reader labels every\n  source link as not checked, whatever the commit check found.\n- Tests cover a wrong repository, a directory path and an ambiguous prefix.\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>\n"
+    },
+    {
+      "id": "git:920f83565ea75bde7e9973be0e1be4c7a0393b4a62f1151d099ac9c15ef86f4f",
+      "locator": "920f83565ea75bde7e9973be0e1be4c7a0393b4a62f1151d099ac9c15ef86f4f",
+      "parents": [
+        "974ef9cebe0cbeb2e4703088dfa610ec0f05f9c3f2d212ed0e58cdb67faa8195",
+        "b8f0788869a0e4209c3323efee8476927a12c37ade1578da4fb00bbc1d6decdd"
+      ],
+      "authorDate": "2026-12-07T21:26:24+09:00",
+      "committerDate": "2026-12-07T21:26:24+09:00",
+      "author": "J1SE0K",
+      "subject": "Merge remote-tracking branch 'origin/feat/source-verification' into feat/requests-example",
+      "body": "# Conflicts:\n#\t.agents/skills/manga/SKILL.md\n"
+    },
+    {
+      "id": "git:d2ea3d9c9977f6ee1a12a8a59e7aaa590c7cbd5b637f8f3f0007ec1e1773815c",
+      "locator": "d2ea3d9c9977f6ee1a12a8a59e7aaa590c7cbd5b637f8f3f0007ec1e1773815c",
+      "parents": [
+        "920f83565ea75bde7e9973be0e1be4c7a0393b4a62f1151d099ac9c15ef86f4f"
+      ],
+      "authorDate": "2026-12-07T21:34:32+09:00",
+      "committerDate": "2026-12-07T21:34:32+09:00",
+      "author": "J1SE0K",
+      "subject": "fix(artwork): store job and manifest paths with forward slashes",
+      "body": "image-jobs.json and the art manifest held Windows separators when\nprepared on Windows, so a committed edition could not be ingested or\nbuilt on macOS or Linux.\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>\n"
+    },
+    {
+      "id": "git:9c21169e7f896fd8d1fa19621034c1e8fd593d635871e5a11073a6eacdf4a835",
+      "locator": "9c21169e7f896fd8d1fa19621034c1e8fd593d635871e5a11073a6eacdf4a835",
+      "parents": [
+        "d2ea3d9c9977f6ee1a12a8a59e7aaa590c7cbd5b637f8f3f0007ec1e1773815c"
+      ],
+      "authorDate": "2026-12-07T21:34:32+09:00",
+      "committerDate": "2026-12-07T21:34:32+09:00",
+      "author": "J1SE0K",
+      "subject": "docs(examples): add a psf/requests edition built from Git records",
+      "body": "Range v2.25.1..v2.27.0: how a Session.send proxy change in 2.26.0\nstarted stripping Proxy-Authorization and how 2.27.0 restored it.\nMetro, git index, script parts, frames and ImageGen sheets are\nincluded; the six ImageGen jobs are still to be drawn, so the reader\nis the script draft for now.\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>\n"
+    },
+    {
+      "id": "git:4710cea84613d0aba0724bebee84321f8d3139e958998e495942b7394ff6f03c",
+      "locator": "4710cea84613d0aba0724bebee84321f8d3139e958998e495942b7394ff6f03c",
+      "parents": [
+        "9c21169e7f896fd8d1fa19621034c1e8fd593d635871e5a11073a6eacdf4a835"
+      ],
+      "authorDate": "2026-12-07T21:41:13+09:00",
+      "committerDate": "2026-12-07T21:41:13+09:00",
+      "author": "J1SE0K",
+      "subject": "fix(examples): keep requests scenes within their sources and read old manifests",
+      "body": "Review fixes: the header-stripped scenes no longer show the proxy\nrefusing the request, which the Git records do not state; the redirect\npath and the pre-change send line get their own sources; the strip\nsource covers the credential re-read. build_reader accepts a manifest\nwritten with Windows separators before paths were stored with \"/\".\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>\n"
+    },
+    {
+      "id": "git:2f37940926b9e19e88a0f57161fb87264261a21a5f3d96ce08eba5002b01d6d9",
+      "locator": "2f37940926b9e19e88a0f57161fb87264261a21a5f3d96ce08eba5002b01d6d9",
+      "parents": [
+        "4710cea84613d0aba0724bebee84321f8d3139e958998e495942b7394ff6f03c"
+      ],
+      "authorDate": "2026-12-07T21:44:46+09:00",
+      "committerDate": "2026-12-07T21:44:46+09:00",
+      "author": "J1SE0K",
+      "subject": "fix(examples): point the redirect source at its line and name the proxy URL",
+      "body": "Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>\n"
+    },
+    {
+      "id": "git:0668be51101bae0ae64bc3bba975ce44e7131a5a33e1913449fb53602abf6297",
+      "locator": "0668be51101bae0ae64bc3bba975ce44e7131a5a33e1913449fb53602abf6297",
+      "parents": [
+        "2f37940926b9e19e88a0f57161fb87264261a21a5f3d96ce08eba5002b01d6d9"
+      ],
+      "authorDate": "2026-12-07T22:55:57+09:00",
+      "committerDate": "2026-12-07T22:55:57+09:00",
+      "author": "J1SE0K",
+      "subject": "docs(examples): illustrate the requests edition and show it in the README",
+      "body": "All six ImageGen jobs drawn with Codex's built-in image_gen through\ncodex exec and imported; two jobs were redrawn after the composed\nreview (colour fills, a small subject and a red residue). The review\nrecord, a page image and a GIF of opening cuts and their Sources are\nincluded, and the main README now leads with them.\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>\n"
+    },
+    {
+      "id": "git:bc60eeef54700fbe342452e3c1888b7353fc9a27b7db246604277876ea723d35",
+      "locator": "bc60eeef54700fbe342452e3c1888b7353fc9a27b7db246604277876ea723d35",
+      "parents": [
+        "0668be51101bae0ae64bc3bba975ce44e7131a5a33e1913449fb53602abf6297"
+      ],
+      "authorDate": "2026-12-08T01:50:36+09:00",
+      "committerDate": "2026-12-08T01:50:36+09:00",
+      "author": "J1SE0K",
+      "subject": "fix(reader): letter route titles on drawn covers and redraw the requests covers",
+      "body": "Drawn covers of the root, chapters and routes replaced their head along\nwith the body, so the page-fit view showed two pictures with no title.\nframe_tree now keeps the head as the cover's only letter, the reader\nletters it in the band, and art_sheets/build_reader size that band from\nthe sheet font so the title fits at the reader's head size.\n\nThe requests cut_root sheet was regenerated with the taller bands and\nredrawn: route titles show at page fit and the badge now sits in the\ntray only at the end of the regression line. README media, review\nscreenshots and REVIEW.md are updated.\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>\n"
+    },
+    {
+      "id": "git:1bb88adb1309eab133b2e530fce7473f02b7ca94ee8a86b4da7d10a728828dba",
+      "locator": "1bb88adb1309eab133b2e530fce7473f02b7ca94ee8a86b4da7d10a728828dba",
+      "parents": [
+        "bc60eeef54700fbe342452e3c1888b7353fc9a27b7db246604277876ea723d35"
+      ],
+      "authorDate": "2026-12-08T23:24:07+09:00",
+      "committerDate": "2026-12-08T23:24:07+09:00",
+      "author": "sejongwang",
+      "subject": "feat(manga): in-place zoom reader, layout gates, and story-first script rules (#6)",
+      "body": "Opening a cut now splits it in place inside its own rectangle, with\nneighbours dimmed as context, dynamic zoom and focused reading on phones.\nCut size follows grade and emphasis: a higher grade is drawn visibly larger,\nevery split uses a ratio from the cut dictionary, and frames that bend the\ndictionary's shape limits keep every cut drawable.\n\n- Gates: check_invariants.py (metro loss, art cloning, tiling, Z-order, size\n  by grade, dead bands; --art for a custom artwork folder) and\n  check_reader.py (real clicks at five viewports, 16 px minimum, clipping,\n  HUD overlap).\n- Lettering: one budget in lettering.py and per-cut caption capacity.\n- Artwork identity: drawings are tied to a fingerprint of what their sheets\n  were told to draw. Text and citation edits keep artwork and cut\n  rectangles; a changed picture direction, integrated wording, authored\n  grade, or another script's run is refused. Artwork from earlier editions\n  is recognised through script-fingerprints.json.\n- Script rules: captions bridge from the previous cut, a route introduces a\n  term before the change to it, talk cuts may explain by question and\n  answer, cover dialogue is cited and cast like event dialogue, and a\n  crowded first page is grouped into chapters.\n- Covers: finish fails a cover that cannot hold one sentence, repeats its\n  heading, or is blank.\n- Art prompt: one flat single-weight line style on every sheet.\n- Examples: examples/black (psf/black 21.12b0..22.1.0, generated from a\n  four-line request) leads the README; examples/requests is redrawn for the\n  in-place reader.\n\n238 tests pass. Four adversarial review rounds proved 51 findings by running\nthe packaged commands; the fixes, each a failing test followed by its fix,\nare in the commit history of pull request #6.\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>\n"
+    }
+  ],
+  "summary": {
+    "totalCommits": 21,
+    "firstParentCommits": 19,
+    "mergeCommits": 1,
+    "nonMergeCommits": 20,
+    "span": {
+      "firstSha": "b02d1bab18d5332a4f686799219431af9e8319586d6fa26af861f231fc28f38a",
+      "firstDate": "2026-12-06T23:59:34+09:00",
+      "lastSha": "1bb88adb1309eab133b2e530fce7473f02b7ca94ee8a86b4da7d10a728828dba",
+      "lastDate": "2026-12-08T23:24:07+09:00"
+    },
+    "authors": [
+      {
+        "author": "J1SE0K",
+        "commits": 15,
+        "mergeCommits": 1,
+        "topPaths": [
+          ".agents/skills",
+          "tests",
+          "examples/requests",
+          "README.md",
+          "examples"
+        ],
+        "subjectPrefixes": [
+          "fix",
+          "docs",
+          "feat",
+          "merge"
+        ]
+      },
+      {
+        "author": "sejongwang",
+        "commits": 6,
+        "mergeCommits": 0,
+        "topPaths": [
+          "README.md",
+          "tests",
+          ".agents/skills",
+          ".claude/skills",
+          ".gitignore"
+        ],
+        "subjectPrefixes": [
+          "add",
+          "docs",
+          "feat"
+        ]
+      }
+    ],
+    "milestones": [
+      {
+        "sha": "b02d1bab18d5",
+        "date": "2026-12-06T23:59:34+09:00",
+        "author": "sejongwang",
+        "merge": false,
+        "subject": "Add the Manga repository storytelling skill"
+      },
+      {
+        "sha": "9e5300528b5f",
+        "date": "2026-12-07T00:02:35+09:00",
+        "author": "sejongwang",
+        "merge": false,
+        "subject": "Make Codex the primary Manga host and add ImageGen artwork"
+      },
+      {
+        "sha": "36e811807bde",
+        "date": "2026-12-07T00:46:58+09:00",
+        "author": "sejongwang",
+        "merge": false,
+        "subject": "Build illustrated comics with in-place panel expansion"
+      },
+      {
+        "sha": "cd4911a8ac46",
+        "date": "2026-12-07T01:34:32+09:00",
+        "author": "sejongwang",
+        "merge": false,
+        "subject": "docs(readme): explain Manga’s review workflow"
+      },
+      {
+        "sha": "082f1bcec90d",
+        "date": "2026-12-07T02:35:07+09:00",
+        "author": "J1SE0K",
+        "merge": false,
+        "subject": "fix: write LF and read UTF-8 explicitly so the pipeline works on Windows"
+      },
+      {
+        "sha": "dfd74c37f415",
+        "date": "2026-12-07T03:05:00+09:00",
+        "author": "J1SE0K",
+        "merge": false,
+        "subject": "fix: tolerate ImageGen guide noise and correct brief, skeleton and leg kinds"
+      },
+      {
+        "sha": "1361b6ca524b",
+        "date": "2026-12-07T03:12:36+09:00",
+        "author": "J1SE0K",
+        "merge": false,
+        "subject": "fix: refuse a partly misdrawn guide edge and document the new registration"
+      },
+      {
+        "sha": "6e5c5e0ca6d7",
+        "date": "2026-12-07T17:05:06+09:00",
+        "author": "J1SE0K",
+        "merge": false,
+        "subject": "feat: one lettering system with fixed role sizes and a reader check"
+      },
+      {
+        "sha": "974ef9cebe0c",
+        "date": "2026-12-07T17:15:22+09:00",
+        "author": "J1SE0K",
+        "merge": false,
+        "subject": "fix: keep drawn bands, check opened cuts, and fit generated subtitles"
+      },
+      {
+        "sha": "920f83565ea7",
+        "date": "2026-12-07T21:26:24+09:00",
+        "author": "J1SE0K",
+        "merge": true,
+        "subject": "Merge remote-tracking branch 'origin/feat/source-verification' into feat/requests-example"
+      },
+      {
+        "sha": "d2ea3d9c9977",
+        "date": "2026-12-07T21:34:32+09:00",
+        "author": "J1SE0K",
+        "merge": false,
+        "subject": "fix(artwork): store job and manifest paths with forward slashes"
+      },
+      {
+        "sha": "9c21169e7f89",
+        "date": "2026-12-07T21:34:32+09:00",
+        "author": "J1SE0K",
+        "merge": false,
+        "subject": "docs(examples): add a psf/requests edition built from Git records"
+      },
+      {
+        "sha": "4710cea84613",
+        "date": "2026-12-07T21:41:13+09:00",
+        "author": "J1SE0K",
+        "merge": false,
+        "subject": "fix(examples): keep requests scenes within their sources and read old manifests"
+      },
+      {
+        "sha": "2f37940926b9",
+        "date": "2026-12-07T21:44:46+09:00",
+        "author": "J1SE0K",
+        "merge": false,
+        "subject": "fix(examples): point the redirect source at its line and name the proxy URL"
+      },
+      {
+        "sha": "0668be51101b",
+        "date": "2026-12-07T22:55:57+09:00",
+        "author": "J1SE0K",
+        "merge": false,
+        "subject": "docs(examples): illustrate the requests edition and show it in the README"
+      },
+      {
+        "sha": "bc60eeef5470",
+        "date": "2026-12-08T01:50:36+09:00",
+        "author": "J1SE0K",
+        "merge": false,
+        "subject": "fix(reader): letter route titles on drawn covers and redraw the requests covers"
+      },
+      {
+        "sha": "1bb88adb1309",
+        "date": "2026-12-08T23:24:07+09:00",
+        "author": "sejongwang",
+        "merge": false,
+        "subject": "feat(manga): in-place zoom reader, layout gates, and story-first script rules (#6)"
+      }
+    ]
+  }
+}
