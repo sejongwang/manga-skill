@@ -142,9 +142,10 @@ class DrawnLayoutTest(unittest.TestCase):
             html = self.assert_layout_kept(edition, before, edit)
             self.assertIn(caption, html)
 
-    def test_citing_another_fact_keeps_which_scene_is_large(self):
-        # The station's two scenes share one grade, so the build promotes the one citing more facts; a fresh
-        # layout after the new citation would swap which scene is large under the drawn art.
+    def tied_scenes(self):
+        """A drawn edition whose partial-file station has two scenes of one grade, and a way to edit that event.
+        The build promotes the scene citing more facts, so a fresh layout after a new citation would swap which scene
+        is large under the drawn art."""
         edition = test_lettering.Edition(self)
         edition.pipe.prepare()
         edition.pipe.write_parts()
@@ -165,8 +166,23 @@ class DrawnLayoutTest(unittest.TestCase):
         self.assertTrue(before["pictures"])
         self.assertEqual([before["nodes"][f"cut:event:partial-file/beat{i}"]["grade"] for i in (0, 1)],
                          ["large", "medium"])
-        self.assert_layout_kept(out, before, lambda: edit_parts(
+        return edition, before, edit_parts
+
+    def test_citing_another_fact_keeps_which_scene_is_large(self):
+        edition, before, edit_parts = self.tied_scenes()
+        self.assert_layout_kept(edition.out, before, lambda: edit_parts(
             lambda event: event["beats"][1]["facts"].append("source:partial-report")))
+
+    def test_a_citation_and_a_metro_coverage_edit_keep_which_scene_is_large(self):
+        # Preparing again for the coverage prose records the new metro's hash in the plan.
+        edition, before, edit_parts = self.tied_scenes()
+
+        def edit():
+            edit_parts(lambda event: event["beats"][1]["facts"].append("source:partial-report"))
+            edition.pipe.draft["coverage"]["examined"] = "The patch note and test report were both reviewed."
+            edition.pipe.prepare()
+
+        self.assert_layout_kept(edition.out, before, edit)
 
     def test_geometry_right_after_finish_reports_the_current_words_on_the_drawn_layout(self):
         edition = test_lettering.Edition(self)
