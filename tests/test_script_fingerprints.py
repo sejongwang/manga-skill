@@ -23,6 +23,27 @@ class ScriptFingerprintsTest(unittest.TestCase):
                 ed.run("manga.py", "prepare", "--draft", ed.pipe.draft_path, "--out", edition)
                 self.assertTrue((edition / name).is_file())
 
+    def test_artwork_named_by_its_script_file_survives_planning_outputs_replaced_before_finish(self):
+        ed = test_lettering.Edition(self)
+        ed.script("en")
+        art = ed.illustrate()
+        # A run from before visual fingerprints names only the script file it was drawn from.
+        for name in ("art/manifest.json", "image-jobs.json", "frames.json"):
+            doc = read(art / name)
+            doc.pop("visualScriptSha256", None)
+            doc.pop("layoutFingerprint", None)
+            write(art / name, doc)
+        # A separate planning pass over coverage prose supplies the replacement plan, metro and scaffold.
+        ed.pipe.draft["coverage"]["examined"] = "Reviewed the same source records again."
+        elsewhere = ed.pipe.root / "replacements"
+        draft = ed.pipe.root / "edited-draft.json"
+        write(draft, ed.pipe.draft)
+        ed.run("manga.py", "prepare", "--draft", draft, "--out", elsewhere)
+        for name in ("placement-plan.json", "development-metro.json", "script.scaffold.json"):
+            shutil.copy2(elsewhere / name, ed.out / name)
+        ed.run("manga.py", "finish", "--out", ed.out)
+        ed.run("build_reader.py", "--edition", ed.out, "--require-art")
+
 
 if __name__ == "__main__":
     unittest.main()
