@@ -326,11 +326,14 @@ const goButton = (parent, text, id, cls) => {
 // An illustrated cover of the root, a route, a chapter or a group letters its head above its caption, so no cover
 // is silent.
 const COVERS = new Set(['root', 'route', 'chapter', 'group']);
+// A cover with no caption of its own shows its question instead. That stand-in is "spare": shown whole when it fits,
+// else left out (the opened cut still asks it), never clipped.
+const spare = (c, text) => text && (text === c.routeQuestion || text === c.question) ? ' spare' : '';
 function drawPicture(b, c, n) {
-  const L = letterBand(b);
+  const L = letterBand(b), cover = COVERS.has(n.node.kind);
   addTag(L, c.tag);
-  if (COVERS.has(n.node.kind) && c.head && c.head !== c.cap) h('h2', 'head', c.head, L);
-  if (c.cap || (n.node.kind === 'link' && c.head)) h('p', 'cap', c.cap || c.head, L);
+  if (cover && c.head && c.head !== c.cap) h('h2', 'head', c.head, L);
+  if (c.cap || (n.node.kind === 'link' && c.head)) h('p', 'cap' + (cover ? spare(c, c.cap) : ''), c.cap || c.head, L);
   if (c.beat === 'talk') {
     const say = (c.lines || []).map(l => h('p', 'say who' + l.who, l.say, b));
     n.talk = {say, tails: mkEl('svg', 'tails', b)};
@@ -338,13 +341,13 @@ function drawPicture(b, c, n) {
 }
 // What a cell shows, by kind (contracts.md section 7, "cell by kind").
 const DRAW = {
-  root: (b, c) => { h('h2', 'head big', c.head, b); if (c.body) h('p', 'body', c.body, b); },
+  root: (b, c) => { h('h2', 'head big', c.head, b); if (c.body) h('p', 'body' + spare(c, c.body), c.body, b); },
   chapter: (b, c) => {
-    h('h2', 'head big', c.head, b); if (c.body) h('p', 'body', c.body, b);
+    h('h2', 'head big', c.head, b); if (c.body) h('p', 'body' + spare(c, c.body), c.body, b);
     const ul = h('ul', 'routes', null, b);
     (c.routes || []).forEach(r => { const li = h('li', null, null, ul); const sw = h('i', 'sw', null, li); sw.style.background = r.color || 'var(--ink)'; h('b', null, r.title, li); if (r.question) h('span', null, r.question, li); });
   },
-  route: (b, c) => { h('h2', 'head', c.head, b); if (c.body) h('p', 'body', c.body, b); addMetro(b, c); },
+  route: (b, c) => { h('h2', 'head', c.head, b); if (c.body) h('p', 'body' + spare(c, c.body), c.body, b); addMetro(b, c); },
   event: (b, c) => {
     addTag(b, c.tag); const L = h('div', 'letter', null, b); h('p', 'lead', c.head, L); if (c.body) h('p', null, c.body, L);
   },
@@ -498,10 +501,14 @@ function layoutCell(C, n, T, fw) {
     (el.classList.contains('side-left') ? C.band.offsetWidth >= PX * 2.7 : C.band.offsetHeight >= PX * 1.7);
   el.style.fontSize = PX + 'px';
   // Extras (a transfer card's context lines) give way, the last first and line by line, before a cut counts as
-  // clipped; then a picture cell's band grows; then code-drawn chrome gives way, never a writer's words: a station
-  // strip drops its connector and date rows, then goes (the opened route shows its stations). True when it fits.
+  // clipped; then a picture cell's band grows; then what no writer can shorten gives way, never a writer's words: a
+  // station strip drops its connector and date rows, then goes (the opened route shows its stations); a chapter's
+  // list of routes drops their questions, then goes; a cover's stand-in question goes. True when the cell fits.
   const extras = [...C.body.querySelectorAll('.extra')].reverse();
-  const chrome = metro ? [() => metro.classList.add('lean'), () => { metro.hidden = true; }] : [];
+  const list = C.body.querySelector('.routes'), asks = list ? [...list.querySelectorAll('li span')] : [];
+  const spares = [...C.body.querySelectorAll('.spare')], hide = es => () => es.forEach(e => { e.hidden = true; });
+  const chrome = [...(metro ? [() => metro.classList.add('lean'), hide([metro])] : []), ...(asks.length ? [hide(asks)] : []),
+    ...(list ? [hide([list])] : []), ...spares.map(e => hide([e]))];
   const grow = () => {
     if (ok()) return true;
     if (C.band) for (let s = base + LETTER_STEP; s <= Math.max(LETTER_MAX, base) + 1e-9; s += LETTER_STEP) { setLetter(+s.toFixed(3)); if (ok()) return true; }
@@ -510,7 +517,8 @@ function layoutCell(C, n, T, fw) {
   };
   const settle = () => {
     extras.forEach(e => { e.classList.remove('clamp'); e.style.webkitLineClamp = ''; e.hidden = false; });
-    if (metro) { metro.classList.remove('lean'); metro.hidden = false; }
+    if (metro) metro.classList.remove('lean');
+    [metro, list, ...asks, ...spares].forEach(e => { if (e) e.hidden = false; });
     setLetter(base);
     if (ok() || extras.some(e => shed(e, 0, ok))) return true;
     return grow() || chrome.some(give => { give(); return grow(); });

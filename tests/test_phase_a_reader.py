@@ -602,7 +602,7 @@ class RealClickGateTest(unittest.TestCase):
     def test_an_opened_cut_that_keeps_its_face_fails_the_gate(self):
         problems = self.mutant(
             "face.html",
-            "if (!kids.length || o < .995) { const n = cutOf(node); emit(n, a * faceAlpha(o) * dimOf(n, isDim(node) ? 1 : 0), e, now); }",
+            "if (!kids.length || o < .995) { const n = cutOf(node); emit(n, a * (kids.length ? faceAlpha(o) : 1) * dimOf(n, isDim(node) ? 1 : 0), e, now); }",
             "if (node !== ROOT) { const n = cutOf(node); emit(n, a * dimOf(n, isDim(node) ? 1 : 0), e, now); }",
             [(1280, 800)])
         self.assertTrue(any("face of an opened cut stays on screen" in line for line in problems), problems)

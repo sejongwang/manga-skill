@@ -109,15 +109,25 @@ def plan_frames(edition, plan, script, saved=None):
     return frames, by_id
 
 
+COVER_KINDS = ("root", "route", "chapter", "group")
+
+
 def cut_capacity(frames, node, lang):
-    """Caption code points the cut's sheet box holds after its depth badge and date tag take their room."""
-    box = sheet_box(frames, node)
+    """Caption code points the cut holds in the reader, drawn or not, after its badge, tag, heading, connection chip
+    and dialogue take their room (lettering.caption_capacity)."""
+    box, panel = sheet_box(frames, node), frames["panels"][node]
+    kind = panel.get("kind")
+    # a station's face and a connected station lead with a heading when they have no picture; a scene does not
+    lead = kind == "link" or (kind == "pic" and "/" not in node)
+    linked = kind == "link" or any(other.get("goto") == node for other in frames["panels"].values())
     return caption_capacity(box[2], box[3], lang=lang, has_badge=bool(frames["nodes"][node].get("kids")),
-                            has_tag=bool(frames["panels"][node].get("tag")))
+                            has_tag=bool(panel.get("tag")), head=panel.get("head") or "", cover=kind in COVER_KINDS,
+                            lead=lead, title=kind in ("root", "chapter"), has_chip=linked,
+                            lines=[line["say"] for line in panel.get("dialogue", [])])
 
 
 def cover_room_problems(frames, lang):
-    """One line for each route or chapter cover too small to letter a one-sentence caption."""
+    """One line for each route or chapter cover too small to letter a one-sentence caption beside its title."""
     need = scaled(COVER_ROOM, lang)
     rooms = {node: cut_capacity(frames, node, lang) for node, panel in sorted(frames["panels"].items())
              if panel.get("kind") in ("route", "chapter")}

@@ -116,8 +116,8 @@ class StoryFixesTest(unittest.TestCase):
 
         editorial = self.pipe.root / "editorial.json"
         write(editorial, {"schema": "manga/metro-placement-editorial/v1", "chapters": [
-            {"id": "files", "routes": ["export", "verification", "sync"]},
-            {"id": "app", "routes": ["search", "themes", "backup"]}]})
+            {"id": "files", "routes": ["export", "verification"]}, {"id": "edits", "routes": ["sync", "search"]},
+            {"id": "app", "routes": ["themes", "backup"]}]})
         self.assertNotIn("too crowded", self.pipe.prepare("--editorial", editorial))
 
     def test_prepare_still_writes_briefs_when_no_layout_can_be_tried_yet(self):
