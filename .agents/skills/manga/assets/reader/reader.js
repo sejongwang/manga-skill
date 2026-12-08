@@ -326,8 +326,9 @@ const goButton = (parent, text, id, cls) => {
 // An illustrated cover of the root, a route, a chapter or a group letters its head above its caption, so no cover
 // is silent.
 const COVERS = new Set(['root', 'route', 'chapter', 'group']);
-// A cover with no caption of its own shows its question instead. That stand-in is "spare": shown whole when it fits,
-// else left out (the opened cut still asks it), never clipped.
+// A cover with no caption of its own shows its question instead, and a station whose picture is missing shows its
+// summary. That stand-in is "spare": shown whole when it fits, else left out (the opened cut still asks the question,
+// the sources still hold the summary), never clipped.
 const spare = (c, text) => text && (text === c.routeQuestion || text === c.question) ? ' spare' : '';
 function drawPicture(b, c, n) {
   const L = letterBand(b), cover = COVERS.has(n.node.kind);
@@ -349,7 +350,7 @@ const DRAW = {
   },
   route: (b, c) => { h('h2', 'head', c.head, b); if (c.body) h('p', 'body' + spare(c, c.body), c.body, b); addMetro(b, c); },
   event: (b, c) => {
-    addTag(b, c.tag); const L = h('div', 'letter', null, b); h('p', 'lead', c.head, L); if (c.body) h('p', null, c.body, L);
+    addTag(b, c.tag); const L = h('div', 'letter', null, b); h('p', 'lead', c.head, L); if (c.body) h('p', c.body === c.cap ? null : 'spare', c.body, L);
   },
   beat: (b, c, n) => {
     addTag(b, c.tag);
