@@ -184,6 +184,17 @@ class DrawnLayoutTest(unittest.TestCase):
 
         self.assert_layout_kept(edition.out, before, edit)
 
+    def test_writing_the_grade_of_a_promoted_scene_refuses_the_art_drawn_for_its_promotion(self):
+        # The build promoted the first scene to large; the author now fixes it at medium, so the second scene takes
+        # the focus and a fresh layout draws the first one smaller than its art.
+        edition, _, edit_parts = self.tied_scenes()
+        edit_parts(lambda event: event["beats"][0].update(grade="medium"))
+        run("manga.py", "finish", "--out", edition.out)
+        for flags in ((), ("--rebuild-frames",)):
+            with self.subTest(build=flags):
+                result = run("build_reader.py", "--edition", edition.out, "--require-art", *flags, status=2)
+                self.assertIn("different script", result.stderr)
+
     def test_geometry_right_after_finish_reports_the_current_words_on_the_drawn_layout(self):
         edition = test_lettering.Edition(self)
         edition.script("en")
