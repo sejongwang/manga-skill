@@ -7,8 +7,9 @@
 // Rank dictionary frames on that stage, then map the winner's cuts into the parent's world box.
 // Grade order, then a visible size step between differently graded siblings, come first. The dictionary's frames
 // keep every cell within its leaf aspect; only when none of them draws a higher grade larger does a frame its
-// grammar writes beyond those bounds compete, the least stretched first. Requested emphasis, grade distance and
-// marks precede the softer art shape and dictionary shape/neighbor costs.
+// grammar writes beyond those bounds compete, the least stretched first, and only one that leaves each cut's art
+// under its lettering at least the dictionary's smallest cell. Requested emphasis, grade distance and marks precede
+// the softer art shape and dictionary shape/neighbor costs.
 
 const fs = require('fs');
 const path = require('path');
@@ -48,8 +49,8 @@ function loadDictionary(dir = DICT_DIR, stage = null) {
   const ctx = vm.createContext({ module: { exports: {} } });
   vm.runInContext(src, ctx, { filename: 'layout-logic.js' });
   const L = ctx.module.exports;
-  // The ratio table and the leaf aspect bounds are not exported, so read them from the same scope.
-  const K = vm.runInContext('({RAT, AMIN, AMAX})', ctx);
+  // The ratio table, the leaf aspect bounds and the smallest cell are not exported, so read them from the same scope.
+  const K = vm.runInContext('({RAT, AMIN, AMAX, IN_MINW, IN_MINH})', ctx);
   const legal = (code) => L.cellsOf(code, L.PW, L.PH, L.PG[0]).every(([, , w, h]) => w / h >= K.AMIN && w / h <= K.AMAX);
   const seeds = JSON.parse(fs.readFileSync(path.join(dir, 'seeds.json'), 'utf8')).filter((code) => !stage || legal(code)).map((code) => L.build(code));
   return { L, K, seeds, types: new Set(L.TYPES.map((t) => t.id)), built: new Map(), dir, stage, stages: new Map() };
@@ -108,9 +109,10 @@ function nestingViolations(tpl, parentDir = null, out = []) {
 // aspect limits: ratios from RAT, a split never nests the same direction, inside a column split only the last cell
 // holds stacked rows) whose cells, drawn on L's page with its gutters as cutCells draws them, show every cut graded
 // above a sibling more than TIE_SHARE times its area. With `groups`, [first, last] leaf ranges, only frames in which
-// every group is one subtree. Walked depth first in reading order, a branch dropped as soon as a placed cell or a
-// split breaks that; stops after `limit` frames or `budget` placed cells.
-function separatingFrames(grades, L, RAT, limit = 2000, budget = 4e6, groups = []) {
+// every group is one subtree; with `room(i, cell)`, only frames whose every drawn cell it accepts. Walked depth first
+// in reading order, a branch dropped as soon as a placed cell or a split breaks that; stops after `limit` frames or
+// `budget` placed cells.
+function separatingFrames(grades, L, RAT, limit = 2000, budget = 4e6, groups = [], room = () => true) {
   const out = [], areas = [], gap = pageGap(L);
   const fits = () => {
     const j = areas.length - 1, s = areas[j];
@@ -129,6 +131,7 @@ function separatingFrames(grades, L, RAT, limit = 2000, budget = 4e6, groups = [
     if (n === 1) {
       budget--;
       const c = vis(R);
+      if (!room(areas.length, c)) return;
       areas.push(c.w * c.h);
       if (fits()) yield 'L';
       areas.pop();
@@ -350,6 +353,10 @@ function chooseFrame(dict, bands, bandGrades, requested = null, wants = [], neig
   const target = bands.flat(), shared = shares.flat(), k = target.length;
   if (k === 0) return null;
   const gap = pageGap(L);
+  // A frame beyond the leaf aspect may squeeze a cut the dictionary would never draw. It competes only if the art each
+  // cut keeps under its lettering is at least the dictionary's smallest cell, IN_MINW x IN_MINH on this stage; a sheet
+  // draws a stage at 2.5 px a unit or more, which leaves that art well over the 32 px art_sheets paints into.
+  const room = (i, c) => c.w >= K.IN_MINW && c.h * (1 - letteringShare(c.w, c.h, wants[i] && wants[i].letters)) >= K.IN_MINH;
   const shapeOff = wants.some((want) => want.shape !== 'any')
     ? (cells) => cells.reduce((s, c, i) => s + (wants[i] ? shapePenalty(wants[i].shape, artAspect(round4(c.w), round4(c.h), wants[i].letters)) : 0), 0)
     : () => 0;
@@ -436,9 +443,10 @@ function chooseFrame(dict, bands, bandGrades, requested = null, wants = [], neig
   const flatKeys = ['inv', 'ties', 'stretch', 'typeMiss', 'split', 'dist', 'inferredMiss', 'marks', 'shape', 'cost'];
   const better = (a, b) => a.inv - b.inv || a.ties - b.ties;
   // The dictionary has no frames of its own past eight cuts. When no nested split draws every higher grade visibly
-  // larger, a frame its grammar writes beyond the leaf aspect that keeps each group in one subtree may.
+  // larger, a frame its grammar writes beyond the leaf aspect that keeps each group in one subtree, and every cut
+  // drawable, may.
   if (k > 8) {
-    const stretched = rank(separatingFrames(target, L, K.RAT, undefined, undefined, spans).map((code) => ({ code, seed: builtOf(code) })));
+    const stretched = rank(separatingFrames(target, L, K.RAT, undefined, undefined, spans, room).map((code) => ({ code, seed: builtOf(code) })));
     const best = stretched.length ? first(stretched, flatKeys) : null;
     if (best && (!nested || better(best, nested) < 0)) return done(best, { source: 'stretched', pool: stretched.length, hierarchy: 'kept' });
     return nested ? done(nested, { source: 'nested', pool: nestedPool, hierarchy: 'kept' })
@@ -462,7 +470,7 @@ function chooseFrame(dict, bands, bandGrades, requested = null, wants = [], neig
   }
   // No frame within the leaf aspect draws every higher grade larger: let the grammar's other frames compete.
   if (!ranked.some(c => !c.inv && !c.ties)) {
-    extend(separatingFrames(target, L, K.RAT), '+stretched');
+    extend(separatingFrames(target, L, K.RAT, undefined, undefined, [], room), '+stretched');
   }
   how.pool = ranked.length;
   const flat = first(ranked, flatKeys);
