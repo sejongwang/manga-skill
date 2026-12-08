@@ -230,6 +230,24 @@ class CapacityTest(unittest.TestCase):
             found = self.check(ed)
             self.assertTrue(found["ok"], f"illustrated={illustrated}: {found['problems']}")
 
+    def test_an_authored_cover_caption_shows_even_when_it_repeats_the_question(self):
+        """Only a caption the build put in for a missing one gives way; the writer's own is always lettered."""
+        ed = test_lettering.Edition(self)
+        node, words = "cut:route:verification", "Who owns Windows memory mappings now?"
+        ed.pipe.prepare()
+        ed.pipe.write_parts()
+        path = ed.out / "script.parts" / "verification.json"
+        doc = test_pipeline.read(path)
+        doc["covers"][node].update(cap=words, question=words)
+        test_pipeline.write(path, doc)
+        ed.run("manga.py", "finish", "--out", ed.out)
+        ed.illustrate()
+        ed.run("build_reader.py", "--edition", ed.out, "--require-art")
+        view, = check_reader.measure(ed.out / "reader" / "index.html", BROWSER, [(1280, 800)], opens=False)
+        leaf = next(leaf for leaf in view["state"]["leaves"] if leaf["id"] == node)
+        self.assertIn("cap", leaf["sizes"], "the authored caption is lettered")
+        self.assertFalse(leaf["clipped"])
+
 
 @unittest.skipUnless(BROWSER and check_reader.node_ready(), "needs Node.js 22 or later and a Chromium browser")
 class RootCoverTest(unittest.TestCase):
