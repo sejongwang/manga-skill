@@ -10,7 +10,7 @@ import sys
 from pathlib import Path
 from urllib.parse import urlsplit
 
-from artwork import Drawing, choose_frames, drawn_for, inputs, kept_layout, layout_fingerprint
+from artwork import Drawing, choose_frames, drawn_for, drawn_nodes, inputs, kept_layout, layout_fingerprint
 from comic_lib import SKILL, load_json, write_json_atomically
 from frame_tree import frame_tree, panel_entries, scene_key, text_of, walk
 
@@ -510,7 +510,9 @@ def build_reader(edition, out, art=None, root=None, *, require_art=False, rebuil
     art = art if art is not None else edition / "illustration"
     manifest_path = art / "art" / "manifest.json"
     manifest = load_json(manifest_path) if manifest_path.is_file() else {"pictures": {}}
-    if manifest_path.is_file() and not drawn_for(manifest, Drawing(edition, script, script_sha)):
+    frames_path = art / "frames.json"
+    nodes = drawn_nodes(load_json(frames_path)) if frames_path.is_file() else None
+    if manifest_path.is_file() and not drawn_for(manifest, Drawing(edition, script, script_sha), nodes):
         raise ValueError("The artwork was generated for a different script.")
     frames = edition_frames(plan, script, script_sha, art, metro=metro, rebuild=rebuild_frames, edition=edition)
     data, missing = reader_data(plan, metro, script, frames, manifest, art, root or plan["root"])

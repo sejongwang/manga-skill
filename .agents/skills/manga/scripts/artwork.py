@@ -23,15 +23,16 @@ VISUAL_FORMAT = "v3"
 DRIFT_LIMIT = 0.10
 
 
-def visual_script_sha(tree, stages, lettering="overlay"):
+def visual_script_sha(tree, stages, lettering="overlay", nodes=None):
     """Hash what an illustration run draws for a resolved frame tree (frame_tree.frame_tree), and nothing else.
 
     It reads the objects draw_sheet turns into prompts, so a script or metro field reaches the hash exactly when it
-    reaches them: each picture (its direction, visual, marks, labels, avoid list, speakers and route), the copy
-    lettering.letter_copy quotes for it under this lettering (for integrated lettering every word its sheet letters,
-    wherever frame_tree resolved it from), and the stages the pictures are drawn on. It also covers each cut's place
-    in the tree (ID, planned grade, whether a tie between equal siblings settles it, emphasis type, preferred shape
-    and children), since art is drawn for that place. Words the reader letters over overlay art, citations and cut geometry are not inputs.
+    reaches them: each picture the run draws (the cuts `nodes`, or every picture), with its direction, visual, marks,
+    labels, avoid list, speakers and route, the copy lettering.letter_copy quotes for it under this lettering (for
+    integrated lettering every word its sheet letters, wherever frame_tree resolved it from), and the stages those
+    pictures are drawn on. It also covers every cut's place in the tree (ID, planned grade, whether a tie between
+    equal siblings settles it, emphasis type, preferred shape and children), since the run's sheets are cut from that
+    one layout. Words the reader letters over overlay art, citations and cut geometry are not inputs.
     """
     integrated = lettering == "integrated"
     cuts, pictures = [], {}
@@ -43,7 +44,7 @@ def visual_script_sha(tree, stages, lettering="overlay"):
                      "preferShape": node.get("preferShape"),
                      "bands": [[kid["id"] for kid in band] for band in node.get("bands", [])]})
         art = node["picture"]
-        if art:
+        if art and (nodes is None or node["id"] in nodes):
             # letter_copy quotes the marks and labels as this lettering draws them.
             drawn = {key: value for key, value in art.items() if key not in ("marks", "labels")}
             pictures[node["id"]] = dict(drawn, copy=letter_copy(node, art, integrated))
@@ -52,6 +53,14 @@ def visual_script_sha(tree, stages, lettering="overlay"):
                "stages": {route: stages.get(route) for route in routes}}
     raw = json.dumps(payload, sort_keys=True, ensure_ascii=False, separators=(",", ":")).encode("utf-8")
     return f"{VISUAL_FORMAT}:{hashlib.sha256(raw).hexdigest()}"
+
+
+def drawn_nodes(frames):
+    """The cuts whose pictures the illustration run that saved `frames` draws, or None for frames without a run."""
+    pictures = frames.get("pictures")
+    if pictures is None:
+        return None
+    return {picture.get("node") for picture in pictures.values() if isinstance(picture, dict)}
 
 
 def current_format(visual):
@@ -74,27 +83,29 @@ class Drawing:
         store = edition / FINGERPRINTS if edition is not None else None
         self.known = load_json(store) if store is not None and store.is_file() else {}
 
-    def holds(self, visual, drawn_from, lettering):
-        """Whether a run that recorded the visual fingerprint `visual` for `lettering`, drawn from the script file
-        hashed `drawn_from`, drew what this script draws.
+    def sha(self, lettering, nodes=None):
+        return visual_script_sha(self.tree, self.stages, lettering, nodes)
+
+    def holds(self, visual, drawn_from, lettering, nodes=None):
+        """Whether a run that recorded the visual fingerprint `visual` for `lettering` and the pictures of `nodes`
+        (drawn_nodes), drawn from the script file hashed `drawn_from`, drew what this script draws.
 
         A fingerprint in the current format answers by equality. One in an older format, or none, leaves the script
-        file: it is this script, or one whose current-format fingerprint the store kept (keep_fingerprints) equals
-        this script's."""
-        here = visual_script_sha(self.tree, self.stages, lettering)
+        file: it is this script, or one whose current-format fingerprint the store kept (keep_fingerprints, which
+        covers every picture) equals this script's."""
         if current_format(visual):
-            return visual == here
+            return visual == self.sha(lettering, nodes)
         if drawn_from == self.script_sha:
             return True
         kept = self.known.get(drawn_from)
-        return isinstance(kept, dict) and current_format(kept.get(lettering)) and kept[lettering] == here
+        return isinstance(kept, dict) and current_format(kept.get(lettering)) and kept[lettering] == self.sha(lettering)
 
 
-def drawn_for(record, drawing):
-    """Whether the artwork an illustration run recorded (its image-jobs.json or art manifest) belongs to the script
-    `drawing` describes. A hand-made record may name no script."""
+def drawn_for(record, drawing, nodes=None):
+    """Whether the artwork an illustration run recorded (its image-jobs.json or art manifest) for the pictures of
+    `nodes` belongs to the script `drawing` describes. A hand-made record may name no script."""
     return drawing.holds(record.get("visualScriptSha256"), record.get("scriptSha256", drawing.script_sha),
-                         record.get("lettering", "overlay"))
+                         record.get("lettering", "overlay"), nodes)
 
 
 def keep_fingerprints(edition):
@@ -139,7 +150,8 @@ def kept_layout(frames, fingerprint, drawing, lettering, *, rebuild=False):
         return False
     saved = frames.get("layoutFingerprint") or {}
     if "pictures" in frames:
-        return drawing.holds(saved.get("visualScriptSha256"), saved.get("scriptSha256"), lettering)
+        return drawing.holds(saved.get("visualScriptSha256"), saved.get("scriptSha256"), lettering,
+                             drawn_nodes(frames))
     return all(saved.get(key) == value for key, value in fingerprint.items()) and not rebuild
 
 
@@ -288,7 +300,7 @@ def prepare_run(args):
     run_sha = script_sha
     if index_path.exists():
         existing = load_json(index_path)
-        if not drawn_for(existing, drawing) or (
+        if not drawn_for(existing, drawing, drawn_nodes(cached)) or (
                 existing["routes"], existing.get("parents", []), existing.get("lettering", "overlay"),
                 existing.get("registration"), existing.get("fullFrameGuides", False)) != (
                     sorted(routes), sorted(parents), args.lettering, REGISTRATION, args.full_frame_guides):
@@ -304,8 +316,6 @@ def prepare_run(args):
 
     drawn = "pictures" in cached and kept_layout(cached, fingerprint, drawing, args.lettering, rebuild=rebuild)
     frames, by_id = plan_frames(args.edition, plan, script, saved=cached if drawn else None)
-    if not drawn:
-        frames["layoutFingerprint"] = fingerprint
     if parents - frames["nodes"].keys():
         raise ValueError(f"Unknown frame parents: {', '.join(sorted(parents - frames['nodes'].keys()))}")
     groups, unframed = {}, []
@@ -338,6 +348,9 @@ def prepare_run(args):
             "prompt": prompt_path.relative_to(out).as_posix(), "layout": metadata.relative_to(out).as_posix(),
         })
 
+    # The run's fingerprint covers the pictures it draws; a kept layout holds for them while it stays the same.
+    visual = drawing.sha(args.lettering, {picture["node"] for picture in pictures.values()})
+    frames["layoutFingerprint"] = dict(frames["layoutFingerprint"] if drawn else fingerprint, visualScriptSha256=visual)
     frames["lettering"] = args.lettering
     frames["pictures"] = pictures
     out.mkdir(parents=True, exist_ok=True)
@@ -345,7 +358,7 @@ def prepare_run(args):
     write_geometry(frames, out, lang=script.get("lang", "en"))
     write_json_atomically(index_path, {
         "layoutFingerprint": frames["layoutFingerprint"], "scriptSha256": run_sha,
-        "visualScriptSha256": fingerprint["visualScriptSha256"], "routes": sorted(routes),
+        "visualScriptSha256": visual, "routes": sorted(routes),
         "artSheetsSha256": sheet_sha,
         "parents": sorted(parents), "registration": REGISTRATION, "fullFrameGuides": args.full_frame_guides,
         "jobs": jobs, "unframed": unframed, "lettering": args.lettering,
