@@ -10,7 +10,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / ".agents" / "skills" / "manga" / "scripts"))
 
 import test_lettering
-from test_pipeline import SKILL, read, write
+from test_pipeline import SKILL, PipelineTest, read, write
 
 
 def reader_images(out):
@@ -79,6 +79,28 @@ class GuideColourTest(unittest.TestCase):
 
     def test_guide_beyond_the_tolerance_is_a_colour_error(self):
         self.assertIn("per channel of #FF0000", self.cut((150, 40, 40)))
+
+
+class CoverCaptionTest(unittest.TestCase):
+    """A cover caption's length is counted on its words, not on padding."""
+
+    def finish_with_caption(self, caption):
+        pipe = PipelineTest("test_shared_station_keeps_one_home_and_finishes")
+        pipe.setUp()
+        self.addCleanup(pipe.doCleanups)
+        pipe.prepare()
+        pipe.write_parts()
+        path = pipe.out / "script.parts" / "export.json"
+        doc = read(path)
+        doc["covers"]["cut:route:export"]["cap"] = caption
+        write(path, doc)
+        return pipe.run_tool("manga.py", "finish", "--out", pipe.out, status=1)
+
+    def test_padded_label_is_too_short(self):
+        self.assertIn("2 code points, under 20", self.finish_with_caption("UI" + " " * 18))
+
+    def test_blank_caption_is_rejected(self):
+        self.assertIn("0 code points, under 20", self.finish_with_caption(" " * 20))
 
 
 if __name__ == "__main__":
