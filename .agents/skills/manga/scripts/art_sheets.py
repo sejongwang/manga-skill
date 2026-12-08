@@ -1,25 +1,37 @@
 """Draw one ImageGen reference sheet from each selected parent frame."""
 
-import json
+import math
 
 from PIL import Image, ImageDraw, ImageFont
 
-from lettering import wrapped_rows
+from frame_tree import sheet_box
+from lettering import READER_FONT, caption_capacity, letter_copy, wrapped_rows  # noqa: F401 (caption_capacity re-exported)
 
 BORDER = 5
 MARGIN = 24
 EDIT_SIZE = (1024, 1536)
 REGISTRATION = "red-frames/v1"
-# The reader's base lettering size in page units (reader.js CONFIG.font) and its role multiples (reader.css).
-READER_FONT = 10.5
+# The lettering roles' multiples of READER_FONT (reader.css).
 ROLE_SIZES = {"caption and dialogue": 1, "panel head": 1.2, "date tag": .8}
+STAGING = {
+    "tall": ("Use vertical staging inside the safe 6% white inner margin. Stack 2-3 visual elements top-to-bottom "
+             "along the tall axis — avoid placing a short horizontal icon strip under an empty white band."),
+    "wide": ("Use horizontal staging inside the safe 6% white inner margin. Spread the contrast or flow "
+             "left-to-right across the width — avoid floating a thin ribbon between tall empty bands."),
+    "square": ("Use a balanced focal composition inside the safe 6% white inner margin with clear silhouettes "
+               "and bold legible labels (omit tiny unreadable sub-label text)."),
+}
 STYLE = """[Drawing style]
-- Draw an explanatory black-and-white science webcomic. People have round heads, line bodies and line limbs, with blank faces. Show reactions through posture and gesture.
-- Use fine, slightly irregular black pen lines on pure white. Omit shading, gradients, textures and background decoration.
-- Orange is the only accent. Apply it to the single named point of attention in each illustrated cell. Keep all other objects black and white, using shapes or positions to show their states.
-- Draw recognizable objects with a few lines. Omit cute mascot styling, emoji-like icons, check marks, X stamps and sparkle lines.
+- One house style on every sheet of this comic: a flat explanatory webcomic drawn with one round-tip black marker on pure white. Every line has the same medium weight. Shapes are closed outlines, left white inside.
+- People are stick figures with a round blank head, a line body and line limbs. Show reactions through posture and gesture.
+- Draw each object as a simple icon: its outline plus the few interior lines that make it recognizable. Flat front or side views only. Leave out material texture, ornament and perspective rendering; a wooden drawer is a box with a handle.
+- Never shade. No hatching, cross-hatching, stippling, engraving or woodcut lines, grey tones, gradients, cast shadows, ground lines or background scenery. Solid black fills only small marks such as an arrowhead.
+- Orange is the only accent. Apply it flat to the single named point of attention in each illustrated cell. Keep all other objects black and white, using shapes or positions to show their states.
+- Omit cute mascot styling, emoji-like icons, check marks, X stamps and sparkle lines.
 - Preserve each named prop's shape, relative proportions and usual position across the route. Show the difference through the named visible change.
+- Every red guide MUST remain a strict 90-degree axis-aligned rectangle with perfectly straight horizontal top/bottom and vertical left/right lines — NEVER slant, tilt, curve, or taper any panel edge into a trapezoid.
 - Compose for each supplied rectangle. Stack related elements in tall areas and arrange them side by side in shallow ones.
+- Keep all ink at least 6% inside every red guide edge, never crop figures or objects against the bottom border, and keep the bottom 12% corners clear of corner controls.
 - Make the figures, props and labels large enough to read on the whole page. Use white space to separate elements and keep the main action prominent."""
 
 DIALOGUE = """[Dialogue cells]
@@ -45,13 +57,28 @@ LIMITS = """[Do not assert]
 Show only the visible observations described for each panel. Use the illustrations to represent recorded contrasts, changes, or chronology. Leave the cause, scale, duration, and resolution of an unverified outcome visually open. Omit evidence-free mechanisms, effect arrows, and success or failure marks that would settle an open question."""
 
 
-def letter_px(frames, parent, size):
-    """Font size in sheet px at which the reader would letter this parent's children, opened about as large as the page."""
+def sheet_stage(frames, parent):
+    """Sheet bounds and output pixels for one opened cut."""
     page = frames.get("page") or {"w": 276, "h": 400}
-    _, _, pw, ph = frames["nodes"][parent]["box"]
+    node = frames["nodes"][parent]
+    if frames.get("pageMode") == "in-place":
+        pw, ph = node["stage"]
+    elif "stage" in node or frames.get("pageMode") == "independent":
+        pw, ph = node.get("stage", [page["w"], page["h"]])
+    else:
+        return node["box"], EDIT_SIZE
+    return (0, 0, pw, ph), ((1536, 1024) if pw > ph * 1.15 else EDIT_SIZE)
+
+
+def letter_px(frames, parent, size):
+    """Scale fixed world-unit lettering to the same pixels as the sheet's cuts."""
+    (_, _, pw, ph), _ = sheet_stage(frames, parent)
     width, height = size
     scale = min((width - 2 * MARGIN) / pw, (height - 2 * MARGIN) / ph)
-    return READER_FONT * scale * min(pw / page["w"], ph / page["h"])
+    if "stage" not in frames["nodes"][parent] and frames.get("pageMode") != "independent":
+        page = frames.get("page") or {"w": 276, "h": 400}
+        scale *= min(pw / page["w"], ph / page["h"])
+    return READER_FONT * scale
 
 
 def integrated_sizes(px):
@@ -74,7 +101,7 @@ def artwork_prompt(size, layout, directions, routes, stages, boundaries, integra
     return "\n\n".join([
         (
             "Use case: precise-object-edit. Edit the supplied reference PNG in place. "
-            f"Return the same portrait canvas at exactly {size[0]} by {size[1]} px. "
+            f"Return the same {'landscape' if size[0] > size[1] else 'portrait'} canvas at exactly {size[0]} by {size[1]} px. "
             "Preserve every opaque #FF0000 guide pixel exactly as supplied, including all four edges and corners. "
             "Keep all page margins, panel gaps, the white safety margin just inside each red guide, and blank panels white. "
             "Use red exclusively for those existing rectangle guides. Do not draw any black frames, extra red marks, "
@@ -95,48 +122,56 @@ def artwork_prompt(size, layout, directions, routes, stages, boundaries, integra
     ])
 
 
-TITLED = ("root", "chapter", "route")  # cells whose drawn cover keeps a head in the band (reader.js drawPicture)
-
-
-def lettering_band(w, h, letters, talk=False, head=False, font=None):
-    """Return the side and share of the frame reserved for code-set lettering.
-
-    With head, the first letter is a cut head set at its larger size. font is the reader's base size in the
-    frame's units (letter_px for a sheet); with it the band is at least tall enough for the text at that size."""
-    if not any(letters):
+def lettering_band(w, h, letters, talk=False):
+    """Return the side and share of the frame reserved for code-set lettering."""
+    if not any(isinstance(line, str) and line for line in letters):
         return "top", 0
-    # Rows at the frame's letters per row, counting a Hangul or other wide character as 1 / KO_SCALE letters.
-    per_row = max(8, round(w / (h * .039)))
-    counts = [sum(wrapped_rows(paragraph, per_row) for paragraph in line.splitlines()) if line else 0 for line in letters]
-    rows = sum(counts)
-    share = .10 + rows * .105
-    # The band must also hold the text at the reader's fixed size in a shallow frame: padding .65 em,
-    # a gap of .2 em between blocks, 1.44 em a head line and 1.22 em any other line (reader.css .band, .head, .cap).
-    head_rows = counts[0] if head and counts else 0
-    blocks = sum(1 for count in counts if count)
-    ems = .65 + .2 * max(0, blocks - 1) + 1.44 * head_rows + 1.22 * (rows - head_rows) + .1
-    return "top", min(.58, max(.21, share, (font or 0) * ems / h))
+    per_row = max(8, math.floor((w - 1.4 * READER_FONT) / (0.62 * READER_FONT)))
+    rows = sum(wrapped_rows(paragraph, per_row) for line in letters if line for paragraph in str(line).splitlines())
+    band_h = READER_FONT + rows * (1.28 * READER_FONT)
+    return "top", round(min(.55, max(.14, band_h / h)), 4)
 
 
-def area_for(rect, letters, talk=False, head=False, font=None):
+def estimated_band_share(w, h, letters, *, has_badge=False):
+    """Realistic band-height share using measured Gaegu advances (Latin ~0.45em, Hangul ~0.72em)."""
+    lines = [str(line) for line in letters if isinstance(line, str) and line]
+    if not lines:
+        return 0.0
+    pad_w = (3.8 if has_badge else 1.4) * READER_FONT
+    usable_w = max(w - pad_w, 4 * READER_FONT)
+    per_row = max(6.0, usable_w / (0.45 * READER_FONT))
+    rows = sum(wrapped_rows(p, per_row) for line in lines for p in line.splitlines())
+    pad_h = (2.3 if has_badge else 0.7) * READER_FONT
+    band_h = pad_h + rows * (1.24 * READER_FONT)
+    return band_h / max(h, 1.0)
+
+
+def area_for(rect, letters, talk=False):
     x, y, w, h = rect
-    side, share = lettering_band(w, h, letters, talk, head, font)
-    if side == "left":
-        band = round(w * share)
-        return [x + band, y, w - band, h]
-    band = round(h * share)
-    return [x, y + band, w, h - band]
+    _, share = lettering_band(w, h, letters, talk)
+    band = h * share
+    return [x, y + band, w, h * (1 - share)]
+
+
+def art_geometry(box, letters, talk=False, *, integrated=False, band=None):
+    """Measure the art region in the frame's own units, before rasterizing the sheet, or around the lettering `band`
+    a drawn sheet already reserved."""
+    if integrated:
+        letters = ()
+    band = band or lettering_band(*box[2:], letters, talk)
+    aw, ah = box[2], box[3] * (1 - band[1])
+    art_ar = aw / ah
+    bucket = "tall" if art_ar < 0.7 else "wide" if art_ar > 1.4 else "square"
+    return {"band": band, "aw": aw, "ah": ah, "art_ar": art_ar, "bucket": bucket}
 
 
 def sheet_geometry(frames, parent):
-    nodes = frames["nodes"]
-    px, py, pw, ph = nodes[parent]["box"]
-    width, height = EDIT_SIZE
+    (px, py, pw, ph), (width, height) = sheet_stage(frames, parent)
     scale = min((width - 2 * MARGIN) / pw, (height - 2 * MARGIN) / ph)
     ox, oy = (width - pw * scale) / 2, (height - ph * scale) / 2
     boxes = {}
-    for child in nodes[parent]["kids"]:
-        x, y, w, h = nodes[child]["box"]
+    for child in frames["nodes"][parent]["kids"]:
+        x, y, w, h = sheet_box(frames, child)
         left = round(ox + (x - px) * scale)
         top = round(oy + (y - py) * scale)
         right = round(ox + (x + w - px) * scale)
@@ -145,31 +180,8 @@ def sheet_geometry(frames, parent):
     return (width, height), boxes
 
 
-def letter_copy(node, art, integrated):
-    """Quote the existing script's copy for the model's assigned text layer."""
-    lines = []
-    def quote(value):
-        return json.dumps(value, ensure_ascii=False)
-    if integrated:
-        for field, label in (("tag", "Date tag"), ("caption", "Caption")):
-            if node.get(field):
-                lines.append(f"{label}: {quote(node[field])}.")
-        for line in node.get("dialogue", []):
-            lines.append(f"Figure {line['who']} says {quote(line['say'])}.")
-    labels = [mark["text"] for mark in art.get("marks", [])]
-    labels += [label for label in art.get("labels", []) if label not in labels]
-    if labels:
-        lines.append(f"Object labels or timeline lettering: {', '.join(map(quote, labels))}.")
-    if not integrated:
-        for mark in art.get("marks", []):
-            lines.append(f"Place {quote(mark['text'])} near {mark['x']:.0%} across / {mark['y']:.0%} down "
-                         "from the picture area's top left.")
-    return lines
-
-
 def draw_sheet(name, parent, frames, by_id, selected, stages, reference, *, integrated=True, full_frame_guides=False):
     size, boxes = sheet_geometry(frames, parent)
-    font = letter_px(frames, parent, size)
     image = Image.new("RGB", size, "white")
     draw = ImageDraw.Draw(image)
     cells, layout, directions = [], [], []
@@ -178,8 +190,9 @@ def draw_sheet(name, parent, frames, by_id, selected, stages, reference, *, inte
         node = by_id[node_id]
         frame = [left, top, right - left, bottom - top]
         art = node["picture"] if node_id in selected else None
-        output = frame if not art or integrated else area_for(frame, node["letters"], art["kind"] == "talk",
-                                                                     node.get("kind") in TITLED, font)
+        geometry = art_geometry(sheet_box(frames, node_id), node["letters"], integrated=integrated)
+        band_px = round(frame[3] * geometry["band"][1]) if art else 0
+        output = [left, top + band_px, frame[2], frame[3] - band_px]
         guide = frame if full_frame_guides else output
         ox, oy, ow, oh = guide
         draw.rectangle((ox, oy, ox + ow - 1, oy + oh - 1), outline="#ff0000", width=BORDER)
@@ -189,7 +202,7 @@ def draw_sheet(name, parent, frames, by_id, selected, stages, reference, *, inte
         if art is None:
             layout.append(f"- Cell {outer}: blank, keep white.")
             continue
-        padx, pady = max(8, round(ow * .045)), max(8, round(oh * .045))
+        padx, pady = max(8, math.ceil(ow * .06)), max(8, math.ceil(oh * .06))
         ax, ay = max(ox + padx, output[0]), max(oy + pady, output[1])
         aw = min(ox + ow - padx, output[0] + output[2]) - ax
         ah = min(oy + oh - pady, output[1] + output[3]) - ay
@@ -214,7 +227,8 @@ def draw_sheet(name, parent, frames, by_id, selected, stages, reference, *, inte
         speakers = sorted(art["speakers"], key=lambda who: (
             ("A", "B").index(who) if who in ("A", "B") else 2 + cast.index(who)
         ))
-        notes = [f"{number}. Stage {stage_number}. {art['direction']}"]
+        bucket = geometry["bucket"]
+        notes = [f"{number}. Stage {stage_number}. {art['direction']}", f"Art region ({bucket}). {STAGING[bucket]}"]
         if visual.get("kind"):
             notes.append(f"Composition: {visual['kind']}.")
         if named_props:
@@ -229,9 +243,10 @@ def draw_sheet(name, parent, frames, by_id, selected, stages, reference, *, inte
                          + (" from left to right." if len(speakers) > 1 else "."))
         directions.append(" ".join(notes))
         cell.update(picture=art["id"], area=[ax, ay, aw, ah], output=output, kind=art["kind"], speakers=speakers)
-        if not integrated:
-            cell["band"] = list(lettering_band(frame[2], frame[3], node["letters"], art["kind"] == "talk",
-                                                       node.get("kind") in TITLED, font))
+        if integrated and node.get("kind") in ("route", "chapter", "group"):
+            cell["bakedCoverText"] = True
+        elif not integrated:
+            cell["band"] = list(geometry["band"])
     image.save(reference)
     prompt = artwork_prompt(size, layout, directions, routes, stages, boundaries, integrated,
                             letter_px(frames, parent, size) if integrated else None)

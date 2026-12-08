@@ -1,0 +1,155 @@
+{
+  "cells": [
+    {
+      "area": [
+        178,
+        231,
+        668,
+        142
+      ],
+      "band": [
+        "top",
+        0.55
+      ],
+      "frame": [
+        132,
+        24,
+        760,
+        359
+      ],
+      "guide": [
+        132,
+        221,
+        760,
+        162
+      ],
+      "kind": "pic",
+      "node": "cut:event:preview",
+      "output": [
+        132,
+        221,
+        760,
+        162
+      ],
+      "picture": "preview/face",
+      "rect": [
+        132,
+        221,
+        760,
+        162
+      ],
+      "speakers": []
+    },
+    {
+      "area": [
+        178,
+        609,
+        668,
+        136
+      ],
+      "band": [
+        "top",
+        0.55
+      ],
+      "frame": [
+        132,
+        409,
+        760,
+        346
+      ],
+      "guide": [
+        132,
+        599,
+        760,
+        156
+      ],
+      "kind": "pic",
+      "node": "cut:event:two-pass",
+      "output": [
+        132,
+        599,
+        760,
+        156
+      ],
+      "picture": "two-pass/face",
+      "rect": [
+        132,
+        599,
+        760,
+        156
+      ],
+      "speakers": []
+    },
+    {
+      "area": [
+        162,
+        1104,
+        434,
+        381
+      ],
+      "band": [
+        "top",
+        0.4046
+      ],
+      "frame": [
+        132,
+        781,
+        494,
+        731
+      ],
+      "guide": [
+        132,
+        1077,
+        494,
+        435
+      ],
+      "kind": "pic",
+      "node": "cut:event:comma",
+      "output": [
+        132,
+        1077,
+        494,
+        435
+      ],
+      "picture": "comma/face",
+      "rect": [
+        132,
+        1077,
+        494,
+        435
+      ],
+      "speakers": []
+    },
+    {
+      "frame": [
+        651,
+        781,
+        241,
+        731
+      ],
+      "guide": [
+        651,
+        781,
+        241,
+        731
+      ],
+      "kind": "blank",
+      "node": "cut:link:style:stable",
+      "picture": null,
+      "rect": [
+        651,
+        781,
+        241,
+        731
+      ]
+    }
+  ],
+  "lettering": "overlay",
+  "node": "cut:route:style",
+  "registration": "red-frames/v1",
+  "sheet": "cut_route_style-41a873b3",
+  "size": [
+    1024,
+    1536
+  ]
+}

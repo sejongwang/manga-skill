@@ -1,0 +1,321 @@
+{
+  "stages": {
+    "style": {
+      "props": [
+        {
+          "id": "strip",
+          "name": "Code strip",
+          "look": "A thin rectangle with a bent corner.",
+          "states": {
+            "long": "One long line between quote marks.",
+            "split": "Two short lines, one under the other."
+          }
+        },
+        {
+          "id": "press",
+          "name": "Formatter",
+          "look": "A rectangular slot beneath a flat top bar.",
+          "states": {
+            "waiting": "The slot is empty.",
+            "feeding": "One strip projects from the slot."
+          }
+        },
+        {
+          "id": "switch",
+          "name": "Preview switch",
+          "look": "A circle with one short handle.",
+          "states": {
+            "off": "Handle to the left.",
+            "on": "Handle to the right."
+          }
+        },
+        {
+          "id": "clip",
+          "name": "Comma marker",
+          "look": "A round dot with a curved tail.",
+          "states": {
+            "absent": "An empty round socket.",
+            "present": "A filled orange comma."
+          }
+        },
+        {
+          "id": "brace",
+          "name": "Parentheses",
+          "look": "A pair of upright curves.",
+          "states": {
+            "open": "The curves stand apart.",
+            "holding": "The two curves enclose the strip."
+          }
+        }
+      ],
+      "cast": [
+        {
+          "id": "A",
+          "look": "Round bare head. The person on the left."
+        },
+        {
+          "id": "B",
+          "look": "Round head with one short hair stroke. The person on the right."
+        }
+      ]
+    }
+  },
+  "events": {
+    "preview": {
+      "change": "A special experimental string flag gives way to the general preview switch.",
+      "face": {
+        "cap": "Black gives code a consistent style. A new switch lets you try experiments.",
+        "pic": "Spread the action left to right across the full width. A large round orange-handled switch toggles beside a formatter slot and a pair of split quote marks.",
+        "facts": [
+          "source:8c22d232",
+          "source:preview-strings"
+        ],
+        "labels": [],
+        "preferShape": "wide",
+        "visual": {
+          "kind": "before-after",
+          "props": [
+            "switch",
+            "strip",
+            "press"
+          ],
+          "accent": "switch",
+          "readWithoutCaption": "The handle points toward the strip with shorter lines."
+        }
+      },
+      "beats": [
+        {
+          "kind": "talk",
+          "pic": "Group the objects around the center, filling both axes. Person A feeds a long quoted code strip into the formatter. Person B holds the round preview switch at the side of the paper feed.",
+          "facts": [
+            "source:8c22d232",
+            "source:preview-strings"
+          ],
+          "labels": [],
+          "grade": "medium",
+          "dramatized": true,
+          "lines": [
+            {
+              "who": "A",
+              "say": "Can I try the new string layout?",
+              "facts": [
+                "source:8c22d232",
+                "source:preview-strings"
+              ]
+            },
+            {
+              "who": "B",
+              "say": "Yes. Turn on preview.",
+              "facts": [
+                "source:8c22d232",
+                "source:preview-strings"
+              ]
+            }
+          ]
+        },
+        {
+          "kind": "pic",
+          "cap": "Under preview, Black can break one long quoted string into shorter pieces.",
+          "pic": "Spread the action left to right across the full width. A long quoted strip enters the plain slot. Two short quoted strips under it emerge aligned as the orange switch rests to the right.",
+          "facts": [
+            "source:preview-strings"
+          ],
+          "labels": [],
+          "grade": "large",
+          "preferShape": "any"
+        }
+      ],
+      "grade": "medium",
+      "emphasisType": "gyeol"
+    },
+    "two-pass": {
+      "change": "The second formatted version moves from a private check to the output.",
+      "face": {
+        "cap": "Even regular style could change on a second run.",
+        "pic": "Spread the action left to right across the full width. Two strips from the same formatter have mismatched parentheses. Match their clipped corners so the difference is unmistakable.",
+        "facts": [
+          "source:32dd9ecb",
+          "source:second-output"
+        ],
+        "labels": [],
+        "preferShape": "any",
+        "visual": {
+          "kind": "comparison",
+          "props": [
+            "press",
+            "strip",
+            "brace",
+            "clip"
+          ],
+          "accent": "clip",
+          "readWithoutCaption": "The first strip is tight and the second is expanded."
+        }
+      },
+      "beats": [
+        {
+          "kind": "pic",
+          "cap": "It checked pass two but handed you pass one.",
+          "pic": "Group the objects around the center, filling both axes. One stripped-down formatter ejects an orange-comma slip toward the edge. A differently wrapped copy remains behind an internal window.",
+          "facts": [
+            "source:32dd9ecb"
+          ],
+          "labels": [],
+          "grade": "medium",
+          "preferShape": "any"
+        },
+        {
+          "kind": "pic",
+          "cap": "Black now sends back the second pass if the first one changes the code.",
+          "pic": "Spread the action left to right across the full width. A first formatted strip loops back through the plain formatter slot and a second, differently wrapped strip emerges.",
+          "facts": [
+            "source:second-output"
+          ],
+          "labels": [],
+          "grade": "large",
+          "preferShape": "any",
+          "id": "return",
+          "question": "Why does the stability check use one pass?",
+          "emphasisType": "gyeol",
+          "beats": [
+            {
+              "kind": "pic",
+              "cap": "Two passes could hide a bug that flips the layout back and forth.",
+              "pic": "Group the objects around the center, filling both axes. Two distinct strips chase each other around a U-shaped track: one has upright parentheses and the other has two short rows.",
+              "facts": [
+                "source:one-pass-check"
+              ],
+              "labels": [],
+              "grade": "medium",
+              "preferShape": "any"
+            },
+            {
+              "kind": "pic",
+              "cap": "The check runs once so it can see even a single flip.",
+              "pic": "Group the objects around the center, filling both axes. A one-way formatter slot has one input strip and one different output. The orange comma lines up while the parentheses differ.",
+              "facts": [
+                "source:one-pass-check"
+              ],
+              "labels": [],
+              "grade": "large",
+              "preferShape": "any"
+            }
+          ]
+        }
+      ],
+      "grade": "medium",
+      "emphasisType": "gyeol"
+    },
+    "comma": {
+      "change": "The line splitter stops using a special comma shortcut to drop optional parentheses.",
+      "face": {
+        "cap": "The fix kept brackets around some comma splits.",
+        "pic": "Group the objects around the center, filling both axes. A large pair of curved brackets encloses a multiline code strip and its orange trailing comma. A faint outline shows where the discarded brackets would have been.",
+        "facts": [
+          "source:a24e1f79",
+          "source:comma-fixture"
+        ],
+        "labels": [],
+        "preferShape": "any",
+        "visual": {
+          "kind": "structure",
+          "props": [
+            "brace",
+            "strip",
+            "clip"
+          ],
+          "accent": "clip",
+          "readWithoutCaption": "The orange comma stays inside a pair of visible curves."
+        }
+      },
+      "beats": [
+        {
+          "kind": "pic",
+          "cap": "A comma added on the first pass could tell Black to split on the next.",
+          "pic": "Spread the action left to right across the full width. A strip passes the formatter and acquires a bold orange comma; a second strip fans into shorter rows beside it.",
+          "facts": [
+            "source:a24e1f79"
+          ],
+          "labels": [],
+          "grade": "medium",
+          "preferShape": "any"
+        },
+        {
+          "kind": "pic",
+          "cap": "Black dropped a shortcut that could remove the brackets around a split.",
+          "pic": "Group the objects around the center, filling both axes. The large parentheses stay around the short rows of the max-call strip and a tiny plus sign on the lowest row.",
+          "facts": [
+            "source:a24e1f79",
+            "source:comma-fixture"
+          ],
+          "labels": [],
+          "grade": "large",
+          "preferShape": "any"
+        }
+      ],
+      "grade": "large",
+      "emphasisType": "gyeol"
+    }
+  },
+  "covers": {
+    "cut:route:style": {
+      "route": "style",
+      "question": "Where could Black change its formatting safely?",
+      "emphasisType": "jeon",
+      "cap": "A second run should leave the same code on the page.",
+      "pic": "Group the objects around the center, filling both axes. Two aligned code strips come out of the formatter slot, with identical orange comma markers and matching curves.",
+      "facts": [
+        "event:two-pass",
+        "event:comma",
+        "event:preview"
+      ],
+      "labels": [],
+      "grade": "medium",
+      "preferShape": "tall",
+      "visual": {
+        "kind": "comparison",
+        "props": [
+          "strip",
+          "press",
+          "clip",
+          "brace"
+        ],
+        "accent": "clip",
+        "readWithoutCaption": "Both emerging strips show the same line pattern."
+      }
+    }
+  },
+  "texts": {
+    "cut:event:preview#head": {
+      "text": "Preview",
+      "facts": [
+        "event:preview"
+      ]
+    },
+    "cut:event:two-pass#head": {
+      "text": "Two passes",
+      "facts": [
+        "event:two-pass"
+      ]
+    },
+    "cut:event:comma#head": {
+      "text": "Trailing comma",
+      "facts": [
+        "event:comma"
+      ]
+    },
+    "cut:link:style:stable#head": {
+      "text": "22.1.0",
+      "facts": [
+        "event:stable"
+      ]
+    }
+  },
+  "linkCaps": {
+    "cut:link:style:stable": {
+      "cap": "22.1.0 sets the policy.",
+      "facts": [
+        "event:stable"
+      ]
+    }
+  }
+}

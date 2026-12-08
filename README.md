@@ -1,10 +1,10 @@
 # Manga
 
-<p align="center"><img src="examples/requests/media/page.png" alt="A comic page about psf/requests: a sorting machine drops a key badge in 2.26.0, and a new booth keeps it in 2.27.0" width="420"></p>
+<p align="center"><img src="examples/black/media/page.png" alt="A comic page about Black 22.1.0 with three route covers: Python syntax across the top, Stable style and Release checks side by side below it" width="420"></p>
 
-**[psf/requests](https://github.com/psf/requests) `v2.25.1..v2.27.0`** · How did a proxy fix in 2.26.0 start removing the Proxy-Authorization header, and how was it kept, tested and released in 2.27.0? · [Open the reader](https://sejongwang.github.io/manga-skill/examples/requests/reader/) · [Edition](examples/requests)
+**[psf/black](https://github.com/psf/black) `21.12b0..22.1.0`** · The release that took Black out of beta, generated from a four-line request: how it learned Python 3.10 patterns, where its style could still change, and how the team caught formatting surprises. · [Open the reader](https://sejongwang.github.io/manga-skill/examples/black/reader/) · [Edition](examples/black)
 
-<p align="center"><img src="examples/requests/media/open-and-sources.gif" alt="Opening a route cut, then an event cut, then its Sources dialog" width="640"></p>
+<p align="center"><img src="examples/black/media/open-and-sources.gif" alt="Opening a route cut, then an event cut, then its Sources dialog" width="640"></p>
 
 Manga is a Codex skill for reviewing how software was built. It turns a repository’s development records into an interactive comic so people who read code and people who don’t can review the same changes together. See what changed, what was tested or shipped, and what the available records leave open. Open a panel to see what happened in more detail, then follow its sources to the original records.
 
@@ -84,8 +84,9 @@ flowchart TD
 | `development-metro.json` | Ordered routes, shared events, evidence for relationships, and known gaps |
 | `placement-plan.json` | Cut hierarchy, reading order, story roles, emphasis grades, lettering budgets, and fact positions |
 | `script.json` | Drawing directions, captions, optional dramatized dialogue, and fact references |
+| `script-fingerprints.json` | The visual fingerprints of each script `finish` replaced, so artwork drawn from it can still be matched |
 | `illustration/frames.json` | Fixed cut rectangles and reserved picture areas |
-| `illustration/art/manifest.json` | Paths to imported PNGs and original ImageGen sheets, plus artwork warnings |
+| `illustration/art/manifest.json` | Paths to imported PNGs and original ImageGen sheets, the visual fingerprint of the script they were drawn from, plus artwork warnings |
 | `reader/index.html` | Offline comic with zoom, in-place expansion, and source details |
 
 Keep the event routes, cut plan, script, frames, and artwork together to revise or rebuild an edition.

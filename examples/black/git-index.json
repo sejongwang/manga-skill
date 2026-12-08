@@ -1,0 +1,1555 @@
+{
+  "head": "d038a24ca200da9dacc1dcb05090c9e5b45b7869",
+  "baseExclusive": "f1d4e742c91dd5179d742b0db9293c4472b765f8",
+  "shallow": false,
+  "firstParent": [
+    "085efac037c07ef299edbf48a4d871f17b296743",
+    "e7ddf524b056d2bc42ee6b2b5c3314e0dd5d95fb",
+    "1c6b3a3a6fbc50b651d4ac34247903041d3f6329",
+    "ab8651371075ced6f58f519e48fc4e8ac529e8ce",
+    "3083f4470bba6838d0ad59e9748f45a7621623b5",
+    "72fbacd996b7337af6659d1d7c280e401733af4b",
+    "93701d249e2cadf0ec096a752a5cbbe8da1a1130",
+    "3501cefb09eb8448bd82287840c9093f10c25299",
+    "e9f520c16abc8a864b61ae658bc3c91fda46fdd0",
+    "f10ce0c942b41cd4c6802ba690a432c6adedc05e",
+    "dc90d4951f66ac665582159537b902017d9a0361",
+    "61fe8418cc868723759fb08d76adab1542bb7630",
+    "b97ec62368ac57b29a0ccd5fc68ba875418eb8cc",
+    "6ef3e466db7ad91dd6300d2412222ec912ae56e2",
+    "c5b458ef4ba1b6a62685461c6731f1775bee132b",
+    "389e9c23a9e622ee6090d902cc5f56c5f76cdee9",
+    "7c94ed61a55f8ae0c60737cbc6cfee3b5066ce11",
+    "c758126a270bb5a78513f3f07ddd60bc4aacf4a4",
+    "3fafd806b30cbff5788525f050a635639d97b11c",
+    "f0a99f640279adade284eba592630c67ad374574",
+    "ced2d656794568517ba9aa28f781f9151d89de54",
+    "092959ff1f9253347b01eeb2d6d72e15bad7e25a",
+    "b8df7e4b10bca2d7e478e224502975ec8f220e21",
+    "4f5268af4f0939fbc0d5ec4fd3d113b40a4c92e9",
+    "8a84bebcfcabddfd5b82a8cff0b830a745999b6c",
+    "668bace2aba1589aaa2bfd7c11787d79410bfd05",
+    "05e1fbf27d93df36b09c560791ad46c6ce3eb518",
+    "ea4c772746d787a93a0f19ce3cbabfacd8094205",
+    "e64949ee69e2a7e7f1d96331f50e801c0979a866",
+    "e401b6bb1e1c0ed534bba59d9dc908caf7ba898c",
+    "521d1b8129c2d83b4ab49270fe7473802259c2a2",
+    "3e731527e4418b0b6d9791d6e32caee9227ba69d",
+    "0f26a0369efc7305a1a0120355f78d85b3030e56",
+    "4efb795129b17b96bdf299eacaca4243d9af86d0",
+    "8954e58ccf620a9c797f5e6ea3c53bc1f21f14d9",
+    "f298032ddb624067aebc49f792b4308aeeb1841d",
+    "799f76f537f72ade97b8e6637c59fee49e05a4ab",
+    "7a2956811534d7d20128ba6e911721749052b627",
+    "5543d1b55a2a485f2aaf32156ea97f4728264137",
+    "565f9c92b79a72deb7faec7503749979c791b6e1",
+    "5fe6d48fcd687a972278048d3bfeec9e2040ed64",
+    "33e3bb1e4e326713f85749705179da2e31520670",
+    "1d2ed2bb421df94a8d86728a187663f1c3898322",
+    "98db4abc21477cbd247c8fbd4cf9e8d1cf61ca0f",
+    "8c22d232b56104376a12d1e68eaf216d04979830",
+    "9bd4134f3138448eb92af7031d994b2cec7d08ad",
+    "6e97c5f47cbec72c72c27aefb206589dd84707a7",
+    "e66e0f8ff046e532e8129c78894ca1c4095c5c8b",
+    "4ea75cd49521ed7fd8384e7a739e1abb1b6de46a",
+    "e0c572833a3e2b42cd45237c26a67c6f5be4b09d",
+    "95c03b9638e44eb76611a0e005d447472a4f2f97",
+    "d24bc4364c6ef2337875be1a5b4e0851adaaf0f6",
+    "10677baa40f818ca06c6a9d5efa0dca052865bfb",
+    "fb1d1b2fc85efe422b6ff32d05f537d5394f6259",
+    "811de5f36bb1bb2bc7e14c186cf1af6badb77475",
+    "b3b341b44fde044938daa6691fa1064ea240ff96",
+    "022f89625f9bb33ab55c82c45ec0eb8512623fd3",
+    "6e3677f3f0c0542f858f7fc06d20cca5fab59348",
+    "d2c938eb02c414057aa2186c7ae695d5d0d14377",
+    "3905173cb32922b580bad184e724586f359c8c7e",
+    "73cb6e7734370108742d992d4fe1fa2829f100fd",
+    "6417c99bfdbdc057e4a10aeff9967a751f4f85e9",
+    "32dd9ecb2e9dec8b29c07726d5713ed5b4c36547",
+    "889a8d5dd27a73aa780e989a850bbdaaa9946a13",
+    "b517dfb396a82ef263f0d366c4dc107451cf0c3c",
+    "b92822afeedd45daa3b1d094a502daf936f7fa9d",
+    "777cae55b601f8a501e2138cec99361929b128ea",
+    "fda2561f79e10826dbdeb900b6124d642766229f",
+    "5f01b872e0553e17af1543ea27e500f79f716a29",
+    "e1506769a428889bc66964edabf76476433c031a",
+    "343795029f0d3ffa2f04ca5074a18861b2831d39",
+    "4ce049dbfa8ddd00bff3656cbca6ecf5f85c413e",
+    "df0aeeeee0378f2d2cdc33cbb38e17c3b8b53bde",
+    "95e77cb5590a1499d3aa4cf7fe60481347191c35",
+    "a24e1f795975350f7b1d8898d831916a9f6dbc6a",
+    "a4992b4d50d6efa41b49ed0f804c5ed3723399db",
+    "8acb8548c36882a124127d25287f4f38de3c2ff8",
+    "0d768e58f42d9aec20637d21ad261f7f9eaacae8",
+    "c5f8e8bd5904ed21742b28afd7b1d84782a6a6e9",
+    "dea2f94ebd33081bdf8fa75611424890fcb3cace",
+    "d038a24ca200da9dacc1dcb05090c9e5b45b7869"
+  ],
+  "records": [
+    {
+      "id": "git:085efac037c07ef299edbf48a4d871f17b296743",
+      "locator": "085efac037c07ef299edbf48a4d871f17b296743",
+      "parents": [
+        "f1d4e742c91dd5179d742b0db9293c4472b765f8"
+      ],
+      "authorDate": "2021-12-05T15:47:53-08:00",
+      "committerDate": "2021-12-05T15:47:53-08:00",
+      "author": "Jelle Zijlstra",
+      "subject": "no longer expect changes on pyanalyze (#2674)",
+      "body": "https://github.com/quora/pyanalyze/pull/316"
+    },
+    {
+      "id": "git:e7ddf524b056d2bc42ee6b2b5c3314e0dd5d95fb",
+      "locator": "e7ddf524b056d2bc42ee6b2b5c3314e0dd5d95fb",
+      "parents": [
+        "085efac037c07ef299edbf48a4d871f17b296743"
+      ],
+      "authorDate": "2021-12-07T19:13:05-08:00",
+      "committerDate": "2021-12-07T22:13:05-05:00",
+      "author": "Jelle Zijlstra",
+      "subject": "Show details when a regex fails to compile (GH-2678)",
+      "body": ""
+    },
+    {
+      "id": "git:1c6b3a3a6fbc50b651d4ac34247903041d3f6329",
+      "locator": "1c6b3a3a6fbc50b651d4ac34247903041d3f6329",
+      "parents": [
+        "e7ddf524b056d2bc42ee6b2b5c3314e0dd5d95fb"
+      ],
+      "authorDate": "2021-12-13T00:10:22+03:00",
+      "committerDate": "2021-12-12T16:10:22-05:00",
+      "author": "Batuhan Taskaya",
+      "subject": "Support as-expressions on dict items (GH-2686)",
+      "body": ""
+    },
+    {
+      "id": "git:ab8651371075ced6f58f519e48fc4e8ac529e8ce",
+      "locator": "ab8651371075ced6f58f519e48fc4e8ac529e8ce",
+      "parents": [
+        "1c6b3a3a6fbc50b651d4ac34247903041d3f6329"
+      ],
+      "authorDate": "2021-12-15T02:22:56+03:00",
+      "committerDate": "2021-12-14T15:22:56-08:00",
+      "author": "Batuhan Taskaya",
+      "subject": "`from __future__ import annotations` now implies 3.7+ (#2690)",
+      "body": ""
+    },
+    {
+      "id": "git:3083f4470bba6838d0ad59e9748f45a7621623b5",
+      "locator": "3083f4470bba6838d0ad59e9748f45a7621623b5",
+      "parents": [
+        "ab8651371075ced6f58f519e48fc4e8ac529e8ce"
+      ],
+      "authorDate": "2021-12-14T19:32:14-05:00",
+      "committerDate": "2021-12-14T19:32:14-05:00",
+      "author": "Richard Si",
+      "subject": "Don't colour diff headers white, only bold (GH-2691)",
+      "body": "So people with light themed terminals can still read 'em.\r\n"
+    },
+    {
+      "id": "git:72fbacd996b7337af6659d1d7c280e401733af4b",
+      "locator": "72fbacd996b7337af6659d1d7c280e401733af4b",
+      "parents": [
+        "3083f4470bba6838d0ad59e9748f45a7621623b5"
+      ],
+      "authorDate": "2021-12-14T20:25:47-05:00",
+      "committerDate": "2021-12-14T17:25:47-08:00",
+      "author": "Richard Si",
+      "subject": "chore: dump docs deps and pre-commit hooks (#2676)",
+      "body": ""
+    },
+    {
+      "id": "git:93701d249e2cadf0ec096a752a5cbbe8da1a1130",
+      "locator": "93701d249e2cadf0ec096a752a5cbbe8da1a1130",
+      "parents": [
+        "72fbacd996b7337af6659d1d7c280e401733af4b"
+      ],
+      "authorDate": "2021-12-14T21:21:15-05:00",
+      "committerDate": "2021-12-14T18:21:15-08:00",
+      "author": "aru",
+      "subject": "use valid package-ecosystem key (#2694)",
+      "body": ""
+    },
+    {
+      "id": "git:3501cefb09eb8448bd82287840c9093f10c25299",
+      "locator": "3501cefb09eb8448bd82287840c9093f10c25299",
+      "parents": [
+        "93701d249e2cadf0ec096a752a5cbbe8da1a1130"
+      ],
+      "authorDate": "2021-12-14T21:21:28-05:00",
+      "committerDate": "2021-12-14T18:21:28-08:00",
+      "author": "Richard Si",
+      "subject": "Include underlying error when AST safety check parsing fails (#2693)",
+      "body": ""
+    },
+    {
+      "id": "git:e9f520c16abc8a864b61ae658bc3c91fda46fdd0",
+      "locator": "e9f520c16abc8a864b61ae658bc3c91fda46fdd0",
+      "parents": [
+        "3501cefb09eb8448bd82287840c9093f10c25299"
+      ],
+      "authorDate": "2021-12-15T18:26:01-05:00",
+      "committerDate": "2021-12-15T18:26:01-05:00",
+      "author": "dependabot[bot]",
+      "subject": "Bump myst-parser from 0.15.2 to 0.16.0 in /docs (GH-2696)",
+      "body": "Bumps [myst-parser](https://github.com/executablebooks/MyST-Parser) from 0.15.2 to 0.16.0.\r\n- [Release notes](https://github.com/executablebooks/MyST-Parser/releases)\r\n- [Changelog](https://github.com/executablebooks/MyST-Parser/blob/master/CHANGELOG.md)\r\n- [Commits](https://github.com/executablebooks/MyST-Parser/compare/v0.15.2...v0.16.0)\r\n\r\n---\r\nupdated-dependencies:\r\n- dependency-name: myst-parser\r\n  dependency-type: direct:production\r\n  update-type: version-update:semver-minor\r\n...\r\n\r\nSigned-off-by: dependabot[bot] <support@github.com>\r\n\r\nCo-authored-by: dependabot[bot] <49699333+dependabot[bot]@users.noreply.github.com>"
+    },
+    {
+      "id": "git:f10ce0c942b41cd4c6802ba690a432c6adedc05e",
+      "locator": "f10ce0c942b41cd4c6802ba690a432c6adedc05e",
+      "parents": [
+        "e9f520c16abc8a864b61ae658bc3c91fda46fdd0"
+      ],
+      "authorDate": "2021-12-15T18:55:26-05:00",
+      "committerDate": "2021-12-15T18:55:26-05:00",
+      "author": "dependabot[bot]",
+      "subject": "Bump pre-commit/action from 2.0.2 to 2.0.3 (GH-2695)",
+      "body": "Bumps [pre-commit/action](https://github.com/pre-commit/action) from 2.0.2 to 2.0.3.\r\n- [Release notes](https://github.com/pre-commit/action/releases)\r\n- [Commits](https://github.com/pre-commit/action/compare/v2.0.2...v2.0.3)\r\n\r\n---\r\nupdated-dependencies:\r\n- dependency-name: pre-commit/action\r\n  dependency-type: direct:production\r\n  update-type: version-update:semver-patch\r\n...\r\n\r\nSigned-off-by: dependabot[bot] <support@github.com>\r\n\r\nCo-authored-by: dependabot[bot] <49699333+dependabot[bot]@users.noreply.github.com>"
+    },
+    {
+      "id": "git:dc90d4951f66ac665582159537b902017d9a0361",
+      "locator": "dc90d4951f66ac665582159537b902017d9a0361",
+      "parents": [
+        "f10ce0c942b41cd4c6802ba690a432c6adedc05e"
+      ],
+      "authorDate": "2021-12-16T03:17:33+03:00",
+      "committerDate": "2021-12-15T16:17:33-08:00",
+      "author": "Batuhan Taskaya",
+      "subject": "Unpacking on flow constructs (return/yield) now implies 3.8+ (#2700)",
+      "body": ""
+    },
+    {
+      "id": "git:61fe8418cc868723759fb08d76adab1542bb7630",
+      "locator": "61fe8418cc868723759fb08d76adab1542bb7630",
+      "parents": [
+        "dc90d4951f66ac665582159537b902017d9a0361"
+      ],
+      "authorDate": "2021-12-16T16:35:01+13:00",
+      "committerDate": "2021-12-15T19:35:01-08:00",
+      "author": "Mike Taves",
+      "subject": "Use 'python -m build' to build wheel and source distributions (#2701)",
+      "body": ""
+    },
+    {
+      "id": "git:b97ec62368ac57b29a0ccd5fc68ba875418eb8cc",
+      "locator": "b97ec62368ac57b29a0ccd5fc68ba875418eb8cc",
+      "parents": [
+        "61fe8418cc868723759fb08d76adab1542bb7630"
+      ],
+      "authorDate": "2021-12-18T00:43:14+03:00",
+      "committerDate": "2021-12-17T13:43:14-08:00",
+      "author": "Batuhan Taskaya",
+      "subject": "Imply 3.8+ when annotated assigments used with unparenthesized tuples (#2708)",
+      "body": ""
+    },
+    {
+      "id": "git:6ef3e466db7ad91dd6300d2412222ec912ae56e2",
+      "locator": "6ef3e466db7ad91dd6300d2412222ec912ae56e2",
+      "parents": [
+        "b97ec62368ac57b29a0ccd5fc68ba875418eb8cc"
+      ],
+      "authorDate": "2021-12-20T07:24:53-08:00",
+      "committerDate": "2021-12-20T07:24:53-08:00",
+      "author": "dependabot[bot]",
+      "subject": "Bump sphinx from 4.3.1 to 4.3.2 in /docs (#2709)",
+      "body": "Bumps [sphinx](https://github.com/sphinx-doc/sphinx) from 4.3.1 to 4.3.2.\r\n- [Release notes](https://github.com/sphinx-doc/sphinx/releases)\r\n- [Changelog](https://github.com/sphinx-doc/sphinx/blob/4.x/CHANGES)\r\n- [Commits](https://github.com/sphinx-doc/sphinx/compare/v4.3.1...v4.3.2)\r\n\r\n---\r\nupdated-dependencies:\r\n- dependency-name: sphinx\r\n  dependency-type: direct:production\r\n  update-type: version-update:semver-patch\r\n...\r\n\r\nSigned-off-by: dependabot[bot] <support@github.com>\r\n\r\nCo-authored-by: dependabot[bot] <49699333+dependabot[bot]@users.noreply.github.com>"
+    },
+    {
+      "id": "git:c5b458ef4ba1b6a62685461c6731f1775bee132b",
+      "locator": "c5b458ef4ba1b6a62685461c6731f1775bee132b",
+      "parents": [
+        "6ef3e466db7ad91dd6300d2412222ec912ae56e2"
+      ],
+      "authorDate": "2021-12-20T07:42:03-08:00",
+      "committerDate": "2021-12-20T07:42:03-08:00",
+      "author": "dependabot[bot]",
+      "subject": "Bump myst-parser from 0.16.0 to 0.16.1 in /docs (#2710)",
+      "body": "Bumps [myst-parser](https://github.com/executablebooks/MyST-Parser) from 0.16.0 to 0.16.1.\r\n- [Release notes](https://github.com/executablebooks/MyST-Parser/releases)\r\n- [Changelog](https://github.com/executablebooks/MyST-Parser/blob/master/CHANGELOG.md)\r\n- [Commits](https://github.com/executablebooks/MyST-Parser/compare/v0.16.0...v0.16.1)\r\n\r\n---\r\nupdated-dependencies:\r\n- dependency-name: myst-parser\r\n  dependency-type: direct:production\r\n  update-type: version-update:semver-patch\r\n...\r\n\r\nSigned-off-by: dependabot[bot] <support@github.com>\r\n\r\nCo-authored-by: dependabot[bot] <49699333+dependabot[bot]@users.noreply.github.com>"
+    },
+    {
+      "id": "git:389e9c23a9e622ee6090d902cc5f56c5f76cdee9",
+      "locator": "389e9c23a9e622ee6090d902cc5f56c5f76cdee9",
+      "parents": [
+        "c5b458ef4ba1b6a62685461c6731f1775bee132b"
+      ],
+      "authorDate": "2021-12-21T18:03:07+02:00",
+      "committerDate": "2021-12-21T08:03:07-08:00",
+      "author": "Taneli Hukkinen",
+      "subject": "Disable universal newlines when reading TOML (#2408)",
+      "body": ""
+    },
+    {
+      "id": "git:7c94ed61a55f8ae0c60737cbc6cfee3b5066ce11",
+      "locator": "7c94ed61a55f8ae0c60737cbc6cfee3b5066ce11",
+      "parents": [
+        "389e9c23a9e622ee6090d902cc5f56c5f76cdee9"
+      ],
+      "authorDate": "2021-12-21T16:20:55Z",
+      "committerDate": "2021-12-21T11:20:55-05:00",
+      "author": "Marco Edward Gorelli",
+      "subject": "Define is_name_token (and friends) to resolve some `type: ignore`s (GH-2714)",
+      "body": "Gets rid of a few # type: ignores by using TypeGuard."
+    },
+    {
+      "id": "git:c758126a270bb5a78513f3f07ddd60bc4aacf4a4",
+      "locator": "c758126a270bb5a78513f3f07ddd60bc4aacf4a4",
+      "parents": [
+        "7c94ed61a55f8ae0c60737cbc6cfee3b5066ce11"
+      ],
+      "authorDate": "2021-12-21T17:24:20+01:00",
+      "committerDate": "2021-12-21T08:24:20-08:00",
+      "author": "Łukasz Langa",
+      "subject": "Remove usage of Pipenv, rely on good ol' `pip` and `virtualenv` in docs (#2717)",
+      "body": ""
+    },
+    {
+      "id": "git:3fafd806b30cbff5788525f050a635639d97b11c",
+      "locator": "3fafd806b30cbff5788525f050a635639d97b11c",
+      "parents": [
+        "c758126a270bb5a78513f3f07ddd60bc4aacf4a4"
+      ],
+      "authorDate": "2021-12-21T21:16:55+03:00",
+      "committerDate": "2021-12-21T10:16:55-08:00",
+      "author": "Batuhan Taskaya",
+      "subject": "Support multiple top-level as-expressions on case statements (#2716)",
+      "body": ""
+    },
+    {
+      "id": "git:f0a99f640279adade284eba592630c67ad374574",
+      "locator": "f0a99f640279adade284eba592630c67ad374574",
+      "parents": [
+        "3fafd806b30cbff5788525f050a635639d97b11c"
+      ],
+      "authorDate": "2021-12-21T20:43:10+02:00",
+      "committerDate": "2021-12-21T10:43:10-08:00",
+      "author": "Felix Hildén",
+      "subject": "Update contributing wording (#2719)",
+      "body": "Co-authored-by: Jelle Zijlstra <jelle.zijlstra@gmail.com>\r\nCo-authored-by: Richard Si <63936253+ichard26@users.noreply.github.com>"
+    },
+    {
+      "id": "git:ced2d656794568517ba9aa28f781f9151d89de54",
+      "locator": "ced2d656794568517ba9aa28f781f9151d89de54",
+      "parents": [
+        "f0a99f640279adade284eba592630c67ad374574"
+      ],
+      "authorDate": "2021-12-25T02:25:03Z",
+      "committerDate": "2021-12-24T21:25:03-05:00",
+      "author": "Marco Edward Gorelli",
+      "subject": "remove all type: ignores in src/black (GH-2720)",
+      "body": "Excet\r\n;t"
+    },
+    {
+      "id": "git:092959ff1f9253347b01eeb2d6d72e15bad7e25a",
+      "locator": "092959ff1f9253347b01eeb2d6d72e15bad7e25a",
+      "parents": [
+        "ced2d656794568517ba9aa28f781f9151d89de54"
+      ],
+      "authorDate": "2021-12-25T04:28:43+01:00",
+      "committerDate": "2021-12-24T22:28:43-05:00",
+      "author": "Miro Hrončok",
+      "subject": "Support pytest 7 by fixing broken imports (GH-2705)",
+      "body": "The tmp_path related changes are not necessary to make pytest 7 work,\r\nbut it feels more complete this way."
+    },
+    {
+      "id": "git:b8df7e4b10bca2d7e478e224502975ec8f220e21",
+      "locator": "b8df7e4b10bca2d7e478e224502975ec8f220e21",
+      "parents": [
+        "092959ff1f9253347b01eeb2d6d72e15bad7e25a"
+      ],
+      "authorDate": "2021-12-30T22:17:11+01:00",
+      "committerDate": "2021-12-30T16:17:11-05:00",
+      "author": "Jelle Zijlstra",
+      "subject": "Drop upper version bounds on dependencies (GH-2718)",
+      "body": "They mostly cause unnecessary trouble.\r\n\r\nCo-authored-by: Richard Si <63936253+ichard26@users.noreply.github.com>"
+    },
+    {
+      "id": "git:4f5268af4f0939fbc0d5ec4fd3d113b40a4c92e9",
+      "locator": "4f5268af4f0939fbc0d5ec4fd3d113b40a4c92e9",
+      "parents": [
+        "b8df7e4b10bca2d7e478e224502975ec8f220e21"
+      ],
+      "authorDate": "2021-12-30T19:59:53-05:00",
+      "committerDate": "2021-12-30T19:59:53-05:00",
+      "author": "Richard Si",
+      "subject": "Primer: exclude crashing sqlalchemy file for now (GH-2735)",
+      "body": "Until we can properly look into and fix it.\r\n-> https://github.com/psf/black/issues/2734"
+    },
+    {
+      "id": "git:8a84bebcfcabddfd5b82a8cff0b830a745999b6c",
+      "locator": "8a84bebcfcabddfd5b82a8cff0b830a745999b6c",
+      "parents": [
+        "4f5268af4f0939fbc0d5ec4fd3d113b40a4c92e9"
+      ],
+      "authorDate": "2022-01-02T10:33:20+07:00",
+      "committerDate": "2022-01-01T22:33:20-05:00",
+      "author": "Gunung Pambudi Wibisono",
+      "subject": "Documentation: include Wing IDE 8 integrations (GH-2733)",
+      "body": "Wing IDE 8 now supports autoformatting w/ Black natively 🎉\r\n\r\nCo-authored-by: Richard Si <63936253+ichard26@users.noreply.github.com>"
+    },
+    {
+      "id": "git:668bace2aba1589aaa2bfd7c11787d79410bfd05",
+      "locator": "668bace2aba1589aaa2bfd7c11787d79410bfd05",
+      "parents": [
+        "8a84bebcfcabddfd5b82a8cff0b830a745999b6c"
+      ],
+      "authorDate": "2022-01-07T18:19:03+02:00",
+      "committerDate": "2022-01-07T18:19:03+02:00",
+      "author": "Felix Hildén",
+      "subject": "Improve CLI reference wording (#2753)",
+      "body": ""
+    },
+    {
+      "id": "git:05e1fbf27d93df36b09c560791ad46c6ce3eb518",
+      "locator": "05e1fbf27d93df36b09c560791ad46c6ce3eb518",
+      "parents": [
+        "668bace2aba1589aaa2bfd7c11787d79410bfd05"
+      ],
+      "authorDate": "2022-01-07T11:38:03-05:00",
+      "committerDate": "2022-01-07T18:38:03+02:00",
+      "author": "Richard Si",
+      "subject": "Stubs: preserve blank line between attributes and methods (#2736)",
+      "body": ""
+    },
+    {
+      "id": "git:ea4c772746d787a93a0f19ce3cbabfacd8094205",
+      "locator": "ea4c772746d787a93a0f19ce3cbabfacd8094205",
+      "parents": [
+        "05e1fbf27d93df36b09c560791ad46c6ce3eb518"
+      ],
+      "authorDate": "2022-01-07T11:50:50-05:00",
+      "committerDate": "2022-01-07T18:50:50+02:00",
+      "author": "Josh Owen",
+      "subject": "Action: Support running in a docker container (#2748)",
+      "body": "see: https://github.com/actions/runner/issues/716"
+    },
+    {
+      "id": "git:e64949ee69e2a7e7f1d96331f50e801c0979a866",
+      "locator": "e64949ee69e2a7e7f1d96331f50e801c0979a866",
+      "parents": [
+        "ea4c772746d787a93a0f19ce3cbabfacd8094205"
+      ],
+      "authorDate": "2022-01-07T19:51:36+03:00",
+      "committerDate": "2022-01-07T18:51:36+02:00",
+      "author": "Batuhan Taskaya",
+      "subject": "Fix call patterns that contain as-expression on the kwargs (#2749)",
+      "body": ""
+    },
+    {
+      "id": "git:e401b6bb1e1c0ed534bba59d9dc908caf7ba898c",
+      "locator": "e401b6bb1e1c0ed534bba59d9dc908caf7ba898c",
+      "parents": [
+        "e64949ee69e2a7e7f1d96331f50e801c0979a866"
+      ],
+      "authorDate": "2022-01-10T07:16:30-05:00",
+      "committerDate": "2022-01-10T04:16:30-08:00",
+      "author": "Richard Si",
+      "subject": "Remove Python 2 support (#2740)",
+      "body": "*blib2to3's support was left untouched because: 1) I don't want to touch\r\nparsing machinery, and 2) it'll allow us to provide a more useful error\r\nmessage if someone does try to format Python 2 code."
+    },
+    {
+      "id": "git:521d1b8129c2d83b4ab49270fe7473802259c2a2",
+      "locator": "521d1b8129c2d83b4ab49270fe7473802259c2a2",
+      "parents": [
+        "e401b6bb1e1c0ed534bba59d9dc908caf7ba898c"
+      ],
+      "authorDate": "2022-01-10T19:28:35+05:30",
+      "committerDate": "2022-01-10T05:58:35-08:00",
+      "author": "Shivansh-007",
+      "subject": "Enhance `--verbose` (#2526)",
+      "body": "Black would now echo the location that it determined as the root path\r\nfor the project if `--verbose` is enabled by the user, according to\r\nwhich it chooses the SRC paths, i.e. the absolute path of the project\r\nis `{root}/{src}`.\r\n\r\nCloses #1880\r\n"
+    },
+    {
+      "id": "git:3e731527e4418b0b6d9791d6e32caee9227ba69d",
+      "locator": "3e731527e4418b0b6d9791d6e32caee9227ba69d",
+      "parents": [
+        "521d1b8129c2d83b4ab49270fe7473802259c2a2"
+      ],
+      "authorDate": "2022-01-10T21:22:00+03:00",
+      "committerDate": "2022-01-10T10:22:00-08:00",
+      "author": "Batuhan Taskaya",
+      "subject": "Speed up new backtracking parser (#2728)",
+      "body": ""
+    },
+    {
+      "id": "git:0f26a0369efc7305a1a0120355f78d85b3030e56",
+      "locator": "0f26a0369efc7305a1a0120355f78d85b3030e56",
+      "parents": [
+        "3e731527e4418b0b6d9791d6e32caee9227ba69d"
+      ],
+      "authorDate": "2022-01-10T23:22:07+03:00",
+      "committerDate": "2022-01-10T12:22:07-08:00",
+      "author": "Batuhan Taskaya",
+      "subject": "Fix handling of standalone match/case with newlines/comments (#2760)",
+      "body": "Resolves #2759\r\n\r\n"
+    },
+    {
+      "id": "git:4efb795129b17b96bdf299eacaca4243d9af86d0",
+      "locator": "4efb795129b17b96bdf299eacaca4243d9af86d0",
+      "parents": [
+        "0f26a0369efc7305a1a0120355f78d85b3030e56"
+      ],
+      "authorDate": "2022-01-11T18:31:07+01:00",
+      "committerDate": "2022-01-11T09:31:07-08:00",
+      "author": "cbows",
+      "subject": "Change git url for pip installation in README (#2761)",
+      "body": "* Change git url for pip installation in README\r\n\r\nUnauthenticated git protocol was disabled recently by Github and should not be used anymore.\r\n\r\nhttps://github.blog/2021-09-01-improving-git-protocol-security-github/#no-more-unauthenticated-git\r\n\r\n* Update CHANGES.md"
+    },
+    {
+      "id": "git:8954e58ccf620a9c797f5e6ea3c53bc1f21f14d9",
+      "locator": "8954e58ccf620a9c797f5e6ea3c53bc1f21f14d9",
+      "parents": [
+        "4efb795129b17b96bdf299eacaca4243d9af86d0"
+      ],
+      "authorDate": "2022-01-11T17:37:07-05:00",
+      "committerDate": "2022-01-11T14:37:07-08:00",
+      "author": "Jeffrey Lazar",
+      "subject": "Change installation url to comply with git security change (#2765)",
+      "body": "Co-authored-by: Jeffrey Lazar <jlazar@MacBook-Pro-2.local>"
+    },
+    {
+      "id": "git:f298032ddb624067aebc49f792b4308aeeb1841d",
+      "locator": "f298032ddb624067aebc49f792b4308aeeb1841d",
+      "parents": [
+        "8954e58ccf620a9c797f5e6ea3c53bc1f21f14d9"
+      ],
+      "authorDate": "2022-01-13T09:33:56-08:00",
+      "committerDate": "2022-01-13T09:33:56-08:00",
+      "author": "Jelle Zijlstra",
+      "subject": "don't expect changes on poetry (#2769)",
+      "body": "They just made themselves ESP-compliant in https://github.com/python-poetry/poetry/commit/ecb030e1f0b7c13cc11971f00ee5012e82a892bc"
+    },
+    {
+      "id": "git:799f76f537f72ade97b8e6637c59fee49e05a4ab",
+      "locator": "799f76f537f72ade97b8e6637c59fee49e05a4ab",
+      "parents": [
+        "f298032ddb624067aebc49f792b4308aeeb1841d"
+      ],
+      "authorDate": "2022-01-13T19:59:43+02:00",
+      "committerDate": "2022-01-13T09:59:43-08:00",
+      "author": "Felix Hildén",
+      "subject": "Normalise string prefix order (#2297)",
+      "body": "Closes #2171"
+    },
+    {
+      "id": "git:7a2956811534d7d20128ba6e911721749052b627",
+      "locator": "7a2956811534d7d20128ba6e911721749052b627",
+      "parents": [
+        "799f76f537f72ade97b8e6637c59fee49e05a4ab"
+      ],
+      "authorDate": "2022-01-14T05:01:44+03:00",
+      "committerDate": "2022-01-13T18:01:44-08:00",
+      "author": "Batuhan Taskaya",
+      "subject": "Don't make redundant copies of the DFA (#2763)",
+      "body": ""
+    },
+    {
+      "id": "git:5543d1b55a2a485f2aaf32156ea97f4728264137",
+      "locator": "5543d1b55a2a485f2aaf32156ea97f4728264137",
+      "parents": [
+        "7a2956811534d7d20128ba6e911721749052b627"
+      ],
+      "authorDate": "2022-01-14T08:01:08+05:30",
+      "committerDate": "2022-01-13T18:31:08-08:00",
+      "author": "VanSHOE",
+      "subject": "Added decent coloring (#2712)",
+      "body": ""
+    },
+    {
+      "id": "git:565f9c92b79a72deb7faec7503749979c791b6e1",
+      "locator": "565f9c92b79a72deb7faec7503749979c791b6e1",
+      "parents": [
+        "5543d1b55a2a485f2aaf32156ea97f4728264137"
+      ],
+      "authorDate": "2022-01-13T21:50:02-05:00",
+      "committerDate": "2022-01-13T18:50:02-08:00",
+      "author": "Richard Si",
+      "subject": "CI: add diff-shades integration (#2725)",
+      "body": "Hopefully this makes it much easier to gauge the impacts of future\r\nchanges!\r\n"
+    },
+    {
+      "id": "git:5fe6d48fcd687a972278048d3bfeec9e2040ed64",
+      "locator": "5fe6d48fcd687a972278048d3bfeec9e2040ed64",
+      "parents": [
+        "565f9c92b79a72deb7faec7503749979c791b6e1"
+      ],
+      "authorDate": "2022-01-15T04:24:55Z",
+      "committerDate": "2022-01-14T23:24:55-05:00",
+      "author": "Marco Edward Gorelli",
+      "subject": "Dont require typing-extensions in 3.10 (GH-2772)",
+      "body": "3.10 ships with TypeGuard which is the newest feature we need.\r\n\r\nCo-authored-by: Richard Si <63936253+ichard26@users.noreply.github.com>"
+    },
+    {
+      "id": "git:33e3bb1e4e326713f85749705179da2e31520670",
+      "locator": "33e3bb1e4e326713f85749705179da2e31520670",
+      "parents": [
+        "5fe6d48fcd687a972278048d3bfeec9e2040ed64"
+      ],
+      "authorDate": "2022-01-16T01:19:37+03:00",
+      "committerDate": "2022-01-15T14:19:37-08:00",
+      "author": "Batuhan Taskaya",
+      "subject": "[trivial] Use proper test cases on `unittest` (#2775)",
+      "body": ""
+    },
+    {
+      "id": "git:1d2ed2bb421df94a8d86728a187663f1c3898322",
+      "locator": "1d2ed2bb421df94a8d86728a187663f1c3898322",
+      "parents": [
+        "33e3bb1e4e326713f85749705179da2e31520670"
+      ],
+      "authorDate": "2022-01-17T06:50:27-08:00",
+      "committerDate": "2022-01-17T06:50:27-08:00",
+      "author": "dependabot[bot]",
+      "subject": "Bump sphinx from 4.3.2 to 4.4.0 in /docs (#2776)",
+      "body": "Bumps [sphinx](https://github.com/sphinx-doc/sphinx) from 4.3.2 to 4.4.0.\r\n- [Release notes](https://github.com/sphinx-doc/sphinx/releases)\r\n- [Changelog](https://github.com/sphinx-doc/sphinx/blob/4.x/CHANGES)\r\n- [Commits](https://github.com/sphinx-doc/sphinx/compare/v4.3.2...v4.4.0)\r\n\r\n---\r\nupdated-dependencies:\r\n- dependency-name: sphinx\r\n  dependency-type: direct:production\r\n  update-type: version-update:semver-minor\r\n...\r\n\r\nSigned-off-by: dependabot[bot] <support@github.com>\r\n\r\nCo-authored-by: dependabot[bot] <49699333+dependabot[bot]@users.noreply.github.com>"
+    },
+    {
+      "id": "git:98db4abc21477cbd247c8fbd4cf9e8d1cf61ca0f",
+      "locator": "98db4abc21477cbd247c8fbd4cf9e8d1cf61ca0f",
+      "parents": [
+        "1d2ed2bb421df94a8d86728a187663f1c3898322"
+      ],
+      "authorDate": "2022-01-17T07:52:29-08:00",
+      "committerDate": "2022-01-17T07:52:29-08:00",
+      "author": "Jelle Zijlstra",
+      "subject": "Fix typo in diff_shades.yml workflow (#2778)",
+      "body": ""
+    },
+    {
+      "id": "git:8c22d232b56104376a12d1e68eaf216d04979830",
+      "locator": "8c22d232b56104376a12d1e68eaf216d04979830",
+      "parents": [
+        "98db4abc21477cbd247c8fbd4cf9e8d1cf61ca0f"
+      ],
+      "authorDate": "2022-01-20T03:34:52+02:00",
+      "committerDate": "2022-01-19T17:34:52-08:00",
+      "author": "Felix Hildén",
+      "subject": "Create --preview CLI flag (#2752)",
+      "body": ""
+    },
+    {
+      "id": "git:9bd4134f3138448eb92af7031d994b2cec7d08ad",
+      "locator": "9bd4134f3138448eb92af7031d994b2cec7d08ad",
+      "parents": [
+        "8c22d232b56104376a12d1e68eaf216d04979830"
+      ],
+      "authorDate": "2022-01-19T22:05:58-05:00",
+      "committerDate": "2022-01-19T19:05:58-08:00",
+      "author": "Richard Si",
+      "subject": "Fix and speedup diff-shades integration  (#2773)",
+      "body": ""
+    },
+    {
+      "id": "git:6e97c5f47cbec72c72c27aefb206589dd84707a7",
+      "locator": "6e97c5f47cbec72c72c27aefb206589dd84707a7",
+      "parents": [
+        "9bd4134f3138448eb92af7031d994b2cec7d08ad"
+      ],
+      "authorDate": "2022-01-21T01:42:07+02:00",
+      "committerDate": "2022-01-20T15:42:07-08:00",
+      "author": "Felix Hildén",
+      "subject": "Deprecate ESP and move the functionality under --preview (#2789)",
+      "body": ""
+    },
+    {
+      "id": "git:e66e0f8ff046e532e8129c78894ca1c4095c5c8b",
+      "locator": "e66e0f8ff046e532e8129c78894ca1c4095c5c8b",
+      "parents": [
+        "6e97c5f47cbec72c72c27aefb206589dd84707a7"
+      ],
+      "authorDate": "2022-01-20T18:48:49-05:00",
+      "committerDate": "2022-01-20T15:48:49-08:00",
+      "author": "emfdavid",
+      "subject": "Hint at likely cause of ast parsing failure in error message (#2786)",
+      "body": "Co-authored-by: Batuhan Taskaya <isidentical@gmail.com>\r\nCo-authored-by: Jelle Zijlstra <jelle.zijlstra@gmail.com>\r\nCo-authored-by: Richard Si <63936253+ichard26@users.noreply.github.com>"
+    },
+    {
+      "id": "git:4ea75cd49521ed7fd8384e7a739e1abb1b6de46a",
+      "locator": "4ea75cd49521ed7fd8384e7a739e1abb1b6de46a",
+      "parents": [
+        "e66e0f8ff046e532e8129c78894ca1c4095c5c8b"
+      ],
+      "authorDate": "2022-01-21T01:45:28+01:00",
+      "committerDate": "2022-01-20T16:45:28-08:00",
+      "author": "Michael Marino",
+      "subject": "Add support for custom python cell magics (#2744)",
+      "body": "Fixes #2742.\r\n\r\nThis PR adds the ability to configure additional python cell magics. This\r\nwill allow formatting cells in Jupyter Notebooks that are using custom (python)\r\nmagics.\r\n\r\n"
+    },
+    {
+      "id": "git:e0c572833a3e2b42cd45237c26a67c6f5be4b09d",
+      "locator": "e0c572833a3e2b42cd45237c26a67c6f5be4b09d",
+      "parents": [
+        "4ea75cd49521ed7fd8384e7a739e1abb1b6de46a"
+      ],
+      "authorDate": "2022-01-21T22:24:57+05:30",
+      "committerDate": "2022-01-21T08:54:57-08:00",
+      "author": "Shivansh-007",
+      "subject": "Set `click` lower bound to `8.0.0` (#2791)",
+      "body": "Closes #2774"
+    },
+    {
+      "id": "git:95c03b9638e44eb76611a0e005d447472a4f2f97",
+      "locator": "95c03b9638e44eb76611a0e005d447472a4f2f97",
+      "parents": [
+        "e0c572833a3e2b42cd45237c26a67c6f5be4b09d"
+      ],
+      "authorDate": "2022-01-21T11:23:26-07:00",
+      "committerDate": "2022-01-21T10:23:26-08:00",
+      "author": "Rob Hammond",
+      "subject": "add wind technology software projects using black (#2792)",
+      "body": ""
+    },
+    {
+      "id": "git:d24bc4364c6ef2337875be1a5b4e0851adaaf0f6",
+      "locator": "d24bc4364c6ef2337875be1a5b4e0851adaaf0f6",
+      "parents": [
+        "95c03b9638e44eb76611a0e005d447472a4f2f97"
+      ],
+      "authorDate": "2022-01-21T18:00:13-05:00",
+      "committerDate": "2022-01-21T15:00:13-08:00",
+      "author": "Richard Si",
+      "subject": "Switch to Furo (#2793)",
+      "body": "- Add Furo dependency to docs/requirements.txt\r\n- Drop a fair bit of theme configuration\r\n- Fix the toctree declarations in index.rst\r\n- Move stuff around as Furo isn't 100% compatible with Alabaster\r\n\r\nFuro was chosen as it provides excellent mobile support, user\r\ncontrollable light/dark theming, and is overall easier to read"
+    },
+    {
+      "id": "git:10677baa40f818ca06c6a9d5efa0dca052865bfb",
+      "locator": "10677baa40f818ca06c6a9d5efa0dca052865bfb",
+      "parents": [
+        "d24bc4364c6ef2337875be1a5b4e0851adaaf0f6"
+      ],
+      "authorDate": "2022-01-21T22:00:33-08:00",
+      "committerDate": "2022-01-21T22:00:33-08:00",
+      "author": "Perry Vargas",
+      "subject": "Allow setting custom cache directory on all platforms (#2739)",
+      "body": "Fixes #2506\r\n\r\n``XDG_CACHE_HOME`` does not work on Windows. To allow for users to set a custom cache directory on all systems I added a new environment variable ``BLACK_CACHE_DIR`` to set the cache directory. The default remains the same so users will only notice a change if that environment variable is set.\r\n\r\nThe specific use case I have for this is I need to run black on in different processes at the same time. There is a race condition with the cache pickle file that made this rather difficult. A custom cache directory will remove the race condition.\r\n\r\nI created ``get_cache_dir`` function in order to test the logic. This is only used to set the ``CACHE_DIR`` constant.\r\n"
+    },
+    {
+      "id": "git:fb1d1b2fc85efe422b6ff32d05f537d5394f6259",
+      "locator": "fb1d1b2fc85efe422b6ff32d05f537d5394f6259",
+      "parents": [
+        "10677baa40f818ca06c6a9d5efa0dca052865bfb"
+      ],
+      "authorDate": "2022-01-22T06:08:27-05:00",
+      "committerDate": "2022-01-22T14:08:27+03:00",
+      "author": "Richard Si",
+      "subject": "Mark Felix and Batuhan as maintainers (#2794)",
+      "body": "Y'all deserve it :)"
+    },
+    {
+      "id": "git:811de5f36bb1bb2bc7e14c186cf1af6badb77475",
+      "locator": "811de5f36bb1bb2bc7e14c186cf1af6badb77475",
+      "parents": [
+        "fb1d1b2fc85efe422b6ff32d05f537d5394f6259"
+      ],
+      "authorDate": "2022-01-22T07:29:38-08:00",
+      "committerDate": "2022-01-22T07:29:38-08:00",
+      "author": "Shantanu",
+      "subject": "Refactor logic for stub empty lines (#2796)",
+      "body": "This PR is intended to have no change to semantics.\r\n\r\nThis is in preparation for #2784 which will likely introduce more logic\r\nthat depends on `current_line.depth`.\r\n\r\nInlining the subtraction gets rid of offsetting and makes it much easier\r\nto see what the result will be.\r\n\r\n"
+    },
+    {
+      "id": "git:b3b341b44fde044938daa6691fa1064ea240ff96",
+      "locator": "b3b341b44fde044938daa6691fa1064ea240ff96",
+      "parents": [
+        "811de5f36bb1bb2bc7e14c186cf1af6badb77475"
+      ],
+      "authorDate": "2022-01-22T07:30:18-08:00",
+      "committerDate": "2022-01-22T07:30:18-08:00",
+      "author": "Shantanu",
+      "subject": "Mention \"skip news\" label in CHANGELOG action (#2797)",
+      "body": "Co-authored-by: hauntsaninja <>"
+    },
+    {
+      "id": "git:022f89625f9bb33ab55c82c45ec0eb8512623fd3",
+      "locator": "022f89625f9bb33ab55c82c45ec0eb8512623fd3",
+      "parents": [
+        "b3b341b44fde044938daa6691fa1064ea240ff96"
+      ],
+      "authorDate": "2022-01-22T23:05:26+03:00",
+      "committerDate": "2022-01-22T12:05:26-08:00",
+      "author": "Batuhan Taskaya",
+      "subject": "Enable pattern matching by default (#2758)",
+      "body": "Co-authored-by: Richard Si <63936253+ichard26@users.noreply.github.com>"
+    },
+    {
+      "id": "git:6e3677f3f0c0542f858f7fc06d20cca5fab59348",
+      "locator": "6e3677f3f0c0542f858f7fc06d20cca5fab59348",
+      "parents": [
+        "022f89625f9bb33ab55c82c45ec0eb8512623fd3"
+      ],
+      "authorDate": "2022-01-23T11:49:11-05:00",
+      "committerDate": "2022-01-23T08:49:11-08:00",
+      "author": "Richard Si",
+      "subject": "Allow blackd to be run as a package (#2800)",
+      "body": ""
+    },
+    {
+      "id": "git:d2c938eb02c414057aa2186c7ae695d5d0d14377",
+      "locator": "d2c938eb02c414057aa2186c7ae695d5d0d14377",
+      "parents": [
+        "6e3677f3f0c0542f858f7fc06d20cca5fab59348"
+      ],
+      "authorDate": "2022-01-23T12:34:01-08:00",
+      "committerDate": "2022-01-23T12:34:01-08:00",
+      "author": "Cooper Lees",
+      "subject": "Remove Beta mentions in README + Docs (#2801)",
+      "body": "- State we're now stable and that we'll uphold our formatting changes as per policy\r\n- Link to The Black Style doc.\r\n\r\nCo-authored-by: Jelle Zijlstra <jelle.zijlstra@gmail.com>"
+    },
+    {
+      "id": "git:3905173cb32922b580bad184e724586f359c8c7e",
+      "locator": "3905173cb32922b580bad184e724586f359c8c7e",
+      "parents": [
+        "d2c938eb02c414057aa2186c7ae695d5d0d14377"
+      ],
+      "authorDate": "2022-01-23T23:34:29+03:00",
+      "committerDate": "2022-01-23T12:34:29-08:00",
+      "author": "Nikita Sobolev",
+      "subject": "Use `magic_trailing_comma` and `preview` for `FileMode` in `fuzz` (#2802)",
+      "body": "Co-authored-by: Jelle Zijlstra <jelle.zijlstra@gmail.com>"
+    },
+    {
+      "id": "git:73cb6e7734370108742d992d4fe1fa2829f100fd",
+      "locator": "73cb6e7734370108742d992d4fe1fa2829f100fd",
+      "parents": [
+        "3905173cb32922b580bad184e724586f359c8c7e"
+      ],
+      "authorDate": "2022-01-24T17:35:56+02:00",
+      "committerDate": "2022-01-24T07:35:56-08:00",
+      "author": "Felix Hildén",
+      "subject": "Make SRC or code mandatory and mutually exclusive (#2360) (#2804)",
+      "body": "Closes #2360: I'd like to make passing SRC or `--code` mandatory and the arguments mutually exclusive. This will change our (partially already broken) promises of CLI behavior, but I'll comment below.\r\n"
+    },
+    {
+      "id": "git:6417c99bfdbdc057e4a10aeff9967a751f4f85e9",
+      "locator": "6417c99bfdbdc057e4a10aeff9967a751f4f85e9",
+      "parents": [
+        "73cb6e7734370108742d992d4fe1fa2829f100fd"
+      ],
+      "authorDate": "2022-01-24T22:13:34-05:00",
+      "committerDate": "2022-01-24T19:13:34-08:00",
+      "author": "Richard Si",
+      "subject": "Hug power operators if its operands are \"simple\" (#2726)",
+      "body": "Since power operators almost always have the highest binding power in expressions, it's often more readable to hug it with its operands. The main exception to this is when its operands are non-trivial in which case the power operator will not hug, the rule for this is the following:\r\n\r\n> For power ops, an operand is considered \"simple\" if it's only a NAME, numeric CONSTANT, or attribute access (chained attribute access is allowed), with or without a preceding unary operator. \r\n\r\nFixes GH-538.\r\nCloses GH-2095.\r\n\r\ndiff-shades results: https://gist.github.com/ichard26/ca6c6ad4bd1de5152d95418c8645354b\r\n\r\nCo-authored-by: Diego <dpalma@evernote.com>\r\nCo-authored-by: Felix Hildén <felix.hilden@gmail.com>\r\nCo-authored-by: Jelle Zijlstra <jelle.zijlstra@gmail.com>"
+    },
+    {
+      "id": "git:32dd9ecb2e9dec8b29c07726d5713ed5b4c36547",
+      "locator": "32dd9ecb2e9dec8b29c07726d5713ed5b4c36547",
+      "parents": [
+        "6417c99bfdbdc057e4a10aeff9967a751f4f85e9"
+      ],
+      "authorDate": "2022-01-25T15:58:58-08:00",
+      "committerDate": "2022-01-25T15:58:58-08:00",
+      "author": "Jelle Zijlstra",
+      "subject": "properly run ourselves twice (#2807)",
+      "body": "The previous run-twice logic only affected the stability checks but not the output. Now, we actually output the twice-formatted code.\r\n\r\n"
+    },
+    {
+      "id": "git:889a8d5dd27a73aa780e989a850bbdaaa9946a13",
+      "locator": "889a8d5dd27a73aa780e989a850bbdaaa9946a13",
+      "parents": [
+        "32dd9ecb2e9dec8b29c07726d5713ed5b4c36547"
+      ],
+      "authorDate": "2022-01-26T16:47:36-08:00",
+      "committerDate": "2022-01-26T16:47:36-08:00",
+      "author": "Jelle Zijlstra",
+      "subject": "Fix crash on some power hugging cases (#2806)",
+      "body": "Found by the fuzzer. Repro case:\r\n\r\n\tpython -m black -c 'importA;()<<0**0#'\r\n"
+    },
+    {
+      "id": "git:b517dfb396a82ef263f0d366c4dc107451cf0c3c",
+      "locator": "b517dfb396a82ef263f0d366c4dc107451cf0c3c",
+      "parents": [
+        "889a8d5dd27a73aa780e989a850bbdaaa9946a13"
+      ],
+      "authorDate": "2022-01-26T17:18:43-08:00",
+      "committerDate": "2022-01-26T17:18:43-08:00",
+      "author": "Jelle Zijlstra",
+      "subject": "black-primer: stop running it (#2809)",
+      "body": "At the moment, it's just a source of spurious CI failures and busywork\r\nupdating the configuration file.\r\n\r\nUnlike diff-shades, it is run across many different platforms and\r\nPython versions, but that doesn't seem essential. We already run unit\r\ntests across platforms and versions.\r\n\r\nI chose to leave the code around for now in case somebody is using it,\r\nbut CI will no longer run it.\r\n"
+    },
+    {
+      "id": "git:b92822afeedd45daa3b1d094a502daf936f7fa9d",
+      "locator": "b92822afeedd45daa3b1d094a502daf936f7fa9d",
+      "parents": [
+        "b517dfb396a82ef263f0d366c4dc107451cf0c3c"
+      ],
+      "authorDate": "2022-01-26T19:44:39-08:00",
+      "committerDate": "2022-01-26T19:44:39-08:00",
+      "author": "Jelle Zijlstra",
+      "subject": "more trailing comma tests (#2810)",
+      "body": ""
+    },
+    {
+      "id": "git:777cae55b601f8a501e2138cec99361929b128ea",
+      "locator": "777cae55b601f8a501e2138cec99361929b128ea",
+      "parents": [
+        "b92822afeedd45daa3b1d094a502daf936f7fa9d"
+      ],
+      "authorDate": "2022-01-28T11:01:50+05:30",
+      "committerDate": "2022-01-27T21:31:50-08:00",
+      "author": "Shivansh-007",
+      "subject": "Use parentheses on method access on float and int literals (#2799)",
+      "body": "Co-authored-by: Jelle Zijlstra <jelle.zijlstra@gmail.com>\r\nCo-authored-by: Felix Hildén <felix.hilden@gmail.com>"
+    },
+    {
+      "id": "git:fda2561f79e10826dbdeb900b6124d642766229f",
+      "locator": "fda2561f79e10826dbdeb900b6124d642766229f",
+      "parents": [
+        "777cae55b601f8a501e2138cec99361929b128ea"
+      ],
+      "authorDate": "2022-01-28T00:16:25-08:00",
+      "committerDate": "2022-01-28T10:16:25+02:00",
+      "author": "Shantanu",
+      "subject": "Tests for unicode identifiers (#2816)",
+      "body": ""
+    },
+    {
+      "id": "git:5f01b872e0553e17af1543ea27e500f79f716a29",
+      "locator": "5f01b872e0553e17af1543ea27e500f79f716a29",
+      "parents": [
+        "fda2561f79e10826dbdeb900b6124d642766229f"
+      ],
+      "authorDate": "2022-01-28T06:25:24-08:00",
+      "committerDate": "2022-01-28T06:25:24-08:00",
+      "author": "Jelle Zijlstra",
+      "subject": "reorganize release notes for 22.1.0 (#2790)",
+      "body": "Co-authored-by: Richard Si <63936253+ichard26@users.noreply.github.com>"
+    },
+    {
+      "id": "git:e1506769a428889bc66964edabf76476433c031a",
+      "locator": "e1506769a428889bc66964edabf76476433c031a",
+      "parents": [
+        "5f01b872e0553e17af1543ea27e500f79f716a29"
+      ],
+      "authorDate": "2022-01-28T20:58:17+02:00",
+      "committerDate": "2022-01-28T10:58:17-08:00",
+      "author": "Felix Hildén",
+      "subject": "Elaborate on Python support policy (#2819)",
+      "body": ""
+    },
+    {
+      "id": "git:343795029f0d3ffa2f04ca5074a18861b2831d39",
+      "locator": "343795029f0d3ffa2f04ca5074a18861b2831d39",
+      "parents": [
+        "e1506769a428889bc66964edabf76476433c031a"
+      ],
+      "authorDate": "2022-01-28T16:29:07-08:00",
+      "committerDate": "2022-01-28T16:29:07-08:00",
+      "author": "Shantanu",
+      "subject": "Treat blank lines in stubs the same inside top-level `if` statements (#2820)",
+      "body": ""
+    },
+    {
+      "id": "git:4ce049dbfa8ddd00bff3656cbca6ecf5f85c413e",
+      "locator": "4ce049dbfa8ddd00bff3656cbca6ecf5f85c413e",
+      "parents": [
+        "343795029f0d3ffa2f04ca5074a18861b2831d39"
+      ],
+      "authorDate": "2022-01-28T16:48:38-08:00",
+      "committerDate": "2022-01-28T16:48:38-08:00",
+      "author": "Jelle Zijlstra",
+      "subject": "torture test (#2815)",
+      "body": "Fixes #2651. Fixes #2754. Fixes #2518. Fixes #2321.\r\n\r\nThis adds a test that lists a number of cases of unstable formatting\r\nthat we have seen in the issue tracker. Checking it in will ensure\r\nthat we don't regress on these cases.\r\n"
+    },
+    {
+      "id": "git:df0aeeeee0378f2d2cdc33cbb38e17c3b8b53bde",
+      "locator": "df0aeeeee0378f2d2cdc33cbb38e17c3b8b53bde",
+      "parents": [
+        "4ce049dbfa8ddd00bff3656cbca6ecf5f85c413e"
+      ],
+      "authorDate": "2022-01-29T02:49:43+02:00",
+      "committerDate": "2022-01-28T16:49:43-08:00",
+      "author": "Felix Hildén",
+      "subject": "Formalise style preference description (#2818)",
+      "body": "Closes #1256: I reworded our style docs to be more explicit about the style we're aiming for and how it is changed (or isn't)."
+    },
+    {
+      "id": "git:95e77cb5590a1499d3aa4cf7fe60481347191c35",
+      "locator": "95e77cb5590a1499d3aa4cf7fe60481347191c35",
+      "parents": [
+        "df0aeeeee0378f2d2cdc33cbb38e17c3b8b53bde"
+      ],
+      "authorDate": "2022-01-28T16:57:05-08:00",
+      "committerDate": "2022-01-28T16:57:05-08:00",
+      "author": "Shantanu",
+      "subject": "Fix arithmetic stability issue (#2817)",
+      "body": "It turns out \"simple_stmt\" isn't that simple: it can contain multiple\r\nstatements separated by semicolons. Invisible parenthesis logic for\r\narithmetic expressions only looked at the first child of simple_stmt.\r\nThis causes instability in the presence of semicolons, since the next\r\nrun through the statement following the semicolon will be the first\r\nchild of another simple_stmt.\r\n\r\nI believe this along with #2572 fix the known stability issues."
+    },
+    {
+      "id": "git:a24e1f795975350f7b1d8898d831916a9f6dbc6a",
+      "locator": "a24e1f795975350f7b1d8898d831916a9f6dbc6a",
+      "parents": [
+        "95e77cb5590a1499d3aa4cf7fe60481347191c35"
+      ],
+      "authorDate": "2022-01-28T18:13:18-08:00",
+      "committerDate": "2022-01-28T18:13:18-08:00",
+      "author": "Nipunn Koorapati",
+      "subject": "Fix instability due to trailing comma logic (#2572)",
+      "body": "It was causing stability issues because the first pass\r\ncould cause a \"magic trailing comma\" to appear, meaning\r\nthat the second pass might get a different result. It's\r\nnot critical.\r\n\r\nSome things format differently (with extra parens)"
+    },
+    {
+      "id": "git:a4992b4d50d6efa41b49ed0f804c5ed3723399db",
+      "locator": "a4992b4d50d6efa41b49ed0f804c5ed3723399db",
+      "parents": [
+        "a24e1f795975350f7b1d8898d831916a9f6dbc6a"
+      ],
+      "authorDate": "2022-01-28T19:38:50-08:00",
+      "committerDate": "2022-01-28T19:38:50-08:00",
+      "author": "Shantanu",
+      "subject": "Add a test case to torture.py (#2822)",
+      "body": "Co-authored-by: hauntsaninja <>"
+    },
+    {
+      "id": "git:8acb8548c36882a124127d25287f4f38de3c2ff8",
+      "locator": "8acb8548c36882a124127d25287f4f38de3c2ff8",
+      "parents": [
+        "a4992b4d50d6efa41b49ed0f804c5ed3723399db"
+      ],
+      "authorDate": "2022-01-29T10:37:51-05:00",
+      "committerDate": "2022-01-29T07:37:51-08:00",
+      "author": "Richard Si",
+      "subject": "Update classifiers to reflect stable (#2823)",
+      "body": ""
+    },
+    {
+      "id": "git:0d768e58f42d9aec20637d21ad261f7f9eaacae8",
+      "locator": "0d768e58f42d9aec20637d21ad261f7f9eaacae8",
+      "parents": [
+        "8acb8548c36882a124127d25287f4f38de3c2ff8"
+      ],
+      "authorDate": "2022-01-29T08:00:59-08:00",
+      "committerDate": "2022-01-29T08:00:59-08:00",
+      "author": "Jelle Zijlstra",
+      "subject": "Remove test suite from setup.py (#2824)",
+      "body": "We no longer use it"
+    },
+    {
+      "id": "git:c5f8e8bd5904ed21742b28afd7b1d84782a6a6e9",
+      "locator": "c5f8e8bd5904ed21742b28afd7b1d84782a6a6e9",
+      "parents": [
+        "0d768e58f42d9aec20637d21ad261f7f9eaacae8"
+      ],
+      "authorDate": "2022-01-29T09:32:26-08:00",
+      "committerDate": "2022-01-29T09:32:26-08:00",
+      "author": "Jelle Zijlstra",
+      "subject": "Fix changelog entries in the wrong release (#2825)",
+      "body": ""
+    },
+    {
+      "id": "git:dea2f94ebd33081bdf8fa75611424890fcb3cace",
+      "locator": "dea2f94ebd33081bdf8fa75611424890fcb3cace",
+      "parents": [
+        "c5f8e8bd5904ed21742b28afd7b1d84782a6a6e9"
+      ],
+      "authorDate": "2022-01-29T09:32:52-08:00",
+      "committerDate": "2022-01-29T09:32:52-08:00",
+      "author": "Jelle Zijlstra",
+      "subject": "Fix changelog entries in the wrong release (#2825)",
+      "body": ""
+    },
+    {
+      "id": "git:d038a24ca200da9dacc1dcb05090c9e5b45b7869",
+      "locator": "d038a24ca200da9dacc1dcb05090c9e5b45b7869",
+      "parents": [
+        "dea2f94ebd33081bdf8fa75611424890fcb3cace"
+      ],
+      "authorDate": "2022-01-29T14:30:25-05:00",
+      "committerDate": "2022-01-29T14:30:25-05:00",
+      "author": "Richard Si",
+      "subject": "Prepare docs for release 22.1.0 (GH-2826)",
+      "body": ""
+    }
+  ],
+  "summary": {
+    "totalCommits": 81,
+    "firstParentCommits": 81,
+    "mergeCommits": 0,
+    "nonMergeCommits": 81,
+    "span": {
+      "firstSha": "085efac037c07ef299edbf48a4d871f17b296743",
+      "firstDate": "2021-12-05T15:47:53-08:00",
+      "lastSha": "d038a24ca200da9dacc1dcb05090c9e5b45b7869",
+      "lastDate": "2022-01-29T14:30:25-05:00"
+    },
+    "authors": [
+      {
+        "author": "Jelle Zijlstra",
+        "commits": 14,
+        "mergeCommits": 0,
+        "topPaths": [
+          "CHANGES.md",
+          "tests/data",
+          "src/black",
+          "tests",
+          ".github/workflows"
+        ],
+        "subjectPrefixes": [
+          "fix",
+          "black-primer",
+          "remove"
+        ]
+      },
+      {
+        "author": "Richard Si",
+        "commits": 14,
+        "mergeCommits": 0,
+        "topPaths": [
+          "CHANGES.md",
+          "src/black",
+          "tests",
+          "docs",
+          "src/black_primer"
+        ],
+        "subjectPrefixes": [
+          "chore",
+          "ci",
+          "fix",
+          "primer",
+          "remove"
+        ]
+      },
+      {
+        "author": "Batuhan Taskaya",
+        "commits": 11,
+        "mergeCommits": 0,
+        "topPaths": [
+          "CHANGES.md",
+          "src/blib2to3",
+          "tests",
+          "tests/data",
+          "src/black"
+        ],
+        "subjectPrefixes": [
+          "fix",
+          "trivial"
+        ]
+      },
+      {
+        "author": "Felix Hildén",
+        "commits": 8,
+        "mergeCommits": 0,
+        "topPaths": [
+          "CHANGES.md",
+          "docs/the_black_code_style",
+          "src/black",
+          "tests",
+          "docs"
+        ],
+        "subjectPrefixes": []
+      },
+      {
+        "author": "Shantanu",
+        "commits": 6,
+        "mergeCommits": 0,
+        "topPaths": [
+          "src/black",
+          "tests/data",
+          "CHANGES.md",
+          ".github/workflows",
+          "fuzz.py"
+        ],
+        "subjectPrefixes": [
+          "add",
+          "fix",
+          "refactor"
+        ]
+      },
+      {
+        "author": "dependabot[bot]",
+        "commits": 5,
+        "mergeCommits": 0,
+        "topPaths": [
+          "docs",
+          ".github/workflows"
+        ],
+        "subjectPrefixes": []
+      },
+      {
+        "author": "Marco Edward Gorelli",
+        "commits": 3,
+        "mergeCommits": 0,
+        "topPaths": [
+          "src/black",
+          "CHANGES.md",
+          "setup.py"
+        ],
+        "subjectPrefixes": [
+          "remove"
+        ]
+      },
+      {
+        "author": "Shivansh-007",
+        "commits": 3,
+        "mergeCommits": 0,
+        "topPaths": [
+          "CHANGES.md",
+          "src/black",
+          "tests",
+          "setup.py",
+          "tests/data"
+        ],
+        "subjectPrefixes": []
+      },
+      {
+        "author": "Cooper Lees",
+        "commits": 1,
+        "mergeCommits": 0,
+        "topPaths": [
+          "README.md",
+          "docs"
+        ],
+        "subjectPrefixes": [
+          "remove"
+        ]
+      },
+      {
+        "author": "Gunung Pambudi Wibisono",
+        "commits": 1,
+        "mergeCommits": 0,
+        "topPaths": [
+          "docs/integrations"
+        ],
+        "subjectPrefixes": [
+          "documentation"
+        ]
+      },
+      {
+        "author": "Jeffrey Lazar",
+        "commits": 1,
+        "mergeCommits": 0,
+        "topPaths": [
+          "docs"
+        ],
+        "subjectPrefixes": []
+      },
+      {
+        "author": "Josh Owen",
+        "commits": 1,
+        "mergeCommits": 0,
+        "topPaths": [
+          "CHANGES.md",
+          "action.yml"
+        ],
+        "subjectPrefixes": [
+          "action"
+        ]
+      },
+      {
+        "author": "Michael Marino",
+        "commits": 1,
+        "mergeCommits": 0,
+        "topPaths": [
+          "CHANGES.md",
+          "src/black",
+          "tests"
+        ],
+        "subjectPrefixes": [
+          "add"
+        ]
+      },
+      {
+        "author": "Mike Taves",
+        "commits": 1,
+        "mergeCommits": 0,
+        "topPaths": [
+          ".github/workflows"
+        ],
+        "subjectPrefixes": []
+      },
+      {
+        "author": "Miro Hrončok",
+        "commits": 1,
+        "mergeCommits": 0,
+        "topPaths": [
+          "tests"
+        ],
+        "subjectPrefixes": []
+      },
+      {
+        "author": "Nikita Sobolev",
+        "commits": 1,
+        "mergeCommits": 0,
+        "topPaths": [
+          "fuzz.py"
+        ],
+        "subjectPrefixes": []
+      },
+      {
+        "author": "Nipunn Koorapati",
+        "commits": 1,
+        "mergeCommits": 0,
+        "topPaths": [
+          "CHANGES.md",
+          "src/black",
+          "tests/data"
+        ],
+        "subjectPrefixes": [
+          "fix"
+        ]
+      },
+      {
+        "author": "Perry Vargas",
+        "commits": 1,
+        "mergeCommits": 0,
+        "topPaths": [
+          "CHANGES.md",
+          "docs/contributing",
+          "docs/usage_and_configuration",
+          "src/black",
+          "tests"
+        ],
+        "subjectPrefixes": []
+      },
+      {
+        "author": "Rob Hammond",
+        "commits": 1,
+        "mergeCommits": 0,
+        "topPaths": [
+          "README.md"
+        ],
+        "subjectPrefixes": [
+          "add"
+        ]
+      },
+      {
+        "author": "Taneli Hukkinen",
+        "commits": 1,
+        "mergeCommits": 0,
+        "topPaths": [
+          "CHANGES.md",
+          "Pipfile",
+          "setup.py",
+          "src/black"
+        ],
+        "subjectPrefixes": []
+      },
+      {
+        "author": "VanSHOE",
+        "commits": 1,
+        "mergeCommits": 0,
+        "topPaths": [
+          "CHANGES.md",
+          "src/black"
+        ],
+        "subjectPrefixes": []
+      },
+      {
+        "author": "aru",
+        "commits": 1,
+        "mergeCommits": 0,
+        "topPaths": [
+          ".github"
+        ],
+        "subjectPrefixes": []
+      },
+      {
+        "author": "cbows",
+        "commits": 1,
+        "mergeCommits": 0,
+        "topPaths": [
+          "CHANGES.md",
+          "README.md"
+        ],
+        "subjectPrefixes": []
+      },
+      {
+        "author": "emfdavid",
+        "commits": 1,
+        "mergeCommits": 0,
+        "topPaths": [
+          "src/black"
+        ],
+        "subjectPrefixes": []
+      },
+      {
+        "author": "Łukasz Langa",
+        "commits": 1,
+        "mergeCommits": 0,
+        "topPaths": [
+          "Pipfile",
+          "Pipfile.lock",
+          "docs/contributing"
+        ],
+        "subjectPrefixes": [
+          "remove"
+        ]
+      }
+    ],
+    "milestones": [
+      {
+        "sha": "72fbacd996b7",
+        "date": "2021-12-14T20:25:47-05:00",
+        "author": "Richard Si",
+        "merge": false,
+        "subject": "chore: dump docs deps and pre-commit hooks (#2676)"
+      },
+      {
+        "sha": "f10ce0c942b4",
+        "date": "2021-12-15T18:55:26-05:00",
+        "author": "dependabot[bot]",
+        "merge": false,
+        "subject": "Bump pre-commit/action from 2.0.2 to 2.0.3 (GH-2695)"
+      },
+      {
+        "sha": "61fe8418cc86",
+        "date": "2021-12-16T16:35:01+13:00",
+        "author": "Mike Taves",
+        "merge": false,
+        "subject": "Use 'python -m build' to build wheel and source distributions (#2701)"
+      },
+      {
+        "sha": "c758126a270b",
+        "date": "2021-12-21T17:24:20+01:00",
+        "author": "Łukasz Langa",
+        "merge": false,
+        "subject": "Remove usage of Pipenv, rely on good ol' `pip` and `virtualenv` in docs (#2717)"
+      },
+      {
+        "sha": "ced2d6567945",
+        "date": "2021-12-25T02:25:03Z",
+        "author": "Marco Edward Gorelli",
+        "merge": false,
+        "subject": "remove all type: ignores in src/black (GH-2720)"
+      },
+      {
+        "sha": "e64949ee69e2",
+        "date": "2022-01-07T19:51:36+03:00",
+        "author": "Batuhan Taskaya",
+        "merge": false,
+        "subject": "Fix call patterns that contain as-expression on the kwargs (#2749)"
+      },
+      {
+        "sha": "e401b6bb1e1c",
+        "date": "2022-01-10T07:16:30-05:00",
+        "author": "Richard Si",
+        "merge": false,
+        "subject": "Remove Python 2 support (#2740)"
+      },
+      {
+        "sha": "0f26a0369efc",
+        "date": "2022-01-10T23:22:07+03:00",
+        "author": "Batuhan Taskaya",
+        "merge": false,
+        "subject": "Fix handling of standalone match/case with newlines/comments (#2760)"
+      },
+      {
+        "sha": "4efb795129b1",
+        "date": "2022-01-11T18:31:07+01:00",
+        "author": "cbows",
+        "merge": false,
+        "subject": "Change git url for pip installation in README (#2761)"
+      },
+      {
+        "sha": "565f9c92b79a",
+        "date": "2022-01-13T21:50:02-05:00",
+        "author": "Richard Si",
+        "merge": false,
+        "subject": "CI: add diff-shades integration (#2725)"
+      },
+      {
+        "sha": "98db4abc2147",
+        "date": "2022-01-17T07:52:29-08:00",
+        "author": "Jelle Zijlstra",
+        "merge": false,
+        "subject": "Fix typo in diff_shades.yml workflow (#2778)"
+      },
+      {
+        "sha": "9bd4134f3138",
+        "date": "2022-01-19T22:05:58-05:00",
+        "author": "Richard Si",
+        "merge": false,
+        "subject": "Fix and speedup diff-shades integration  (#2773)"
+      },
+      {
+        "sha": "4ea75cd49521",
+        "date": "2022-01-21T01:45:28+01:00",
+        "author": "Michael Marino",
+        "merge": false,
+        "subject": "Add support for custom python cell magics (#2744)"
+      },
+      {
+        "sha": "95c03b9638e4",
+        "date": "2022-01-21T11:23:26-07:00",
+        "author": "Rob Hammond",
+        "merge": false,
+        "subject": "add wind technology software projects using black (#2792)"
+      },
+      {
+        "sha": "811de5f36bb1",
+        "date": "2022-01-22T07:29:38-08:00",
+        "author": "Shantanu",
+        "merge": false,
+        "subject": "Refactor logic for stub empty lines (#2796)"
+      },
+      {
+        "sha": "b3b341b44fde",
+        "date": "2022-01-22T07:30:18-08:00",
+        "author": "Shantanu",
+        "merge": false,
+        "subject": "Mention \"skip news\" label in CHANGELOG action (#2797)"
+      },
+      {
+        "sha": "d2c938eb02c4",
+        "date": "2022-01-23T12:34:01-08:00",
+        "author": "Cooper Lees",
+        "merge": false,
+        "subject": "Remove Beta mentions in README + Docs (#2801)"
+      },
+      {
+        "sha": "889a8d5dd27a",
+        "date": "2022-01-26T16:47:36-08:00",
+        "author": "Jelle Zijlstra",
+        "merge": false,
+        "subject": "Fix crash on some power hugging cases (#2806)"
+      },
+      {
+        "sha": "b517dfb396a8",
+        "date": "2022-01-26T17:18:43-08:00",
+        "author": "Jelle Zijlstra",
+        "merge": false,
+        "subject": "black-primer: stop running it (#2809)"
+      },
+      {
+        "sha": "95e77cb5590a",
+        "date": "2022-01-28T16:57:05-08:00",
+        "author": "Shantanu",
+        "merge": false,
+        "subject": "Fix arithmetic stability issue (#2817)"
+      },
+      {
+        "sha": "a24e1f795975",
+        "date": "2022-01-28T18:13:18-08:00",
+        "author": "Nipunn Koorapati",
+        "merge": false,
+        "subject": "Fix instability due to trailing comma logic (#2572)"
+      },
+      {
+        "sha": "a4992b4d50d6",
+        "date": "2022-01-28T19:38:50-08:00",
+        "author": "Shantanu",
+        "merge": false,
+        "subject": "Add a test case to torture.py (#2822)"
+      },
+      {
+        "sha": "0d768e58f42d",
+        "date": "2022-01-29T08:00:59-08:00",
+        "author": "Jelle Zijlstra",
+        "merge": false,
+        "subject": "Remove test suite from setup.py (#2824)"
+      },
+      {
+        "sha": "c5f8e8bd5904",
+        "date": "2022-01-29T09:32:26-08:00",
+        "author": "Jelle Zijlstra",
+        "merge": false,
+        "subject": "Fix changelog entries in the wrong release (#2825)"
+      },
+      {
+        "sha": "dea2f94ebd33",
+        "date": "2022-01-29T09:32:52-08:00",
+        "author": "Jelle Zijlstra",
+        "merge": false,
+        "subject": "Fix changelog entries in the wrong release (#2825)"
+      }
+    ]
+  }
+}

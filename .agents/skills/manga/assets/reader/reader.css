@@ -25,11 +25,20 @@ body{margin:0;min-height:100vh;background:var(--desk);color:var(--ink);font:15px
 .sheet{fill:var(--paper)}
 .pn{fill:var(--paper);stroke:var(--ink);stroke-width:3;vector-effect:non-scaling-stroke}
 .pn.panel-outline{fill:none}
+.pn.opens{stroke-width:3.6}
+.pn.hov{stroke:var(--accent)}
+.pn.linked-hov{stroke:var(--accent);stroke-width:3.6;stroke-dasharray:6 3}
 .panel-paper{fill:var(--paper)}
 .pn.mg{animation:flash .9s ease-out}
+/* the cuts outside the opened one stay as quiet grey context, with no colour pulling the eye */
+.dimmed{filter:grayscale(1)}
 @keyframes flash{from{fill:var(--flash)}}
+/* the opened cut's mat: paper ringed just outside its frame and lifted off the dimmed page */
+.focus-outline{fill:var(--paper);stroke:var(--accent);stroke-opacity:.7;stroke-width:1.5;vector-effect:non-scaling-stroke;filter:drop-shadow(0 3px 10px #0000002e)}
 .rp{stroke:var(--accent);stroke-width:1.6;vector-effect:non-scaling-stroke;fill:none;stroke-linecap:round;opacity:.85}
 .ah{fill:var(--accent);opacity:.85}
+.num circle{fill:var(--accent);opacity:.92}
+.num text{fill:#fff;font:700 13px/1 system-ui,sans-serif}
 
 /* cells: laid out once at a fixed box size, zoomed by transform */
 #txt{position:fixed;inset:0;pointer-events:none;z-index:1;overflow:hidden}
@@ -38,6 +47,13 @@ body{margin:0;min-height:100vh;background:var(--desk);color:var(--ink);font:15px
 .cell .in{position:absolute;inset:0;padding:.55em .7em .6em;display:flex;flex-direction:column;gap:.35em;overflow:hidden}
 /* type roles: each element takes its role's family and calc(var(--b) * size) from the variables above */
 .cell.has-chip .in{padding-bottom:calc(var(--b)*1.7)}
+/* a cut that opens keeps its top right for its "+N" badge: a strip over its lettering, the right end of its lettering
+   band, or the top of the lettering column beside its picture (reader.js drawCorner sizes the badge to fit) */
+.cell.has-badge .in{padding-top:calc(var(--b)*1.7)}
+/* ...or, first, beside the first line of a cut without a picture: a head or tag stops short of the badge's corner */
+.cell.has-badge.badge-beside .in{padding-top:.55em}
+.cell.badge-beside .in>.head:first-child{margin-right:calc(var(--b)*2.7)}
+.cell.badge-beside .in>.tag:first-child{max-width:calc(100% - var(--b)*2.7)}
 .tag{flex:none;align-self:flex-start;max-width:100%;overflow:hidden;text-overflow:ellipsis;border:calc(var(--b)*.09) solid var(--ink);padding:0 .4em .05em;font-family:var(--tag-font);font-size:calc(var(--b)*var(--tag-size));line-height:1.25;white-space:nowrap}
 .cap{flex:none;font-family:var(--cap-font);font-size:calc(var(--b)*var(--cap-size));line-height:1.22;white-space:pre-line}
 .body{font-family:var(--body-font);font-weight:400;font-size:calc(var(--b)*var(--body-size));color:var(--body);line-height:1.3}
@@ -51,11 +67,21 @@ body{margin:0;min-height:100vh;background:var(--desk);color:var(--ink);font:15px
 .letter{flex:1 1 auto;display:flex;flex-direction:column;justify-content:safe center;align-items:center;text-align:center;gap:.15em;text-wrap:balance}
 .letter p{font-family:var(--cap-font);font-size:calc(var(--b)*var(--cap-size));white-space:pre-line}
 .letter .lead{font-family:var(--head-font);font-size:calc(var(--b)*var(--head-size))}
-.cell.lettered .in,.cell.lettered.has-chip .in{padding:0;display:block}
+.cell.lettered .in,.cell.lettered.has-chip .in,.cell.lettered.has-badge .in{padding:0;display:block}
 .band{position:absolute;left:0;right:0;top:0;height:calc(var(--letter)*100%);padding:.45em .7em .2em;display:flex;flex-direction:column;gap:.2em;overflow:hidden}
 /* a wide cell letters beside its picture: the band is a left column of --letter of the width, full height */
 .side-left .band{right:auto;bottom:0;height:auto;width:calc(var(--letter)*100%);padding:.6em .4em .6em .7em;justify-content:center}
-.chip{position:absolute;right:calc(var(--b)*.35);bottom:calc(var(--b)*.3);background:var(--accent);color:#fff;font-family:var(--label-font-role);font-size:calc(var(--b)*var(--label-size));line-height:1.3;padding:0 .45em .05em;border-radius:.25em;letter-spacing:0;white-space:nowrap}
+.cell.lettered.has-badge:not(.side-left) .band{padding-right:calc(var(--b)*3.1)}
+/* when the words need the room, the band keeps clear only the badge's own width; words that cannot keep beside the
+   badge sit under it (reader.js layoutCell, which grows the band for them) */
+.cell.lettered.has-badge.badge-snug:not(.side-left) .band{padding-right:calc(var(--b)*2.7)}
+.cell.lettered.has-badge.badge-above:not(.side-left) .band{padding-right:.7em;padding-top:calc(var(--b)*1.7)}
+/* a badge step is first tried with no word broken inside */
+.cell.whole-words .band{overflow-wrap:normal}
+.cell.lettered.has-badge.side-left .band{padding-top:calc(var(--b)*1.7)}
+.chip{position:absolute;right:calc(var(--b)*.3);bottom:calc(var(--b)*.28);background:var(--accent);color:#fff;font-family:var(--label-font-role);font-size:calc(var(--b)*var(--label-size));line-height:1.3;padding:0 .45em .05em;border-radius:.25em;letter-spacing:0;white-space:nowrap;max-width:calc(100% - var(--b)*.6);overflow:hidden;text-overflow:ellipsis}
+.chip.conn-chip{background:#fff8f0f2;color:var(--ink);border:calc(var(--b)*.08) solid var(--accent);border-radius:999px;padding:.04em .48em .08em;font-weight:600;pointer-events:auto;cursor:pointer}
+.chip.conn-chip:hover,.chip.conn-chip:focus-visible{background:var(--accent);color:#fff;outline:none}
 .chip[hidden]{display:none}
 
 /* talk: lines over the figures, thin tails to the heads */
@@ -93,6 +119,9 @@ body{margin:0;min-height:100vh;background:var(--desk);color:var(--ink);font:15px
 /* crowded: connectors give way and every second date moves up a row */
 .metro.stagger .conn{visibility:hidden}
 .metro.stagger .stop:nth-child(even) .time{transform:translateY(-100%)}
+/* a strip short of room keeps its dots and station names: the connector and date rows go first (reader.js layoutCell) */
+.metro.lean .conn,.metro.lean .time{display:none}
+.metro.lean .stop::before{top:calc(var(--b)*.28)}
 
 /* scene rows and link cells */
 .rows{display:flex;flex-direction:column;gap:.2em}
@@ -100,7 +129,9 @@ body{margin:0;min-height:100vh;background:var(--desk);color:var(--ink);font:15px
 button.row{pointer-events:auto;cursor:pointer}
 button.row:hover{color:var(--accent)}
 .arrow{color:var(--accent);margin-right:.3em}
-.k-link .lead::after{content:" \2192";color:var(--accent)}
+/* a connected station renders like a regular comic cut; only its bottom-right pill links to the sibling route */
+.k-link:not(.lettered) .in{justify-content:safe center;align-items:center;text-align:center;gap:.3em}
+.k-link .body{max-width:100%}
 
 /* sheet header */
 .sheet-head .in{justify-content:center;align-items:center;text-align:center;padding:0;gap:0}
@@ -111,10 +142,21 @@ button.row:hover{color:var(--accent)}
 
 /* chrome */
 /* the title rides above the stage on its own backing, so it never reads as part of a cell */
-.title{z-index:2;position:fixed;left:12px;top:8px;max-width:calc(100% - 200px);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:14px;color:var(--soft);background:var(--bar);border:1px solid var(--line);border-radius:10px;padding:5px 12px;pointer-events:none}
-.title b{font-weight:600;color:var(--ink)}
-.msg{z-index:2;position:fixed;left:12px;right:12px;margin:0 auto;width:fit-content;max-width:calc(100% - 24px);font-size:14px;color:var(--soft);background:var(--bar);border:1px solid var(--line);border-radius:10px;padding:6px 12px;text-align:center;pointer-events:none}
+.crumbs{z-index:2;position:fixed;left:12px;top:8px;max-width:calc(100% - 24px);display:flex;align-items:center;gap:2px;overflow:hidden;white-space:nowrap;font-size:14px;line-height:20px;color:var(--soft);background:var(--bar);border:1px solid var(--line);border-radius:10px;padding:4px 8px}
+.crumb{font:inherit;color:inherit;background:none;border:0;border-radius:7px;padding:2px 5px;max-width:16em;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;flex:0 1 auto}
+button.crumb{cursor:pointer;color:var(--ink);text-decoration:underline;text-decoration-color:var(--line);text-underline-offset:3px}
+button.crumb:hover{background:var(--tint)}
+.crumb.here{font-weight:600;color:var(--ink);flex-shrink:1}
+.crumb-sep{flex:none;color:var(--soft)}
+.msg{z-index:2;position:fixed;left:12px;right:12px;margin:0 auto;width:fit-content;max-width:calc(100% - 24px);overflow:hidden;white-space:nowrap;text-overflow:ellipsis;font-size:14px;color:var(--soft);background:var(--bar);border:1px solid var(--line);border-radius:10px;padding:6px 12px;text-align:center;pointer-events:none}
 .msg:empty{display:none}
+/* inside an opened cut the status line asks its question, with the kinds of the legs it stands on */
+.msg.asks{display:flex;align-items:center;gap:6px}
+.msg .q{flex:0 1 auto;overflow:hidden;text-overflow:ellipsis;color:var(--ink);font-weight:600}
+.msg .leg{flex:none;border:1px solid var(--line);border-radius:8px;padding:0 6px;font-size:12px;line-height:18px;color:var(--soft);background:var(--tint)}
+.narrow .msg.asks{gap:4px}
+/* a phone gives the whole line to the question */
+.narrow .msg .leg{display:none}
 .hud{z-index:2;position:fixed;left:12px;right:12px;margin:0 auto;width:fit-content;bottom:18px;display:flex;align-items:center;gap:2px;padding:5px;background:var(--bar);border:1px solid var(--line);border-radius:14px;flex-wrap:wrap;justify-content:center}
 .hud button{font:inherit;font-size:14px;color:var(--ink);background:none;border:0;border-radius:9px;height:44px;padding:0 11px;cursor:pointer;white-space:nowrap}
 .hud button:hover{background:var(--tint)}
@@ -134,19 +176,44 @@ button.row:hover{color:var(--accent)}
 .msheet{fill:var(--paper)}
 .mpn{fill:none;stroke:var(--soft);stroke-width:.7;vector-effect:non-scaling-stroke}
 .mpn.on{fill:var(--tint);stroke:var(--accent)}
+.mpn.linked{fill:var(--flash);stroke:var(--accent);stroke-width:1.4}
 .mv{fill:none;stroke:var(--accent);stroke-width:1.6;vector-effect:non-scaling-stroke}
-@media (max-width:760px){.hud kbd{display:none}.title{display:none}.sep{display:none}}
+@media (max-width:760px){.hud kbd{display:none}.sep{display:none}}
+.wide .crumbs{max-width:calc(55% - 24px)}
+.wide .msg{left:auto;right:12px;margin:0;max-width:calc(45% - 24px)}
+.narrow .crumbs{left:8px;max-width:calc(100% - 16px);font-size:13px}
+.narrow .crumb{max-width:9em}
+/* a phone: one toolbar row 8 px off the bottom (pinch zooms, so the zoom steps and full screen go); it scrolls
+   sideways rather than wrap a lone button onto a second row */
+.narrow .hud{bottom:8px;left:8px;right:8px;max-width:calc(100% - 16px);padding:3px;flex-wrap:nowrap;justify-content:flex-start;overflow-x:auto;scrollbar-width:none;overscroll-behavior-x:contain}
+.narrow .hud::-webkit-scrollbar{display:none}
+.narrow .hud button{padding:0 6px;flex:none}
+.narrow .seg{border:0;flex:none}
+.narrow #zoom-in,.narrow #zoom-out,.narrow #fs{display:none}
+/* the smallest phones also leave out the page-fit step: a double tap on the desk fits the page */
+@media (max-width:360px){.narrow .seg{display:none}}
+.narrow .msg{font-size:12px;line-height:18px;padding:3px 10px}
 
 .b-talk .say{font-weight:700}
 #panel-corners{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:2}
 .panel-corner{position:absolute;transform:translate(-100%,-100%);padding:2px 4px;background:#fffffff2;color:#625e57;font:11px/1.25 system-ui,sans-serif;white-space:nowrap;pointer-events:auto}
 .source-link{text-decoration:underline;text-underline-offset:2px}
-.depth-badge{border:0;min-width:18px;cursor:pointer;font-variant-numeric:tabular-nums}
+/* beside a "go there" chip, which holds the bottom right of a link cut */
+.panel-corner.left{transform:translate(0,-100%)}
+/* "+N": the levels inside a cut that opens, a pill in its corner; reading-order numbers are filled circles */
+.depth-badge{border:.125em solid var(--ink);border-radius:999px;padding:.08em .67em .17em;background:var(--paper);color:var(--ink);font:700 12px/1.25 system-ui,sans-serif;cursor:pointer;font-variant-numeric:tabular-nums;box-shadow:0 1px 2px #00000026}
+.depth-badge.top{transform:translate(-100%,0)}
 .panel-corner:hover,.panel-corner:focus-visible{color:var(--ink);background:var(--paper)}
+.depth-badge:hover,.depth-badge:focus-visible{background:var(--tint)}
 .panel-corner:focus-visible{outline:1px solid var(--ink);outline-offset:1px}
 #source-dialog{color:var(--ink);background:var(--paper);width:min(660px,calc(100% - 32px));max-height:82vh;border:1px solid var(--line);border-radius:12px;padding:22px}
 #source-dialog::backdrop{background:#0006}
 #source-dialog h2{margin:0 55px 14px 0;font-size:21px;line-height:1.3}
+#source-dialog section{margin:0 0 16px}
+#source-dialog h3{font-size:15px;margin:0 0 5px}
+#source-dialog .source-note p{margin:0 0 5px;line-height:1.5}
+#source-dialog .source-claims ul{margin:0;padding-left:1.15em}
+#source-dialog .source-claims li{margin:0 0 4px;line-height:1.45}
 #source-dialog p,#source-dialog li{overflow-wrap:anywhere;white-space:pre-wrap}
 #source-dialog .source-list{margin:0;padding-left:1.15em}
 #source-dialog li{margin-bottom:12px}
@@ -155,4 +222,50 @@ button.row:hover{color:var(--accent)}
 #source-dialog .source-unknown strong{display:block;color:var(--ink);margin-bottom:3px}
 #source-dialog a{color:inherit;text-underline-offset:3px}
 #source-dialog button{float:right;font:inherit}
-@media(max-width:760px){.msg{font-size:12px}.hud button{padding:0 8px}.depth{display:none}}
+@media(max-width:760px){.msg{font-size:12px;padding:5px 10px}.hud{left:6px;right:6px;max-width:calc(100% - 12px);gap:0}.hud button{padding:0 7px;font-size:13px}.depth{display:none}.seg #z0,.seg #z2{display:none}}
+
+/* focused reading: one cut at full width, flowing text at fixed px sizes, never clipped (the card scrolls) */
+.focus{z-index:4;position:fixed;inset:0;background:var(--paper);overflow-x:hidden;overflow-y:auto;overscroll-behavior:contain}
+.focus[hidden]{display:none}
+.focusing #hud,.focusing #msg,.focusing #mini,.focusing #panel-corners{visibility:hidden}
+.focus-bar{position:sticky;top:0;z-index:1;display:flex;align-items:center;gap:4px;padding:6px 8px;background:var(--bar);border-bottom:1px solid var(--line)}
+.focus-bar button{font:inherit;font-size:15px;color:var(--ink);background:none;border:1px solid var(--line);border-radius:9px;min-width:44px;height:40px;padding:0 10px;cursor:pointer}
+.focus-bar button:disabled{opacity:.35;cursor:default}
+.focus-bar kbd{font:inherit;font-size:12px;color:var(--soft);margin-left:5px}
+.focus-count{flex:1;text-align:center;color:var(--soft);font-size:14px}
+.focus-body{max-width:640px;margin:0 auto;padding:14px 16px 40px}
+.fcard{display:flex;flex-direction:column;gap:10px;color:var(--ink);font-family:var(--comic);font-weight:700;line-height:1.35;word-break:keep-all;overflow-wrap:anywhere}
+.fcard p,.fcard h2,.fcard ul,.fcard ol{margin:0}
+/* a tall cut's picture stops at 54% of the screen's height (reader.js narrows it to keep its aspect) */
+.fcard .fart{display:block;width:100%;height:auto;max-width:100%;max-height:54vh;margin:0 auto;object-fit:contain;border:3px solid var(--ink);background:var(--paper)}
+.fcard .tag{align-self:flex-start;border:2px solid var(--ink);padding:0 .4em;font-family:var(--tag-font);font-size:14px;line-height:1.3}
+.fcard .head{font-family:var(--head-font);font-size:22px;line-height:1.25}
+.fcard .cap{font-family:var(--cap-font);font-size:19px;white-space:pre-line}
+.fcard .say{font-family:var(--say-font);font-size:19px;border-left:3px solid var(--ink);padding-left:.6em}
+.fcard .say.who1{border-left:0;border-right:3px solid var(--ink);padding:0 .6em 0 0;text-align:right}
+.fcard .body,.fcard .row,.fcard .lab,.fcard .routes li{font-family:var(--body-font);font-weight:400;font-size:17px;color:var(--body)}
+.fcard .fq{color:var(--soft)}
+.fcard .fstops{list-style:none;padding:0;display:flex;flex-direction:column;gap:6px}
+.fcard .fstops li{display:flex;gap:.6em;align-items:baseline}
+.fcard .time{font-family:var(--label-font-role);font-weight:400;font-size:14px;color:var(--soft);flex:none}
+.fcard .routes{padding:0;list-style:none;display:flex;flex-direction:column;gap:6px}
+.fcard .rows{display:flex;flex-direction:column;gap:6px}
+.fcard button.row{font:inherit;font-size:17px;background:none;border:0;padding:4px 0;text-align:left;color:inherit;cursor:pointer}
+.factions{display:flex;flex-wrap:wrap;gap:8px;margin-top:4px}
+.factions:empty{display:none}
+.factions button{font:600 16px/1.2 system-ui,sans-serif;color:var(--ink);background:var(--tint);border:1px solid var(--line);border-radius:10px;min-height:44px;padding:0 14px;cursor:pointer}
+
+/* the Metro record */
+#metro-dialog{color:var(--ink);background:var(--paper);width:min(720px,calc(100% - 24px));max-height:86vh;border:1px solid var(--line);border-radius:12px;padding:20px}
+#metro-dialog::backdrop{background:#0006}
+#metro-dialog h2{margin:0 60px 12px 0;font-size:21px;line-height:1.3}
+#metro-dialog form button{float:right;font:inherit}
+#metro-dialog h3{font-size:16px;margin:16px 0 6px}
+#metro-dialog p,#metro-dialog li,#metro-dialog dd{overflow-wrap:anywhere;font-size:15px}
+#metro-dialog ol,#metro-dialog ul{margin:0;padding-left:1.2em}
+#metro-dialog li{margin-bottom:8px}
+#metro-dialog dl{display:grid;grid-template-columns:max-content minmax(0,1fr);gap:4px 12px;margin:0}
+#metro-dialog dt{font-weight:600;font-size:14px;color:var(--soft)}
+#metro-dialog dd{margin:0}
+.metro-meta,.metro-q,.metro-ev,.metro-stops{color:var(--soft);margin:2px 0 0}
+#metro-dialog .leg{display:inline-block;border:1px solid var(--line);border-radius:8px;padding:0 6px;font-size:13px;color:var(--ink);background:var(--tint)}

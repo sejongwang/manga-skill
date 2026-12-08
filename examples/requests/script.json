@@ -425,13 +425,14 @@
   },
   "input": {
     "metro": {
-      "sha256": "f9e2fb050b00c8118e27c24d89b5204a92a6d4b2f29acad749c1c491639e9510"
+      "sha256": "62192ec37ad633437ca580ed70d26eaed4e6d53a480f3130624f3696b7e4e4fc"
     },
     "plan": {
-      "sha256": "41cb1d2c8be13bf2f3284e30bf77cb03c9c2b944ba374a24482d7cf9bd54a73b"
+      "sha256": "a24928d8e84f0fd43b790a573ae0c07a43f68bfa629a8b7964efe01bb0f588bc"
     }
   },
   "lang": "en",
+  "mode": "history",
   "schema": "manga/metro-comic-script/v1",
   "stages": {
     "regression": {

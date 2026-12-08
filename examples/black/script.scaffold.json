@@ -1,0 +1,213 @@
+{
+  "covers": {},
+  "depthProfile": "asymmetric",
+  "events": {
+    "case-bindings": {
+      "avoid": [],
+      "beats": [],
+      "change": null,
+      "face": null,
+      "lead": null,
+      "route": "syntax"
+    },
+    "comma": {
+      "avoid": [
+        "The fixture and implementation are present at the tag. This audit did not run the historical Black test suite."
+      ],
+      "beats": [],
+      "change": null,
+      "face": null,
+      "lead": {
+        "connector": "Then",
+        "from": "two-pass",
+        "hours": 74.24,
+        "legKind": "fixes",
+        "tag": "3 days later:"
+      },
+      "route": "style"
+    },
+    "cross-repo": {
+      "avoid": [
+        "No hosted diff-shades run, result artifact or pull request comment was verified."
+      ],
+      "beats": [],
+      "change": null,
+      "face": null,
+      "lead": null,
+      "route": "checks"
+    },
+    "default-syntax": {
+      "avoid": [],
+      "beats": [],
+      "change": null,
+      "face": null,
+      "lead": {
+        "connector": "In the same place",
+        "from": "lookahead",
+        "hours": 289.72,
+        "legKind": "same_surface",
+        "tag": "12 days later:"
+      },
+      "route": "syntax"
+    },
+    "lookahead": {
+      "avoid": [],
+      "beats": [],
+      "change": null,
+      "face": null,
+      "lead": {
+        "connector": "In the same place",
+        "from": "case-bindings",
+        "hours": 693.19,
+        "legKind": "same_surface",
+        "tag": "4 weeks later:"
+      },
+      "route": "syntax"
+    },
+    "preview": {
+      "avoid": [],
+      "beats": [],
+      "change": null,
+      "face": null,
+      "lead": null,
+      "route": "style"
+    },
+    "regression": {
+      "avoid": [],
+      "beats": [],
+      "change": null,
+      "face": null,
+      "lead": {
+        "connector": "In the same place",
+        "from": "cross-repo",
+        "hours": 357.98,
+        "legKind": "same_surface",
+        "tag": "2 weeks later:"
+      },
+      "route": "checks"
+    },
+    "stable": {
+      "avoid": [
+        "The local tag, changelog and workflow are available. Hosted release runs, package upload and downstream adoption were not verified."
+      ],
+      "beats": [],
+      "change": null,
+      "face": null,
+      "lead": {
+        "connector": "And",
+        "from": "regression",
+        "hours": 18.7,
+        "legKind": "published_in",
+        "tag": "The next day:"
+      },
+      "route": "checks"
+    },
+    "two-pass": {
+      "avoid": [],
+      "beats": [],
+      "change": null,
+      "face": null,
+      "lead": {
+        "connector": "Then",
+        "from": "preview",
+        "hours": 142.4,
+        "legKind": "followup",
+        "tag": "6 days later:"
+      },
+      "route": "style"
+    }
+  },
+  "input": {
+    "metro": {
+      "sha256": "898f6287cb8e864ba1219d1617bfe0f948e4173a0bef243cb416c4ccea6d0429"
+    },
+    "plan": {
+      "sha256": "2a8db357de6ced19a245129c72c11e31cfc55f81fe104b37050957a0efd2cccb"
+    }
+  },
+  "lang": "en",
+  "leafGrain": "one input fixture, parser branch, or formatting pass",
+  "mode": "history",
+  "questions": [
+    {
+      "cut": "cut:event:case-bindings",
+      "facts": [
+        "event:case-bindings"
+      ],
+      "question": "How did a value in a mapping pattern get a name?"
+    },
+    {
+      "cut": "cut:event:lookahead",
+      "facts": [
+        "event:lookahead"
+      ],
+      "question": "What can the parser skip while it tries a meaning?"
+    },
+    {
+      "cut": "cut:event:default-syntax",
+      "facts": [
+        "event:default-syntax"
+      ],
+      "question": "What happens when you leave the Python version unset?"
+    },
+    {
+      "cut": "cut:event:preview",
+      "facts": [
+        "event:preview"
+      ],
+      "question": "How do you try the new string handling?"
+    },
+    {
+      "cut": "cut:event:two-pass",
+      "facts": [
+        "event:two-pass"
+      ],
+      "question": "Why did checking twice still leave a first-pass result?"
+    },
+    {
+      "cut": "cut:event:comma",
+      "facts": [
+        "event:comma"
+      ],
+      "question": "How could one comma make a second run change the output?"
+    },
+    {
+      "cut": "cut:event:cross-repo",
+      "facts": [
+        "event:cross-repo"
+      ],
+      "question": "What did the workflow hold constant between two runs?"
+    },
+    {
+      "cut": "cut:event:regression",
+      "facts": [
+        "event:regression"
+      ],
+      "question": "How did a reported failure become a repeatable test?"
+    },
+    {
+      "cut": "cut:event:stable",
+      "facts": [
+        "event:stable"
+      ],
+      "question": "What exactly does the stable label promise?"
+    }
+  ],
+  "schema": "manga/metro-comic-script/v1",
+  "stages": {
+    "checks": {
+      "cast": [],
+      "props": []
+    },
+    "style": {
+      "cast": [],
+      "props": []
+    },
+    "syntax": {
+      "cast": [],
+      "props": []
+    }
+  },
+  "texts": {},
+  "writing": "visual-first"
+}

@@ -1,0 +1,1260 @@
+[
+  {
+    "ah": 49.37624999999999,
+    "art_ar": 4.834105465684414,
+    "asset": "case-bindings/face",
+    "aw": 238.69,
+    "band": [
+      "top",
+      0.55
+    ],
+    "box": [
+      0,
+      0,
+      135.7255,
+      62.3922
+    ],
+    "bucket": "wide",
+    "estMaxChars": 84,
+    "node": "cut:event:case-bindings",
+    "parentStage": [
+      485.38,
+      227.45
+    ],
+    "preferShape": "wide",
+    "sheetSize": [
+      1536,
+      1024
+    ],
+    "stageBox": [
+      0,
+      0,
+      238.69,
+      109.725
+    ]
+  },
+  {
+    "ah": 116.785152,
+    "art_ar": 1.0148122254445497,
+    "asset": "case-bindings/beat0",
+    "aw": 118.515,
+    "band": [
+      "top",
+      0.4816
+    ],
+    "box": [
+      0,
+      0,
+      32.8235,
+      62.3922
+    ],
+    "bucket": "square",
+    "estMaxChars": 0,
+    "node": "cut:event:case-bindings/beat0",
+    "parentStage": [
+      490.06,
+      225.28
+    ],
+    "preferShape": "any",
+    "sheetSize": [
+      1536,
+      1024
+    ],
+    "stageBox": [
+      0,
+      0,
+      118.515,
+      225.28
+    ]
+  },
+  {
+    "ah": 180.7872,
+    "art_ar": 2.0109001079722457,
+    "asset": "case-bindings/beat1",
+    "aw": 363.545,
+    "band": [
+      "top",
+      0.1975
+    ],
+    "box": [
+      35.0392,
+      0,
+      100.6863,
+      62.3922
+    ],
+    "bucket": "wide",
+    "estMaxChars": 84,
+    "node": "cut:event:case-bindings/beat1",
+    "parentStage": [
+      490.06,
+      225.28
+    ],
+    "preferShape": "any",
+    "sheetSize": [
+      1536,
+      1024
+    ],
+    "stageBox": [
+      126.515,
+      0,
+      363.545,
+      225.28
+    ]
+  },
+  {
+    "ah": 136.105463,
+    "art_ar": 1.1330426905788493,
+    "asset": "comma/face",
+    "aw": 154.2133,
+    "band": [
+      "top",
+      0.4046
+    ],
+    "box": [
+      0,
+      270.9252,
+      87.0748,
+      129.0748
+    ],
+    "bucket": "square",
+    "estMaxChars": 63,
+    "node": "cut:event:comma",
+    "parentStage": [
+      237.32,
+      465.19
+    ],
+    "preferShape": "any",
+    "sheetSize": [
+      1024,
+      1536
+    ],
+    "stageBox": [
+      0,
+      236.595,
+      154.2133,
+      228.595
+    ]
+  },
+  {
+    "ah": 43.71075,
+    "art_ar": 6.243315431558599,
+    "asset": "comma/beat0",
+    "aw": 272.9,
+    "band": [
+      "top",
+      0.55
+    ],
+    "box": [
+      0,
+      270.9252,
+      87.0748,
+      30.9924
+    ],
+    "bucket": "wide",
+    "estMaxChars": 84,
+    "node": "cut:event:comma/beat0",
+    "parentStage": [
+      272.9,
+      404.54
+    ],
+    "preferShape": "any",
+    "sheetSize": [
+      1024,
+      1536
+    ],
+    "stageBox": [
+      0,
+      0,
+      272.9,
+      97.135
+    ]
+  },
+  {
+    "ah": 238.8952495,
+    "art_ar": 1.142341677246286,
+    "asset": "comma/beat1",
+    "aw": 272.9,
+    "band": [
+      "top",
+      0.2021
+    ],
+    "box": [
+      0,
+      304.4702,
+      87.0748,
+      95.5298
+    ],
+    "bucket": "square",
+    "estMaxChars": 84,
+    "node": "cut:event:comma/beat1",
+    "parentStage": [
+      272.9,
+      404.54
+    ],
+    "preferShape": "any",
+    "sheetSize": [
+      1024,
+      1536
+    ],
+    "stageBox": [
+      0,
+      105.135,
+      272.9,
+      299.405
+    ]
+  },
+  {
+    "ah": 51.802836750000004,
+    "art_ar": 4.581216297966539,
+    "asset": "cross-repo/face",
+    "aw": 237.32,
+    "band": [
+      "top",
+      0.5387
+    ],
+    "box": [
+      142,
+      137.3333,
+      134,
+      63.4081
+    ],
+    "bucket": "wide",
+    "estMaxChars": 84,
+    "node": "cut:event:cross-repo",
+    "parentStage": [
+      237.32,
+      465.19
+    ],
+    "preferShape": "wide",
+    "sheetSize": [
+      1024,
+      1536
+    ],
+    "stageBox": [
+      0,
+      0,
+      237.32,
+      112.2975
+    ]
+  },
+  {
+    "ah": 152.060968,
+    "art_ar": 0.7678170245503106,
+    "asset": "cross-repo/beat0",
+    "aw": 116.755,
+    "band": [
+      "top",
+      0.3347
+    ],
+    "box": [
+      142,
+      137.3333,
+      32.3903,
+      63.4081
+    ],
+    "bucket": "square",
+    "estMaxChars": 45,
+    "node": "cut:event:cross-repo/beat0",
+    "parentStage": [
+      483.02,
+      228.56
+    ],
+    "preferShape": "any",
+    "sheetSize": [
+      1536,
+      1024
+    ],
+    "stageBox": [
+      0,
+      0,
+      116.755,
+      228.56
+    ]
+  },
+  {
+    "ah": 184.059368,
+    "art_ar": 1.9464643603470375,
+    "asset": "cross-repo/beat1",
+    "aw": 358.265,
+    "band": [
+      "top",
+      0.1947
+    ],
+    "box": [
+      176.6097,
+      137.3333,
+      99.3903,
+      63.4081
+    ],
+    "bucket": "wide",
+    "estMaxChars": 84,
+    "node": "cut:event:cross-repo/beat1",
+    "parentStage": [
+      483.02,
+      228.56
+    ],
+    "preferShape": "any",
+    "sheetSize": [
+      1536,
+      1024
+    ],
+    "stageBox": [
+      124.755,
+      0,
+      358.265,
+      228.56
+    ]
+  },
+  {
+    "ah": 49.37624999999999,
+    "art_ar": 6.472478165109745,
+    "asset": "default-syntax/face",
+    "aw": 319.5867,
+    "band": [
+      "top",
+      0.55
+    ],
+    "box": [
+      0,
+      66.9411,
+      181.7255,
+      62.3922
+    ],
+    "bucket": "wide",
+    "estMaxChars": 84,
+    "node": "cut:event:default-syntax",
+    "parentStage": [
+      485.38,
+      227.45
+    ],
+    "preferShape": "wide",
+    "sheetSize": [
+      1536,
+      1024
+    ],
+    "stageBox": [
+      0,
+      117.725,
+      319.5867,
+      109.725
+    ]
+  },
+  {
+    "ah": 134.180348,
+    "art_ar": 1.0267151788874476,
+    "asset": "default-syntax/beat0",
+    "aw": 137.765,
+    "band": [
+      "top",
+      0.3108
+    ],
+    "box": [
+      0,
+      66.9411,
+      44.1495,
+      62.3922
+    ],
+    "bucket": "square",
+    "estMaxChars": 54,
+    "node": "cut:event:default-syntax/beat0",
+    "parentStage": [
+      567.06,
+      194.69
+    ],
+    "preferShape": "any",
+    "sheetSize": [
+      1536,
+      1024
+    ],
+    "stageBox": [
+      0,
+      0,
+      137.765,
+      194.69
+    ]
+  },
+  {
+    "ah": 150.183866,
+    "art_ar": 2.805194800352256,
+    "asset": "default-syntax/fallback",
+    "aw": 421.295,
+    "band": [
+      "top",
+      0.2286
+    ],
+    "box": [
+      46.7133,
+      66.9411,
+      135.0122,
+      62.3922
+    ],
+    "bucket": "wide",
+    "estMaxChars": 84,
+    "node": "cut:event:default-syntax/fallback",
+    "parentStage": [
+      567.06,
+      194.69
+    ],
+    "preferShape": "any",
+    "sheetSize": [
+      1536,
+      1024
+    ],
+    "stageBox": [
+      145.765,
+      0,
+      421.295,
+      194.69
+    ]
+  },
+  {
+    "ah": 133.376235,
+    "art_ar": 0.8861586173878726,
+    "asset": "default-syntax/fallback/beat0",
+    "aw": 118.1925,
+    "band": [
+      "top",
+      0.4095
+    ],
+    "box": [
+      46.7133,
+      66.9411,
+      32.6481,
+      62.3922
+    ],
+    "bucket": "square",
+    "estMaxChars": 45,
+    "node": "cut:event:default-syntax/fallback/beat0",
+    "parentStage": [
+      488.77,
+      225.87
+    ],
+    "preferShape": "any",
+    "sheetSize": [
+      1536,
+      1024
+    ],
+    "stageBox": [
+      0,
+      0,
+      118.1925,
+      225.87
+    ]
+  },
+  {
+    "ah": 181.37360999999999,
+    "art_ar": 1.9990642519603596,
+    "asset": "default-syntax/fallback/beat1",
+    "aw": 362.5775,
+    "band": [
+      "top",
+      0.197
+    ],
+    "box": [
+      81.5713,
+      66.9411,
+      100.1542,
+      62.3922
+    ],
+    "bucket": "wide",
+    "estMaxChars": 84,
+    "node": "cut:event:default-syntax/fallback/beat1",
+    "parentStage": [
+      488.77,
+      225.87
+    ],
+    "preferShape": "any",
+    "sheetSize": [
+      1536,
+      1024
+    ],
+    "stageBox": [
+      126.1925,
+      0,
+      362.5775,
+      225.87
+    ]
+  },
+  {
+    "ah": 49.37624999999999,
+    "art_ar": 4.834105465684414,
+    "asset": "lookahead/face",
+    "aw": 238.69,
+    "band": [
+      "top",
+      0.55
+    ],
+    "box": [
+      140.2745,
+      0,
+      135.7255,
+      62.3922
+    ],
+    "bucket": "wide",
+    "estMaxChars": 60,
+    "node": "cut:event:lookahead",
+    "parentStage": [
+      485.38,
+      227.45
+    ],
+    "preferShape": "wide",
+    "sheetSize": [
+      1536,
+      1024
+    ],
+    "stageBox": [
+      246.69,
+      0,
+      238.69,
+      109.725
+    ]
+  },
+  {
+    "ah": 164.76979200000002,
+    "art_ar": 0.7192762615127898,
+    "asset": "lookahead/beat0",
+    "aw": 118.515,
+    "band": [
+      "top",
+      0.2686
+    ],
+    "box": [
+      140.2745,
+      0,
+      32.8235,
+      62.3922
+    ],
+    "bucket": "square",
+    "estMaxChars": 45,
+    "node": "cut:event:lookahead/beat0",
+    "parentStage": [
+      490.06,
+      225.28
+    ],
+    "preferShape": "any",
+    "sheetSize": [
+      1536,
+      1024
+    ],
+    "stageBox": [
+      0,
+      0,
+      118.515,
+      225.28
+    ]
+  },
+  {
+    "ah": 180.7872,
+    "art_ar": 2.0109001079722457,
+    "asset": "lookahead/beat1",
+    "aw": 363.545,
+    "band": [
+      "top",
+      0.1975
+    ],
+    "box": [
+      175.3137,
+      0,
+      100.6863,
+      62.3922
+    ],
+    "bucket": "wide",
+    "estMaxChars": 84,
+    "node": "cut:event:lookahead/beat1",
+    "parentStage": [
+      490.06,
+      225.28
+    ],
+    "preferShape": "any",
+    "sheetSize": [
+      1536,
+      1024
+    ],
+    "stageBox": [
+      126.515,
+      0,
+      363.545,
+      225.28
+    ]
+  },
+  {
+    "ah": 50.533874999999995,
+    "art_ar": 4.6962557294488105,
+    "asset": "preview/face",
+    "aw": 237.32,
+    "band": [
+      "top",
+      0.55
+    ],
+    "box": [
+      0,
+      137.3333,
+      134,
+      63.4081
+    ],
+    "bucket": "wide",
+    "estMaxChars": 84,
+    "node": "cut:event:preview",
+    "parentStage": [
+      237.32,
+      465.19
+    ],
+    "preferShape": "wide",
+    "sheetSize": [
+      1024,
+      1536
+    ],
+    "stageBox": [
+      0,
+      0,
+      237.32,
+      112.2975
+    ]
+  },
+  {
+    "ah": 120.062568,
+    "art_ar": 0.9724512972269592,
+    "asset": "preview/beat0",
+    "aw": 116.755,
+    "band": [
+      "top",
+      0.4747
+    ],
+    "box": [
+      0,
+      137.3333,
+      32.3903,
+      63.4081
+    ],
+    "bucket": "square",
+    "estMaxChars": 0,
+    "node": "cut:event:preview/beat0",
+    "parentStage": [
+      483.02,
+      228.56
+    ],
+    "preferShape": "any",
+    "sheetSize": [
+      1536,
+      1024
+    ],
+    "stageBox": [
+      0,
+      0,
+      116.755,
+      228.56
+    ]
+  },
+  {
+    "ah": 184.059368,
+    "art_ar": 1.9464643603470375,
+    "asset": "preview/beat1",
+    "aw": 358.265,
+    "band": [
+      "top",
+      0.1947
+    ],
+    "box": [
+      34.6097,
+      137.3333,
+      99.3903,
+      63.4081
+    ],
+    "bucket": "wide",
+    "estMaxChars": 84,
+    "node": "cut:event:preview/beat1",
+    "parentStage": [
+      483.02,
+      228.56
+    ],
+    "preferShape": "any",
+    "sheetSize": [
+      1536,
+      1024
+    ],
+    "stageBox": [
+      124.755,
+      0,
+      358.265,
+      228.56
+    ]
+  },
+  {
+    "ah": 48.733875,
+    "art_ar": 4.869713315429975,
+    "asset": "regression/face",
+    "aw": 237.32,
+    "band": [
+      "top",
+      0.55
+    ],
+    "box": [
+      142,
+      205.2586,
+      134,
+      61.1495
+    ],
+    "bucket": "wide",
+    "estMaxChars": 60,
+    "node": "cut:event:regression",
+    "parentStage": [
+      237.32,
+      465.19
+    ],
+    "preferShape": "any",
+    "sheetSize": [
+      1024,
+      1536
+    ],
+    "stageBox": [
+      0,
+      120.2975,
+      237.32,
+      108.2975
+    ]
+  },
+  {
+    "ah": 147.95744,
+    "art_ar": 0.8040487859211406,
+    "asset": "regression/beat0",
+    "aw": 118.965,
+    "band": [
+      "top",
+      0.3408
+    ],
+    "box": [
+      142,
+      205.2586,
+      32.4103,
+      61.1495
+    ],
+    "bucket": "square",
+    "estMaxChars": 45,
+    "node": "cut:event:regression/beat0",
+    "parentStage": [
+      491.86,
+      224.45
+    ],
+    "preferShape": "any",
+    "sheetSize": [
+      1536,
+      1024
+    ],
+    "stageBox": [
+      0,
+      0,
+      118.965,
+      224.45
+    ]
+  },
+  {
+    "ah": 179.941565,
+    "art_ar": 2.027852764312681,
+    "asset": "regression/beat1",
+    "aw": 364.895,
+    "band": [
+      "top",
+      0.1983
+    ],
+    "box": [
+      176.5897,
+      205.2586,
+      99.4103,
+      61.1495
+    ],
+    "bucket": "wide",
+    "estMaxChars": 84,
+    "node": "cut:event:regression/beat1",
+    "parentStage": [
+      491.86,
+      224.45
+    ],
+    "preferShape": "any",
+    "sheetSize": [
+      1536,
+      1024
+    ],
+    "stageBox": [
+      126.965,
+      0,
+      364.895,
+      224.45
+    ]
+  },
+  {
+    "ah": 152.0842535,
+    "art_ar": 1.5604508326037845,
+    "asset": "stable/face",
+    "aw": 237.32,
+    "band": [
+      "top",
+      0.3347
+    ],
+    "box": [
+      142,
+      270.9252,
+      134,
+      129.0748
+    ],
+    "bucket": "wide",
+    "estMaxChars": 84,
+    "node": "cut:event:stable",
+    "parentStage": [
+      237.32,
+      465.19
+    ],
+    "preferShape": "any",
+    "sheetSize": [
+      1024,
+      1536
+    ],
+    "stageBox": [
+      0,
+      236.595,
+      237.32,
+      228.595
+    ]
+  },
+  {
+    "ah": 60.20249999999999,
+    "art_ar": 5.623354511855821,
+    "asset": "stable/beat0",
+    "aw": 338.54,
+    "band": [
+      "top",
+      0.425
+    ],
+    "box": [
+      142,
+      270.9252,
+      134,
+      41.4417
+    ],
+    "bucket": "wide",
+    "estMaxChars": 84,
+    "node": "cut:event:stable/beat0",
+    "parentStage": [
+      338.54,
+      326.1
+    ],
+    "preferShape": "any",
+    "sheetSize": [
+      1024,
+      1536
+    ],
+    "stageBox": [
+      0,
+      0,
+      338.54,
+      104.7
+    ]
+  },
+  {
+    "ah": 168.9061,
+    "art_ar": 2.0043089029940306,
+    "asset": "stable/beat1",
+    "aw": 338.54,
+    "band": [
+      "top",
+      0.2085
+    ],
+    "box": [
+      142,
+      315.5334,
+      134,
+      84.4666
+    ],
+    "bucket": "wide",
+    "estMaxChars": 84,
+    "node": "cut:event:stable/beat1",
+    "parentStage": [
+      338.54,
+      326.1
+    ],
+    "preferShape": "any",
+    "sheetSize": [
+      1024,
+      1536
+    ],
+    "stageBox": [
+      0,
+      112.7,
+      338.54,
+      213.4
+    ]
+  },
+  {
+    "ah": 48.733875,
+    "art_ar": 4.869713315429975,
+    "asset": "two-pass/face",
+    "aw": 237.32,
+    "band": [
+      "top",
+      0.55
+    ],
+    "box": [
+      0,
+      205.2586,
+      134,
+      61.1495
+    ],
+    "bucket": "wide",
+    "estMaxChars": 60,
+    "node": "cut:event:two-pass",
+    "parentStage": [
+      237.32,
+      465.19
+    ],
+    "preferShape": "any",
+    "sheetSize": [
+      1024,
+      1536
+    ],
+    "stageBox": [
+      0,
+      120.2975,
+      237.32,
+      108.2975
+    ]
+  },
+  {
+    "ah": 147.95744,
+    "art_ar": 0.8040487859211406,
+    "asset": "two-pass/beat0",
+    "aw": 118.965,
+    "band": [
+      "top",
+      0.3408
+    ],
+    "box": [
+      0,
+      205.2586,
+      32.4103,
+      61.1495
+    ],
+    "bucket": "square",
+    "estMaxChars": 45,
+    "node": "cut:event:two-pass/beat0",
+    "parentStage": [
+      491.86,
+      224.45
+    ],
+    "preferShape": "any",
+    "sheetSize": [
+      1536,
+      1024
+    ],
+    "stageBox": [
+      0,
+      0,
+      118.965,
+      224.45
+    ]
+  },
+  {
+    "ah": 179.941565,
+    "art_ar": 2.027852764312681,
+    "asset": "two-pass/return",
+    "aw": 364.895,
+    "band": [
+      "top",
+      0.1983
+    ],
+    "box": [
+      34.5897,
+      205.2586,
+      99.4103,
+      61.1495
+    ],
+    "bucket": "wide",
+    "estMaxChars": 84,
+    "node": "cut:event:two-pass/return",
+    "parentStage": [
+      491.86,
+      224.45
+    ],
+    "preferShape": "any",
+    "sheetSize": [
+      1536,
+      1024
+    ],
+    "stageBox": [
+      126.965,
+      0,
+      364.895,
+      224.45
+    ]
+  },
+  {
+    "ah": 168.08055,
+    "art_ar": 0.8163746489406419,
+    "asset": "two-pass/return/beat0",
+    "aw": 137.2167,
+    "band": [
+      "top",
+      0.355
+    ],
+    "box": [
+      34.5897,
+      205.2586,
+      32.1982,
+      61.1495
+    ],
+    "bucket": "square",
+    "estMaxChars": 54,
+    "node": "cut:event:two-pass/return/beat0",
+    "parentStage": [
+      423.65,
+      260.59
+    ],
+    "preferShape": "any",
+    "sheetSize": [
+      1536,
+      1024
+    ],
+    "stageBox": [
+      0,
+      0,
+      137.2167,
+      260.59
+    ]
+  },
+  {
+    "ah": 216.08122799999995,
+    "art_ar": 1.2885584859782453,
+    "asset": "two-pass/return/beat1",
+    "aw": 278.4333,
+    "band": [
+      "top",
+      0.1708
+    ],
+    "box": [
+      68.6651,
+      205.2586,
+      65.3349,
+      61.1495
+    ],
+    "bucket": "square",
+    "estMaxChars": 84,
+    "node": "cut:event:two-pass/return/beat1",
+    "parentStage": [
+      423.65,
+      260.59
+    ],
+    "preferShape": "any",
+    "sheetSize": [
+      1536,
+      1024
+    ],
+    "stageBox": [
+      145.2167,
+      0,
+      278.4333,
+      260.59
+    ]
+  },
+  {
+    "ah": 196.5917,
+    "art_ar": 0.382044104608689,
+    "asset": null,
+    "aw": 75.1067,
+    "band": [
+      "top",
+      0.14
+    ],
+    "box": [
+      91.5919,
+      270.9252,
+      42.4081,
+      129.0748
+    ],
+    "bucket": "tall",
+    "estMaxChars": 27,
+    "node": "cut:link:style:stable",
+    "parentStage": [
+      237.32,
+      465.19
+    ],
+    "preferShape": "any",
+    "sheetSize": [
+      1024,
+      1536
+    ],
+    "stageBox": [
+      162.2133,
+      236.595,
+      75.1067,
+      228.595
+    ]
+  },
+  {
+    "ah": 81.2294175,
+    "art_ar": 1.9425634807734524,
+    "asset": null,
+    "aw": 157.7933,
+    "band": [
+      "top",
+      0.2597
+    ],
+    "box": [
+      186.2745,
+      66.9411,
+      89.7255,
+      62.3922
+    ],
+    "bucket": "wide",
+    "estMaxChars": 63,
+    "node": "cut:link:syntax:stable",
+    "parentStage": [
+      485.38,
+      227.45
+    ],
+    "preferShape": "any",
+    "sheetSize": [
+      1536,
+      1024
+    ],
+    "stageBox": [
+      327.5867,
+      117.725,
+      157.7933,
+      109.725
+    ]
+  },
+  {
+    "ah": 339.52,
+    "art_ar": 0.8129123468426014,
+    "asset": null,
+    "aw": 276,
+    "band": [
+      "top",
+      0.1512
+    ],
+    "box": [
+      0,
+      0,
+      276,
+      400
+    ],
+    "bucket": "square",
+    "estMaxChars": 84,
+    "node": "cut:root",
+    "parentStage": [
+      276,
+      400
+    ],
+    "preferShape": "any",
+    "sheetSize": [
+      1024,
+      1536
+    ],
+    "stageBox": [
+      0,
+      0,
+      276,
+      400
+    ]
+  },
+  {
+    "ah": 138.1626842,
+    "art_ar": 0.9698711397791445,
+    "asset": "cut:route:checks/cover",
+    "aw": 134,
+    "band": [
+      "top",
+      0.474
+    ],
+    "box": [
+      142,
+      137.3333,
+      134,
+      262.6667
+    ],
+    "bucket": "square",
+    "estMaxChars": 54,
+    "node": "cut:route:checks",
+    "parentStage": [
+      276,
+      400
+    ],
+    "preferShape": "tall",
+    "sheetSize": [
+      1024,
+      1536
+    ],
+    "stageBox": [
+      142,
+      137.3333,
+      134,
+      262.6667
+    ]
+  },
+  {
+    "ah": 170.15548825999997,
+    "art_ar": 0.787515003896002,
+    "asset": "cut:route:style/cover",
+    "aw": 134,
+    "band": [
+      "top",
+      0.3522
+    ],
+    "box": [
+      0,
+      137.3333,
+      134,
+      262.6667
+    ],
+    "bucket": "square",
+    "estMaxChars": 54,
+    "node": "cut:route:style",
+    "parentStage": [
+      276,
+      400
+    ],
+    "preferShape": "tall",
+    "sheetSize": [
+      1024,
+      1536
+    ],
+    "stageBox": [
+      0,
+      137.3333,
+      134,
+      262.6667
+    ]
+  },
+  {
+    "ah": 68.83118226,
+    "art_ar": 4.009810538448246,
+    "asset": "cut:route:syntax/cover",
+    "aw": 276,
+    "band": [
+      "top",
+      0.4678
+    ],
+    "box": [
+      0,
+      0,
+      276,
+      129.3333
+    ],
+    "bucket": "wide",
+    "estMaxChars": 84,
+    "node": "cut:route:syntax",
+    "parentStage": [
+      276,
+      400
+    ],
+    "preferShape": "tall",
+    "sheetSize": [
+      1024,
+      1536
+    ],
+    "stageBox": [
+      0,
+      0,
+      276,
+      129.3333
+    ]
+  }
+]

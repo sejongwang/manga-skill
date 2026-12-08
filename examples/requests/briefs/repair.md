@@ -107,8 +107,9 @@ Use the optional `visual` fields when they help direct the illustration:
 - `pic`: draw concrete objects and their arrangement. `labels` names the parts. Optional `marks`
   carry exact label text. Their coordinates are useful when editing or reusing the panel.
 - `face.cap`: the caption shown with the closed face. An event's body text goes here, not in `texts`.
-- `cast`: at most two anonymous figures, each `{"id": "A", "look": "<fixed appearance>"}`. Use an
-  empty list when no figure appears. Delete any optional field you leave empty.
+- `cast`: at most two anonymous figures, each `{"id": "A", "look": "<fixed appearance>"}`. Add them
+  when a person uses the thing or a question and answer explains it; otherwise use an empty list.
+  Delete any optional field you leave empty.
 
 `covers` can add a new drawing to a chapter or route. Give `route`, `pic`, `visual`, and `facts`.
 Use a dated timeline or a representative scene that has its own composition.
@@ -118,6 +119,9 @@ support a sequence. Read the preceding face, the entire expansion in place of th
 the following face as one story. Start where the preceding cut leaves the reader, show the
 key observed action, and end with the outcome needed for the next cut. When one beat carries
 the main change, set `featuredBeat` to its one-based position so the cut dictionary can give it weight.
+An illustrated beat can open another two or three scenes when they answer a more specific question.
+Count page depth from the root at zero and stop by depth five. Give a beat a stable sibling `id`
+when referring to it by name. A beat may specify its `question`, `grade`, and requested `emphasisType`.
 
 `beats` accepts:
 
@@ -133,14 +137,35 @@ the main change, set `featuredBeat` to its one-based position so the cut diction
   Put scene transitions and setup in the illustrated scene's caption, dialogue, or date tag.
   Sources open from the source link on the panel.
 
-Read the captions and dialogue in order to check that the setup, change, and outcome are clear.
+Write captions and dialogue for a reader who has never opened the repository. Every caption should
+read as a natural, self-contained sentence stating what problem or situation triggered the step,
+what changed, and what effect it had—never a cryptic commit-title fragment or unexplained code
+token (for example, do not write "rev 0" or "returns 409"; explain why it resets or rejects).
+Make every page (both a route's stops and an event's opened beats) read top-to-bottom as ONE
+continuous story, never as isolated changelog bullets. Each caption after the first must visibly
+bridge from the previous cut's state, cause, or shared subsystem thread (for example: "이 병합 직후...",
+"하지만...", "같은 동기화 단계에서 이번엔...", "그 결과...") so a reader feels the handoff between panels.
+Apply the shuffle test: if shuffling the captions on a page leaves every sentence unchanged, they lack
+narrative flow—rewrite them to connect. Reuse at least one stage prop or visual anchor across adjacent
+cuts on a route so the drawings also read as one evolving world.
 Connectors such as "But" introduce concrete actions or observations. Existing storyboard captions
 and lines can carry forward when the records support them.
-Caption: at most 48 code points in two lines. Dialogue: up to two lines of 26 each. A short `tag`
-is at most 12 code points. The first beat inherits a time tag from its lead when available.
+Introduce before you change: the first cut on a route where a domain term appears (a module, a
+protocol, a setting) says in plain words what it does for the user, the next what went wrong for
+them, and only then what changed. A route never opens on the change itself.
+Dramatized dialogue is an explanation device, not a transcript. Use a `talk` cut when a newcomer's
+question and a short answer would introduce an unfamiliar term, explain why a bug happened, show a
+user interaction, or weigh a tradeoff faster than narration. Mark it `dramatized: true`, cite the
+facts each line rests on, keep the figures anonymous, and never put an invented claim in a named
+real person's mouth.
+Caption: at most 84 code points in up to three lines. Dialogue: up to two lines of 50 each. A short `tag`
+is at most 15 code points. The event face can show the gap from the previous stop. Give a beat
+its own tag only when the record dates the step it depicts.
 Each authored claim or depiction must carry fact IDs. Cite only the brief's scoped facts. Keep
 the do-not-assert boundaries intact even if leaving the outcome unresolved makes the story less tidy.
 A `texts` entry is `{"text":"<text>","facts":["<fact id>"]}` and obeys the budget in the brief.
+When a shared station's home caption does not fit this route's flow, set an optional route-local
+caption in `linkCaps["cut:link:<route>:<station>"] = {"cap":"<text>","facts":["event:<station>"]}`.
 
 
 ## Route
@@ -151,14 +176,17 @@ A `texts` entry is `{"text":"<text>","facts":["<fact id>"]}` and obeys the budge
 - path from the top: `cut:root` (root) > `cut:route:repair` (route)
 - stops in order (an `event:` fact of any stop is citable inside this route's events):
 
-  - `event:header-stripped` (none), home on `regression`, drawn elsewhere: Header removed on send (label "Header lost")
+  - `event:header-stripped` (none), connected cut (home on `regression`, shown here with a route link — bridge the next cut from it): Header removed on send (label "Header lost")
   - `event:resolve-proxies-fix` 2021-11-24T11:21:01-08:00, home here: Resolve without stripping (label "Fix")
   - `event:preserved-test` 2021-11-24T11:21:01-08:00, home here: Header kept in test (label "Test")
   - `event:shipped-2-27` 2022-01-03T07:59:10-07:00, home here: Requests 2.27.0 (label "2.27.0")
 
+- other routes in this comic (for whole-story continuity; cite only facts scoped to this brief):
+  - `regression` (How the header went missing): How did a proxy fix in 2.26.0 start removing the Proxy-Authorization header?
+
 ## Stage and covers
 
-`stages.repair`: define the objects that come back in later cuts. `cast` lists anonymous figures in fixed left-to-right order.
+`stages.repair`: define the objects that come back in later cuts. Each prop's `look` names a plain silhouette (a box, a disc, a lever), never a material or ornament. `cast` lists anonymous figures in fixed left-to-right order.
 
 - `covers["cut:route:repair"]`: illustrate this route with a timeline or a newly composed representative scene that belongs to it.
 
@@ -166,10 +194,11 @@ A `texts` entry is `{"text":"<text>","facts":["<fact id>"]}` and obeys the budge
 
 ### 1. `resolve-proxies-fix`: Resolve without stripping
 
-- lead: from `header-stripped`, leg kind fixes (`leg:header-stripped>fixes>resolve-proxies-fix`), None hours, tag "(none)", connector "Then" (code letters these; do not repeat them)
+- lead: from `header-stripped` (Header removed on send), leg kind fixes (`leg:header-stripped>fixes>resolve-proxies-fix`), None hours, tag "(none)" (code letters the date tag; do not repeat the time gap in the caption — bridge naturally from `header-stripped` using a narrative transition such as "Then")
+  previous stop summary: rebuild_proxies deletes any Proxy-Authorization header before it re-reads credentials from the proxy URL, and in 2.26.0 every Session.send call runs it.
 - node `cut:event:resolve-proxies-fix`, time 2021-11-24T11:21:01-08:00, grade large, role turn (in-leg), budget head 20 / body 64
 - planned face head: "Fix" [event:resolve-proxies-fix]
-- planned face body: needsText (summary longer than 64 characters), write it as the face caption `events["resolve-proxies-fix"].face.cap`, at most 48 code points
+- planned face body: needsText (summary longer than 64 characters), write it as the face caption `events["resolve-proxies-fix"].face.cap`, at most 84 code points
 - part `cut:part:resolve-proxies-fix:story` (story, grade small) shows title, summary, detail
 - part `cut:part:resolve-proxies-fix:evidence` (evidence, grade large) shows 4 cards
 
@@ -199,10 +228,11 @@ Legs that touch this event (citable here):
 
 ### 2. `preserved-test`: Header kept in test
 
-- lead: from `resolve-proxies-fix`, leg kind tested_by (`leg:resolve-proxies-fix>tested_by>preserved-test`), 0.0 hours, tag "(none)", connector "Then" (code letters these; do not repeat them)
+- lead: from `resolve-proxies-fix` (Resolve without stripping), leg kind tested_by (`leg:resolve-proxies-fix>tested_by>preserved-test`), 0.0 hours, tag "(none)" (code letters the date tag; do not repeat the time gap in the caption — bridge naturally from `resolve-proxies-fix` using a narrative transition such as "Then")
+  previous stop summary: Commit 99b3b492 (#5924) moved the proxy lookup into a new resolve_proxies function, and Session.send calls it instead of rebuild_proxies.
 - node `cut:event:preserved-test`, time 2021-11-24T11:21:01-08:00, grade medium, role development (in-leg), budget head 15 / body 40
 - planned face head: "Test" [event:preserved-test]
-- planned face body: needsText (summary longer than 40 characters), write it as the face caption `events["preserved-test"].face.cap`, at most 40 code points
+- planned face body: needsText (summary longer than 40 characters), write it as the face caption `events["preserved-test"].face.cap`, at most 84 code points
 - part `cut:part:preserved-test:story` (story, grade medium) shows title, summary
 - part `cut:part:preserved-test:evidence` (evidence, grade large) shows 1 cards
 
@@ -226,7 +256,8 @@ Legs that touch this event (citable here):
 
 ### 3. `shipped-2-27`: Requests 2.27.0
 
-- lead: from `preserved-test`, leg kind published_in (`leg:preserved-test>published_in>shipped-2-27`), 955.64 hours, tag "5 weeks later:", connector "And" (code letters these; do not repeat them)
+- lead: from `preserved-test` (Header kept in test), leg kind published_in (`leg:preserved-test>published_in>shipped-2-27`), 955.64 hours, tag "5 weeks later:" (code letters the date tag; do not repeat the time gap in the caption — bridge naturally from `preserved-test` using a narrative transition such as "And")
+  previous stop summary: The same commit adds a test that sets Proxy-Authorization on a session, sends a request, and checks that the server received the header unchanged.
 - node `cut:event:shipped-2-27`, time 2022-01-03T07:59:10-07:00, grade small, role ending (in-leg), budget head 10 / body 0
 - planned face head: "2.27.0" [event:shipped-2-27]
 - planned face body: no slot

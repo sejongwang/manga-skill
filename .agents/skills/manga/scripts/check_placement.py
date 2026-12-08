@@ -21,6 +21,11 @@ ROLE = {**dict.fromkeys(["reverts", "reapplies", "fixes", "proposes_to_fix", "re
 # Kinds that order stops in time. Every other kind in the table ties stops to one surface; unknown kinds order.
 SEQUENCE = {"chronology", "followup", "published_in", "tested_change_published", "git_parent", "cross_reference",
             "ref_beforeCommit", "ref_afterCommit", "thread_event"}
+DESIGN_ROLE = {
+    **dict.fromkeys(["calls", "reads", "writes", "depends_on", "composes", "triggers", "implements", "routes_to"], "development"),
+    "guards": "turn",
+    **dict.fromkeys(["contrast", "tradeoff"], "aside"),
+}
 PRIORITY = ["aside", "turn", "ending", "development"]
 PARTS = ["story", "unknown", "evidence"]
 SCENE_MAX = 4
@@ -74,12 +79,20 @@ def spelled(kind):
     return kind.replace("-", "_")
 
 
-def role_of(kind):
-    return ROLE.get(spelled(kind), "development")
+def role_of(kind, mode=None):
+    key = spelled(kind)
+    if key in ROLE:
+        return ROLE[key]
+    if mode == "design" and key in DESIGN_ROLE:
+        return DESIGN_ROLE[key]
+    return "development"
 
 
-def is_surface(kind):
-    return spelled(kind) in ROLE and spelled(kind) not in SEQUENCE
+def is_surface(kind, mode=None):
+    key = spelled(kind)
+    if key in ROLE:
+        return key not in SEQUENCE
+    return mode == "design" and key in DESIGN_ROLE
 
 
 def filled(value):
@@ -187,9 +200,10 @@ class Metro:
 
     def in_leg(self, route, e):
         """(role, kinds) the legs of this route arriving at e give it, by priority; (None, []) without one."""
+        mode = self.raw.get("mode")
         kinds = [kind for _, kind, to in self.route_legs.get(route, []) if to == e]
         for role in PRIORITY:
-            hit = sorted({kind for kind in kinds if role_of(kind) == role})
+            hit = sorted({kind for kind in kinds if role_of(kind, mode) == role})
             if hit:
                 return role, hit
         return None, []
@@ -205,9 +219,10 @@ class Metro:
             missing.append("primary")
         else:
             comps["primary"] = math.log2(1 + sum(f.get("role") == "primary" for f in by_event.get(e, [])))
+        mode = self.raw.get("mode")
         touching = [l for l in self.legs.values() if e in (l["from"], l["to"])]
-        comps["turn"] = 2 if any(ROLE.get(spelled(l["kind"])) == "turn" for l in touching) else 0
-        comps["published"] = 1 if any(l["from"] == e and ROLE.get(spelled(l["kind"])) == "ending"
+        comps["turn"] = 2 if any(role_of(l["kind"], mode) == "turn" for l in touching) else 0
+        comps["published"] = 1 if any(l["from"] == e and role_of(l["kind"], mode) == "ending"
                                       for l in touching) else 0
         comps["local"] = math.log2((1 + len(touching)) / len(self.on[e]))
         return comps, missing
@@ -845,8 +860,9 @@ def check_weight(plan, metro, p):
             w = p.nodes[c]["weight"]
             if (w.get("rank"), w.get("tie")) != (rank[i], tie[i]):
                 bad.append(f"{c}: rank/tie {w.get('rank')}/{w.get('tie')}, expected {rank[i]}/{tie[i]}")
-            if p.nodes[c].get("grade") not in grades[i]:
-                bad.append(f"{c}: grade {p.nodes[c].get('grade')}, expected {'/'.join(sorted(grades[i]))}")
+            expected_grades = {"small"} if p.nodes[c].get("kind") == "link" else grades[i]
+            if p.nodes[c].get("grade") not in expected_grades:
+                bad.append(f"{c}: grade {p.nodes[c].get('grade')}, expected {'/'.join(sorted(expected_grades))}")
     reported = set(plan["report"].get("ties", []))
     bad += [f"{n}: top weight tied but not in report.ties" for n in sorted(ties - reported)]
     bad += [f"{n}: in report.ties but its top weight is not tied" for n in sorted(reported - ties)]
@@ -1012,7 +1028,8 @@ def contract_role(metro, p, parent, i):
     stops = p.stops_under(child["id"], metro)
     routes, events = list(dict.fromkeys(r for r, _ in stops)), {e for _, e in stops}
     legs = list(dict.fromkeys(t for r in routes for t in metro.route_legs.get(r, []) if t[0] in events and t[2] in events))
-    asides = [t for t in legs if role_of(t[1]) == "aside"]
+    mode = metro.raw.get("mode")
+    asides = [t for t in legs if role_of(t[1], mode) == "aside"]
     turns = sorted({k for r, e in set(stops) for role, kinds in [metro.in_leg(r, e)] if role == "turn" for k in kinds})
     if 2 * len(asides) > len(legs):
         value, basis, kinds = "aside", "has-aside-leg", sorted({t[1] for t in asides})
@@ -1261,9 +1278,10 @@ def split_links(plan, metro, p):
                 runs.append({})
             else:
                 runs[-1].setdefault(e, seen[e])
+        mode = metro.raw.get("mode")
         for run in runs:
             for a, kind, b in metro.route_legs[r]:
-                if is_surface(kind) and a in run and b in run:
+                if is_surface(kind, mode) and a in run and b in run:
                     ends = cells.get((r, a, run[a])), cells.get((r, b, run[b]))
                     if None not in ends and ends[0][0] != ends[1][0]:
                         for unit, row in ends:
@@ -1281,11 +1299,12 @@ def split_links(plan, metro, p):
             continue
         mine, outside = p.sub[nid], p.sub[node["parent"]] - p.sub[nid]
         needed = set()
+        mode = metro.raw.get("mode")
         if in_route(p, nid):
             r = p.route_of(nid, metro)
             for a, kind, b in metro.route_legs.get(r, []):
                 ua, ub = cells.get((r, a, 1)), cells.get((r, b, 1))
-                if is_surface(kind) and ua and ub and ((ua[0] in mine and ub[0] in outside) or (ub[0] in mine and ua[0] in outside)):
+                if is_surface(kind, mode) and ua and ub and ((ua[0] in mine and ub[0] in outside) or (ub[0] in mine and ua[0] in outside)):
                     needed.add(f"leg:{a}>{kind}>{b}")
         else:
             inside = {r for r, _ in p.stops_under(nid, metro)}
@@ -1297,7 +1316,7 @@ def split_links(plan, metro, p):
         for key in set(breaks) - needed:
             leg = metro.legs.get(key)
             sound = (key in metro.binding and key in around) or (
-                leg is not None and is_surface(leg["kind"]) and {leg["from"], leg["to"]} & around)
+                leg is not None and is_surface(leg["kind"], mode) and {leg["from"], leg["to"]} & around)
             if not sound:
                 bad.append(f"{nid}: break {key} is not a branching event or surface leg among the parent's stops")
     return bad

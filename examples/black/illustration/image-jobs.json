@@ -1,0 +1,110 @@
+{
+  "artSheetsSha256": "1688db9f10a049e7b0eb3bffcc521060606cc17f58560821478e711f6dd7e0ca",
+  "fullFrameGuides": false,
+  "jobs": [
+    {
+      "id": "cut_root-3f6f1067",
+      "layout": "sheets/cut_root-3f6f1067.json",
+      "prompt": "sheets/cut_root-3f6f1067.prompt.txt",
+      "reference": "sheets/cut_root-3f6f1067.png"
+    },
+    {
+      "id": "cut_route_syntax-63646105",
+      "layout": "sheets/cut_route_syntax-63646105.json",
+      "prompt": "sheets/cut_route_syntax-63646105.prompt.txt",
+      "reference": "sheets/cut_route_syntax-63646105.png"
+    },
+    {
+      "id": "cut_event_case-bindings-9597fdf1",
+      "layout": "sheets/cut_event_case-bindings-9597fdf1.json",
+      "prompt": "sheets/cut_event_case-bindings-9597fdf1.prompt.txt",
+      "reference": "sheets/cut_event_case-bindings-9597fdf1.png"
+    },
+    {
+      "id": "cut_event_lookahead-9f3e8cd0",
+      "layout": "sheets/cut_event_lookahead-9f3e8cd0.json",
+      "prompt": "sheets/cut_event_lookahead-9f3e8cd0.prompt.txt",
+      "reference": "sheets/cut_event_lookahead-9f3e8cd0.png"
+    },
+    {
+      "id": "cut_event_default-syntax-c9061f7f",
+      "layout": "sheets/cut_event_default-syntax-c9061f7f.json",
+      "prompt": "sheets/cut_event_default-syntax-c9061f7f.prompt.txt",
+      "reference": "sheets/cut_event_default-syntax-c9061f7f.png"
+    },
+    {
+      "id": "cut_event_default-syntax_fallback-c59d9a1c",
+      "layout": "sheets/cut_event_default-syntax_fallback-c59d9a1c.json",
+      "prompt": "sheets/cut_event_default-syntax_fallback-c59d9a1c.prompt.txt",
+      "reference": "sheets/cut_event_default-syntax_fallback-c59d9a1c.png"
+    },
+    {
+      "id": "cut_route_style-41a873b3",
+      "layout": "sheets/cut_route_style-41a873b3.json",
+      "prompt": "sheets/cut_route_style-41a873b3.prompt.txt",
+      "reference": "sheets/cut_route_style-41a873b3.png"
+    },
+    {
+      "id": "cut_event_preview-19d2031e",
+      "layout": "sheets/cut_event_preview-19d2031e.json",
+      "prompt": "sheets/cut_event_preview-19d2031e.prompt.txt",
+      "reference": "sheets/cut_event_preview-19d2031e.png"
+    },
+    {
+      "id": "cut_event_two-pass-14eddd71",
+      "layout": "sheets/cut_event_two-pass-14eddd71.json",
+      "prompt": "sheets/cut_event_two-pass-14eddd71.prompt.txt",
+      "reference": "sheets/cut_event_two-pass-14eddd71.png"
+    },
+    {
+      "id": "cut_event_two-pass_return-e5c87b58",
+      "layout": "sheets/cut_event_two-pass_return-e5c87b58.json",
+      "prompt": "sheets/cut_event_two-pass_return-e5c87b58.prompt.txt",
+      "reference": "sheets/cut_event_two-pass_return-e5c87b58.png"
+    },
+    {
+      "id": "cut_event_comma-4914c863",
+      "layout": "sheets/cut_event_comma-4914c863.json",
+      "prompt": "sheets/cut_event_comma-4914c863.prompt.txt",
+      "reference": "sheets/cut_event_comma-4914c863.png"
+    },
+    {
+      "id": "cut_route_checks-8c35cbca",
+      "layout": "sheets/cut_route_checks-8c35cbca.json",
+      "prompt": "sheets/cut_route_checks-8c35cbca.prompt.txt",
+      "reference": "sheets/cut_route_checks-8c35cbca.png"
+    },
+    {
+      "id": "cut_event_cross-repo-01bdd1ef",
+      "layout": "sheets/cut_event_cross-repo-01bdd1ef.json",
+      "prompt": "sheets/cut_event_cross-repo-01bdd1ef.prompt.txt",
+      "reference": "sheets/cut_event_cross-repo-01bdd1ef.png"
+    },
+    {
+      "id": "cut_event_regression-fbf2a838",
+      "layout": "sheets/cut_event_regression-fbf2a838.json",
+      "prompt": "sheets/cut_event_regression-fbf2a838.prompt.txt",
+      "reference": "sheets/cut_event_regression-fbf2a838.png"
+    },
+    {
+      "id": "cut_event_stable-816af721",
+      "layout": "sheets/cut_event_stable-816af721.json",
+      "prompt": "sheets/cut_event_stable-816af721.prompt.txt",
+      "reference": "sheets/cut_event_stable-816af721.png"
+    }
+  ],
+  "layoutFingerprint": {
+    "chooseFramesSha256": "c1750e6c6a79c59234d6c548e967b018b61b4bd40dd94b2534f0809f3f5b0eca",
+    "pageMode": "in-place",
+    "planSha256": "2a8db357de6ced19a245129c72c11e31cfc55f81fe104b37050957a0efd2cccb",
+    "scriptSha256": "151f3f105dbc87d90dd098adb534f99c419da4cf5f579d4a15f42ebc7f4d6b0a",
+    "visualScriptSha256": "v3:93ce156c052198ce22b6a01568fb64fbed7497ecc5857d2835456c6d657effae"
+  },
+  "lettering": "overlay",
+  "parents": [],
+  "registration": "red-frames/v1",
+  "routes": [],
+  "scriptSha256": "151f3f105dbc87d90dd098adb534f99c419da4cf5f579d4a15f42ebc7f4d6b0a",
+  "unframed": [],
+  "visualScriptSha256": "v3:93ce156c052198ce22b6a01568fb64fbed7497ecc5857d2835456c6d657effae"
+}

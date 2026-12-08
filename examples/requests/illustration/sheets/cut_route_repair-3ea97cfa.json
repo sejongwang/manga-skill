@@ -3,143 +3,143 @@
     {
       "frame": [
         24,
-        421,
-        239,
-        335
+        163,
+        360,
+        698
       ],
       "guide": [
         24,
-        421,
-        239,
-        335
+        163,
+        360,
+        698
       ],
       "kind": "blank",
       "node": "cut:link:repair:header-stripped",
       "picture": null,
       "rect": [
         24,
-        421,
-        239,
-        335
+        163,
+        360,
+        698
       ]
     },
     {
       "area": [
-        306,
-        503,
-        661,
-        241
-      ],
-      "band": [
-        "top",
-        0.21
-      ],
-      "frame": [
-        273,
-        421,
-        727,
-        335
-      ],
-      "guide": [
-        273,
-        491,
-        727,
-        265
-      ],
-      "kind": "pic",
-      "node": "cut:event:resolve-proxies-fix",
-      "output": [
-        273,
-        491,
-        727,
-        265
-      ],
-      "picture": "resolve-proxies-fix/face",
-      "rect": [
-        273,
-        491,
-        727,
-        265
-      ],
-      "speakers": []
-    },
-    {
-      "area": [
-        46,
-        885,
-        439,
+        475,
+        266,
+        970,
         219
       ],
       "band": [
         "top",
-        0.31
+        0.2597
       ],
       "frame": [
-        24,
-        766,
-        483,
-        349
+        408,
+        163,
+        1104,
+        337
       ],
       "guide": [
-        24,
-        874,
-        483,
-        241
+        408,
+        251,
+        1104,
+        249
       ],
       "kind": "pic",
-      "node": "cut:event:preserved-test",
+      "node": "cut:event:resolve-proxies-fix",
       "output": [
-        24,
-        874,
-        483,
-        241
+        408,
+        251,
+        1104,
+        249
       ],
-      "picture": "preserved-test/face",
+      "picture": "resolve-proxies-fix/face",
       "rect": [
-        24,
-        874,
-        483,
-        241
+        408,
+        251,
+        1104,
+        249
       ],
       "speakers": []
     },
     {
       "area": [
-        539,
-        782,
-        439,
-        317
+        457,
+        673,
+        715,
+        176
+      ],
+      "band": [
+        "top",
+        0.4056
+      ],
+      "frame": [
+        408,
+        524,
+        813,
+        337
+      ],
+      "guide": [
+        408,
+        661,
+        813,
+        200
+      ],
+      "kind": "pic",
+      "node": "cut:event:preserved-test",
+      "output": [
+        408,
+        661,
+        813,
+        200
+      ],
+      "picture": "preserved-test/face",
+      "rect": [
+        408,
+        661,
+        813,
+        200
+      ],
+      "speakers": []
+    },
+    {
+      "area": [
+        1262,
+        545,
+        233,
+        295
       ],
       "band": [
         "top",
         0
       ],
       "frame": [
-        517,
-        766,
-        483,
-        349
+        1245,
+        524,
+        267,
+        337
       ],
       "guide": [
-        517,
-        766,
-        483,
-        349
+        1245,
+        524,
+        267,
+        337
       ],
       "kind": "pic",
       "node": "cut:event:shipped-2-27",
       "output": [
-        517,
-        766,
-        483,
-        349
+        1245,
+        524,
+        267,
+        337
       ],
       "picture": "shipped-2-27/face",
       "rect": [
-        517,
-        766,
-        483,
-        349
+        1245,
+        524,
+        267,
+        337
       ],
       "speakers": []
     }
@@ -149,7 +149,7 @@
   "registration": "red-frames/v1",
   "sheet": "cut_route_repair-3ea97cfa",
   "size": [
-    1024,
-    1536
+    1536,
+    1024
   ]
 }

@@ -1,0 +1,308 @@
+{
+  "stages": {
+    "syntax": {
+      "props": [
+        {
+          "id": "card",
+          "name": "Code card",
+          "look": "A paper rectangle with one clipped corner.",
+          "states": {
+            "raw": "A single ragged line.",
+            "parsed": "A branching line reaches the corners."
+          }
+        },
+        {
+          "id": "tile",
+          "name": "Capture tile",
+          "look": "A square with a small outlined circular socket.",
+          "states": {
+            "empty": "The round socket is open.",
+            "bound": "An orange round token sits in the socket."
+          }
+        },
+        {
+          "id": "gate",
+          "name": "Parser",
+          "look": "A flat arch with two uprights and one lintel.",
+          "states": {
+            "narrow": "A small inner opening.",
+            "wide": "A code card fits the opening."
+          }
+        },
+        {
+          "id": "paths",
+          "name": "Grammar paths",
+          "look": "Two plain parallel lanes with curved forks.",
+          "states": {
+            "trial": "Dotted lanes.",
+            "chosen": "One continuous lane."
+          }
+        }
+      ],
+      "cast": [
+        {
+          "id": "A",
+          "look": "Round bare head. The person on the left."
+        },
+        {
+          "id": "B",
+          "look": "Round head with one short hair stroke. The person on the right."
+        }
+      ]
+    }
+  },
+  "events": {
+    "case-bindings": {
+      "change": "A mapping case that binds a value gets a grammar rule that can read the capture.",
+      "face": {
+        "cap": "A Python pattern checks a value and can give it a name.",
+        "pic": "Spread the action left to right across the full width. One large clipped-corner code card carries a square capture tile with an orange disc seated in it.",
+        "facts": [
+          "source:mapping-case"
+        ],
+        "labels": [],
+        "preferShape": "wide",
+        "visual": {
+          "kind": "structure",
+          "props": [
+            "card",
+            "tile"
+          ],
+          "accent": "tile",
+          "readWithoutCaption": "The round disc snaps into the socket."
+        }
+      },
+      "beats": [
+        {
+          "kind": "talk",
+          "pic": "Group the objects around the center, filling both axes. Person A holds a code card and its separate orange round token. Person B brings an empty capture tile to that token.",
+          "facts": [
+            "source:mapping-case"
+          ],
+          "labels": [],
+          "grade": "medium",
+          "dramatized": true,
+          "lines": [
+            {
+              "who": "A",
+              "say": "Why give the match a name?",
+              "facts": [
+                "source:mapping-case"
+              ]
+            },
+            {
+              "who": "B",
+              "say": "So the case can use the value it found.",
+              "facts": [
+                "source:mapping-case"
+              ]
+            }
+          ]
+        },
+        {
+          "kind": "pic",
+          "cap": "Black learned to read the capture inside the mapping.",
+          "pic": "Spread the action left to right across the full width. A square capture tile now holds the orange disc, inside the large outlined braces printed on the clipped code card.",
+          "facts": [
+            "source:mapping-case"
+          ],
+          "labels": [],
+          "grade": "large",
+          "preferShape": "any",
+          "visual": {
+            "kind": "structure",
+            "props": [
+              "card",
+              "tile"
+            ],
+            "accent": "tile",
+            "readWithoutCaption": "The slotted tile is nested entirely inside the two braces."
+          }
+        }
+      ],
+      "grade": "medium",
+      "emphasisType": "gyeol"
+    },
+    "lookahead": {
+      "change": "Parser trials stop copying and building the full syntax tree.",
+      "face": {
+        "cap": "Black cut the work of trying meanings for match and case.",
+        "pic": "Spread the action left to right across the full width. An arch feeds a fork. Each dotted trial lane carries just an orange disc, while the output has one branching tree on a code card.",
+        "facts": [
+          "source:dummy-stack"
+        ],
+        "labels": [],
+        "preferShape": "wide",
+        "visual": {
+          "kind": "comparison",
+          "props": [
+            "card",
+            "paths",
+            "gate",
+            "tile"
+          ],
+          "accent": "tile",
+          "readWithoutCaption": "Only the finished output carries branches."
+        }
+      },
+      "beats": [
+        {
+          "kind": "pic",
+          "cap": "The same word can also name a function.",
+          "pic": "Group the objects around the center, filling both axes. Two clipped cards show the same outlined token by different symbols: a colon on one and a round pair of parentheses on the other.",
+          "facts": [
+            "source:0f26a036"
+          ],
+          "labels": [],
+          "grade": "medium",
+          "preferShape": "any"
+        },
+        {
+          "kind": "pic",
+          "cap": "The parser now tries each meaning without building a syntax tree.",
+          "pic": "Spread the action left to right across the full width. A large fork has light dotted lanes with only one orange token per lane; the chosen solid lane alone reaches a full branch-shaped card.",
+          "facts": [
+            "source:dummy-stack"
+          ],
+          "labels": [],
+          "grade": "large",
+          "preferShape": "any"
+        }
+      ],
+      "grade": "medium",
+      "emphasisType": "gyeol"
+    },
+    "default-syntax": {
+      "change": "Without a target setting, the grammar list grows to include Python 3.10.",
+      "face": {
+        "cap": "Black then tried the pattern grammar even when you left the version unset.",
+        "pic": "Spread the action left to right across the full width. A clipped code card advances through the widest of three simple archways joined by a grammar fork.",
+        "facts": [
+          "source:default-grammar"
+        ],
+        "labels": [],
+        "preferShape": "wide",
+        "visual": {
+          "kind": "structure",
+          "props": [
+            "card",
+            "gate",
+            "paths"
+          ],
+          "accent": "paths",
+          "readWithoutCaption": "The lane divides into three routes and the third gate admits the card."
+        }
+      },
+      "beats": [
+        {
+          "kind": "pic",
+          "cap": "Black used to ask for a 3.10 target.",
+          "pic": "Group the objects around the center, filling both axes. An orange capture disc in its code card stops before a narrow arch. A hand-sized blank switch plate sits apart from the card.",
+          "facts": [
+            "source:022f8962"
+          ],
+          "labels": [],
+          "grade": "medium",
+          "preferShape": "any"
+        },
+        {
+          "kind": "pic",
+          "cap": "With the version unset, Black can try the pattern grammar after older ones.",
+          "pic": "Spread the action left to right across the full width. Three nested parser arches stand at progressively deeper positions, and a single clipped card enters the last opening.",
+          "facts": [
+            "source:default-grammar"
+          ],
+          "labels": [],
+          "grade": "large",
+          "preferShape": "any",
+          "id": "fallback",
+          "question": "Why can match still be a function name?",
+          "emphasisType": "gyeol",
+          "beats": [
+            {
+              "kind": "pic",
+              "cap": "An older grammar can read an ordinary call.",
+              "pic": "Group the objects around the center, filling both axes. The first parser arch admits a clipped card with an open pair of curved parentheses.",
+              "facts": [
+                "source:default-grammar",
+                "source:022f8962"
+              ],
+              "labels": [],
+              "grade": "medium",
+              "preferShape": "any"
+            },
+            {
+              "kind": "pic",
+              "cap": "When earlier grammars fail, Black can try the one that reads patterns.",
+              "pic": "Spread the action left to right across the full width. A rejected clipped card follows an orange fork to the wider third arch, with a capture tile already printed on the card.",
+              "facts": [
+                "source:default-grammar",
+                "source:022f8962"
+              ],
+              "labels": [],
+              "grade": "large",
+              "preferShape": "any"
+            }
+          ]
+        }
+      ],
+      "grade": "large",
+      "emphasisType": "gyeol"
+    }
+  },
+  "covers": {
+    "cut:route:syntax": {
+      "route": "syntax",
+      "question": "How did Black learn to read Python 3.10 patterns?",
+      "emphasisType": "jeon",
+      "cap": "Black needs to read a Python pattern before it can format it.",
+      "pic": "Spread the action left to right across the full width. A code card with a round capture tile passes under the parser arch into a branching shape.",
+      "facts": [
+        "event:case-bindings",
+        "event:default-syntax"
+      ],
+      "labels": [],
+      "grade": "medium",
+      "preferShape": "tall",
+      "visual": {
+        "kind": "structure",
+        "props": [
+          "card",
+          "tile",
+          "gate",
+          "paths"
+        ],
+        "accent": "tile",
+        "readWithoutCaption": "A paper card fits into the arch and a tile locks onto it."
+      }
+    }
+  },
+  "texts": {
+    "cut:event:case-bindings#head": {
+      "text": "Pattern names",
+      "facts": [
+        "event:case-bindings"
+      ]
+    },
+    "cut:event:lookahead#head": {
+      "text": "Parser trials",
+      "facts": [
+        "event:lookahead"
+      ]
+    },
+    "cut:link:syntax:stable#head": {
+      "text": "22.1.0",
+      "facts": [
+        "event:stable"
+      ]
+    }
+  },
+  "linkCaps": {
+    "cut:link:syntax:stable": {
+      "cap": "The new default is in 22.1.0.",
+      "facts": [
+        "event:stable"
+      ]
+    }
+  }
+}

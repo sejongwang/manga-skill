@@ -3,11 +3,13 @@
 import argparse
 import hashlib
 import json
+import shutil
 import sys
 from pathlib import Path
 
 import check_placement
 import check_script
+from artwork import cover_room_problems, keep_fingerprints, plan_frames
 from comic_lib import STRINGS, dumps, load_json, load_strings, sha256_file, write_json, write_json_atomically
 from compile_metro import compile_metro
 from merge_script import merge
@@ -22,6 +24,24 @@ def show_checks(result):
         for line in check["failures"]:
             print(f"  {line}")
     return result["ok"]
+
+
+def node_missing():
+    """True, after saying so, when the frame chooser behind the cover-room check cannot run."""
+    if shutil.which("node"):
+        return False
+    print("SKIP cover-room: Node.js is missing, so no cover was checked for caption room. Install Node.js to run it.")
+    return True
+
+
+def crowded_before_writing(out, plan, script, lang):
+    """Covers the unwritten script's layout already starves. A hint only: the scaffold often has no legal layout
+    until faces and grades are written, and `finish` holds the line on the written script."""
+    try:
+        frames, _ = plan_frames(out, plan, script)
+    except (OSError, ValueError):
+        return []
+    return cover_room_problems(frames, lang)
 
 
 def prepare(args):
@@ -49,12 +69,16 @@ def prepare(args):
         return 1
     out = args.out
     strings = load_strings(STRINGS, args.lang)
+    keep_fingerprints(out)
     write_json(out / "development-metro.json", metro)
     write_json(out / "placement-plan.json", plan)
     script = scaffold(plan, metro, sha256_file(out / "placement-plan.json"), metro_sha, strings, args.lang)
     write_json(out / "script.scaffold.json", script)
     write_briefs(plan, metro, strings, args.lang, out / "briefs")
     (out / "script.parts").mkdir(exist_ok=True)
+    for problem in [] if node_missing() else crowded_before_writing(out, plan, script, args.lang):
+        print(f"WARN {problem}: its page is too crowded for this cover. Before writing, group the routes into "
+              "chapters in an editorial file and prepare again with --editorial.")
     print(f"Ready for writing: {out / 'briefs'}")
     print(f"Placement includes {len(plan['nodes'])} cuts and {len(plan['positions'])} fact positions.")
     for key in ("unplaced", "collapsedAtCap", "editorialRejected"):
@@ -63,6 +87,13 @@ def prepare(args):
     for kind, count in plan["report"]["unmappedKinds"].items():
         print(f"WARN unknown leg kind {kind!r} on {count} leg(s): placed as development in time order. "
               "Use a kind from the leg kind table in references/metro.md.")
+    for route in metro.get("routes", []):
+        legs = route.get("legs") or []
+        if len(legs) >= 2 and all(leg.get("kind") in ("chronology", "cross_reference") for leg in legs):
+            kinds = "/".join(sorted({leg.get("kind") for leg in legs}))
+            print(f"WARN route {route['id']!r} links all {len(legs)} leg(s) with bare '{kinds}': "
+                  "group stops by causal or subsystem arc (fixes, followup, same_surface, etc.) "
+                  "so panels read as one continuous story rather than isolated changelog items.")
     return 0
 
 
@@ -81,8 +112,18 @@ def finish(args):
         raise ValueError("\n".join(errors))
     if not show_checks(check_script.check(script, plan, metro, sha, strict=True)):
         return 1
+    if not node_missing():
+        crowded = cover_room_problems(plan_frames(out, plan, script)[0], script["lang"])
+        print(f"{'FAIL' if crowded else 'PASS'} cover-room")
+        for problem in crowded:
+            print(f"  {problem}. Bring sibling cover grades closer together, or group the routes into chapters "
+                  "with prepare --editorial.")
+        if crowded:
+            return 1
     path = out / "script.json"
+    keep_fingerprints(out)
     write_json_atomically(path, script)
+    keep_fingerprints(out)
     print(f"Checked script: {path}")
     return 0
 

@@ -1,0 +1,849 @@
+{
+  "repository": "Black 22.1.0",
+  "mode": "history",
+  "depthProfile": "asymmetric",
+  "leafGrain": "one input fixture, parser branch, or formatting pass",
+  "events": {
+    "case-bindings": {
+      "title": "Patterns can bind names",
+      "summary": "Black extended its grammar to accept captures inside Python 3.10 patterns.",
+      "time": "2021-12-12T16:10:22-05:00",
+      "detail": "A case can both check a value and keep it under a name. The same grammar surface received fixes for mapping items, multiple top-level captures and keyword argument patterns. The selected fixtures record accepted input, not execution of that input.",
+      "evidence": [
+        "1c6b3a3a",
+        "3fafd806",
+        "e64949ee",
+        "mapping-case",
+        "call-case"
+      ],
+      "claims": [
+        "case-bindings"
+      ]
+    },
+    "lookahead": {
+      "title": "A lighter parser trial",
+      "summary": "Black stopped building syntax nodes when trying out possible meanings for match and case.",
+      "time": "2022-01-10T10:22:00-08:00",
+      "detail": "The recorder tries candidate token interpretations against temporary stacks. The patch uses placeholder nodes in those trials and restores the original stack. Follow-ups skip non-significant tokens during lookahead and avoid redundant state-table copies. The release notes report a speedup, which this audit did not reproduce.",
+      "evidence": [
+        "3e731527",
+        "0f26a036",
+        "7a295681",
+        "dummy-stack",
+        "call-lookahead"
+      ],
+      "claims": [
+        "lookahead"
+      ]
+    },
+    "default-syntax": {
+      "title": "Match by default",
+      "summary": "When no target version is specified, Black now tries the Python 3.10 grammar too.",
+      "time": "2022-01-22T12:05:26-08:00",
+      "detail": "Before this change a valid match statement could return a hint to choose py310. The default grammar list adds the soft-keyword grammar after the older grammars. Explicit target versions still constrain grammar selection. This window also retires Python 2 formatting and refines detection of syntax that requires Python 3.7 or 3.8.",
+      "evidence": [
+        "022f8962",
+        "e401b6bb",
+        "ab865137",
+        "dc90d495",
+        "b97ec623",
+        "default-grammar"
+      ],
+      "claims": [
+        "default-syntax"
+      ]
+    },
+    "preview": {
+      "title": "A switch for experiments",
+      "summary": "Black put experimental style behind an explicit preview flag and moved string processing there.",
+      "time": "2022-01-19T17:34:52-08:00",
+      "detail": "The new switch is deliberately outside the documented same-year stability policy. Improved string processing is an example: it can split long quoted strings and join short ones. This is a route for feedback on potential future style changes.",
+      "evidence": [
+        "8c22d232",
+        "6e97c5f4",
+        "df0aeeee",
+        "preview-strings",
+        "year-policy"
+      ],
+      "claims": [
+        "preview"
+      ]
+    },
+    "two-pass": {
+      "title": "Which pass gets saved?",
+      "summary": "Black moved the conditional second formatting pass into the code that returns the output.",
+      "time": "2022-01-25T15:58:58-08:00",
+      "detail": "Earlier the stability check could use an extra pass while the caller still received the first result. format_str now returns pass two if pass one changes the input. The stability assertion uses a single pass so it can detect a cycle that would disappear when viewed two passes at a time.",
+      "evidence": [
+        "32dd9ecb",
+        "b92822af",
+        "second-output",
+        "one-pass-check"
+      ],
+      "claims": [
+        "two-pass"
+      ]
+    },
+    "comma": {
+      "title": "The comma that changed its mind",
+      "summary": "Black removed a special case that could discard optional parentheses around a trailing-comma split.",
+      "time": "2022-01-28T18:13:18-08:00",
+      "detail": "A comma created on the first run could become a signal to expand a bracketed group on the next run. The fix removes the special rule that treated the remaining comma as a reason to omit optional parentheses. The max(...) + 1 regression fixture records the extra enclosing parentheses in expected output. The separate arithmetic patch handles statements after a semicolon.",
+      "evidence": [
+        "a24e1f79",
+        "95e77cb5",
+        "comma-fixture"
+      ],
+      "claims": [
+        "comma"
+      ],
+      "unknown": "The fixture and implementation are present at the tag. This audit did not run the historical Black test suite."
+    },
+    "cross-repo": {
+      "title": "Two versions, same projects",
+      "summary": "The diff-shades workflow compares the files formatted by two Black revisions on the same projects.",
+      "time": "2022-01-13T18:50:02-08:00",
+      "detail": "For a pull request, documented inputs are main and the pull request with main merged. For a push to main, the baseline is the latest PyPI version and the target is the pushed revision. The repository records the switch away from black-primer and changes to the new workflow. The comparison is intended to reveal style changes across revisions.",
+      "evidence": [
+        "565f9c92",
+        "98db4abc",
+        "9bd4134f",
+        "b517dfb3",
+        "pr-baseline",
+        "old-primer"
+      ],
+      "claims": [
+        "cross-repo"
+      ],
+      "unknown": "No hosted diff-shades run, result artifact or pull request comment was verified."
+    },
+    "regression": {
+      "title": "A drawer of hard cases",
+      "summary": "Black added a multi-case fixture to catch previously reported unstable formatting.",
+      "time": "2022-01-28T16:48:38-08:00",
+      "detail": "The torture fixture collects reproductions for several reported issues and is named in the formatter test list. One specimen starts as two statements on one line, separated by a semicolon. The arithmetic patch handles such statement boundaries before wrapping. The fuzz changes exercise formatting options and a separate fixture covers Unicode identifiers.",
+      "evidence": [
+        "4ce049db",
+        "a4992b4d",
+        "fda2561f",
+        "3905173c",
+        "arithmetic-fixture",
+        "fixture-registration"
+      ],
+      "claims": [
+        "regression"
+      ]
+    },
+    "stable": {
+      "title": "Black 22.1.0",
+      "summary": "The 22.1.0 tag records the first non-beta Black release and the start of its stability policy.",
+      "time": "2022-01-29T14:30:25-05:00",
+      "detail": "The README describes an opinionated Python formatter and documents Python 3.6.2+ for running it. The style policy applies to non-prereleases: the same code and options get the same style within a calendar year, and the first release of a new year may bring changes. Preview is exempt. The tag resolves to the selected head. The packaging workflow is configured to build and upload on a published release.",
+      "evidence": [
+        "d038a24c",
+        "d2c938eb",
+        "e1506769",
+        "5f01b872",
+        "8acb8548",
+        "c5f8e8bd",
+        "dea2f94e",
+        "61fe8418",
+        "0d768e58",
+        "stable-note",
+        "year-policy",
+        "black-purpose",
+        "upload-trigger"
+      ],
+      "claims": [
+        "stable"
+      ],
+      "unknown": "The local tag, changelog and workflow are available. Hosted release runs, package upload and downstream adoption were not verified.",
+      "primaryRoute": "checks"
+    }
+  },
+  "routes": [
+    {
+      "id": "syntax",
+      "title": "Python syntax",
+      "question": "How did Black learn to read Python 3.10 patterns?",
+      "stops": [
+        "case-bindings",
+        "lookahead",
+        "default-syntax",
+        "stable"
+      ],
+      "legs": [
+        {
+          "from": "case-bindings",
+          "to": "lookahead",
+          "kind": "same_surface",
+          "evidence": [
+            "mapping-case",
+            "dummy-stack"
+          ]
+        },
+        {
+          "from": "lookahead",
+          "to": "default-syntax",
+          "kind": "same_surface",
+          "evidence": [
+            "call-lookahead",
+            "default-grammar"
+          ]
+        },
+        {
+          "from": "default-syntax",
+          "to": "stable",
+          "kind": "published_in",
+          "evidence": [
+            "022f8962",
+            "stable-note"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "style",
+      "title": "Stable style",
+      "question": "Where could Black change its formatting safely?",
+      "stops": [
+        "preview",
+        "two-pass",
+        "comma",
+        "stable"
+      ],
+      "legs": [
+        {
+          "from": "preview",
+          "to": "two-pass",
+          "kind": "followup",
+          "evidence": [
+            "year-policy",
+            "8c22d232",
+            "32dd9ecb"
+          ]
+        },
+        {
+          "from": "two-pass",
+          "to": "comma",
+          "kind": "fixes",
+          "evidence": [
+            "32dd9ecb",
+            "a24e1f79"
+          ]
+        },
+        {
+          "from": "comma",
+          "to": "stable",
+          "kind": "published_in",
+          "evidence": [
+            "a24e1f79",
+            "stable-note"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "checks",
+      "title": "Release checks",
+      "question": "How did the team look for formatting surprises?",
+      "stops": [
+        "cross-repo",
+        "regression",
+        "stable"
+      ],
+      "legs": [
+        {
+          "from": "cross-repo",
+          "to": "regression",
+          "kind": "same_surface",
+          "evidence": [
+            "pr-baseline",
+            "fixture-registration"
+          ]
+        },
+        {
+          "from": "regression",
+          "to": "stable",
+          "kind": "published_in",
+          "evidence": [
+            "4ce049db",
+            "stable-note"
+          ]
+        }
+      ]
+    }
+  ],
+  "sources": {
+    "mapping-case": {
+      "kind": "git",
+      "label": "Regression case for binding a mapping value",
+      "locator": "1c6b3a3a6fbc50b651d4ac34247903041d3f6329:tests/data/pattern_matching_extras.py#L89-L89",
+      "excerpt": "\"key\": key as key_1,",
+      "url": "https://github.com/psf/black/blob/1c6b3a3a6fbc50b651d4ac34247903041d3f6329/tests/data/pattern_matching_extras.py#L89-L89"
+    },
+    "call-case": {
+      "kind": "git",
+      "label": "Regression case for a keyword argument",
+      "locator": "e64949ee69e2a7e7f1d96331f50e801c0979a866:tests/data/pattern_matching_extras.py#L109-L109",
+      "excerpt": "case Foo(aa=Callable() as aa, bb=int()):",
+      "url": "https://github.com/psf/black/blob/e64949ee69e2a7e7f1d96331f50e801c0979a866/tests/data/pattern_matching_extras.py#L109-L109"
+    },
+    "dummy-stack": {
+      "kind": "git",
+      "label": "Speculative stack skips tree nodes",
+      "locator": "3e731527e4418b0b6d9791d6e32caee9227ba69d:src/blib2to3/pgen2/parse.py#L56-L56",
+      "excerpt": "\"\"\"Nodeless stack copy.\"\"\"",
+      "url": "https://github.com/psf/black/blob/3e731527e4418b0b6d9791d6e32caee9227ba69d/src/blib2to3/pgen2/parse.py#L56-L56"
+    },
+    "call-lookahead": {
+      "kind": "git",
+      "label": "Speculative lookahead skips comments and non-significant newlines",
+      "locator": "0f26a0369efc7305a1a0120355f78d85b3030e56:src/blib2to3/pgen2/parse.py#L272-L272",
+      "excerpt": "if next_token_type in (tokenize.COMMENT, tokenize.NL):",
+      "url": "https://github.com/psf/black/blob/0f26a0369efc7305a1a0120355f78d85b3030e56/src/blib2to3/pgen2/parse.py#L272-L272"
+    },
+    "default-grammar": {
+      "kind": "git",
+      "label": "Default grammar list includes soft keywords",
+      "locator": "022f89625f9bb33ab55c82c45ec0eb8512623fd3:src/black/parsing.py#L61-L61",
+      "excerpt": "pygram.python_grammar_soft_keywords,",
+      "url": "https://github.com/psf/black/blob/022f89625f9bb33ab55c82c45ec0eb8512623fd3/src/black/parsing.py#L61-L61"
+    },
+    "preview-strings": {
+      "kind": "git",
+      "label": "Preview string formatting behavior",
+      "locator": "6e97c5f47cbec72c72c27aefb206589dd84707a7:docs/the_black_code_style/future_style.md#L46-L46",
+      "excerpt": "_Black_ will split long string literals and merge short ones.",
+      "url": "https://github.com/psf/black/blob/6e97c5f47cbec72c72c27aefb206589dd84707a7/docs/the_black_code_style/future_style.md#L46-L46"
+    },
+    "year-policy": {
+      "kind": "git",
+      "label": "Published stability policy",
+      "locator": "d038a24ca200da9dacc1dcb05090c9e5b45b7869:docs/the_black_code_style/index.rst#L27-L27",
+      "excerpt": "output for all releases in a given calendar year.",
+      "url": "https://github.com/psf/black/blob/d038a24ca200da9dacc1dcb05090c9e5b45b7869/docs/the_black_code_style/index.rst#L27-L27"
+    },
+    "second-output": {
+      "kind": "git",
+      "label": "Changed files return a second pass",
+      "locator": "32dd9ecb2e9dec8b29c07726d5713ed5b4c36547:src/black/__init__.py#L1136-L1136",
+      "excerpt": "return _format_str_once(dst_contents, mode=mode)",
+      "url": "https://github.com/psf/black/blob/32dd9ecb2e9dec8b29c07726d5713ed5b4c36547/src/black/__init__.py#L1136-L1136"
+    },
+    "one-pass-check": {
+      "kind": "git",
+      "label": "Stability is checked one pass at a time",
+      "locator": "32dd9ecb2e9dec8b29c07726d5713ed5b4c36547:src/black/__init__.py#L1373-L1373",
+      "excerpt": "newdst = _format_str_once(dst, mode=mode)",
+      "url": "https://github.com/psf/black/blob/32dd9ecb2e9dec8b29c07726d5713ed5b4c36547/src/black/__init__.py#L1373-L1373"
+    },
+    "comma-fixture": {
+      "kind": "git",
+      "label": "Regression fixture with max(...) plus one",
+      "locator": "a24e1f795975350f7b1d8898d831916a9f6dbc6a:tests/data/trailing_comma_optional_parens1.py#L8-L8",
+      "excerpt": "Mineral.objects.order_by('-id')[0].id) + 1",
+      "url": "https://github.com/psf/black/blob/a24e1f795975350f7b1d8898d831916a9f6dbc6a/tests/data/trailing_comma_optional_parens1.py#L8-L8"
+    },
+    "pr-baseline": {
+      "kind": "git",
+      "label": "Documented pull request comparison",
+      "locator": "d038a24ca200da9dacc1dcb05090c9e5b45b7869:docs/contributing/gauging_changes.md#L34-L34",
+      "excerpt": "| On PRs                | latest commit on `main` | PR commit with `main` merged |",
+      "url": "https://github.com/psf/black/blob/d038a24ca200da9dacc1dcb05090c9e5b45b7869/docs/contributing/gauging_changes.md#L34-L34"
+    },
+    "old-primer": {
+      "kind": "git",
+      "label": "Old impact check is retired",
+      "locator": "b517dfb396a82ef263f0d366c4dc107451cf0c3c:docs/contributing/gauging_changes.md#L12-L12",
+      "excerpt": "`black-primer` is an obsolete tool (now replaced with `diff-shades`)",
+      "url": "https://github.com/psf/black/blob/b517dfb396a82ef263f0d366c4dc107451cf0c3c/docs/contributing/gauging_changes.md#L12-L12"
+    },
+    "arithmetic-fixture": {
+      "kind": "git",
+      "label": "Small input from the multi-case regression fixture",
+      "locator": "4ce049dbfa8ddd00bff3656cbca6ecf5f85c413e:tests/data/torture.py#L11-L11",
+      "excerpt": "0;0^0#",
+      "url": "https://github.com/psf/black/blob/4ce049dbfa8ddd00bff3656cbca6ecf5f85c413e/tests/data/torture.py#L11-L11"
+    },
+    "fixture-registration": {
+      "kind": "git",
+      "label": "Regression fixture is on the format test list",
+      "locator": "4ce049dbfa8ddd00bff3656cbca6ecf5f85c413e:tests/test_format.py#L56-L56",
+      "excerpt": "\"torture\",",
+      "url": "https://github.com/psf/black/blob/4ce049dbfa8ddd00bff3656cbca6ecf5f85c413e/tests/test_format.py#L56-L56"
+    },
+    "stable-note": {
+      "kind": "git",
+      "label": "22.1.0 changelog marks the stable release",
+      "locator": "d038a24ca200da9dacc1dcb05090c9e5b45b7869:CHANGES.md#L5-L5",
+      "excerpt": "At long last, _Black_ is no longer a beta product!",
+      "url": "https://github.com/psf/black/blob/d038a24ca200da9dacc1dcb05090c9e5b45b7869/CHANGES.md#L5-L5"
+    },
+    "black-purpose": {
+      "kind": "git",
+      "label": "Black README at the release tag",
+      "locator": "d038a24ca200da9dacc1dcb05090c9e5b45b7869:README.md#L18-L18",
+      "excerpt": "_Black_ is the uncompromising Python code formatter.",
+      "url": "https://github.com/psf/black/blob/d038a24ca200da9dacc1dcb05090c9e5b45b7869/README.md#L18-L18"
+    },
+    "upload-trigger": {
+      "kind": "git",
+      "label": "Package upload workflow trigger",
+      "locator": "d038a24ca200da9dacc1dcb05090c9e5b45b7869:.github/workflows/pypi_upload.yml#L5-L5",
+      "excerpt": "types: [published]",
+      "url": "https://github.com/psf/black/blob/d038a24ca200da9dacc1dcb05090c9e5b45b7869/.github/workflows/pypi_upload.yml#L5-L5"
+    },
+    "1c6b3a3a": {
+      "kind": "git",
+      "label": "Batuhan Taskaya — Support as-expressions on dict items (GH-2686)",
+      "locator": "1c6b3a3a6fbc50b651d4ac34247903041d3f6329",
+      "excerpt": "Support as-expressions on dict items (GH-2686)",
+      "url": "https://github.com/psf/black/commit/1c6b3a3a6fbc50b651d4ac34247903041d3f6329"
+    },
+    "3fafd806": {
+      "kind": "git",
+      "label": "Batuhan Taskaya — Support multiple top-level as-expressions on case statements (#2716)",
+      "locator": "3fafd806b30cbff5788525f050a635639d97b11c",
+      "excerpt": "Support multiple top-level as-expressions on case statements (#2716)",
+      "url": "https://github.com/psf/black/commit/3fafd806b30cbff5788525f050a635639d97b11c"
+    },
+    "e64949ee": {
+      "kind": "git",
+      "label": "Batuhan Taskaya — Fix call patterns that contain as-expression on the kwargs (#2749)",
+      "locator": "e64949ee69e2a7e7f1d96331f50e801c0979a866",
+      "excerpt": "Fix call patterns that contain as-expression on the kwargs (#2749)",
+      "url": "https://github.com/psf/black/commit/e64949ee69e2a7e7f1d96331f50e801c0979a866"
+    },
+    "3e731527": {
+      "kind": "git",
+      "label": "Batuhan Taskaya — Speed up new backtracking parser (#2728)",
+      "locator": "3e731527e4418b0b6d9791d6e32caee9227ba69d",
+      "excerpt": "Speed up new backtracking parser (#2728)",
+      "url": "https://github.com/psf/black/commit/3e731527e4418b0b6d9791d6e32caee9227ba69d"
+    },
+    "0f26a036": {
+      "kind": "git",
+      "label": "Batuhan Taskaya — Fix handling of standalone match/case with newlines/comments (#2760)",
+      "locator": "0f26a0369efc7305a1a0120355f78d85b3030e56",
+      "excerpt": "Fix handling of standalone match/case with newlines/comments (#2760)",
+      "url": "https://github.com/psf/black/commit/0f26a0369efc7305a1a0120355f78d85b3030e56"
+    },
+    "7a295681": {
+      "kind": "git",
+      "label": "Batuhan Taskaya — Don't make redundant copies of the DFA (#2763)",
+      "locator": "7a2956811534d7d20128ba6e911721749052b627",
+      "excerpt": "Don't make redundant copies of the DFA (#2763)",
+      "url": "https://github.com/psf/black/commit/7a2956811534d7d20128ba6e911721749052b627"
+    },
+    "022f8962": {
+      "kind": "git",
+      "label": "Batuhan Taskaya — Enable pattern matching by default (#2758)",
+      "locator": "022f89625f9bb33ab55c82c45ec0eb8512623fd3",
+      "excerpt": "Enable pattern matching by default (#2758)",
+      "url": "https://github.com/psf/black/commit/022f89625f9bb33ab55c82c45ec0eb8512623fd3"
+    },
+    "e401b6bb": {
+      "kind": "git",
+      "label": "Richard Si — Remove Python 2 support (#2740)",
+      "locator": "e401b6bb1e1c0ed534bba59d9dc908caf7ba898c",
+      "excerpt": "Remove Python 2 support (#2740)",
+      "url": "https://github.com/psf/black/commit/e401b6bb1e1c0ed534bba59d9dc908caf7ba898c"
+    },
+    "ab865137": {
+      "kind": "git",
+      "label": "Batuhan Taskaya — `from __future__ import annotations` now implies 3.7+ (#2690)",
+      "locator": "ab8651371075ced6f58f519e48fc4e8ac529e8ce",
+      "excerpt": "`from __future__ import annotations` now implies 3.7+ (#2690)",
+      "url": "https://github.com/psf/black/commit/ab8651371075ced6f58f519e48fc4e8ac529e8ce"
+    },
+    "dc90d495": {
+      "kind": "git",
+      "label": "Batuhan Taskaya — Unpacking on flow constructs (return/yield) now implies 3.8+ (#2700)",
+      "locator": "dc90d4951f66ac665582159537b902017d9a0361",
+      "excerpt": "Unpacking on flow constructs (return/yield) now implies 3.8+ (#2700)",
+      "url": "https://github.com/psf/black/commit/dc90d4951f66ac665582159537b902017d9a0361"
+    },
+    "b97ec623": {
+      "kind": "git",
+      "label": "Batuhan Taskaya — Imply 3.8+ when annotated assigments used with unparenthesized tuples (#2708)",
+      "locator": "b97ec62368ac57b29a0ccd5fc68ba875418eb8cc",
+      "excerpt": "Imply 3.8+ when annotated assigments used with unparenthesized tuples (#2708)",
+      "url": "https://github.com/psf/black/commit/b97ec62368ac57b29a0ccd5fc68ba875418eb8cc"
+    },
+    "8c22d232": {
+      "kind": "git",
+      "label": "Felix Hildén — Create --preview CLI flag (#2752)",
+      "locator": "8c22d232b56104376a12d1e68eaf216d04979830",
+      "excerpt": "Create --preview CLI flag (#2752)",
+      "url": "https://github.com/psf/black/commit/8c22d232b56104376a12d1e68eaf216d04979830"
+    },
+    "6e97c5f4": {
+      "kind": "git",
+      "label": "Felix Hildén — Deprecate ESP and move the functionality under --preview (#2789)",
+      "locator": "6e97c5f47cbec72c72c27aefb206589dd84707a7",
+      "excerpt": "Deprecate ESP and move the functionality under --preview (#2789)",
+      "url": "https://github.com/psf/black/commit/6e97c5f47cbec72c72c27aefb206589dd84707a7"
+    },
+    "df0aeeee": {
+      "kind": "git",
+      "label": "Felix Hildén — Formalise style preference description (#2818)",
+      "locator": "df0aeeeee0378f2d2cdc33cbb38e17c3b8b53bde",
+      "excerpt": "Formalise style preference description (#2818)",
+      "url": "https://github.com/psf/black/commit/df0aeeeee0378f2d2cdc33cbb38e17c3b8b53bde"
+    },
+    "32dd9ecb": {
+      "kind": "git",
+      "label": "Jelle Zijlstra — properly run ourselves twice (#2807)",
+      "locator": "32dd9ecb2e9dec8b29c07726d5713ed5b4c36547",
+      "excerpt": "properly run ourselves twice (#2807)",
+      "url": "https://github.com/psf/black/commit/32dd9ecb2e9dec8b29c07726d5713ed5b4c36547"
+    },
+    "b92822af": {
+      "kind": "git",
+      "label": "Jelle Zijlstra — more trailing comma tests (#2810)",
+      "locator": "b92822afeedd45daa3b1d094a502daf936f7fa9d",
+      "excerpt": "more trailing comma tests (#2810)",
+      "url": "https://github.com/psf/black/commit/b92822afeedd45daa3b1d094a502daf936f7fa9d"
+    },
+    "a24e1f79": {
+      "kind": "git",
+      "label": "Nipunn Koorapati — Fix instability due to trailing comma logic (#2572)",
+      "locator": "a24e1f795975350f7b1d8898d831916a9f6dbc6a",
+      "excerpt": "Fix instability due to trailing comma logic (#2572)",
+      "url": "https://github.com/psf/black/commit/a24e1f795975350f7b1d8898d831916a9f6dbc6a"
+    },
+    "95e77cb5": {
+      "kind": "git",
+      "label": "Shantanu — Fix arithmetic stability issue (#2817)",
+      "locator": "95e77cb5590a1499d3aa4cf7fe60481347191c35",
+      "excerpt": "Fix arithmetic stability issue (#2817)",
+      "url": "https://github.com/psf/black/commit/95e77cb5590a1499d3aa4cf7fe60481347191c35"
+    },
+    "565f9c92": {
+      "kind": "git",
+      "label": "Richard Si — CI: add diff-shades integration (#2725)",
+      "locator": "565f9c92b79a72deb7faec7503749979c791b6e1",
+      "excerpt": "CI: add diff-shades integration (#2725)",
+      "url": "https://github.com/psf/black/commit/565f9c92b79a72deb7faec7503749979c791b6e1"
+    },
+    "98db4abc": {
+      "kind": "git",
+      "label": "Jelle Zijlstra — Fix typo in diff_shades.yml workflow (#2778)",
+      "locator": "98db4abc21477cbd247c8fbd4cf9e8d1cf61ca0f",
+      "excerpt": "Fix typo in diff_shades.yml workflow (#2778)",
+      "url": "https://github.com/psf/black/commit/98db4abc21477cbd247c8fbd4cf9e8d1cf61ca0f"
+    },
+    "9bd4134f": {
+      "kind": "git",
+      "label": "Richard Si — Fix and speedup diff-shades integration  (#2773)",
+      "locator": "9bd4134f3138448eb92af7031d994b2cec7d08ad",
+      "excerpt": "Fix and speedup diff-shades integration  (#2773)",
+      "url": "https://github.com/psf/black/commit/9bd4134f3138448eb92af7031d994b2cec7d08ad"
+    },
+    "b517dfb3": {
+      "kind": "git",
+      "label": "Jelle Zijlstra — black-primer: stop running it (#2809)",
+      "locator": "b517dfb396a82ef263f0d366c4dc107451cf0c3c",
+      "excerpt": "black-primer: stop running it (#2809)",
+      "url": "https://github.com/psf/black/commit/b517dfb396a82ef263f0d366c4dc107451cf0c3c"
+    },
+    "4ce049db": {
+      "kind": "git",
+      "label": "Jelle Zijlstra — torture test (#2815)",
+      "locator": "4ce049dbfa8ddd00bff3656cbca6ecf5f85c413e",
+      "excerpt": "torture test (#2815)",
+      "url": "https://github.com/psf/black/commit/4ce049dbfa8ddd00bff3656cbca6ecf5f85c413e"
+    },
+    "a4992b4d": {
+      "kind": "git",
+      "label": "Shantanu — Add a test case to torture.py (#2822)",
+      "locator": "a4992b4d50d6efa41b49ed0f804c5ed3723399db",
+      "excerpt": "Add a test case to torture.py (#2822)",
+      "url": "https://github.com/psf/black/commit/a4992b4d50d6efa41b49ed0f804c5ed3723399db"
+    },
+    "fda2561f": {
+      "kind": "git",
+      "label": "Shantanu — Tests for unicode identifiers (#2816)",
+      "locator": "fda2561f79e10826dbdeb900b6124d642766229f",
+      "excerpt": "Tests for unicode identifiers (#2816)",
+      "url": "https://github.com/psf/black/commit/fda2561f79e10826dbdeb900b6124d642766229f"
+    },
+    "3905173c": {
+      "kind": "git",
+      "label": "Nikita Sobolev — Use `magic_trailing_comma` and `preview` for `FileMode` in `fuzz` (#2802)",
+      "locator": "3905173cb32922b580bad184e724586f359c8c7e",
+      "excerpt": "Use `magic_trailing_comma` and `preview` for `FileMode` in `fuzz` (#2802)",
+      "url": "https://github.com/psf/black/commit/3905173cb32922b580bad184e724586f359c8c7e"
+    },
+    "d038a24c": {
+      "kind": "git",
+      "label": "Richard Si — Prepare docs for release 22.1.0 (GH-2826)",
+      "locator": "d038a24ca200da9dacc1dcb05090c9e5b45b7869",
+      "excerpt": "Prepare docs for release 22.1.0 (GH-2826)",
+      "url": "https://github.com/psf/black/commit/d038a24ca200da9dacc1dcb05090c9e5b45b7869"
+    },
+    "d2c938eb": {
+      "kind": "git",
+      "label": "Cooper Lees — Remove Beta mentions in README + Docs (#2801)",
+      "locator": "d2c938eb02c414057aa2186c7ae695d5d0d14377",
+      "excerpt": "Remove Beta mentions in README + Docs (#2801)",
+      "url": "https://github.com/psf/black/commit/d2c938eb02c414057aa2186c7ae695d5d0d14377"
+    },
+    "e1506769": {
+      "kind": "git",
+      "label": "Felix Hildén — Elaborate on Python support policy (#2819)",
+      "locator": "e1506769a428889bc66964edabf76476433c031a",
+      "excerpt": "Elaborate on Python support policy (#2819)",
+      "url": "https://github.com/psf/black/commit/e1506769a428889bc66964edabf76476433c031a"
+    },
+    "5f01b872": {
+      "kind": "git",
+      "label": "Jelle Zijlstra — reorganize release notes for 22.1.0 (#2790)",
+      "locator": "5f01b872e0553e17af1543ea27e500f79f716a29",
+      "excerpt": "reorganize release notes for 22.1.0 (#2790)",
+      "url": "https://github.com/psf/black/commit/5f01b872e0553e17af1543ea27e500f79f716a29"
+    },
+    "8acb8548": {
+      "kind": "git",
+      "label": "Richard Si — Update classifiers to reflect stable (#2823)",
+      "locator": "8acb8548c36882a124127d25287f4f38de3c2ff8",
+      "excerpt": "Update classifiers to reflect stable (#2823)",
+      "url": "https://github.com/psf/black/commit/8acb8548c36882a124127d25287f4f38de3c2ff8"
+    },
+    "c5f8e8bd": {
+      "kind": "git",
+      "label": "Jelle Zijlstra — Fix changelog entries in the wrong release (#2825)",
+      "locator": "c5f8e8bd5904ed21742b28afd7b1d84782a6a6e9",
+      "excerpt": "Fix changelog entries in the wrong release (#2825)",
+      "url": "https://github.com/psf/black/commit/c5f8e8bd5904ed21742b28afd7b1d84782a6a6e9"
+    },
+    "dea2f94e": {
+      "kind": "git",
+      "label": "Jelle Zijlstra — Fix changelog entries in the wrong release (#2825)",
+      "locator": "dea2f94ebd33081bdf8fa75611424890fcb3cace",
+      "excerpt": "Fix changelog entries in the wrong release (#2825)",
+      "url": "https://github.com/psf/black/commit/dea2f94ebd33081bdf8fa75611424890fcb3cace"
+    },
+    "61fe8418": {
+      "kind": "git",
+      "label": "Mike Taves — Use 'python -m build' to build wheel and source distributions (#2701)",
+      "locator": "61fe8418cc868723759fb08d76adab1542bb7630",
+      "excerpt": "Use 'python -m build' to build wheel and source distributions (#2701)",
+      "url": "https://github.com/psf/black/commit/61fe8418cc868723759fb08d76adab1542bb7630"
+    },
+    "0d768e58": {
+      "kind": "git",
+      "label": "Jelle Zijlstra — Remove test suite from setup.py (#2824)",
+      "locator": "0d768e58f42d9aec20637d21ad261f7f9eaacae8",
+      "excerpt": "Remove test suite from setup.py (#2824)",
+      "url": "https://github.com/psf/black/commit/0d768e58f42d9aec20637d21ad261f7f9eaacae8"
+    }
+  },
+  "claims": {
+    "case-bindings": {
+      "level": "observed",
+      "text": "Black extended its grammar to accept captures inside Python 3.10 patterns.",
+      "evidence": [
+        "1c6b3a3a",
+        "mapping-case",
+        "call-case"
+      ]
+    },
+    "lookahead": {
+      "level": "observed",
+      "text": "Black stopped building syntax nodes when trying out possible meanings for match and case.",
+      "evidence": [
+        "3e731527",
+        "dummy-stack",
+        "call-lookahead"
+      ]
+    },
+    "default-syntax": {
+      "level": "observed",
+      "text": "When no target version is specified, Black now tries the Python 3.10 grammar too.",
+      "evidence": [
+        "022f8962",
+        "default-grammar"
+      ]
+    },
+    "preview": {
+      "level": "observed",
+      "text": "Black put experimental style behind an explicit preview flag and moved string processing there.",
+      "evidence": [
+        "8c22d232",
+        "preview-strings",
+        "year-policy"
+      ]
+    },
+    "two-pass": {
+      "level": "observed",
+      "text": "Black moved the conditional second formatting pass into the code that returns the output.",
+      "evidence": [
+        "32dd9ecb",
+        "second-output",
+        "one-pass-check"
+      ]
+    },
+    "comma": {
+      "level": "observed",
+      "text": "Black removed a special case that could discard optional parentheses around a trailing-comma split.",
+      "evidence": [
+        "a24e1f79",
+        "comma-fixture"
+      ]
+    },
+    "cross-repo": {
+      "level": "observed",
+      "text": "The diff-shades workflow compares the files formatted by two Black revisions on the same projects.",
+      "evidence": [
+        "565f9c92",
+        "pr-baseline",
+        "old-primer"
+      ]
+    },
+    "regression": {
+      "level": "observed",
+      "text": "Black added a multi-case fixture to catch previously reported unstable formatting.",
+      "evidence": [
+        "4ce049db",
+        "arithmetic-fixture",
+        "fixture-registration"
+      ]
+    },
+    "stable": {
+      "level": "observed",
+      "text": "The 22.1.0 tag records the first non-beta Black release and the start of its stability policy.",
+      "evidence": [
+        "d038a24c",
+        "stable-note",
+        "year-policy",
+        "black-purpose",
+        "upload-trigger"
+      ]
+    }
+  },
+  "questions": [
+    {
+      "cut": "cut:event:case-bindings",
+      "question": "How did a value in a mapping pattern get a name?",
+      "facts": [
+        "event:case-bindings"
+      ]
+    },
+    {
+      "cut": "cut:event:lookahead",
+      "question": "What can the parser skip while it tries a meaning?",
+      "facts": [
+        "event:lookahead"
+      ]
+    },
+    {
+      "cut": "cut:event:default-syntax",
+      "question": "What happens when you leave the Python version unset?",
+      "facts": [
+        "event:default-syntax"
+      ]
+    },
+    {
+      "cut": "cut:event:preview",
+      "question": "How do you try the new string handling?",
+      "facts": [
+        "event:preview"
+      ]
+    },
+    {
+      "cut": "cut:event:two-pass",
+      "question": "Why did checking twice still leave a first-pass result?",
+      "facts": [
+        "event:two-pass"
+      ]
+    },
+    {
+      "cut": "cut:event:comma",
+      "question": "How could one comma make a second run change the output?",
+      "facts": [
+        "event:comma"
+      ]
+    },
+    {
+      "cut": "cut:event:cross-repo",
+      "question": "What did the workflow hold constant between two runs?",
+      "facts": [
+        "event:cross-repo"
+      ]
+    },
+    {
+      "cut": "cut:event:regression",
+      "question": "How did a reported failure become a repeatable test?",
+      "facts": [
+        "event:regression"
+      ]
+    },
+    {
+      "cut": "cut:event:stable",
+      "question": "What exactly does the stable label promise?",
+      "facts": [
+        "event:stable"
+      ]
+    }
+  ],
+  "coverage": {
+    "window": "21.12b0 (exclusive) to 22.1.0 (inclusive). 5 Dec 2021–29 Jan 2022. 81 commits, all on the first-parent walk, zero merges.",
+    "examined": [
+      "Full local Git index and changed-path stats for all 81 commits. Selected parser, style, workflow and fixture diffs and the README and changelog at 22.1.0.",
+      "35 commits attached as source cards. 46 commits listed as editorial omissions. Labels and counts are exact Git author labels. Changed paths by author are in git-index.json."
+    ],
+    "gap": [
+      "Hosted reviews, build results, live CI, PyPI publication and downstream adoption were outside this local audit. Historical Black tests and performance were not rerun."
+    ],
+    "omitted": [
+      "085efac0 · Jelle Zijlstra · no longer expect changes on pyanalyze (#2674) — Existing black-primer project baselines predate the switch shown in the cuts.",
+      "4f5268af · Richard Si · Primer: exclude crashing sqlalchemy file for now (GH-2735) — Existing black-primer project baselines predate the switch shown in the cuts.",
+      "f298032d · Jelle Zijlstra · don't expect changes on poetry (#2769) — Existing black-primer project baselines predate the switch shown in the cuts.",
+      "e7ddf524 · Jelle Zijlstra · Show details when a regex fails to compile (GH-2678) — Terminal diagnostics and display tweaks are secondary to the selected parser and style mechanisms.",
+      "3083f447 · Richard Si · Don't colour diff headers white, only bold (GH-2691) — Terminal diagnostics and display tweaks are secondary to the selected parser and style mechanisms.",
+      "3501cefb · Richard Si · Include underlying error when AST safety check parsing fails (#2693) — Terminal diagnostics and display tweaks are secondary to the selected parser and style mechanisms.",
+      "521d1b81 · Shivansh-007 · Enhance `--verbose` (#2526) — Terminal diagnostics and display tweaks are secondary to the selected parser and style mechanisms.",
+      "5543d1b5 · VanSHOE · Added decent coloring (#2712) — Terminal diagnostics and display tweaks are secondary to the selected parser and style mechanisms.",
+      "e66e0f8f · emfdavid · Hint at likely cause of ast parsing failure in error message (#2786) — Terminal diagnostics and display tweaks are secondary to the selected parser and style mechanisms.",
+      "72fbacd9 · Richard Si · chore: dump docs deps and pre-commit hooks (#2676) — Build, dependencies, type cleanup and test runner maintenance do not change the selected examples.",
+      "93701d24 · aru · use valid package-ecosystem key (#2694) — Build, dependencies, type cleanup and test runner maintenance do not change the selected examples.",
+      "e9f520c1 · dependabot[bot] · Bump myst-parser from 0.15.2 to 0.16.0 in /docs (GH-2696) — Build, dependencies, type cleanup and test runner maintenance do not change the selected examples.",
+      "f10ce0c9 · dependabot[bot] · Bump pre-commit/action from 2.0.2 to 2.0.3 (GH-2695) — Build, dependencies, type cleanup and test runner maintenance do not change the selected examples.",
+      "6ef3e466 · dependabot[bot] · Bump sphinx from 4.3.1 to 4.3.2 in /docs (#2709) — Build, dependencies, type cleanup and test runner maintenance do not change the selected examples.",
+      "c5b458ef · dependabot[bot] · Bump myst-parser from 0.16.0 to 0.16.1 in /docs (#2710) — Build, dependencies, type cleanup and test runner maintenance do not change the selected examples.",
+      "7c94ed61 · Marco Edward Gorelli · Define is_name_token (and friends) to resolve some `type: ignore`s (GH-2714) — Build, dependencies, type cleanup and test runner maintenance do not change the selected examples.",
+      "ced2d656 · Marco Edward Gorelli · remove all type: ignores in src/black (GH-2720) — Build, dependencies, type cleanup and test runner maintenance do not change the selected examples.",
+      "092959ff · Miro Hrončok · Support pytest 7 by fixing broken imports (GH-2705) — Build, dependencies, type cleanup and test runner maintenance do not change the selected examples.",
+      "b8df7e4b · Jelle Zijlstra · Drop upper version bounds on dependencies (GH-2718) — Build, dependencies, type cleanup and test runner maintenance do not change the selected examples.",
+      "5fe6d48f · Marco Edward Gorelli · Dont require typing-extensions in 3.10 (GH-2772) — Build, dependencies, type cleanup and test runner maintenance do not change the selected examples.",
+      "33e3bb1e · Batuhan Taskaya · [trivial] Use proper test cases on `unittest` (#2775) — Build, dependencies, type cleanup and test runner maintenance do not change the selected examples.",
+      "1d2ed2bb · dependabot[bot] · Bump sphinx from 4.3.2 to 4.4.0 in /docs (#2776) — Build, dependencies, type cleanup and test runner maintenance do not change the selected examples.",
+      "e0c57283 · Shivansh-007 · Set `click` lower bound to `8.0.0` (#2791) — Build, dependencies, type cleanup and test runner maintenance do not change the selected examples.",
+      "c758126a · Łukasz Langa · Remove usage of Pipenv, rely on good ol' `pip` and `virtualenv` in docs (#2717) — Usage and integration documentation are indexed, with the release policy as the documented change illustrated.",
+      "f0a99f64 · Felix Hildén · Update contributing wording (#2719) — Usage and integration documentation are indexed, with the release policy as the documented change illustrated.",
+      "8a84bebc · Gunung Pambudi Wibisono · Documentation: include Wing IDE 8 integrations (GH-2733) — Usage and integration documentation are indexed, with the release policy as the documented change illustrated.",
+      "668bace2 · Felix Hildén · Improve CLI reference wording (#2753) — Usage and integration documentation are indexed, with the release policy as the documented change illustrated.",
+      "4efb7951 · cbows · Change git url for pip installation in README (#2761) — Usage and integration documentation are indexed, with the release policy as the documented change illustrated.",
+      "8954e58c · Jeffrey Lazar · Change installation url to comply with git security change (#2765) — Usage and integration documentation are indexed, with the release policy as the documented change illustrated.",
+      "95c03b96 · Rob Hammond · add wind technology software projects using black (#2792) — Usage and integration documentation are indexed, with the release policy as the documented change illustrated.",
+      "d24bc436 · Richard Si · Switch to Furo (#2793) — Usage and integration documentation are indexed, with the release policy as the documented change illustrated.",
+      "fb1d1b2f · Richard Si · Mark Felix and Batuhan as maintainers (#2794) — Usage and integration documentation are indexed, with the release policy as the documented change illustrated.",
+      "b3b341b4 · Shantanu · Mention \"skip news\" label in CHANGELOG action (#2797) — Usage and integration documentation are indexed, with the release policy as the documented change illustrated.",
+      "389e9c23 · Taneli Hukkinen · Disable universal newlines when reading TOML (#2408) — Other input, configuration, notebook and adapter changes are indexed outside the three story examples.",
+      "ea4c7727 · Josh Owen · Action: Support running in a docker container (#2748) — Other input, configuration, notebook and adapter changes are indexed outside the three story examples.",
+      "4ea75cd4 · Michael Marino · Add support for custom python cell magics (#2744) — Other input, configuration, notebook and adapter changes are indexed outside the three story examples.",
+      "10677baa · Perry Vargas · Allow setting custom cache directory on all platforms (#2739) — Other input, configuration, notebook and adapter changes are indexed outside the three story examples.",
+      "6e3677f3 · Richard Si · Allow blackd to be run as a package (#2800) — Other input, configuration, notebook and adapter changes are indexed outside the three story examples.",
+      "73cb6e77 · Felix Hildén · Make SRC or code mandatory and mutually exclusive (#2360) (#2804) — Other input, configuration, notebook and adapter changes are indexed outside the three story examples.",
+      "05e1fbf2 · Richard Si · Stubs: preserve blank line between attributes and methods (#2736) — Other default style rules are indexed. This story follows the preview boundary and one stability failure end to end.",
+      "799f76f5 · Felix Hildén · Normalise string prefix order (#2297) — Other default style rules are indexed. This story follows the preview boundary and one stability failure end to end.",
+      "811de5f3 · Shantanu · Refactor logic for stub empty lines (#2796) — Other default style rules are indexed. This story follows the preview boundary and one stability failure end to end.",
+      "6417c99b · Richard Si · Hug power operators if its operands are \"simple\" (#2726) — Other default style rules are indexed. This story follows the preview boundary and one stability failure end to end.",
+      "889a8d5d · Jelle Zijlstra · Fix crash on some power hugging cases (#2806) — Other default style rules are indexed. This story follows the preview boundary and one stability failure end to end.",
+      "777cae55 · Shivansh-007 · Use parentheses on method access on float and int literals (#2799) — Other default style rules are indexed. This story follows the preview boundary and one stability failure end to end.",
+      "34379502 · Shantanu · Treat blank lines in stubs the same inside top-level `if` statements (#2820) — Other default style rules are indexed. This story follows the preview boundary and one stability failure end to end."
+    ]
+  }
+}

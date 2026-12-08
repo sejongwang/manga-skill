@@ -6,8 +6,20 @@ from pathlib import Path
 
 from comic_lib import load_json, write_json
 
-WRITER_EVENT_FIELDS = ("change", "face", "beats", "featuredBeat")
-SECTIONS = ("stages", "events", "texts", "covers")
+WRITER_EVENT_FIELDS = ("change", "face", "beats", "featuredBeat", "grade", "emphasisType")
+SECTIONS = ("stages", "events", "texts", "covers", "linkCaps")
+# Writers may call the cut dictionary's even emphasis "equal"; the script spells it as the dictionary does.
+EMPHASIS_ALIASES = {"equal": "flat"}
+
+
+def canonical_emphasis(row):
+    """Rename an aliased emphasisType on a cover, event or scene and on every scene nested in it."""
+    if not isinstance(row, dict):
+        return
+    if row.get("emphasisType") in EMPHASIS_ALIASES:
+        row["emphasisType"] = EMPHASIS_ALIASES[row["emphasisType"]]
+    for beat in row.get("beats") if isinstance(row.get("beats"), list) else []:
+        canonical_emphasis(beat)
 
 
 def merge(scaffold, fragments):
@@ -23,6 +35,7 @@ def merge(scaffold, fragments):
         return True
 
     for name, doc in fragments:
+        doc = copy.deepcopy(doc)
         if not isinstance(doc, dict):
             errors.append(f"{name}: not a JSON object")
             continue
@@ -48,10 +61,12 @@ def merge(scaffold, fragments):
                     continue
                 if claim(name, f"events.{e}.{field}"):
                     script["events"][e][field] = value
-        for section in ("texts", "covers"):
+        for section in ("texts", "covers", "linkCaps"):
             for key, entry in sections[section].items():
                 if claim(name, f"{section}.{key}"):
                     script.setdefault(section, {})[key] = entry
+    for row in [*script["events"].values(), *script.get("covers", {}).values()]:
+        canonical_emphasis(row)
     return script, errors
 
 

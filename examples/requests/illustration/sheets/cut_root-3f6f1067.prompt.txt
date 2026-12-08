@@ -1,16 +1,20 @@
 Use case: precise-object-edit. Edit the supplied reference PNG in place. Return the same portrait canvas at exactly 1024 by 1536 px. Preserve every opaque #FF0000 guide pixel exactly as supplied, including all four edges and corners. Keep all page margins, panel gaps, the white safety margin just inside each red guide, and blank panels white. Use red exclusively for those existing rectangle guides. Do not draw any black frames, extra red marks, additional boxes around panels, or a newly arranged page. Paint only inside the listed paint regions. Each numbered area receives a drawing. Replace the gray numbers with art. Keep reserved areas, blank cells and gutters white.
 
 [Fixed layout] Coordinates are x, y, width, height in reference pixels.
-- Cell (24, 207, 976, 547): picture 1 at (68, 232, 888, 497). Keep the rest reserved.
-- Cell (24, 928, 976, 547): picture 2 at (68, 953, 888, 497). Keep the rest reserved.
+- Cell (24, 332, 976, 658): picture 1 at (83, 372, 858, 578). Keep the rest reserved.
+- Cell (24, 1269, 976, 206): picture 2 at (83, 1282, 858, 180). Keep the rest reserved.
 
 [Drawing style]
-- Draw an explanatory black-and-white science webcomic. People have round heads, line bodies and line limbs, with blank faces. Show reactions through posture and gesture.
-- Use fine, slightly irregular black pen lines on pure white. Omit shading, gradients, textures and background decoration.
-- Orange is the only accent. Apply it to the single named point of attention in each illustrated cell. Keep all other objects black and white, using shapes or positions to show their states.
-- Draw recognizable objects with a few lines. Omit cute mascot styling, emoji-like icons, check marks, X stamps and sparkle lines.
+- One house style on every sheet of this comic: a flat explanatory webcomic drawn with one round-tip black marker on pure white. Every line has the same medium weight. Shapes are closed outlines, left white inside.
+- People are stick figures with a round blank head, a line body and line limbs. Show reactions through posture and gesture.
+- Draw each object as a simple icon: its outline plus the few interior lines that make it recognizable. Flat front or side views only. Leave out material texture, ornament and perspective rendering; a wooden drawer is a box with a handle.
+- Never shade. No hatching, cross-hatching, stippling, engraving or woodcut lines, grey tones, gradients, cast shadows, ground lines or background scenery. Solid black fills only small marks such as an arrowhead.
+- Orange is the only accent. Apply it flat to the single named point of attention in each illustrated cell. Keep all other objects black and white, using shapes or positions to show their states.
+- Omit cute mascot styling, emoji-like icons, check marks, X stamps and sparkle lines.
 - Preserve each named prop's shape, relative proportions and usual position across the route. Show the difference through the named visible change.
+- Every red guide MUST remain a strict 90-degree axis-aligned rectangle with perfectly straight horizontal top/bottom and vertical left/right lines — NEVER slant, tilt, curve, or taper any panel edge into a trapezoid.
 - Compose for each supplied rectangle. Stack related elements in tall areas and arrange them side by side in shallow ones.
+- Keep all ink at least 6% inside every red guide edge, never crop figures or objects against the bottom border, and keep the bottom 12% corners clear of corner controls.
 - Make the figures, props and labels large enough to read on the whole page. Use white space to separate elements and keep the main action prominent.
 
 [Dialogue cells]
@@ -68,8 +72,8 @@ Stage 2. Keep every recurring silhouette consistent.
 - Figure B: A short figure with round glasses and rolled sleeves.
 
 [Cell directions]
-1. Stage 1. A dated timeline along a conveyor: the machine is added to the send belt (Dec 2020), the side belt merges (Jan 2021), the 2.26.0 crate ships (Jul 2021), and at the end an envelope comes out bare with its orange badge in the tray. Composition: timeline. Recurring props: proxy sorting machine, release crate, request envelope, proxy key badge. Visible cue to preserve: Along one belt, a machine is added, merged and shipped, and the last envelope loses its badge. The single orange accent goes on The badge in the tray at the end of the line..
-2. Stage 2. A dated timeline along the send belt: the blue booth replaces the machine on the send belt (Nov 2021), the test bench lamp lights (Nov 2021), and the 2.27.0 crate drives off (Jan 2022). An envelope at the end still carries its orange badge. Composition: timeline. Recurring props: signpost reader, test bench, release crate, request envelope, proxy key badge. Visible cue to preserve: Along one belt a booth is installed, a lamp goes green, and a crate ships; the final envelope keeps its badge. The single orange accent goes on The badge still on the last envelope..
+1. Stage 1. A dated timeline along a conveyor: the machine is added to the send belt (Dec 2020), the side belt merges (Jan 2021), the 2.26.0 crate ships (Jul 2021), and at the end an envelope comes out bare with its orange badge in the tray. Art region (wide). Use horizontal staging inside the safe 6% white inner margin. Spread the contrast or flow left-to-right across the width — avoid floating a thin ribbon between tall empty bands. Composition: timeline. Recurring props: proxy sorting machine, release crate, request envelope, proxy key badge. Visible cue to preserve: Along one belt, a machine is added, merged and shipped, and the last envelope loses its badge. The single orange accent goes on The badge in the tray at the end of the line..
+2. Stage 2. A dated timeline along the send belt: the blue booth replaces the machine on the send belt (Nov 2021), the test bench lamp lights (Nov 2021), and the 2.27.0 crate drives off (Jan 2022). An envelope at the end still carries its orange badge. Art region (wide). Use horizontal staging inside the safe 6% white inner margin. Spread the contrast or flow left-to-right across the width — avoid floating a thin ribbon between tall empty bands. Composition: timeline. Recurring props: signpost reader, test bench, release crate, request envelope, proxy key badge. Visible cue to preserve: Along one belt a booth is installed, a lamp goes green, and a crate ships; the final envelope keeps its badge. The single orange accent goes on The badge still on the last envelope..
 
 [Lettering]
 Paint only the quoted in-drawing labels listed for the cell. Use clear upright glyphs, copy the exact spelling, and put each word on or beside its object. A thin line to a part and a date printed on a drawn timeline are part of the drawing when specifically requested.

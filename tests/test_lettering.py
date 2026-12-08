@@ -77,11 +77,20 @@ class Edition:
             with Image.open(art / job["reference"]) as ref:
                 page = ref.convert("RGB")
             draw = ImageDraw.Draw(page)
-            for cell in layout["cells"]:
+            for idx, cell in enumerate(layout["cells"]):
                 if "area" in cell:
                     x, y, w, h = cell["area"]
                     draw.rectangle((x, y, x + w - 1, y + h - 1), fill="white")
-                    draw.ellipse((x + w * .3, y + h * .3, x + w * .7, y + h * .7), outline="black", width=6)
+                    key = sum(ord(ch) for ch in str(cell.get("picture", idx))) % 4
+                    if key == 0:
+                        draw.ellipse((x + w * .25, y + h * .25, x + w * .75, y + h * .75), outline="black", width=6)
+                    elif key == 1:
+                        draw.rectangle((x + w * .2, y + h * .2, x + w * .8, y + h * .8), outline="black", width=6)
+                    elif key == 2:
+                        draw.polygon([(x + w * .5, y + h * .18), (x + w * .82, y + h * .8), (x + w * .18, y + h * .8)], outline="black", width=6)
+                    else:
+                        draw.line((x + w * .2, y + h * .2, x + w * .8, y + h * .8), fill="black", width=6)
+                        draw.line((x + w * .8, y + h * .2, x + w * .2, y + h * .8), fill="black", width=6)
             raw = self.pipe.root / f"{job['id']}.png"
             page.save(raw)
             self.run("artwork.py", "ingest", "--out", art, "--job", job["id"], "--image", raw)
@@ -99,10 +108,19 @@ class BudgetTest(unittest.TestCase):
         for lang in ("en", "ko"):
             cap = limits(lang)
             text = limits_text(lang)
-            self.assertIn(f"Caption: at most {cap['caption']} code points in two lines", text)
+            self.assertIn(f"Caption: at most {cap['caption']} code points in up to three lines", text)
             self.assertIn(f"up to two lines of {cap['say']} each", text)
             self.assertIn(f"is at most {cap['tag']} code points", text)
             self.assertNotIn("{caption}", text)
+        guide = (SKILL / "references" / "script.md").read_text(encoding="utf-8")
+        self.assertIn(f"{limits('en')['caption']} code points ({limits('ko')['caption']} in a Korean edition", guide)
+        self.assertIn(f"{limits('en')['say']} code points each ({limits('ko')['say']} in Korean)", guide)
+
+    def test_explanatory_korean_caption_fits_within_budget(self):
+        # Full cause-and-effect sentence rather than cryptic commit-log shorthand.
+        sample = "두 기기에서 고친 메모를 동기화가 덮어쓰지 않도록, 충돌하면 두 사본을 함께 남겼다."
+        self.assertGreater(len(sample), 40)
+        self.assertLessEqual(len(sample), limits("ko")["caption"])
 
     def test_wide_text_takes_more_rows(self):
         self.assertAlmostEqual(text_width("가나"), 2 / KO_SCALE)
@@ -222,6 +240,26 @@ class ScriptLangTest(unittest.TestCase):
         self.assertTrue(all("crashed" not in line for check in result["checks"] for line in check["failures"]))
 
 
+class CoverDialogueTest(unittest.TestCase):
+    def test_cover_lines_are_cited_scoped_and_cast_like_event_lines(self):
+        edition = Edition(self)
+        edition.script("en")
+        path = edition.out / "script.parts" / "export.json"
+        part = json.loads(path.read_text(encoding="utf-8"))
+        cover = part["covers"]["cut:route:export"]
+        cover["lines"] = [{"who": "AbsentActor", "say": "Did it ship?", "facts": ["source:does-not-exist"]},
+                          {"who": "A", "say": "It held.", "facts": ["source:interrupt-test"]}]
+        path.write_text(json.dumps(part), encoding="utf-8")
+        failure = edition.run("manga.py", "finish", "--out", edition.out, status=1)
+        at = "covers.cut:route:export.lines"
+        self.assertIn(f"{at}[0]: source:does-not-exist is not a fact of the plan", failure)
+        self.assertIn(f"{at}[1]: source:interrupt-test is housed outside cut:route:export", failure)
+        self.assertIn(f"{at}[0].who: 'AbsentActor' is not in stages.export.cast", failure)
+        cover["lines"] = [{"who": "A", "say": "It held.", "facts": ["event:safe-write"]}]
+        path.write_text(json.dumps(part), encoding="utf-8")
+        edition.run("manga.py", "finish", "--out", edition.out)
+
+
 class BandTest(unittest.TestCase):
     def test_reader_keeps_the_band_the_picture_was_drawn_around(self):
         from build_reader import art_band
@@ -266,7 +304,7 @@ class ReaderCheckTest(unittest.TestCase):
         edition = self.build("en")
         frames = json.loads((edition.out / "illustration" / "frames.json").read_text(encoding="utf-8"))
         cover = frames["panels"]["cut:route:export"]
-        self.assertEqual(cover["letters"], [cover["head"]])
+        self.assertIn(cover["head"], cover["letters"])
         result = edition.run("check_reader.py", "--edition", edition.out, "--browser", BROWSER, "--json", "--fit-only")
         report = json.loads(result[result.index("{"):])
         self.assertTrue(report["ok"], report["problems"])

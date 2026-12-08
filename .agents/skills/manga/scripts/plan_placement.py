@@ -30,6 +30,19 @@ SEQUENCE_KINDS = ("chronology", "followup", "published_in", "tested_change_publi
                   "cross_reference", "ref_beforeCommit", "ref_afterCommit", "thread_event")
 LEG_KINDS = {kind: {"role": role, "link": "sequence" if kind in SEQUENCE_KINDS else "surface"}
              for role, kinds in ROLE_KINDS.items() for kind in kinds}
+DESIGN_LEG_KINDS = {
+    "calls": {"role": "development", "link": "surface"},
+    "reads": {"role": "development", "link": "surface"},
+    "writes": {"role": "development", "link": "surface"},
+    "depends_on": {"role": "development", "link": "surface"},
+    "composes": {"role": "development", "link": "surface"},
+    "triggers": {"role": "development", "link": "surface"},
+    "implements": {"role": "development", "link": "surface"},
+    "routes_to": {"role": "development", "link": "surface"},
+    "guards": {"role": "turn", "link": "surface"},
+    "contrast": {"role": "aside", "link": "surface"},
+    "tradeoff": {"role": "aside", "link": "surface"},
+}
 UNMAPPED = {"role": "development", "link": "sequence"}
 ROLE_ORDER = ("aside", "turn", "ending", "development")
 ROLE_VALUES = ("intro", "development", "turn", "ending", "aside")
@@ -46,8 +59,13 @@ def canonical_kind(kind):
     return kind.replace("-", "_")
 
 
-def leg_kind(kind):
-    return LEG_KINDS.get(canonical_kind(kind), UNMAPPED)
+def leg_kind(kind, mode=None):
+    key = canonical_kind(kind)
+    if key in LEG_KINDS:
+        return LEG_KINDS[key]
+    if mode == "design" and key in DESIGN_LEG_KINDS:
+        return DESIGN_LEG_KINDS[key]
+    return UNMAPPED
 
 
 def pointer(*parts):
@@ -358,9 +376,10 @@ def scene_groupings(ix, rid, chunks):
         for cell in chunk:
             where.setdefault(cell["event"], i)
     held, split = defaultdict(list), defaultdict(set)
+    mode = ix.metro.get("mode")
     for triple in ix.route_legs[rid]:
         a, kind, b = triple
-        if leg_kind(kind)["link"] != "surface" or a not in where or b not in where:
+        if leg_kind(kind, mode)["link"] != "surface" or a not in where or b not in where:
             continue
         if where[a] == where[b]:
             held[where[a]].append(triple)
@@ -382,8 +401,9 @@ def route_units(ix, rid, homes, opens):
     for e in ix.stops[rid]:
         seen[e] += 1
         cells.append({"event": e, "occ": seen[e], "home": seen[e] == 1 and homes[e]["route"] == rid})
+    mode = ix.metro.get("mode")
     surface = components(ix.stops[rid], [(a, b) for a, kind, b in ix.route_legs[rid]
-                                         if leg_kind(kind)["link"] == "surface"])
+                                         if leg_kind(kind, mode)["link"] == "surface"])
     units, run = [], []
     for cell in cells + [None]:
         if cell is not None and not (cell["home"] and cell["event"] in opens):
@@ -597,8 +617,9 @@ def unit_links(ix, rid, units):
                     first_to[other] = (unit["id"], e)
                 elif first_to[other][0] != unit["id"]:
                     links.append((first_to[other][0], unit["id"], (first_to[other][1], e), "shared-event"))
+    mode = ix.metro.get("mode")
     for a, kind, b in ix.route_legs[rid]:
-        if leg_kind(kind)["link"] == "surface" and a in unit_of and b in unit_of and unit_of[a] != unit_of[b]:
+        if leg_kind(kind, mode)["link"] == "surface" and a in unit_of and b in unit_of and unit_of[a] != unit_of[b]:
             links.append((unit_of[a], unit_of[b], (ix.legs[(a, kind, b)]["id"],), "same-surface"))
     return links
 
@@ -606,11 +627,12 @@ def unit_links(ix, rid, units):
 def route_links(ix, homes):
     """Routes joined by a branching event they share, or by a surface leg that reaches into another route."""
     links = []
+    mode = ix.metro.get("mode")
     for e in ix.binding:
         routes = ix.on[e]
         links += [(routes[0], rid, (e,), "shared-event") for rid in routes[1:]]
     for triple, record in ix.legs.items():
-        if leg_kind(triple[1])["link"] != "surface":
+        if leg_kind(triple[1], mode)["link"] != "surface":
             continue
         routes = list(dict.fromkeys(record["routes"] + [homes[e]["route"] for e in (triple[0], triple[2]) if e in homes]))
         links += [(routes[0], rid, (record["id"],), "same-surface") for rid in routes[1:]]
@@ -743,9 +765,10 @@ def event_weight(ix, e):
         missing.append("primary")
     else:
         terms["primary"] = math.log2(1 + sum(1 for f in by_event.get(e) or [] if f.get("role") == "primary"))
+    mode = ix.metro.get("mode")
     near = ix.touching[e]
-    terms["turn"] = 2.0 if any(leg_kind(kind)["role"] == "turn" for _, kind, _ in near) else 0.0
-    terms["published"] = 1.0 if any(a == e and leg_kind(kind)["role"] == "ending" for a, kind, _ in near) else 0.0
+    terms["turn"] = 2.0 if any(leg_kind(kind, mode)["role"] == "turn" for _, kind, _ in near) else 0.0
+    terms["published"] = 1.0 if any(a == e and leg_kind(kind, mode)["role"] == "ending" for a, kind, _ in near) else 0.0
     terms["local"] = math.log2((1 + len(near)) / len(ix.on[e]))
     terms = {name: round(value, 4) for name, value in terms.items()}
     return weight_record(sum(terms.values()), terms, missing, None)
@@ -811,6 +834,9 @@ def tree_grades(nodes, weights):
     for nid, node in nodes.items():
         if node["children"]:
             siblings = sibling_grades(node["children"], weights)
+            for child in node["children"]:
+                if nodes[child]["kind"] == "link":
+                    siblings[child]["grade"] = "small"
             grades.update(siblings)
             if any(g["rank"] == 1 and g["tie"] for g in siblings.values()):
                 ties.append(nid)
@@ -1201,17 +1227,19 @@ def role_record(value, basis, kinds, override=None):
 
 
 def in_leg_role(ix, rid, e):
+    mode = ix.metro.get("mode")
     kinds = [kind for _, kind, to in ix.route_legs[rid] if to == e]
     for role in ROLE_ORDER:
-        hit = sorted(dict.fromkeys(kind for kind in kinds if leg_kind(kind)["role"] == role))
+        hit = sorted(dict.fromkeys(kind for kind in kinds if leg_kind(kind, mode)["role"] == role))
         if hit:
             return role, "in-leg", hit
     return "development", "default", []
 
 
 def inner_role(ix, routes, events):
+    mode = ix.metro.get("mode")
     legs = list(dict.fromkeys(t for rid in routes for t in ix.route_legs[rid] if t[0] in events and t[2] in events))
-    asides = [t for t in legs if leg_kind(t[1])["role"] == "aside"]
+    asides = [t for t in legs if leg_kind(t[1], mode)["role"] == "aside"]
     if 2 * len(asides) > len(legs):
         return "aside", "has-aside-leg", sorted(dict.fromkeys(t[1] for t in asides))
     # A stop with the turn role: the legs of its route arriving there make it a turn, by the in-leg priority.
@@ -1471,7 +1499,8 @@ def make_report(ix, base, composed, nodes, facts, max_depth, rejected):
     over_budget = [{"node": node["id"], "slot": text["slot"]} for node in ordered if not node["children"]
                    for text in node["texts"]
                    if text["medium"] == "caption" and "text" in text and len(text["text"]) > node["budget"]["body"]]
-    kinds_seen = Counter(triple[1] for triple in ix.legs if canonical_kind(triple[1]) not in LEG_KINDS)
+    known_kinds = set(LEG_KINDS) | (set(DESIGN_LEG_KINDS) if ix.metro.get("mode") == "design" else set())
+    kinds_seen = Counter(triple[1] for triple in ix.legs if canonical_kind(triple[1]) not in known_kinds)
     return {
         "counts": {"nodes": len(nodes), "byKind": dict(sorted(Counter(n["kind"] for n in nodes.values()).items())),
                    "facts": {kind: sum(1 for k in facts.values() if k == kind)

@@ -1,198 +1,439 @@
 {
+  "layoutFingerprint": {
+    "chooseFramesSha256": "c1750e6c6a79c59234d6c548e967b018b61b4bd40dd94b2534f0809f3f5b0eca",
+    "pageMode": "in-place",
+    "planSha256": "a24928d8e84f0fd43b790a573ae0c07a43f68bfa629a8b7964efe01bb0f588bc",
+    "scriptSha256": "b67e07847630264e01dd11a33a0de73f7be440a8ae081b183d5c3af3d422b1f6",
+    "visualScriptSha256": "v3:deb2c7444fcc33ec77680e285566b676bed64ad0df1660d839bd4a4f8a11edef"
+  },
   "lettering": "overlay",
   "nodes": {
     "cut:event:header-stripped": {
-      "ar": 1.4437,
+      "ar": 0.6929,
+      "artAr": 1.343,
       "box": [
-        139.3377,
-        101.3377,
-        136.6623,
-        94.6623
+        187.2414,
+        134.5747,
+        88.7586,
+        128.092
       ],
       "depth": 2,
-      "frame": "c2(LL)",
-      "gap": 1.0205,
+      "emphasisType": "gi",
+      "frame": "r4(LL)",
+      "gap": 8,
+      "grade": "medium",
       "how": {
-        "cost": 0.573,
-        "dist": 1,
-        "pool": 4,
-        "source": "inner"
+        "cost": 0.555,
+        "dist": 0,
+        "inferredType": "gi",
+        "inversions": 0,
+        "monoOk": true,
+        "nbPen": 0,
+        "pool": 5,
+        "shapePenalty": 0,
+        "source": "inner",
+        "stretch": 0,
+        "ties": 0,
+        "typeMatch": null
       },
       "kids": [
         "cut:event:header-stripped/beat0",
         "cut:event:header-stripped/beat1"
       ],
-      "parent": "cut:route:regression"
+      "localGap": 2.5672,
+      "marks": [
+        0
+      ],
+      "pageMode": "in-place",
+      "parent": "cut:route:regression",
+      "preferShape": "any",
+      "requestedType": null,
+      "shapeBucket": "square",
+      "sig": "21",
+      "stage": [
+        276.59,
+        399.15
+      ],
+      "stageBox": [
+        231.06,
+        166.07,
+        109.53,
+        158.07
+      ]
     },
     "cut:event:header-stripped/beat0": {
-      "ar": 0.9524,
+      "ar": 0.9364,
+      "artAr": 1.103,
       "box": [
-        139.3377,
-        101.3377,
-        90.152,
-        94.6623
+        187.2414,
+        134.5747,
+        88.7586,
+        94.7854
       ],
       "depth": 3,
-      "parent": "cut:event:header-stripped"
+      "grade": "large",
+      "kids": [],
+      "pageMode": "in-place",
+      "parent": "cut:event:header-stripped",
+      "preferShape": "any",
+      "requestedType": null,
+      "shapeBucket": "square",
+      "stageBox": [
+        0,
+        0,
+        276.59,
+        295.3625
+      ]
     },
     "cut:event:header-stripped/beat1": {
-      "ar": 0.4805,
+      "ar": 2.8875,
+      "artAr": 5.393,
       "box": [
-        230.5103,
-        101.3377,
-        45.4897,
-        94.6623
+        187.2414,
+        231.9273,
+        88.7586,
+        30.7394
       ],
       "depth": 3,
-      "parent": "cut:event:header-stripped"
+      "grade": "medium",
+      "kids": [],
+      "pageMode": "in-place",
+      "parent": "cut:event:header-stripped",
+      "preferShape": "any",
+      "requestedType": null,
+      "shapeBucket": "wide",
+      "stageBox": [
+        0,
+        303.3625,
+        276.59,
+        95.7875
+      ]
     },
     "cut:event:merged-5681": {
-      "ar": 1.3852,
+      "ar": 0.6929,
+      "artAr": 1.54,
       "box": [
-        139.3377,
         0,
-        136.6623,
-        98.6623
+        134.5747,
+        88.7586,
+        128.092
       ],
       "depth": 2,
-      "parent": "cut:route:regression"
+      "grade": "medium",
+      "kids": [],
+      "pageMode": "in-place",
+      "parent": "cut:route:regression",
+      "preferShape": "any",
+      "requestedType": null,
+      "shapeBucket": "wide",
+      "stageBox": [
+        0,
+        166.07,
+        109.53,
+        158.07
+      ]
     },
     "cut:event:preserved-test": {
-      "ar": 1.3852,
+      "ar": 2.4154,
+      "artAr": 4.064,
       "box": [
-        0,
-        301.3377,
-        136.6623,
-        98.6623
+        71.2745,
+        337.6078,
+        150.701,
+        62.3922
       ],
       "depth": 2,
-      "parent": "cut:route:repair"
+      "grade": "medium",
+      "kids": [],
+      "pageMode": "in-place",
+      "parent": "cut:route:repair",
+      "preferShape": "any",
+      "requestedType": null,
+      "shapeBucket": "wide",
+      "stageBox": [
+        125.345,
+        117.725,
+        265.0263,
+        109.725
+      ]
     },
     "cut:event:resolve-proxies-fix": {
-      "ar": 2.1726,
+      "ar": 3.2813,
+      "artAr": 4.432,
       "box": [
-        70.3377,
-        204,
-        205.6623,
-        94.6623
+        71.2745,
+        270.6667,
+        204.7255,
+        62.3922
       ],
       "depth": 2,
+      "emphasisType": "gyeol",
       "frame": "c3(LL)",
-      "gap": 1.2519,
+      "gap": 8,
+      "grade": "large",
       "how": {
-        "cost": 1.006,
+        "cost": 0.15,
         "dist": 0,
+        "inferredType": "gyeol",
+        "inversions": 0,
+        "monoOk": true,
+        "nbPen": 0,
         "pool": 5,
-        "source": "inner"
+        "shapePenalty": 0,
+        "source": "inner",
+        "stretch": 0,
+        "ties": 0,
+        "typeMatch": null
       },
       "kids": [
         "cut:event:resolve-proxies-fix/beat0",
         "cut:event:resolve-proxies-fix/beat1"
       ],
-      "parent": "cut:route:repair"
+      "localGap": 2.602,
+      "marks": [
+        1
+      ],
+      "pageMode": "in-place",
+      "parent": "cut:route:repair",
+      "preferShape": "any",
+      "requestedType": null,
+      "shapeBucket": "wide",
+      "sig": "12",
+      "stage": [
+        575.5,
+        191.83
+      ],
+      "stageBox": [
+        125.345,
+        0,
+        360.035,
+        109.725
+      ]
     },
     "cut:event:resolve-proxies-fix/beat0": {
-      "ar": 0.5259,
+      "ar": 0.7975,
+      "artAr": 1.408,
       "box": [
-        70.3377,
-        204,
-        49.7864,
-        94.6623
+        71.2745,
+        270.6667,
+        49.7584,
+        62.3922
       ],
       "depth": 3,
-      "parent": "cut:event:resolve-proxies-fix"
+      "grade": "medium",
+      "kids": [],
+      "pageMode": "in-place",
+      "parent": "cut:event:resolve-proxies-fix",
+      "preferShape": "any",
+      "requestedType": null,
+      "shapeBucket": "wide",
+      "stageBox": [
+        0,
+        0,
+        139.875,
+        191.83
+      ]
     },
     "cut:event:resolve-proxies-fix/beat1": {
-      "ar": 1.6334,
+      "ar": 2.4381,
+      "artAr": 2.618,
       "box": [
-        121.3759,
-        204,
-        154.6241,
-        94.6623
+        123.8788,
+        270.6667,
+        152.1212,
+        62.3922
       ],
       "depth": 3,
-      "parent": "cut:event:resolve-proxies-fix"
+      "grade": "large",
+      "kids": [],
+      "pageMode": "in-place",
+      "parent": "cut:event:resolve-proxies-fix",
+      "preferShape": "any",
+      "requestedType": null,
+      "shapeBucket": "wide",
+      "stageBox": [
+        147.875,
+        0,
+        427.625,
+        191.83
+      ]
     },
     "cut:event:send-rebuilds-proxies": {
-      "ar": 1.3852,
+      "ar": 2.1547,
+      "artAr": 2.999,
       "box": [
         0,
         0,
-        136.6623,
-        98.6623
+        276,
+        128.092
       ],
       "depth": 2,
-      "frame": "c1(LL)",
-      "gap": 1.0418,
+      "emphasisType": "gyeol",
+      "frame": "c3(LL)",
+      "gap": 8,
+      "grade": "large",
       "how": {
-        "cost": 0.698,
-        "dist": 1,
-        "pool": 4,
-        "source": "inner"
+        "cost": 0.313,
+        "dist": 0,
+        "inferredType": "gyeol",
+        "inversions": 0,
+        "monoOk": true,
+        "nbPen": 0,
+        "pool": 5,
+        "shapePenalty": 0,
+        "source": "inner",
+        "stretch": 0,
+        "ties": 0,
+        "typeMatch": null
       },
       "kids": [
         "cut:event:send-rebuilds-proxies/beat0",
         "cut:event:send-rebuilds-proxies/beat1"
       ],
-      "parent": "cut:route:regression"
+      "localGap": 4.527,
+      "marks": [
+        1
+      ],
+      "pageMode": "in-place",
+      "parent": "cut:route:regression",
+      "preferShape": "any",
+      "requestedType": null,
+      "shapeBucket": "wide",
+      "sig": "12",
+      "stage": [
+        487.73,
+        226.36
+      ],
+      "stageBox": [
+        0,
+        0,
+        340.59,
+        158.07
+      ]
     },
     "cut:event:send-rebuilds-proxies/beat0": {
-      "ar": 0.461,
+      "ar": 0.521,
+      "artAr": 0.881,
       "box": [
         0,
         0,
-        45.4791,
-        98.6623
+        66.7365,
+        128.092
       ],
       "depth": 3,
-      "parent": "cut:event:send-rebuilds-proxies"
+      "grade": "medium",
+      "kids": [],
+      "pageMode": "in-place",
+      "parent": "cut:event:send-rebuilds-proxies",
+      "preferShape": "any",
+      "requestedType": null,
+      "shapeBucket": "square",
+      "stageBox": [
+        0,
+        0,
+        117.9325,
+        226.36
+      ]
     },
     "cut:event:send-rebuilds-proxies/beat1": {
-      "ar": 0.9136,
+      "ar": 1.5984,
+      "artAr": 1.859,
       "box": [
-        46.5209,
+        71.2635,
         0,
-        90.1414,
-        98.6623
+        204.7365,
+        128.092
       ],
       "depth": 3,
-      "parent": "cut:event:send-rebuilds-proxies"
+      "grade": "large",
+      "kids": [],
+      "pageMode": "in-place",
+      "parent": "cut:event:send-rebuilds-proxies",
+      "preferShape": "any",
+      "requestedType": null,
+      "shapeBucket": "wide",
+      "stageBox": [
+        125.9325,
+        0,
+        361.7975,
+        226.36
+      ]
     },
     "cut:event:shipped-2-26": {
-      "ar": 1.4437,
+      "ar": 0.6676,
+      "artAr": 1.294,
       "box": [
-        0,
-        101.3377,
-        136.6623,
-        94.6623
+        95.2414,
+        134.5747,
+        85.5171,
+        128.092
       ],
       "depth": 2,
-      "parent": "cut:route:regression"
+      "grade": "medium",
+      "kids": [],
+      "pageMode": "in-place",
+      "parent": "cut:route:regression",
+      "preferShape": "any",
+      "requestedType": null,
+      "shapeBucket": "square",
+      "stageBox": [
+        117.53,
+        166.07,
+        105.53,
+        158.07
+      ]
     },
     "cut:event:shipped-2-27": {
-      "ar": 1.3852,
+      "ar": 0.793,
+      "artAr": 0.793,
       "box": [
-        139.3377,
-        301.3377,
-        136.6623,
-        98.6623
+        226.5245,
+        337.6078,
+        49.4755,
+        62.3922
       ],
       "depth": 2,
-      "parent": "cut:route:repair"
+      "grade": "small",
+      "kids": [],
+      "pageMode": "in-place",
+      "parent": "cut:route:repair",
+      "preferShape": "any",
+      "requestedType": null,
+      "shapeBucket": "square",
+      "stageBox": [
+        398.3713,
+        117.725,
+        87.0087,
+        109.725
+      ]
     },
     "cut:link:repair:header-stripped": {
-      "ar": 0.7148,
+      "ar": 0.5159,
+      "artAr": 0.6,
       "box": [
         0,
-        204,
-        67.6623,
-        94.6623
+        270.6667,
+        66.7255,
+        129.3333
       ],
       "depth": 2,
-      "parent": "cut:route:repair"
+      "grade": "small",
+      "kids": [],
+      "pageMode": "in-place",
+      "parent": "cut:route:repair",
+      "preferShape": "any",
+      "requestedType": null,
+      "shapeBucket": "tall",
+      "stageBox": [
+        0,
+        0,
+        117.345,
+        227.45
+      ]
     },
     "cut:root": {
       "ar": 0.69,
+      "artAr": 0.853,
       "box": [
         0,
         0,
@@ -200,36 +441,76 @@
         400
       ],
       "depth": 0,
-      "frame": "r0(LL)",
+      "emphasisType": "gi",
+      "frame": "r2(LL)",
       "gap": 8,
+      "grade": "large",
       "how": {
         "cost": 0,
         "dist": 0,
+        "inferredType": "gi",
+        "inversions": 0,
+        "monoOk": true,
+        "nbPen": 0,
         "pool": 5,
-        "source": "inner"
+        "shapePenalty": 0,
+        "source": "inner",
+        "stretch": 0,
+        "ties": 0,
+        "typeMatch": null
       },
       "kids": [
         "cut:route:regression",
         "cut:route:repair"
       ],
-      "parent": null
+      "localGap": 8,
+      "marks": [
+        0
+      ],
+      "pageMode": "in-place",
+      "parent": null,
+      "preferShape": "any",
+      "requestedType": null,
+      "shapeBucket": "square",
+      "sig": "22",
+      "stage": [
+        276,
+        400
+      ],
+      "stageBox": [
+        0,
+        0,
+        276,
+        400
+      ]
     },
     "cut:route:regression": {
-      "ar": 1.4082,
+      "ar": 1.0508,
+      "artAr": 1.482,
       "box": [
         0,
         0,
         276,
-        196
+        262.6667
       ],
       "depth": 1,
-      "frame": "r0(c0(LL)c0(LL))",
-      "gap": 2.6754,
+      "emphasisType": "gi",
+      "frame": "r0(Lc5(LLL))",
+      "gap": 8,
+      "grade": "large",
       "how": {
-        "cost": 0.3,
-        "dist": 0,
-        "pool": 211,
-        "source": "inner"
+        "cost": 0.15,
+        "dist": 1,
+        "inferredType": "gi",
+        "inversions": 0,
+        "monoOk": true,
+        "nbPen": 0,
+        "pool": 159,
+        "shapePenalty": 0,
+        "source": "inner",
+        "stretch": 0,
+        "ties": 0,
+        "typeMatch": null
       },
       "kids": [
         "cut:event:send-rebuilds-proxies",
@@ -237,24 +518,54 @@
         "cut:event:shipped-2-26",
         "cut:event:header-stripped"
       ],
-      "parent": "cut:root"
+      "localGap": 6.4828,
+      "marks": [
+        0
+      ],
+      "pageMode": "in-place",
+      "parent": "cut:root",
+      "preferShape": "any",
+      "requestedType": null,
+      "shapeBucket": "wide",
+      "sig": "2111",
+      "stage": [
+        340.59,
+        324.14
+      ],
+      "stageBox": [
+        0,
+        0,
+        276,
+        262.6667
+      ]
     },
     "cut:route:repair": {
-      "ar": 1.4082,
+      "ar": 2.134,
+      "artAr": 4.742,
       "box": [
         0,
-        204,
+        270.6667,
         276,
-        196
+        129.3333
       ],
       "depth": 1,
-      "frame": "r0(c3(LL)c0(LL))",
-      "gap": 2.6754,
+      "emphasisType": "seung",
+      "frame": "c3(Lr0(Lc4(LL)))",
+      "gap": 8,
+      "grade": "medium",
       "how": {
-        "cost": 0.3,
+        "cost": 1.449,
         "dist": 1,
-        "pool": 211,
-        "source": "inner"
+        "inferredType": "seung",
+        "inversions": 0,
+        "monoOk": true,
+        "nbPen": 0,
+        "pool": 113,
+        "shapePenalty": 0,
+        "source": "inner+stretched",
+        "stretch": 0.084,
+        "ties": 0,
+        "typeMatch": null
       },
       "kids": [
         "cut:link:repair:header-stripped",
@@ -262,13 +573,33 @@
         "cut:event:preserved-test",
         "cut:event:shipped-2-27"
       ],
-      "parent": "cut:root"
+      "localGap": 4.549,
+      "marks": [
+        1
+      ],
+      "pageMode": "in-place",
+      "parent": "cut:root",
+      "preferShape": "any",
+      "requestedType": null,
+      "shapeBucket": "wide",
+      "sig": "1210",
+      "stage": [
+        485.38,
+        227.45
+      ],
+      "stageBox": [
+        0,
+        270.6667,
+        276,
+        129.3333
+      ]
     }
   },
   "page": {
     "h": 400,
     "w": 276
   },
+  "pageMode": "in-place",
   "panels": {
     "cut:event:header-stripped": {
       "asset": "header-stripped/face",
@@ -300,34 +631,73 @@
         ],
         "unknown": "The Git records do not show who first reported the missing header or when."
       },
+      "dialogue": [],
+      "grade": "medium",
       "head": "Header lost",
       "kind": "pic",
       "labels": [
         "key badge"
       ],
+      "legs": [
+        {
+          "evidence": [
+            "send-call",
+            "strip-code"
+          ],
+          "from": "shipped-2-26",
+          "kind": "same_surface",
+          "question": "What else does rebuild_proxies do to the request?",
+          "to": "header-stripped"
+        }
+      ],
       "letters": [
         null,
         "rebuild_proxies drops the header on send."
       ],
-      "marks": []
+      "marks": [],
+      "preferShape": "any",
+      "route": "regression",
+      "routeQuestion": "How did a proxy fix in 2.26.0 start removing the Proxy-Authorization header?",
+      "tag": null
     },
     "cut:event:header-stripped/beat0": {
       "asset": "header-stripped/beat0",
       "caption": "Badge dropped, then the proxy URL is read.",
+      "dialogue": [],
       "facts": [
         "event:header-stripped",
         "source:strip-code"
       ],
+      "grade": "large",
       "kind": "pic",
       "labels": [],
+      "legs": [
+        {
+          "evidence": [
+            "send-call",
+            "strip-code"
+          ],
+          "from": "shipped-2-26",
+          "kind": "same_surface",
+          "question": "What else does rebuild_proxies do to the request?",
+          "to": "header-stripped"
+        }
+      ],
       "letters": [
         null,
         "Badge dropped, then the proxy URL is read."
       ],
-      "marks": []
+      "marks": [],
+      "preferShape": "any",
+      "route": "regression",
+      "routeQuestion": "How did a proxy fix in 2.26.0 start removing the Proxy-Authorization header?",
+      "tag": null,
+      "text": null,
+      "why": null
     },
     "cut:event:header-stripped/beat1": {
       "asset": "header-stripped/beat1",
+      "caption": null,
       "dialogue": [
         {
           "facts": [
@@ -349,15 +719,34 @@
         "event:header-stripped",
         "source:send-call"
       ],
+      "grade": "medium",
       "kind": "talk",
       "labels": [],
+      "legs": [
+        {
+          "evidence": [
+            "send-call",
+            "strip-code"
+          ],
+          "from": "shipped-2-26",
+          "kind": "same_surface",
+          "question": "What else does rebuild_proxies do to the request?",
+          "to": "header-stripped"
+        }
+      ],
       "letters": [
         null,
         null,
         "We set the key badge.",
         "Send ran the sorter on it."
       ],
-      "marks": []
+      "marks": [],
+      "preferShape": "any",
+      "route": "regression",
+      "routeQuestion": "How did a proxy fix in 2.26.0 start removing the Proxy-Authorization header?",
+      "tag": null,
+      "text": null,
+      "why": null
     },
     "cut:event:merged-5681": {
       "asset": "merged-5681/face",
@@ -378,16 +767,39 @@
         ],
         "unknown": null
       },
+      "dialogue": [],
+      "grade": "medium",
       "head": "Merged",
       "kind": "pic",
       "labels": [
         "#5681"
+      ],
+      "legs": [
+        {
+          "evidence": [
+            "cause-merge"
+          ],
+          "from": "send-rebuilds-proxies",
+          "kind": "merge_commit",
+          "to": "merged-5681"
+        },
+        {
+          "evidence": [
+            "notes-2-26"
+          ],
+          "from": "merged-5681",
+          "kind": "published_in",
+          "to": "shipped-2-26"
+        }
       ],
       "letters": [
         "6 weeks later:",
         "Pull request #5681 joins the main line."
       ],
       "marks": [],
+      "preferShape": "any",
+      "route": "regression",
+      "routeQuestion": "How did a proxy fix in 2.26.0 start removing the Proxy-Authorization header?",
       "tag": "6 weeks later:"
     },
     "cut:event:preserved-test": {
@@ -409,16 +821,40 @@
         ],
         "unknown": null
       },
+      "dialogue": [],
+      "grade": "medium",
       "head": "Test",
       "kind": "pic",
       "labels": [
         "key badge"
       ],
+      "legs": [
+        {
+          "evidence": [
+            "fix-test"
+          ],
+          "from": "resolve-proxies-fix",
+          "kind": "tested_by",
+          "to": "preserved-test"
+        },
+        {
+          "evidence": [
+            "notes-2-27"
+          ],
+          "from": "preserved-test",
+          "kind": "published_in",
+          "to": "shipped-2-27"
+        }
+      ],
       "letters": [
         null,
         "A new test checks the header arrives intact."
       ],
-      "marks": []
+      "marks": [],
+      "preferShape": "any",
+      "route": "repair",
+      "routeQuestion": "How was Proxy-Authorization kept on Session.send, tested, and released in 2.27.0?",
+      "tag": null
     },
     "cut:event:resolve-proxies-fix": {
       "asset": "resolve-proxies-fix/face",
@@ -472,48 +908,127 @@
         ],
         "unknown": null
       },
+      "dialogue": [],
+      "grade": "large",
       "head": "Fix",
       "kind": "pic",
       "labels": [
         "new booth",
         "old sorter"
       ],
+      "legs": [
+        {
+          "evidence": [
+            "fix-message",
+            "notes-2-27"
+          ],
+          "from": "header-stripped",
+          "kind": "fixes",
+          "to": "resolve-proxies-fix"
+        },
+        {
+          "evidence": [
+            "fix-test"
+          ],
+          "from": "resolve-proxies-fix",
+          "kind": "tested_by",
+          "to": "preserved-test"
+        }
+      ],
       "letters": [
         null,
         "Send now resolves proxies without the claw."
       ],
-      "marks": []
+      "marks": [],
+      "preferShape": "any",
+      "route": "repair",
+      "routeQuestion": "How was Proxy-Authorization kept on Session.send, tested, and released in 2.27.0?",
+      "tag": null
     },
     "cut:event:resolve-proxies-fix/beat0": {
       "asset": "resolve-proxies-fix/beat0",
       "caption": "The proxy lookup moves into resolve_proxies.",
+      "dialogue": [],
       "facts": [
         "event:resolve-proxies-fix",
         "source:fix-util"
       ],
+      "grade": "medium",
       "kind": "pic",
       "labels": [],
+      "legs": [
+        {
+          "evidence": [
+            "fix-message",
+            "notes-2-27"
+          ],
+          "from": "header-stripped",
+          "kind": "fixes",
+          "to": "resolve-proxies-fix"
+        },
+        {
+          "evidence": [
+            "fix-test"
+          ],
+          "from": "resolve-proxies-fix",
+          "kind": "tested_by",
+          "to": "preserved-test"
+        }
+      ],
       "letters": [
         null,
         "The proxy lookup moves into resolve_proxies."
       ],
-      "marks": []
+      "marks": [],
+      "preferShape": "any",
+      "route": "repair",
+      "routeQuestion": "How was Proxy-Authorization kept on Session.send, tested, and released in 2.27.0?",
+      "tag": null,
+      "text": null,
+      "why": null
     },
     "cut:event:resolve-proxies-fix/beat1": {
       "asset": "resolve-proxies-fix/beat1",
       "caption": "Redirects still go through rebuild_proxies.",
+      "dialogue": [],
       "facts": [
         "event:resolve-proxies-fix",
         "source:fix-send",
         "source:fix-redirect"
       ],
+      "grade": "large",
       "kind": "pic",
       "labels": [],
+      "legs": [
+        {
+          "evidence": [
+            "fix-message",
+            "notes-2-27"
+          ],
+          "from": "header-stripped",
+          "kind": "fixes",
+          "to": "resolve-proxies-fix"
+        },
+        {
+          "evidence": [
+            "fix-test"
+          ],
+          "from": "resolve-proxies-fix",
+          "kind": "tested_by",
+          "to": "preserved-test"
+        }
+      ],
       "letters": [
         null,
         "Redirects still go through rebuild_proxies."
       ],
-      "marks": []
+      "marks": [],
+      "preferShape": "any",
+      "route": "repair",
+      "routeQuestion": "How was Proxy-Authorization kept on Session.send, tested, and released in 2.27.0?",
+      "tag": null,
+      "text": null,
+      "why": null
     },
     "cut:event:send-rebuilds-proxies": {
       "asset": "send-rebuilds-proxies/face",
@@ -567,47 +1082,99 @@
         ],
         "unknown": null
       },
+      "dialogue": [],
+      "grade": "large",
       "head": "Rebuild on send",
       "kind": "pic",
       "labels": [
         "send",
         "sorter"
       ],
+      "legs": [
+        {
+          "evidence": [
+            "cause-merge"
+          ],
+          "from": "send-rebuilds-proxies",
+          "kind": "merge_commit",
+          "to": "merged-5681"
+        }
+      ],
       "letters": [
         null,
         "Send now rebuilds proxies for every request."
       ],
-      "marks": []
+      "marks": [],
+      "preferShape": "any",
+      "route": "regression",
+      "routeQuestion": "How did a proxy fix in 2.26.0 start removing the Proxy-Authorization header?",
+      "tag": null
     },
     "cut:event:send-rebuilds-proxies/beat0": {
       "asset": "send-rebuilds-proxies/beat0",
       "caption": "Before, send kept the session's proxies as set.",
+      "dialogue": [],
       "facts": [
         "event:send-rebuilds-proxies",
         "source:cause-before"
       ],
+      "grade": "medium",
       "kind": "pic",
       "labels": [],
+      "legs": [
+        {
+          "evidence": [
+            "cause-merge"
+          ],
+          "from": "send-rebuilds-proxies",
+          "kind": "merge_commit",
+          "to": "merged-5681"
+        }
+      ],
       "letters": [
         null,
         "Before, send kept the session's proxies as set."
       ],
-      "marks": []
+      "marks": [],
+      "preferShape": "any",
+      "route": "regression",
+      "routeQuestion": "How did a proxy fix in 2.26.0 start removing the Proxy-Authorization header?",
+      "tag": null,
+      "text": null,
+      "why": null
     },
     "cut:event:send-rebuilds-proxies/beat1": {
       "asset": "send-rebuilds-proxies/beat1",
       "caption": "Five new tests expect a ProxyError.",
+      "dialogue": [],
       "facts": [
         "event:send-rebuilds-proxies",
         "source:cause-tests"
       ],
+      "grade": "large",
       "kind": "pic",
       "labels": [],
+      "legs": [
+        {
+          "evidence": [
+            "cause-merge"
+          ],
+          "from": "send-rebuilds-proxies",
+          "kind": "merge_commit",
+          "to": "merged-5681"
+        }
+      ],
       "letters": [
         null,
         "Five new tests expect a ProxyError."
       ],
-      "marks": []
+      "marks": [],
+      "preferShape": "any",
+      "route": "regression",
+      "routeQuestion": "How did a proxy fix in 2.26.0 start removing the Proxy-Authorization header?",
+      "tag": null,
+      "text": null,
+      "why": null
     },
     "cut:event:shipped-2-26": {
       "asset": "shipped-2-26/face",
@@ -639,19 +1206,46 @@
         ],
         "unknown": null
       },
+      "dialogue": [],
+      "grade": "medium",
       "head": "Requests 2.26.0",
       "kind": "pic",
       "labels": [
         "2.26.0"
       ],
+      "legs": [
+        {
+          "evidence": [
+            "notes-2-26"
+          ],
+          "from": "merged-5681",
+          "kind": "published_in",
+          "to": "shipped-2-26"
+        },
+        {
+          "evidence": [
+            "send-call",
+            "strip-code"
+          ],
+          "from": "shipped-2-26",
+          "kind": "same_surface",
+          "question": "What else does rebuild_proxies do to the request?",
+          "to": "header-stripped"
+        }
+      ],
       "letters": [
         null,
         "The 2.26.0 notes: send matches request."
       ],
-      "marks": []
+      "marks": [],
+      "preferShape": "any",
+      "route": "regression",
+      "routeQuestion": "How did a proxy fix in 2.26.0 start removing the Proxy-Authorization header?",
+      "tag": null
     },
     "cut:event:shipped-2-27": {
       "asset": "shipped-2-27/face",
+      "caption": null,
       "details": {
         "cards": [
           {
@@ -679,205 +1273,188 @@
         ],
         "unknown": null
       },
+      "dialogue": [],
+      "grade": "small",
       "head": "2.27.0",
       "kind": "pic",
       "labels": [
         "2.27.0"
       ],
+      "legs": [
+        {
+          "evidence": [
+            "notes-2-27"
+          ],
+          "from": "preserved-test",
+          "kind": "published_in",
+          "to": "shipped-2-27"
+        }
+      ],
       "letters": [
         null,
         null
       ],
-      "marks": []
+      "marks": [],
+      "preferShape": "any",
+      "route": "repair",
+      "routeQuestion": "How was Proxy-Authorization kept on Session.send, tested, and released in 2.27.0?",
+      "tag": null
     },
     "cut:link:repair:header-stripped": {
+      "caption": null,
+      "dialogue": [],
       "goto": "cut:event:header-stripped",
+      "grade": "small",
       "head": "Lost key",
       "kind": "link",
+      "legs": [
+        {
+          "evidence": [
+            "fix-message",
+            "notes-2-27"
+          ],
+          "from": "header-stripped",
+          "kind": "fixes",
+          "to": "resolve-proxies-fix"
+        }
+      ],
       "letters": [
+        null,
         "Lost key",
         null
-      ]
+      ],
+      "preferShape": "any",
+      "route": "repair",
+      "routeQuestion": "How was Proxy-Authorization kept on Session.send, tested, and released in 2.27.0?",
+      "tag": null
     },
     "cut:root": {
+      "caption": "2.26.0 dropped Proxy-Authorization on send; 2.27.0 fixed it.",
+      "dialogue": [],
+      "goto": null,
+      "grade": "large",
       "head": "Lost proxy header",
       "kind": "root",
+      "legs": [],
       "letters": [
+        null,
         "Lost proxy header",
         "2.26.0 dropped Proxy-Authorization on send; 2.27.0 fixed it."
-      ]
+      ],
+      "preferShape": "any",
+      "route": null,
+      "routeQuestion": null,
+      "tag": null
     },
     "cut:route:regression": {
       "asset": "cut:route:regression/cover",
+      "caption": "How did a proxy fix in 2.26.0 start removing the Proxy-Authorization header?",
+      "dialogue": [],
+      "facts": [
+        "event:send-rebuilds-proxies",
+        "event:merged-5681",
+        "event:shipped-2-26",
+        "event:header-stripped"
+      ],
+      "goto": null,
+      "grade": "large",
       "head": "Header lost",
       "kind": "route",
       "labels": [],
-      "letters": [
-        "Header lost"
+      "legs": [
+        {
+          "evidence": [
+            "cause-merge"
+          ],
+          "from": "send-rebuilds-proxies",
+          "kind": "merge_commit",
+          "to": "merged-5681"
+        },
+        {
+          "evidence": [
+            "notes-2-26"
+          ],
+          "from": "merged-5681",
+          "kind": "published_in",
+          "to": "shipped-2-26"
+        },
+        {
+          "evidence": [
+            "send-call",
+            "strip-code"
+          ],
+          "from": "shipped-2-26",
+          "kind": "same_surface",
+          "question": "What else does rebuild_proxies do to the request?",
+          "to": "header-stripped"
+        }
       ],
-      "marks": []
+      "letters": [
+        null,
+        "Header lost",
+        "How did a proxy fix in 2.26.0 start removing the Proxy-Authorization header?"
+      ],
+      "marks": [],
+      "preferShape": "any",
+      "question": "How did a proxy fix in 2.26.0 start removing the Proxy-Authorization header?",
+      "route": "regression",
+      "routeQuestion": "How did a proxy fix in 2.26.0 start removing the Proxy-Authorization header?",
+      "standIn": true,
+      "tag": null
     },
     "cut:route:repair": {
       "asset": "cut:route:repair/cover",
+      "caption": "How was Proxy-Authorization kept on Session.send, tested, and released in 2.27.0?",
+      "dialogue": [],
+      "facts": [
+        "event:resolve-proxies-fix",
+        "event:preserved-test",
+        "event:shipped-2-27"
+      ],
+      "goto": null,
+      "grade": "medium",
       "head": "Header restored",
       "kind": "route",
       "labels": [],
+      "legs": [
+        {
+          "evidence": [
+            "fix-message",
+            "notes-2-27"
+          ],
+          "from": "header-stripped",
+          "kind": "fixes",
+          "to": "resolve-proxies-fix"
+        },
+        {
+          "evidence": [
+            "fix-test"
+          ],
+          "from": "resolve-proxies-fix",
+          "kind": "tested_by",
+          "to": "preserved-test"
+        },
+        {
+          "evidence": [
+            "notes-2-27"
+          ],
+          "from": "preserved-test",
+          "kind": "published_in",
+          "to": "shipped-2-27"
+        }
+      ],
       "letters": [
-        "Header restored"
+        null,
+        "Header restored",
+        "How was Proxy-Authorization kept on Session.send, tested, and released in 2.27.0?"
       ],
-      "marks": []
-    }
-  },
-  "pictures": {
-    "cut:route:regression/cover": {
-      "area": [
-        68,
-        232,
-        888,
-        497
-      ],
-      "node": "cut:route:regression",
-      "sheet": "cut_root-3f6f1067"
-    },
-    "cut:route:repair/cover": {
-      "area": [
-        68,
-        953,
-        888,
-        497
-      ],
-      "node": "cut:route:repair",
-      "sheet": "cut_root-3f6f1067"
-    },
-    "header-stripped/beat0": {
-      "area": [
-        53,
-        661,
-        586,
-        424
-      ],
-      "node": "cut:event:header-stripped/beat0",
-      "sheet": "cut_event_header-stripped-7ad29798"
-    },
-    "header-stripped/beat1": {
-      "area": [
-        690,
-        835,
-        295,
-        258
-      ],
-      "node": "cut:event:header-stripped/beat1",
-      "sheet": "cut_event_header-stripped-7ad29798"
-    },
-    "header-stripped/face": {
-      "area": [
-        539,
-        894,
-        439,
-        211
-      ],
-      "node": "cut:event:header-stripped",
-      "sheet": "cut_route_regression-6f6761c9"
-    },
-    "merged-5681/face": {
-      "area": [
-        539,
-        575,
-        439,
-        186
-      ],
-      "node": "cut:event:merged-5681",
-      "sheet": "cut_route_regression-6f6761c9"
-    },
-    "preserved-test/face": {
-      "area": [
-        46,
-        885,
-        439,
-        219
-      ],
-      "node": "cut:event:preserved-test",
-      "sheet": "cut_route_repair-3ea97cfa"
-    },
-    "resolve-proxies-fix/beat0": {
-      "area": [
-        35,
-        813,
-        214,
-        171
-      ],
-      "node": "cut:event:resolve-proxies-fix/beat0",
-      "sheet": "cut_event_resolve-proxies-fix-50f78fcd"
-    },
-    "resolve-proxies-fix/beat1": {
-      "area": [
-        299,
-        697,
-        668,
-        282
-      ],
-      "node": "cut:event:resolve-proxies-fix/beat1",
-      "sheet": "cut_event_resolve-proxies-fix-50f78fcd"
-    },
-    "resolve-proxies-fix/face": {
-      "area": [
-        306,
-        503,
-        661,
-        241
-      ],
-      "node": "cut:event:resolve-proxies-fix",
-      "sheet": "cut_route_repair-3ea97cfa"
-    },
-    "send-rebuilds-proxies/beat0": {
-      "area": [
-        39,
-        837,
-        295,
-        270
-      ],
-      "node": "cut:event:send-rebuilds-proxies/beat0",
-      "sheet": "cut_event_send-rebuilds-proxies-f33cf724"
-    },
-    "send-rebuilds-proxies/beat1": {
-      "area": [
-        385,
-        656,
-        586,
-        442
-      ],
-      "node": "cut:event:send-rebuilds-proxies/beat1",
-      "sheet": "cut_event_send-rebuilds-proxies-f33cf724"
-    },
-    "send-rebuilds-proxies/face": {
-      "area": [
-        46,
-        540,
-        439,
-        219
-      ],
-      "node": "cut:event:send-rebuilds-proxies",
-      "sheet": "cut_route_regression-6f6761c9"
-    },
-    "shipped-2-26/face": {
-      "area": [
-        46,
-        894,
-        439,
-        211
-      ],
-      "node": "cut:event:shipped-2-26",
-      "sheet": "cut_route_regression-6f6761c9"
-    },
-    "shipped-2-27/face": {
-      "area": [
-        539,
-        782,
-        439,
-        317
-      ],
-      "node": "cut:event:shipped-2-27",
-      "sheet": "cut_route_repair-3ea97cfa"
+      "marks": [],
+      "preferShape": "any",
+      "question": "How was Proxy-Authorization kept on Session.send, tested, and released in 2.27.0?",
+      "route": "repair",
+      "routeQuestion": "How was Proxy-Authorization kept on Session.send, tested, and released in 2.27.0?",
+      "standIn": true,
+      "tag": null
     }
   },
   "schema": "manga/metro-comic-frames/v1",

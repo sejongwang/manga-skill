@@ -28,8 +28,9 @@ Use the optional `visual` fields when they help direct the illustration:
 - `pic`: draw concrete objects and their arrangement. `labels` names the parts. Optional `marks`
   carry exact label text. Their coordinates are useful when editing or reusing the panel.
 - `face.cap`: the caption shown with the closed face. An event's body text goes here, not in `texts`.
-- `cast`: at most two anonymous figures, each `{"id": "A", "look": "<fixed appearance>"}`. Use an
-  empty list when no figure appears. Delete any optional field you leave empty.
+- `cast`: at most two anonymous figures, each `{"id": "A", "look": "<fixed appearance>"}`. Add them
+  when a person uses the thing or a question and answer explains it; otherwise use an empty list.
+  Delete any optional field you leave empty.
 
 `covers` can add a new drawing to a chapter or route. Give `route`, `pic`, `visual`, and `facts`.
 Use a dated timeline or a representative scene that has its own composition.
@@ -39,6 +40,9 @@ support a sequence. Read the preceding face, the entire expansion in place of th
 the following face as one story. Start where the preceding cut leaves the reader, show the
 key observed action, and end with the outcome needed for the next cut. When one beat carries
 the main change, set `featuredBeat` to its one-based position so the cut dictionary can give it weight.
+An illustrated beat can open another two or three scenes when they answer a more specific question.
+Count page depth from the root at zero and stop by depth five. Give a beat a stable sibling `id`
+when referring to it by name. A beat may specify its `question`, `grade`, and requested `emphasisType`.
 
 `beats` accepts:
 
@@ -54,14 +58,35 @@ the main change, set `featuredBeat` to its one-based position so the cut diction
   Put scene transitions and setup in the illustrated scene's caption, dialogue, or date tag.
   Sources open from the source link on the panel.
 
-Read the captions and dialogue in order to check that the setup, change, and outcome are clear.
+Write captions and dialogue for a reader who has never opened the repository. Every caption should
+read as a natural, self-contained sentence stating what problem or situation triggered the step,
+what changed, and what effect it had—never a cryptic commit-title fragment or unexplained code
+token (for example, do not write "rev 0" or "returns 409"; explain why it resets or rejects).
+Make every page (both a route's stops and an event's opened beats) read top-to-bottom as ONE
+continuous story, never as isolated changelog bullets. Each caption after the first must visibly
+bridge from the previous cut's state, cause, or shared subsystem thread (for example: "이 병합 직후...",
+"하지만...", "같은 동기화 단계에서 이번엔...", "그 결과...") so a reader feels the handoff between panels.
+Apply the shuffle test: if shuffling the captions on a page leaves every sentence unchanged, they lack
+narrative flow—rewrite them to connect. Reuse at least one stage prop or visual anchor across adjacent
+cuts on a route so the drawings also read as one evolving world.
 Connectors such as "But" introduce concrete actions or observations. Existing storyboard captions
 and lines can carry forward when the records support them.
-Caption: at most {caption} code points in two lines. Dialogue: up to two lines of {say} each. A short `tag`
-is at most {tag} code points. The first beat inherits a time tag from its lead when available.
+Introduce before you change: the first cut on a route where a domain term appears (a module, a
+protocol, a setting) says in plain words what it does for the user, the next what went wrong for
+them, and only then what changed. A route never opens on the change itself.
+Dramatized dialogue is an explanation device, not a transcript. Use a `talk` cut when a newcomer's
+question and a short answer would introduce an unfamiliar term, explain why a bug happened, show a
+user interaction, or weigh a tradeoff faster than narration. Mark it `dramatized: true`, cite the
+facts each line rests on, keep the figures anonymous, and never put an invented claim in a named
+real person's mouth.
+Caption: at most {caption} code points in up to three lines. Dialogue: up to two lines of {say} each. A short `tag`
+is at most {tag} code points. The event face can show the gap from the previous stop. Give a beat
+its own tag only when the record dates the step it depicts.
 Each authored claim or depiction must carry fact IDs. Cite only the brief's scoped facts. Keep
 the do-not-assert boundaries intact even if leaving the outcome unresolved makes the story less tidy.
 A `texts` entry is `{"text":"<text>","facts":["<fact id>"]}` and obeys the budget in the brief.
+When a shared station's home caption does not fit this route's flow, set an optional route-local
+caption in `linkCaps["cut:link:<route>:<station>"] = {"cap":"<text>","facts":["event:<station>"]}`.
 """
 
 
@@ -95,6 +120,7 @@ def scaffold(plan, metro, plan_sha, metro_sha, strings, lang):
                      "change": None, "face": None, "beats": []}
     return {
         "schema": SCRIPT_SCHEMA,
+        **{key: metro[key] for key in ("mode", "depthProfile", "leafGrain", "questions") if key in metro},
         "input": {"plan": {"sha256": plan_sha}, "metro": {"sha256": metro_sha}},
         "lang": lang,
         "writing": WRITING_MODE,
@@ -125,8 +151,9 @@ def slot_line(node, name, event=None, lang="en"):
         return f"{name}: none wanted (budget 0; plan says {t['needsText']})"
     if "needsText" in t and event is not None and name == "body" and WRITING_MODE == "visual-first":
         # writer_slots drops an event body in this mode: a texts entry for it would never reach the page.
+        # Face captions follow the shared caption budget in lettering.py rather than the legacy text-slot body cap.
         return (f"{name}: needsText ({t['needsText']}), write it as the face caption "
-                f"`events[\"{event}\"].face.cap`, at most {min(budget, limits(lang)['caption'])} code points")
+                f"`events[\"{event}\"].face.cap`, at most {limits(lang)['caption']} code points")
     if "needsText" in t:
         return f"{name}: needsText ({t['needsText']}), write `texts[\"{node['id']}#{name}\"]`, at most {budget} code points"
     if "missing" in t:
@@ -207,11 +234,24 @@ class Brief:
         if step is None:
             out.append("- lead: none, first stop of the route")
         else:
+            prev_ev = self.metro["events"].get(step["from"], {})
+            prev_title = quote(prev_ev.get("title"))
+            prev_summary = prev_ev.get("summary")
+            home_rid = home_route(self.plan, e)
+            incoming_leg = next((l for l in (route_by_id(self.metro, home_rid) or {}).get("legs", [])
+                                 if l.get("from") == step["from"] and l.get("to") == e), None)
+            leg_q = incoming_leg.get("question") if isinstance(incoming_leg, dict) else None
             leg = f"leg:{step['from']}>{step['legKind']}>{e}"
             leg_ref = f" (`{leg}`)" if leg in self.plan["positions"] else ""
-            out.append(f"- lead: from `{step['from']}`, leg kind {quote(step['legKind'])}{leg_ref}, {step['hours']} hours, "
-                       f"tag \"{quote(step['tag'])}\", connector \"{step['connector']}\" (code letters these; "
-                       f"do not repeat them)")
+            line = (f"- lead: from `{step['from']}` ({prev_title}), leg kind {quote(step['legKind'])}{leg_ref}, "
+                    f"{step['hours']} hours, tag \"{quote(step['tag'])}\" (code letters the date tag; "
+                    f"do not repeat the time gap in the caption — bridge naturally from `{step['from']}` "
+                    f"using a narrative transition such as \"{step['connector']}\")")
+            if prev_summary:
+                line += f"\n  previous stop summary: {quote(prev_summary)}"
+            if leg_q:
+                line += f"\n  incoming leg question: {quote(leg_q)}"
+            out.append(line)
         out += [f"- node `{nid}`, time {quote(ev.get('time'))}, grade {node['grade']}, role {node['role']['value']} "
                 f"({node['role']['basis']}), budget head {scaled(node['budget']['head'], self.lang)} / body {scaled(node['budget']['body'], self.lang)}",
                 f"- planned face {slot_line(node, 'head', lang=self.lang)}",
@@ -298,10 +338,16 @@ class Brief:
                "- path from the top: " + " > ".join(f"`{n}` ({self.node(n)['kind']})" for n in reversed(path)),
                "- stops in order (an `event:` fact of any stop is citable inside this route's events):", ""]
         for e in route["stops"]:
-            where = "home here" if e in mine else f"home on `{home_route(self.plan, e)}`, drawn elsewhere"
+            where = "home here" if e in mine else f"connected cut (home on `{home_route(self.plan, e)}`, shown here with a route link — bridge the next cut from it)"
             out.append(f"  - `event:{e}` {quote(self.metro['events'][e].get('time'))}, {where}: {self.event_title(e)}")
+        other_routes = [r for r in self.metro.get("routes", []) if r.get("id") != rid]
+        if other_routes:
+            out += ["", "- other routes in this comic (for whole-story continuity; cite only facts scoped to this brief):"]
+            for other in other_routes:
+                out.append(f"  - `{other['id']}` ({quote(other.get('title'))}): {quote(other.get('question'))}")
         out += ["", "## Stage and covers", "",
-                f"`stages.{rid}`: define the objects that come back in later cuts. "
+                f"`stages.{rid}`: define the objects that come back in later cuts. Each prop's `look` names "
+                "a plain silhouette (a box, a disc, a lever), never a material or ornament. "
                 "`cast` lists anonymous figures in fixed left-to-right order.", ""]
         for nid in covers:
             out += [f"- `covers[{one_line(nid)}]`: illustrate this {self.node(nid)['kind']} with a "

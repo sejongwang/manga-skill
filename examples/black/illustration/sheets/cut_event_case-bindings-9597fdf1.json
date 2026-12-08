@@ -1,0 +1,95 @@
+{
+  "cells": [
+    {
+      "area": [
+        46,
+        521,
+        316,
+        311
+      ],
+      "band": [
+        "top",
+        0.4816
+      ],
+      "frame": [
+        24,
+        170,
+        360,
+        684
+      ],
+      "guide": [
+        24,
+        499,
+        360,
+        355
+      ],
+      "kind": "talk",
+      "node": "cut:event:case-bindings/beat0",
+      "output": [
+        24,
+        499,
+        360,
+        355
+      ],
+      "picture": "case-bindings/beat0",
+      "rect": [
+        24,
+        499,
+        360,
+        355
+      ],
+      "speakers": [
+        "A",
+        "B"
+      ]
+    },
+    {
+      "area": [
+        475,
+        338,
+        970,
+        483
+      ],
+      "band": [
+        "top",
+        0.1975
+      ],
+      "frame": [
+        408,
+        170,
+        1104,
+        684
+      ],
+      "guide": [
+        408,
+        305,
+        1104,
+        549
+      ],
+      "kind": "pic",
+      "node": "cut:event:case-bindings/beat1",
+      "output": [
+        408,
+        305,
+        1104,
+        549
+      ],
+      "picture": "case-bindings/beat1",
+      "rect": [
+        408,
+        305,
+        1104,
+        549
+      ],
+      "speakers": []
+    }
+  ],
+  "lettering": "overlay",
+  "node": "cut:event:case-bindings",
+  "registration": "red-frames/v1",
+  "sheet": "cut_event_case-bindings-9597fdf1",
+  "size": [
+    1536,
+    1024
+  ]
+}

@@ -215,18 +215,19 @@ class LegKindTableTest(unittest.TestCase):
 
 
 class FaceCaptionBudgetTest(unittest.TestCase):
-    """(b) The face caption the brief asks for never exceeds what check_script accepts."""
+    """(b) The face caption the brief asks for matches the shared caption limit that check_script accepts."""
 
-    def test_brief_budget_is_capped_at_the_visual_caption_limit(self):
+    def test_brief_budget_uses_the_visual_caption_limit(self):
         from lettering import limits
         from scaffold_script import slot_line
-        cap = limits("en")["caption"]
-        for budget, expected in ((64, cap), (40, 40)):
-            node = {"budget": {"head": 20, "body": budget},
-                    "texts": [{"slot": "body", "needsText": "summary too long", "medium": "caption"}]}
-            line = slot_line(node, "body", "e")
-            self.assertIn('`events["e"].face.cap`', line)
-            self.assertIn(f"at most {expected} code points", line)
+        for lang in ("en", "ko"):
+            cap = limits(lang)["caption"]
+            for budget in (64, 40):
+                node = {"budget": {"head": 20, "body": budget},
+                        "texts": [{"slot": "body", "needsText": "summary too long", "medium": "caption"}]}
+                line = slot_line(node, "body", "e", lang=lang)
+                self.assertIn('`events["e"].face.cap`', line)
+                self.assertIn(f"at most {cap} code points", line)
 
     def test_metro_reference_lists_every_kind(self):
         text = (SKILL / "references" / "metro.md").read_text(encoding="utf-8")

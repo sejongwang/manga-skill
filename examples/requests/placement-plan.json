@@ -41,7 +41,7 @@
     "editorial": null,
     "metro": {
       "repository": "psf/requests",
-      "sha256": "f9e2fb050b00c8118e27c24d89b5204a92a6d4b2f29acad749c1c491639e9510"
+      "sha256": "62192ec37ad633437ca580ed70d26eaed4e6d53a480f3130624f3696b7e4e4fc"
     }
   },
   "nodes": {

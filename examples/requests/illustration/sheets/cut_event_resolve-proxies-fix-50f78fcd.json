@@ -2,81 +2,81 @@
   "cells": [
     {
       "area": [
-        35,
-        813,
-        214,
-        171
+        46,
+        519,
+        318,
+        225
       ],
       "band": [
         "top",
-        0.58
+        0.4822
       ],
       "frame": [
         24,
-        543,
-        236,
-        450
+        264,
+        362,
+        496
       ],
       "guide": [
         24,
-        804,
-        236,
-        189
+        503,
+        362,
+        257
       ],
       "kind": "pic",
       "node": "cut:event:resolve-proxies-fix/beat0",
       "output": [
         24,
-        804,
-        236,
-        189
+        503,
+        362,
+        257
       ],
       "picture": "resolve-proxies-fix/beat0",
       "rect": [
         24,
-        804,
-        236,
-        189
+        503,
+        362,
+        257
       ],
       "speakers": []
     },
     {
       "area": [
-        299,
-        697,
-        668,
-        282
+        473,
+        364,
+        972,
+        370
       ],
       "band": [
         "top",
-        0.31
+        0.1486
       ],
       "frame": [
-        266,
-        543,
-        734,
-        450
+        406,
+        264,
+        1106,
+        496
       ],
       "guide": [
-        266,
-        683,
-        734,
-        310
+        406,
+        338,
+        1106,
+        422
       ],
       "kind": "pic",
       "node": "cut:event:resolve-proxies-fix/beat1",
       "output": [
-        266,
-        683,
-        734,
-        310
+        406,
+        338,
+        1106,
+        422
       ],
       "picture": "resolve-proxies-fix/beat1",
       "rect": [
-        266,
-        683,
-        734,
-        310
+        406,
+        338,
+        1106,
+        422
       ],
       "speakers": []
     }
@@ -86,7 +86,7 @@
   "registration": "red-frames/v1",
   "sheet": "cut_event_resolve-proxies-fix-50f78fcd",
   "size": [
-    1024,
-    1536
+    1536,
+    1024
   ]
 }

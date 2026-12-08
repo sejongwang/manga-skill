@@ -1,4 +1,5 @@
 {
+  "artSheetsSha256": "6a47faf6d381053d73c1f84ab010fb904e25cf1b2f711c8665949cf0588e3508",
   "fullFrameGuides": false,
   "jobs": [
     {
@@ -38,10 +39,18 @@
       "reference": "sheets/cut_event_resolve-proxies-fix-50f78fcd.png"
     }
   ],
+  "layoutFingerprint": {
+    "chooseFramesSha256": "1bd90fa75ff58b5712b8043752f7b445ae8454a703dc86accf9aded9d521de62",
+    "pageMode": "in-place",
+    "planSha256": "a24928d8e84f0fd43b790a573ae0c07a43f68bfa629a8b7964efe01bb0f588bc",
+    "scriptSha256": "b67e07847630264e01dd11a33a0de73f7be440a8ae081b183d5c3af3d422b1f6",
+    "visualScriptSha256": "d704368e0918e920f75526468ecc08a3d5371c72bd3aa4278ebd32521337277f"
+  },
   "lettering": "overlay",
   "parents": [],
   "registration": "red-frames/v1",
   "routes": [],
-  "scriptSha256": "2bdf9a2f8f8f18fba2947e539141400139ce38db115bd172f0c4967bbab3accb",
-  "unframed": []
+  "scriptSha256": "b67e07847630264e01dd11a33a0de73f7be440a8ae081b183d5c3af3d422b1f6",
+  "unframed": [],
+  "visualScriptSha256": "d704368e0918e920f75526468ecc08a3d5371c72bd3aa4278ebd32521337277f"
 }

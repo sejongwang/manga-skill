@@ -1,0 +1,155 @@
+{
+  "cells": [
+    {
+      "area": [
+        68,
+        358,
+        644,
+        132
+      ],
+      "band": [
+        "top",
+        0.55
+      ],
+      "frame": [
+        24,
+        163,
+        732,
+        337
+      ],
+      "guide": [
+        24,
+        348,
+        732,
+        152
+      ],
+      "kind": "pic",
+      "node": "cut:event:case-bindings",
+      "output": [
+        24,
+        348,
+        732,
+        152
+      ],
+      "picture": "case-bindings/face",
+      "rect": [
+        24,
+        348,
+        732,
+        152
+      ],
+      "speakers": []
+    },
+    {
+      "area": [
+        824,
+        358,
+        644,
+        132
+      ],
+      "band": [
+        "top",
+        0.55
+      ],
+      "frame": [
+        780,
+        163,
+        732,
+        337
+      ],
+      "guide": [
+        780,
+        348,
+        732,
+        152
+      ],
+      "kind": "pic",
+      "node": "cut:event:lookahead",
+      "output": [
+        780,
+        348,
+        732,
+        152
+      ],
+      "picture": "lookahead/face",
+      "rect": [
+        780,
+        348,
+        732,
+        152
+      ],
+      "speakers": []
+    },
+    {
+      "area": [
+        83,
+        719,
+        862,
+        132
+      ],
+      "band": [
+        "top",
+        0.55
+      ],
+      "frame": [
+        24,
+        524,
+        980,
+        337
+      ],
+      "guide": [
+        24,
+        709,
+        980,
+        152
+      ],
+      "kind": "pic",
+      "node": "cut:event:default-syntax",
+      "output": [
+        24,
+        709,
+        980,
+        152
+      ],
+      "picture": "default-syntax/face",
+      "rect": [
+        24,
+        709,
+        980,
+        152
+      ],
+      "speakers": []
+    },
+    {
+      "frame": [
+        1028,
+        524,
+        484,
+        337
+      ],
+      "guide": [
+        1028,
+        524,
+        484,
+        337
+      ],
+      "kind": "blank",
+      "node": "cut:link:syntax:stable",
+      "picture": null,
+      "rect": [
+        1028,
+        524,
+        484,
+        337
+      ]
+    }
+  ],
+  "lettering": "overlay",
+  "node": "cut:route:syntax",
+  "registration": "red-frames/v1",
+  "sheet": "cut_route_syntax-63646105",
+  "size": [
+    1536,
+    1024
+  ]
+}

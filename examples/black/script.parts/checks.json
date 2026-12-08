@@ -1,0 +1,256 @@
+{
+  "stages": {
+    "checks": {
+      "props": [
+        {
+          "id": "files",
+          "name": "Project pages",
+          "look": "Three offset rectangles with folded corners.",
+          "states": {
+            "input": "Loose and uneven lines.",
+            "output": "Straight lines with one orange difference tick."
+          }
+        },
+        {
+          "id": "tray",
+          "name": "Test tray",
+          "look": "A square tray with two compartments and a rim.",
+          "states": {
+            "empty": "One open compartment.",
+            "filled": "A single folded page fills each compartment."
+          }
+        },
+        {
+          "id": "stamp",
+          "name": "Release stamp",
+          "look": "A circle above a flat rectangular handle.",
+          "states": {
+            "open": "Hollow circle with an unfilled center.",
+            "tagged": "A filled center dot with a simple border."
+          }
+        },
+        {
+          "id": "press",
+          "name": "Formatter",
+          "look": "A rectangular slot beneath a flat top bar.",
+          "states": {
+            "waiting": "The slot is empty.",
+            "feeding": "One strip projects from the slot."
+          }
+        }
+      ],
+      "cast": []
+    }
+  },
+  "events": {
+    "cross-repo": {
+      "change": "The project impact check now compares the output of two Black revisions.",
+      "face": {
+        "cap": "Tests on real projects show which files a proposed change would reformat.",
+        "pic": "Spread the action left to right across the full width. A single stack of clipped project pages goes through two matching rectangular slots. Their output stacks differ by one orange-edged line.",
+        "facts": [
+          "source:565f9c92",
+          "source:pr-baseline"
+        ],
+        "labels": [],
+        "preferShape": "wide",
+        "visual": {
+          "kind": "comparison",
+          "props": [
+            "files",
+            "press",
+            "tray"
+          ],
+          "accent": "files",
+          "readWithoutCaption": "Two output stacks differ by one highlighted line."
+        }
+      },
+      "beats": [
+        {
+          "kind": "pic",
+          "cap": "The old tool sampled open-source projects.",
+          "pic": "Group the objects around the center, filling both axes. One tray holds a short stack of folded pages as a single formatter feeds into it.",
+          "facts": [
+            "source:old-primer"
+          ],
+          "labels": [],
+          "grade": "medium",
+          "preferShape": "any"
+        },
+        {
+          "kind": "pic",
+          "cap": "The new workflow formats the same projects with two versions of Black.",
+          "pic": "Spread the action left to right across the full width. Identical folded pages fan into two matching formatter slots, each slot feeding a compartment of one comparison tray.",
+          "facts": [
+            "source:565f9c92",
+            "source:pr-baseline"
+          ],
+          "labels": [],
+          "grade": "large",
+          "preferShape": "any"
+        }
+      ],
+      "grade": "medium",
+      "emphasisType": "gyeol"
+    },
+    "regression": {
+      "change": "Previously reported edge cases become a fixture on the built-in test list.",
+      "face": {
+        "cap": "Small tests guard code that changed on a rerun.",
+        "pic": "Spread the action left to right across the full width. One tiny folded page sits apart from the project stack in the test tray, with an orange division between two inked marks.",
+        "facts": [
+          "source:arithmetic-fixture",
+          "source:fixture-registration"
+        ],
+        "labels": [],
+        "preferShape": "any",
+        "visual": {
+          "kind": "structure",
+          "props": [
+            "files",
+            "tray"
+          ],
+          "accent": "files",
+          "readWithoutCaption": "A single page sits in a compartment alongside matched test output."
+        }
+      },
+      "beats": [
+        {
+          "kind": "pic",
+          "cap": "One bug involved two statements on one line.",
+          "pic": "Group the objects around the center, filling both axes. A close-up of a folded specimen card with two short black expressions on one line, parted by a single orange semicolon.",
+          "facts": [
+            "source:arithmetic-fixture"
+          ],
+          "labels": [],
+          "grade": "medium",
+          "preferShape": "any"
+        },
+        {
+          "kind": "pic",
+          "cap": "The test suite keeps that input alongside the expected result.",
+          "pic": "Spread the action left to right across the full width. The test tray holds two specimens. One has both marks on the same line, and the other lays the marks on separate lines.",
+          "facts": [
+            "source:arithmetic-fixture",
+            "source:fixture-registration"
+          ],
+          "labels": [],
+          "grade": "large",
+          "preferShape": "any"
+        }
+      ],
+      "grade": "medium",
+      "emphasisType": "gyeol"
+    },
+    "stable": {
+      "change": "The beta label gives way to a stable tag with a documented style policy.",
+      "face": {
+        "cap": "Those checks accompanied Black’s first release under its stability policy.",
+        "pic": "Spread the action left to right across the full width. A round release stamp with an orange center sits above one clean folded page. A smaller hollow outline to the side marks external results left open.",
+        "facts": [
+          "source:stable-note",
+          "event:stable",
+          "unknown:stable"
+        ],
+        "labels": [],
+        "preferShape": "any",
+        "visual": {
+          "kind": "before-after",
+          "props": [
+            "files",
+            "stamp",
+            "tray"
+          ],
+          "accent": "stamp",
+          "readWithoutCaption": "The filled release stamp and the hollow external marker convey different states."
+        }
+      },
+      "beats": [
+        {
+          "kind": "pic",
+          "cap": "With the same code and options, style stays the same within the year.",
+          "pic": "Spread the action left to right across the full width. Two folded sheets with identical black line arrangements sit inside one broad ring, with the orange release stamp centered above.",
+          "facts": [
+            "event:stable"
+          ],
+          "labels": [],
+          "grade": "medium",
+          "preferShape": "any"
+        },
+        {
+          "kind": "pic",
+          "cap": "The tag records a stable release. The hosted upload remains unverified here.",
+          "pic": "Spread the action left to right across the full width. An orange filled stamp on a tagged folded page sits beside a hollow unstamped circle on a separate page. Both outlines are equally crisp.",
+          "facts": [
+            "source:stable-note",
+            "source:upload-trigger",
+            "unknown:stable"
+          ],
+          "labels": [],
+          "grade": "large",
+          "preferShape": "any"
+        }
+      ],
+      "grade": "large",
+      "emphasisType": "gyeol"
+    }
+  },
+  "covers": {
+    "cut:route:checks": {
+      "route": "checks",
+      "question": "How did the team look for formatting surprises?",
+      "emphasisType": "gyeol",
+      "cap": "Project comparisons and small tests catch different kinds of surprises.",
+      "pic": "Group the objects around the center, filling both axes. A pair of offset project page stacks feeds into a two-compartment test tray, with an orange marker on the one line that differs.",
+      "facts": [
+        "event:cross-repo",
+        "event:regression"
+      ],
+      "labels": [],
+      "grade": "medium",
+      "preferShape": "tall",
+      "visual": {
+        "kind": "structure",
+        "props": [
+          "files",
+          "tray",
+          "press"
+        ],
+        "accent": "files",
+        "readWithoutCaption": "The same folded pages feed two comparison compartments."
+      }
+    }
+  },
+  "texts": {
+    "cut:event:cross-repo#head": {
+      "text": "Compare output",
+      "facts": [
+        "event:cross-repo"
+      ]
+    },
+    "cut:event:regression#head": {
+      "text": "Small regressions",
+      "facts": [
+        "event:regression"
+      ]
+    },
+    "cut:event:stable#head": {
+      "text": "22.1.0",
+      "facts": [
+        "event:stable"
+      ]
+    },
+    "cut:root#head": {
+      "text": "Black 22.1.0",
+      "facts": [
+        "event:stable"
+      ]
+    },
+    "cut:root#body": {
+      "text": "Three threads in Black’s first stable release.",
+      "facts": [
+        "event:stable"
+      ]
+    }
+  }
+}

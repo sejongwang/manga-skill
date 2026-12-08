@@ -1,0 +1,92 @@
+{
+  "cells": [
+    {
+      "area": [
+        46,
+        425,
+        316,
+        410
+      ],
+      "band": [
+        "top",
+        0.3347
+      ],
+      "frame": [
+        24,
+        160,
+        360,
+        704
+      ],
+      "guide": [
+        24,
+        396,
+        360,
+        468
+      ],
+      "kind": "pic",
+      "node": "cut:event:cross-repo/beat0",
+      "output": [
+        24,
+        396,
+        360,
+        468
+      ],
+      "picture": "cross-repo/beat0",
+      "rect": [
+        24,
+        396,
+        360,
+        468
+      ],
+      "speakers": []
+    },
+    {
+      "area": [
+        475,
+        332,
+        970,
+        497
+      ],
+      "band": [
+        "top",
+        0.1947
+      ],
+      "frame": [
+        408,
+        160,
+        1104,
+        704
+      ],
+      "guide": [
+        408,
+        297,
+        1104,
+        567
+      ],
+      "kind": "pic",
+      "node": "cut:event:cross-repo/beat1",
+      "output": [
+        408,
+        297,
+        1104,
+        567
+      ],
+      "picture": "cross-repo/beat1",
+      "rect": [
+        408,
+        297,
+        1104,
+        567
+      ],
+      "speakers": []
+    }
+  ],
+  "lettering": "overlay",
+  "node": "cut:event:cross-repo",
+  "registration": "red-frames/v1",
+  "sheet": "cut_event_cross-repo-01bdd1ef",
+  "size": [
+    1536,
+    1024
+  ]
+}

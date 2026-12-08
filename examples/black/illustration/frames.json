@@ -1,0 +1,3771 @@
+{
+  "layoutFingerprint": {
+    "chooseFramesSha256": "c1750e6c6a79c59234d6c548e967b018b61b4bd40dd94b2534f0809f3f5b0eca",
+    "pageMode": "in-place",
+    "planSha256": "2a8db357de6ced19a245129c72c11e31cfc55f81fe104b37050957a0efd2cccb",
+    "scriptSha256": "151f3f105dbc87d90dd098adb534f99c419da4cf5f579d4a15f42ebc7f4d6b0a",
+    "visualScriptSha256": "v3:93ce156c052198ce22b6a01568fb64fbed7497ecc5857d2835456c6d657effae"
+  },
+  "lettering": "overlay",
+  "nodes": {
+    "cut:event:case-bindings": {
+      "ar": 2.1754,
+      "artAr": 4.834,
+      "box": [
+        0,
+        0,
+        135.7255,
+        62.3922
+      ],
+      "depth": 2,
+      "emphasisType": "gyeol",
+      "frame": "c3(LL)",
+      "gap": 8,
+      "grade": "medium",
+      "how": {
+        "cost": 0.283,
+        "dist": 0,
+        "inferredType": "gyeol",
+        "inversions": 0,
+        "monoOk": true,
+        "nbPen": 0,
+        "pool": 5,
+        "shapePenalty": 0,
+        "source": "inner",
+        "stretch": 0,
+        "ties": 0,
+        "typeMatch": true
+      },
+      "kids": [
+        "cut:event:case-bindings/beat0",
+        "cut:event:case-bindings/beat1"
+      ],
+      "localGap": 2.2156,
+      "marks": [
+        1
+      ],
+      "pageMode": "in-place",
+      "parent": "cut:route:syntax",
+      "preferShape": "wide",
+      "requestedType": "gyeol",
+      "shapeBucket": "wide",
+      "sig": "12",
+      "stage": [
+        490.06,
+        225.28
+      ],
+      "stageBox": [
+        0,
+        0,
+        238.69,
+        109.725
+      ]
+    },
+    "cut:event:case-bindings/beat0": {
+      "ar": 0.5261,
+      "artAr": 1.015,
+      "box": [
+        0,
+        0,
+        32.8235,
+        62.3922
+      ],
+      "depth": 3,
+      "grade": "medium",
+      "kids": [],
+      "pageMode": "in-place",
+      "parent": "cut:event:case-bindings",
+      "preferShape": "any",
+      "requestedType": null,
+      "shapeBucket": "square",
+      "stageBox": [
+        0,
+        0,
+        118.515,
+        225.28
+      ]
+    },
+    "cut:event:case-bindings/beat1": {
+      "ar": 1.6138,
+      "artAr": 2.011,
+      "box": [
+        35.0392,
+        0,
+        100.6863,
+        62.3922
+      ],
+      "depth": 3,
+      "grade": "large",
+      "kids": [],
+      "pageMode": "in-place",
+      "parent": "cut:event:case-bindings",
+      "preferShape": "any",
+      "requestedType": null,
+      "shapeBucket": "wide",
+      "stageBox": [
+        126.515,
+        0,
+        363.545,
+        225.28
+      ]
+    },
+    "cut:event:comma": {
+      "ar": 0.6746,
+      "artAr": 1.133,
+      "box": [
+        0,
+        270.9252,
+        87.0748,
+        129.0748
+      ],
+      "depth": 2,
+      "emphasisType": "gyeol",
+      "frame": "r3(LL)",
+      "gap": 8,
+      "grade": "large",
+      "how": {
+        "cost": 0.473,
+        "dist": 0,
+        "inferredType": "gyeol",
+        "inversions": 0,
+        "monoOk": true,
+        "nbPen": 0,
+        "pool": 5,
+        "shapePenalty": 0,
+        "source": "inner",
+        "stretch": 0,
+        "ties": 0,
+        "typeMatch": true
+      },
+      "kids": [
+        "cut:event:comma/beat0",
+        "cut:event:comma/beat1"
+      ],
+      "localGap": 2.5525,
+      "marks": [
+        1
+      ],
+      "pageMode": "in-place",
+      "parent": "cut:route:style",
+      "preferShape": "any",
+      "requestedType": "gyeol",
+      "shapeBucket": "square",
+      "sig": "12",
+      "stage": [
+        272.9,
+        404.54
+      ],
+      "stageBox": [
+        0,
+        236.595,
+        154.2133,
+        228.595
+      ]
+    },
+    "cut:event:comma/beat0": {
+      "ar": 2.8096,
+      "artAr": 6.243,
+      "box": [
+        0,
+        270.9252,
+        87.0748,
+        30.9924
+      ],
+      "depth": 3,
+      "grade": "medium",
+      "kids": [],
+      "pageMode": "in-place",
+      "parent": "cut:event:comma",
+      "preferShape": "any",
+      "requestedType": null,
+      "shapeBucket": "wide",
+      "stageBox": [
+        0,
+        0,
+        272.9,
+        97.135
+      ]
+    },
+    "cut:event:comma/beat1": {
+      "ar": 0.9115,
+      "artAr": 1.142,
+      "box": [
+        0,
+        304.4702,
+        87.0748,
+        95.5298
+      ],
+      "depth": 3,
+      "grade": "large",
+      "kids": [],
+      "pageMode": "in-place",
+      "parent": "cut:event:comma",
+      "preferShape": "any",
+      "requestedType": null,
+      "shapeBucket": "square",
+      "stageBox": [
+        0,
+        105.135,
+        272.9,
+        299.405
+      ]
+    },
+    "cut:event:cross-repo": {
+      "ar": 2.1133,
+      "artAr": 4.581,
+      "box": [
+        142,
+        137.3333,
+        134,
+        63.4081
+      ],
+      "depth": 2,
+      "emphasisType": "gyeol",
+      "frame": "c3(LL)",
+      "gap": 8,
+      "grade": "medium",
+      "how": {
+        "cost": 0.372,
+        "dist": 0,
+        "inferredType": "gyeol",
+        "inversions": 0,
+        "monoOk": true,
+        "nbPen": 0,
+        "pool": 5,
+        "shapePenalty": 0,
+        "source": "inner",
+        "stretch": 0,
+        "ties": 0,
+        "typeMatch": true
+      },
+      "kids": [
+        "cut:event:cross-repo/beat0",
+        "cut:event:cross-repo/beat1"
+      ],
+      "localGap": 2.2194,
+      "marks": [
+        1
+      ],
+      "pageMode": "in-place",
+      "parent": "cut:route:checks",
+      "preferShape": "wide",
+      "requestedType": "gyeol",
+      "shapeBucket": "wide",
+      "sig": "12",
+      "stage": [
+        483.02,
+        228.56
+      ],
+      "stageBox": [
+        0,
+        0,
+        237.32,
+        112.2975
+      ]
+    },
+    "cut:event:cross-repo/beat0": {
+      "ar": 0.5108,
+      "artAr": 0.768,
+      "box": [
+        142,
+        137.3333,
+        32.3903,
+        63.4081
+      ],
+      "depth": 3,
+      "grade": "medium",
+      "kids": [],
+      "pageMode": "in-place",
+      "parent": "cut:event:cross-repo",
+      "preferShape": "any",
+      "requestedType": null,
+      "shapeBucket": "square",
+      "stageBox": [
+        0,
+        0,
+        116.755,
+        228.56
+      ]
+    },
+    "cut:event:cross-repo/beat1": {
+      "ar": 1.5675,
+      "artAr": 1.946,
+      "box": [
+        176.6097,
+        137.3333,
+        99.3903,
+        63.4081
+      ],
+      "depth": 3,
+      "grade": "large",
+      "kids": [],
+      "pageMode": "in-place",
+      "parent": "cut:event:cross-repo",
+      "preferShape": "any",
+      "requestedType": null,
+      "shapeBucket": "wide",
+      "stageBox": [
+        124.755,
+        0,
+        358.265,
+        228.56
+      ]
+    },
+    "cut:event:default-syntax": {
+      "ar": 2.9126,
+      "artAr": 6.472,
+      "box": [
+        0,
+        66.9411,
+        181.7255,
+        62.3922
+      ],
+      "depth": 2,
+      "emphasisType": "gyeol",
+      "frame": "c3(LL)",
+      "gap": 8,
+      "grade": "large",
+      "how": {
+        "cost": 0.15,
+        "dist": 0,
+        "inferredType": "gyeol",
+        "inversions": 0,
+        "monoOk": true,
+        "nbPen": 0,
+        "pool": 5,
+        "shapePenalty": 0,
+        "source": "inner",
+        "stretch": 0,
+        "ties": 0,
+        "typeMatch": true
+      },
+      "kids": [
+        "cut:event:default-syntax/beat0",
+        "cut:event:default-syntax/fallback"
+      ],
+      "localGap": 2.5638,
+      "marks": [
+        1
+      ],
+      "pageMode": "in-place",
+      "parent": "cut:route:syntax",
+      "preferShape": "wide",
+      "requestedType": "gyeol",
+      "shapeBucket": "wide",
+      "sig": "12",
+      "stage": [
+        567.06,
+        194.69
+      ],
+      "stageBox": [
+        0,
+        117.725,
+        319.5867,
+        109.725
+      ]
+    },
+    "cut:event:default-syntax/beat0": {
+      "ar": 0.7076,
+      "artAr": 1.027,
+      "box": [
+        0,
+        66.9411,
+        44.1495,
+        62.3922
+      ],
+      "depth": 3,
+      "grade": "medium",
+      "kids": [],
+      "pageMode": "in-place",
+      "parent": "cut:event:default-syntax",
+      "preferShape": "any",
+      "requestedType": null,
+      "shapeBucket": "square",
+      "stageBox": [
+        0,
+        0,
+        137.765,
+        194.69
+      ]
+    },
+    "cut:event:default-syntax/fallback": {
+      "ar": 2.1639,
+      "artAr": 2.805,
+      "box": [
+        46.7133,
+        66.9411,
+        135.0122,
+        62.3922
+      ],
+      "depth": 3,
+      "emphasisType": "gyeol",
+      "frame": "c3(LL)",
+      "gap": 8,
+      "grade": "large",
+      "how": {
+        "cost": 0.299,
+        "dist": 0,
+        "inferredType": "gyeol",
+        "inversions": 0,
+        "monoOk": true,
+        "nbPen": 0,
+        "pool": 5,
+        "shapePenalty": 0,
+        "source": "inner",
+        "stretch": 0,
+        "ties": 0,
+        "typeMatch": true
+      },
+      "kids": [
+        "cut:event:default-syntax/fallback/beat0",
+        "cut:event:default-syntax/fallback/beat1"
+      ],
+      "localGap": 2.2098,
+      "marks": [
+        1
+      ],
+      "pageMode": "in-place",
+      "parent": "cut:event:default-syntax",
+      "preferShape": "any",
+      "requestedType": "gyeol",
+      "shapeBucket": "wide",
+      "sig": "12",
+      "stage": [
+        488.77,
+        225.87
+      ],
+      "stageBox": [
+        145.765,
+        0,
+        421.295,
+        194.69
+      ]
+    },
+    "cut:event:default-syntax/fallback/beat0": {
+      "ar": 0.5233,
+      "artAr": 0.886,
+      "box": [
+        46.7133,
+        66.9411,
+        32.6481,
+        62.3922
+      ],
+      "depth": 4,
+      "grade": "medium",
+      "kids": [],
+      "pageMode": "in-place",
+      "parent": "cut:event:default-syntax/fallback",
+      "preferShape": "any",
+      "requestedType": null,
+      "shapeBucket": "square",
+      "stageBox": [
+        0,
+        0,
+        118.1925,
+        225.87
+      ]
+    },
+    "cut:event:default-syntax/fallback/beat1": {
+      "ar": 1.6052,
+      "artAr": 1.999,
+      "box": [
+        81.5713,
+        66.9411,
+        100.1542,
+        62.3922
+      ],
+      "depth": 4,
+      "grade": "large",
+      "kids": [],
+      "pageMode": "in-place",
+      "parent": "cut:event:default-syntax/fallback",
+      "preferShape": "any",
+      "requestedType": null,
+      "shapeBucket": "wide",
+      "stageBox": [
+        126.1925,
+        0,
+        362.5775,
+        225.87
+      ]
+    },
+    "cut:event:lookahead": {
+      "ar": 2.1754,
+      "artAr": 4.834,
+      "box": [
+        140.2745,
+        0,
+        135.7255,
+        62.3922
+      ],
+      "depth": 2,
+      "emphasisType": "gyeol",
+      "frame": "c3(LL)",
+      "gap": 8,
+      "grade": "medium",
+      "how": {
+        "cost": 0.283,
+        "dist": 0,
+        "inferredType": "gyeol",
+        "inversions": 0,
+        "monoOk": true,
+        "nbPen": 0,
+        "pool": 5,
+        "shapePenalty": 0,
+        "source": "inner",
+        "stretch": 0,
+        "ties": 0,
+        "typeMatch": true
+      },
+      "kids": [
+        "cut:event:lookahead/beat0",
+        "cut:event:lookahead/beat1"
+      ],
+      "localGap": 2.2156,
+      "marks": [
+        1
+      ],
+      "pageMode": "in-place",
+      "parent": "cut:route:syntax",
+      "preferShape": "wide",
+      "requestedType": "gyeol",
+      "shapeBucket": "wide",
+      "sig": "12",
+      "stage": [
+        490.06,
+        225.28
+      ],
+      "stageBox": [
+        246.69,
+        0,
+        238.69,
+        109.725
+      ]
+    },
+    "cut:event:lookahead/beat0": {
+      "ar": 0.5261,
+      "artAr": 0.719,
+      "box": [
+        140.2745,
+        0,
+        32.8235,
+        62.3922
+      ],
+      "depth": 3,
+      "grade": "medium",
+      "kids": [],
+      "pageMode": "in-place",
+      "parent": "cut:event:lookahead",
+      "preferShape": "any",
+      "requestedType": null,
+      "shapeBucket": "square",
+      "stageBox": [
+        0,
+        0,
+        118.515,
+        225.28
+      ]
+    },
+    "cut:event:lookahead/beat1": {
+      "ar": 1.6138,
+      "artAr": 2.011,
+      "box": [
+        175.3137,
+        0,
+        100.6863,
+        62.3922
+      ],
+      "depth": 3,
+      "grade": "large",
+      "kids": [],
+      "pageMode": "in-place",
+      "parent": "cut:event:lookahead",
+      "preferShape": "any",
+      "requestedType": null,
+      "shapeBucket": "wide",
+      "stageBox": [
+        126.515,
+        0,
+        363.545,
+        225.28
+      ]
+    },
+    "cut:event:preview": {
+      "ar": 2.1133,
+      "artAr": 4.696,
+      "box": [
+        0,
+        137.3333,
+        134,
+        63.4081
+      ],
+      "depth": 2,
+      "emphasisType": "gyeol",
+      "frame": "c3(LL)",
+      "gap": 8,
+      "grade": "medium",
+      "how": {
+        "cost": 0.372,
+        "dist": 0,
+        "inferredType": "gyeol",
+        "inversions": 0,
+        "monoOk": true,
+        "nbPen": 0,
+        "pool": 5,
+        "shapePenalty": 0,
+        "source": "inner",
+        "stretch": 0,
+        "ties": 0,
+        "typeMatch": true
+      },
+      "kids": [
+        "cut:event:preview/beat0",
+        "cut:event:preview/beat1"
+      ],
+      "localGap": 2.2194,
+      "marks": [
+        1
+      ],
+      "pageMode": "in-place",
+      "parent": "cut:route:style",
+      "preferShape": "wide",
+      "requestedType": "gyeol",
+      "shapeBucket": "wide",
+      "sig": "12",
+      "stage": [
+        483.02,
+        228.56
+      ],
+      "stageBox": [
+        0,
+        0,
+        237.32,
+        112.2975
+      ]
+    },
+    "cut:event:preview/beat0": {
+      "ar": 0.5108,
+      "artAr": 0.972,
+      "box": [
+        0,
+        137.3333,
+        32.3903,
+        63.4081
+      ],
+      "depth": 3,
+      "grade": "medium",
+      "kids": [],
+      "pageMode": "in-place",
+      "parent": "cut:event:preview",
+      "preferShape": "any",
+      "requestedType": null,
+      "shapeBucket": "square",
+      "stageBox": [
+        0,
+        0,
+        116.755,
+        228.56
+      ]
+    },
+    "cut:event:preview/beat1": {
+      "ar": 1.5675,
+      "artAr": 1.946,
+      "box": [
+        34.6097,
+        137.3333,
+        99.3903,
+        63.4081
+      ],
+      "depth": 3,
+      "grade": "large",
+      "kids": [],
+      "pageMode": "in-place",
+      "parent": "cut:event:preview",
+      "preferShape": "any",
+      "requestedType": null,
+      "shapeBucket": "wide",
+      "stageBox": [
+        124.755,
+        0,
+        358.265,
+        228.56
+      ]
+    },
+    "cut:event:regression": {
+      "ar": 2.1914,
+      "artAr": 4.87,
+      "box": [
+        142,
+        205.2586,
+        134,
+        61.1495
+      ],
+      "depth": 2,
+      "emphasisType": "gyeol",
+      "frame": "c3(LL)",
+      "gap": 8,
+      "grade": "medium",
+      "how": {
+        "cost": 0.261,
+        "dist": 0,
+        "inferredType": "gyeol",
+        "inversions": 0,
+        "monoOk": true,
+        "nbPen": 0,
+        "pool": 5,
+        "shapePenalty": 0,
+        "source": "inner",
+        "stretch": 0,
+        "ties": 0,
+        "typeMatch": true
+      },
+      "kids": [
+        "cut:event:regression/beat0",
+        "cut:event:regression/beat1"
+      ],
+      "localGap": 2.1795,
+      "marks": [
+        1
+      ],
+      "pageMode": "in-place",
+      "parent": "cut:route:checks",
+      "preferShape": "any",
+      "requestedType": "gyeol",
+      "shapeBucket": "wide",
+      "sig": "12",
+      "stage": [
+        491.86,
+        224.45
+      ],
+      "stageBox": [
+        0,
+        120.2975,
+        237.32,
+        108.2975
+      ]
+    },
+    "cut:event:regression/beat0": {
+      "ar": 0.53,
+      "artAr": 0.804,
+      "box": [
+        142,
+        205.2586,
+        32.4103,
+        61.1495
+      ],
+      "depth": 3,
+      "grade": "medium",
+      "kids": [],
+      "pageMode": "in-place",
+      "parent": "cut:event:regression",
+      "preferShape": "any",
+      "requestedType": null,
+      "shapeBucket": "square",
+      "stageBox": [
+        0,
+        0,
+        118.965,
+        224.45
+      ]
+    },
+    "cut:event:regression/beat1": {
+      "ar": 1.6257,
+      "artAr": 2.028,
+      "box": [
+        176.5897,
+        205.2586,
+        99.4103,
+        61.1495
+      ],
+      "depth": 3,
+      "grade": "large",
+      "kids": [],
+      "pageMode": "in-place",
+      "parent": "cut:event:regression",
+      "preferShape": "any",
+      "requestedType": null,
+      "shapeBucket": "wide",
+      "stageBox": [
+        126.965,
+        0,
+        364.895,
+        224.45
+      ]
+    },
+    "cut:event:stable": {
+      "ar": 1.0382,
+      "artAr": 1.56,
+      "box": [
+        142,
+        270.9252,
+        134,
+        129.0748
+      ],
+      "depth": 2,
+      "emphasisType": "gyeol",
+      "frame": "r1(LL)",
+      "gap": 8,
+      "grade": "large",
+      "how": {
+        "cost": 0.894,
+        "dist": 1,
+        "inferredType": "gyeol",
+        "inversions": 0,
+        "monoOk": true,
+        "nbPen": 0,
+        "pool": 6,
+        "shapePenalty": 0,
+        "source": "inner+stretched",
+        "stretch": 0.062,
+        "ties": 0,
+        "typeMatch": true
+      },
+      "kids": [
+        "cut:event:stable/beat0",
+        "cut:event:stable/beat1"
+      ],
+      "localGap": 3.1665,
+      "marks": [
+        1
+      ],
+      "pageMode": "in-place",
+      "parent": "cut:route:checks",
+      "preferShape": "any",
+      "requestedType": "gyeol",
+      "shapeBucket": "wide",
+      "sig": "22",
+      "stage": [
+        338.54,
+        326.1
+      ],
+      "stageBox": [
+        0,
+        236.595,
+        237.32,
+        228.595
+      ]
+    },
+    "cut:event:stable/beat0": {
+      "ar": 3.2335,
+      "artAr": 5.623,
+      "box": [
+        142,
+        270.9252,
+        134,
+        41.4417
+      ],
+      "depth": 3,
+      "grade": "medium",
+      "kids": [],
+      "pageMode": "in-place",
+      "parent": "cut:event:stable",
+      "preferShape": "any",
+      "requestedType": null,
+      "shapeBucket": "wide",
+      "stageBox": [
+        0,
+        0,
+        338.54,
+        104.7
+      ]
+    },
+    "cut:event:stable/beat1": {
+      "ar": 1.5864,
+      "artAr": 2.004,
+      "box": [
+        142,
+        315.5334,
+        134,
+        84.4666
+      ],
+      "depth": 3,
+      "grade": "large",
+      "kids": [],
+      "pageMode": "in-place",
+      "parent": "cut:event:stable",
+      "preferShape": "any",
+      "requestedType": null,
+      "shapeBucket": "wide",
+      "stageBox": [
+        0,
+        112.7,
+        338.54,
+        213.4
+      ]
+    },
+    "cut:event:two-pass": {
+      "ar": 2.1914,
+      "artAr": 4.87,
+      "box": [
+        0,
+        205.2586,
+        134,
+        61.1495
+      ],
+      "depth": 2,
+      "emphasisType": "gyeol",
+      "frame": "c3(LL)",
+      "gap": 8,
+      "grade": "medium",
+      "how": {
+        "cost": 0.261,
+        "dist": 0,
+        "inferredType": "gyeol",
+        "inversions": 0,
+        "monoOk": true,
+        "nbPen": 0,
+        "pool": 5,
+        "shapePenalty": 0,
+        "source": "inner",
+        "stretch": 0,
+        "ties": 0,
+        "typeMatch": true
+      },
+      "kids": [
+        "cut:event:two-pass/beat0",
+        "cut:event:two-pass/return"
+      ],
+      "localGap": 2.1795,
+      "marks": [
+        1
+      ],
+      "pageMode": "in-place",
+      "parent": "cut:route:style",
+      "preferShape": "any",
+      "requestedType": "gyeol",
+      "shapeBucket": "wide",
+      "sig": "12",
+      "stage": [
+        491.86,
+        224.45
+      ],
+      "stageBox": [
+        0,
+        120.2975,
+        237.32,
+        108.2975
+      ]
+    },
+    "cut:event:two-pass/beat0": {
+      "ar": 0.53,
+      "artAr": 0.804,
+      "box": [
+        0,
+        205.2586,
+        32.4103,
+        61.1495
+      ],
+      "depth": 3,
+      "grade": "medium",
+      "kids": [],
+      "pageMode": "in-place",
+      "parent": "cut:event:two-pass",
+      "preferShape": "any",
+      "requestedType": null,
+      "shapeBucket": "square",
+      "stageBox": [
+        0,
+        0,
+        118.965,
+        224.45
+      ]
+    },
+    "cut:event:two-pass/return": {
+      "ar": 1.6257,
+      "artAr": 2.028,
+      "box": [
+        34.5897,
+        205.2586,
+        99.4103,
+        61.1495
+      ],
+      "depth": 3,
+      "emphasisType": "gyeol",
+      "frame": "c1(LL)",
+      "gap": 8,
+      "grade": "large",
+      "how": {
+        "cost": 0.281,
+        "dist": 1,
+        "inferredType": "gyeol",
+        "inversions": 0,
+        "monoOk": true,
+        "nbPen": 0,
+        "pool": 3,
+        "shapePenalty": 0,
+        "source": "inner",
+        "stretch": 0,
+        "ties": 0,
+        "typeMatch": true
+      },
+      "kids": [
+        "cut:event:two-pass/return/beat0",
+        "cut:event:two-pass/return/beat1"
+      ],
+      "localGap": 1.8772,
+      "marks": [
+        1
+      ],
+      "pageMode": "in-place",
+      "parent": "cut:event:two-pass",
+      "preferShape": "any",
+      "requestedType": "gyeol",
+      "shapeBucket": "wide",
+      "sig": "22",
+      "stage": [
+        423.65,
+        260.59
+      ],
+      "stageBox": [
+        126.965,
+        0,
+        364.895,
+        224.45
+      ]
+    },
+    "cut:event:two-pass/return/beat0": {
+      "ar": 0.5265,
+      "artAr": 0.816,
+      "box": [
+        34.5897,
+        205.2586,
+        32.1982,
+        61.1495
+      ],
+      "depth": 4,
+      "grade": "medium",
+      "kids": [],
+      "pageMode": "in-place",
+      "parent": "cut:event:two-pass/return",
+      "preferShape": "any",
+      "requestedType": null,
+      "shapeBucket": "square",
+      "stageBox": [
+        0,
+        0,
+        137.2167,
+        260.59
+      ]
+    },
+    "cut:event:two-pass/return/beat1": {
+      "ar": 1.0684,
+      "artAr": 1.289,
+      "box": [
+        68.6651,
+        205.2586,
+        65.3349,
+        61.1495
+      ],
+      "depth": 4,
+      "grade": "large",
+      "kids": [],
+      "pageMode": "in-place",
+      "parent": "cut:event:two-pass/return",
+      "preferShape": "any",
+      "requestedType": null,
+      "shapeBucket": "square",
+      "stageBox": [
+        145.2167,
+        0,
+        278.4333,
+        260.59
+      ]
+    },
+    "cut:link:style:stable": {
+      "ar": 0.3286,
+      "artAr": 0.382,
+      "box": [
+        91.5919,
+        270.9252,
+        42.4081,
+        129.0748
+      ],
+      "depth": 2,
+      "grade": "small",
+      "kids": [],
+      "pageMode": "in-place",
+      "parent": "cut:route:style",
+      "preferShape": "any",
+      "requestedType": null,
+      "shapeBucket": "tall",
+      "stageBox": [
+        162.2133,
+        236.595,
+        75.1067,
+        228.595
+      ]
+    },
+    "cut:link:syntax:stable": {
+      "ar": 1.4381,
+      "artAr": 1.943,
+      "box": [
+        186.2745,
+        66.9411,
+        89.7255,
+        62.3922
+      ],
+      "depth": 2,
+      "grade": "small",
+      "kids": [],
+      "pageMode": "in-place",
+      "parent": "cut:route:syntax",
+      "preferShape": "any",
+      "requestedType": null,
+      "shapeBucket": "wide",
+      "stageBox": [
+        327.5867,
+        117.725,
+        157.7933,
+        109.725
+      ]
+    },
+    "cut:root": {
+      "ar": 0.69,
+      "artAr": 0.813,
+      "box": [
+        0,
+        0,
+        276,
+        400
+      ],
+      "depth": 0,
+      "emphasisType": "flat",
+      "frame": "r1(Lc0(LL))",
+      "gap": 8,
+      "grade": "large",
+      "how": {
+        "cost": 0.601,
+        "dist": 0,
+        "inferredType": "flat",
+        "inversions": 0,
+        "monoOk": true,
+        "nbPen": 0,
+        "pool": 34,
+        "shapePenalty": 2.189,
+        "source": "inner",
+        "stretch": 0,
+        "ties": 0,
+        "typeMatch": null
+      },
+      "kids": [
+        "cut:route:syntax",
+        "cut:route:style",
+        "cut:route:checks"
+      ],
+      "localGap": 8,
+      "marks": [],
+      "pageMode": "in-place",
+      "parent": null,
+      "preferShape": "any",
+      "requestedType": null,
+      "shapeBucket": "square",
+      "sig": "222",
+      "stage": [
+        276,
+        400
+      ],
+      "stageBox": [
+        0,
+        0,
+        276,
+        400
+      ]
+    },
+    "cut:route:checks": {
+      "ar": 0.5102,
+      "artAr": 0.97,
+      "box": [
+        142,
+        137.3333,
+        134,
+        262.6667
+      ],
+      "depth": 1,
+      "emphasisType": "gyeol",
+      "frame": "r7(LLL)",
+      "gap": 8,
+      "grade": "medium",
+      "how": {
+        "cost": 0,
+        "dist": 0,
+        "inferredType": "gyeol",
+        "inversions": 0,
+        "monoOk": true,
+        "nbPen": 0,
+        "pool": 22,
+        "shapePenalty": 0,
+        "source": "inner",
+        "stretch": 0,
+        "ties": 0,
+        "typeMatch": true
+      },
+      "kids": [
+        "cut:event:cross-repo",
+        "cut:event:regression",
+        "cut:event:stable"
+      ],
+      "localGap": 4.5171,
+      "marks": [
+        2
+      ],
+      "pageMode": "in-place",
+      "parent": "cut:root",
+      "preferShape": "tall",
+      "requestedType": "gyeol",
+      "shapeBucket": "square",
+      "sig": "112",
+      "stage": [
+        237.32,
+        465.19
+      ],
+      "stageBox": [
+        142,
+        137.3333,
+        134,
+        262.6667
+      ]
+    },
+    "cut:route:style": {
+      "ar": 0.5102,
+      "artAr": 0.788,
+      "box": [
+        0,
+        137.3333,
+        134,
+        262.6667
+      ],
+      "depth": 1,
+      "emphasisType": "jeon",
+      "frame": "r7(LLc2(LL))",
+      "gap": 8,
+      "grade": "medium",
+      "how": {
+        "cost": 1.696,
+        "dist": 3,
+        "inferredType": "jeon",
+        "inversions": 0,
+        "monoOk": true,
+        "nbPen": 0,
+        "pool": 138,
+        "shapePenalty": 0,
+        "source": "inner+stretched",
+        "stretch": 0.279,
+        "ties": 0,
+        "typeMatch": true
+      },
+      "kids": [
+        "cut:event:preview",
+        "cut:event:two-pass",
+        "cut:event:comma",
+        "cut:link:style:stable"
+      ],
+      "localGap": 4.5171,
+      "marks": [
+        2
+      ],
+      "pageMode": "in-place",
+      "parent": "cut:root",
+      "preferShape": "tall",
+      "requestedType": "jeon",
+      "shapeBucket": "square",
+      "sig": "1121",
+      "stage": [
+        237.32,
+        465.19
+      ],
+      "stageBox": [
+        0,
+        137.3333,
+        134,
+        262.6667
+      ]
+    },
+    "cut:route:syntax": {
+      "ar": 2.134,
+      "artAr": 4.01,
+      "box": [
+        0,
+        0,
+        276,
+        129.3333
+      ],
+      "depth": 1,
+      "emphasisType": "jeon",
+      "frame": "r0(c0(LL)c2(LL))",
+      "gap": 8,
+      "grade": "medium",
+      "how": {
+        "cost": 1.681,
+        "dist": 3,
+        "inferredType": "jeon",
+        "inversions": 0,
+        "monoOk": true,
+        "nbPen": 0.8,
+        "pool": 107,
+        "shapePenalty": 0,
+        "source": "inner",
+        "stretch": 0,
+        "ties": 0,
+        "typeMatch": true
+      },
+      "kids": [
+        "cut:event:case-bindings",
+        "cut:event:lookahead",
+        "cut:event:default-syntax",
+        "cut:link:syntax:stable"
+      ],
+      "localGap": 4.549,
+      "marks": [
+        2
+      ],
+      "pageMode": "in-place",
+      "parent": "cut:root",
+      "preferShape": "tall",
+      "requestedType": "jeon",
+      "shapeBucket": "wide",
+      "sig": "1121",
+      "stage": [
+        485.38,
+        227.45
+      ],
+      "stageBox": [
+        0,
+        0,
+        276,
+        129.3333
+      ]
+    }
+  },
+  "page": {
+    "h": 400,
+    "w": 276
+  },
+  "pageMode": "in-place",
+  "panels": {
+    "cut:event:case-bindings": {
+      "asset": "case-bindings/face",
+      "caption": "A Python pattern checks a value and can give it a name.",
+      "details": {
+        "cards": [
+          {
+            "assets": [],
+            "excerpt": "/sources/1c6b3a3a/excerpt",
+            "facts": [
+              "source:1c6b3a3a"
+            ],
+            "id": "card:1c6b3a3a",
+            "locator": "1c6b3a3a6fbc50b651d4ac34247903041d3f6329",
+            "source": "1c6b3a3a",
+            "url": "https://github.com/psf/black/commit/1c6b3a3a6fbc50b651d4ac34247903041d3f6329"
+          },
+          {
+            "assets": [],
+            "excerpt": "/sources/3fafd806/excerpt",
+            "facts": [
+              "source:3fafd806"
+            ],
+            "id": "card:3fafd806",
+            "locator": "3fafd806b30cbff5788525f050a635639d97b11c",
+            "source": "3fafd806",
+            "url": "https://github.com/psf/black/commit/3fafd806b30cbff5788525f050a635639d97b11c"
+          },
+          {
+            "assets": [],
+            "excerpt": "/sources/e64949ee/excerpt",
+            "facts": [
+              "source:e64949ee"
+            ],
+            "id": "card:e64949ee",
+            "locator": "e64949ee69e2a7e7f1d96331f50e801c0979a866",
+            "source": "e64949ee",
+            "url": "https://github.com/psf/black/commit/e64949ee69e2a7e7f1d96331f50e801c0979a866"
+          },
+          {
+            "assets": [],
+            "excerpt": "/sources/mapping-case/excerpt",
+            "facts": [
+              "source:mapping-case"
+            ],
+            "id": "card:mapping-case",
+            "locator": "1c6b3a3a6fbc50b651d4ac34247903041d3f6329:tests/data/pattern_matching_extras.py#L89-L89",
+            "source": "mapping-case",
+            "url": "https://github.com/psf/black/blob/1c6b3a3a6fbc50b651d4ac34247903041d3f6329/tests/data/pattern_matching_extras.py#L89-L89"
+          },
+          {
+            "assets": [],
+            "excerpt": "/sources/call-case/excerpt",
+            "facts": [
+              "source:call-case"
+            ],
+            "id": "card:call-case",
+            "locator": "e64949ee69e2a7e7f1d96331f50e801c0979a866:tests/data/pattern_matching_extras.py#L109-L109",
+            "source": "call-case",
+            "url": "https://github.com/psf/black/blob/e64949ee69e2a7e7f1d96331f50e801c0979a866/tests/data/pattern_matching_extras.py#L109-L109"
+          }
+        ],
+        "unknown": null
+      },
+      "dialogue": [],
+      "emphasisType": "gyeol",
+      "grade": "medium",
+      "head": "Pattern names",
+      "kind": "pic",
+      "labels": [],
+      "legs": [
+        {
+          "evidence": [
+            "mapping-case",
+            "dummy-stack"
+          ],
+          "from": "case-bindings",
+          "kind": "same_surface",
+          "to": "lookahead"
+        }
+      ],
+      "letters": [
+        null,
+        "A Python pattern checks a value and can give it a name."
+      ],
+      "marks": [],
+      "preferShape": "wide",
+      "question": "How did a value in a mapping pattern get a name?",
+      "route": "syntax",
+      "routeQuestion": "How did Black learn to read Python 3.10 patterns?",
+      "tag": null
+    },
+    "cut:event:case-bindings/beat0": {
+      "asset": "case-bindings/beat0",
+      "caption": null,
+      "dialogue": [
+        {
+          "facts": [
+            "source:mapping-case"
+          ],
+          "say": "Why give the match a name?",
+          "who": "A"
+        },
+        {
+          "facts": [
+            "source:mapping-case"
+          ],
+          "say": "So the case can use the value it found.",
+          "who": "B"
+        }
+      ],
+      "facts": [
+        "source:mapping-case"
+      ],
+      "grade": "medium",
+      "kind": "talk",
+      "labels": [],
+      "legs": [
+        {
+          "evidence": [
+            "mapping-case",
+            "dummy-stack"
+          ],
+          "from": "case-bindings",
+          "kind": "same_surface",
+          "to": "lookahead"
+        }
+      ],
+      "letters": [
+        null,
+        null,
+        "Why give the match a name?",
+        "So the case can use the value it found."
+      ],
+      "marks": [],
+      "preferShape": "any",
+      "route": "syntax",
+      "routeQuestion": "How did Black learn to read Python 3.10 patterns?",
+      "tag": null,
+      "text": null,
+      "why": null
+    },
+    "cut:event:case-bindings/beat1": {
+      "asset": "case-bindings/beat1",
+      "caption": "Black learned to read the capture inside the mapping.",
+      "dialogue": [],
+      "facts": [
+        "source:mapping-case"
+      ],
+      "grade": "large",
+      "kind": "pic",
+      "labels": [],
+      "legs": [
+        {
+          "evidence": [
+            "mapping-case",
+            "dummy-stack"
+          ],
+          "from": "case-bindings",
+          "kind": "same_surface",
+          "to": "lookahead"
+        }
+      ],
+      "letters": [
+        null,
+        "Black learned to read the capture inside the mapping."
+      ],
+      "marks": [],
+      "preferShape": "any",
+      "route": "syntax",
+      "routeQuestion": "How did Black learn to read Python 3.10 patterns?",
+      "tag": null,
+      "text": null,
+      "why": null
+    },
+    "cut:event:comma": {
+      "asset": "comma/face",
+      "caption": "The fix kept brackets around some comma splits.",
+      "details": {
+        "cards": [
+          {
+            "assets": [],
+            "excerpt": "/sources/a24e1f79/excerpt",
+            "facts": [
+              "source:a24e1f79"
+            ],
+            "id": "card:a24e1f79",
+            "locator": "a24e1f795975350f7b1d8898d831916a9f6dbc6a",
+            "source": "a24e1f79",
+            "url": "https://github.com/psf/black/commit/a24e1f795975350f7b1d8898d831916a9f6dbc6a"
+          },
+          {
+            "assets": [],
+            "excerpt": "/sources/95e77cb5/excerpt",
+            "facts": [
+              "source:95e77cb5"
+            ],
+            "id": "card:95e77cb5",
+            "locator": "95e77cb5590a1499d3aa4cf7fe60481347191c35",
+            "source": "95e77cb5",
+            "url": "https://github.com/psf/black/commit/95e77cb5590a1499d3aa4cf7fe60481347191c35"
+          },
+          {
+            "assets": [],
+            "excerpt": "/sources/comma-fixture/excerpt",
+            "facts": [
+              "source:comma-fixture"
+            ],
+            "id": "card:comma-fixture",
+            "locator": "a24e1f795975350f7b1d8898d831916a9f6dbc6a:tests/data/trailing_comma_optional_parens1.py#L8-L8",
+            "source": "comma-fixture",
+            "url": "https://github.com/psf/black/blob/a24e1f795975350f7b1d8898d831916a9f6dbc6a/tests/data/trailing_comma_optional_parens1.py#L8-L8"
+          }
+        ],
+        "unknown": "The fixture and implementation are present at the tag. This audit did not run the historical Black test suite."
+      },
+      "dialogue": [],
+      "emphasisType": "gyeol",
+      "grade": "large",
+      "head": "Trailing comma",
+      "kind": "pic",
+      "labels": [],
+      "legs": [
+        {
+          "evidence": [
+            "32dd9ecb",
+            "a24e1f79"
+          ],
+          "from": "two-pass",
+          "kind": "fixes",
+          "to": "comma"
+        },
+        {
+          "evidence": [
+            "a24e1f79",
+            "stable-note"
+          ],
+          "from": "comma",
+          "kind": "published_in",
+          "to": "stable"
+        }
+      ],
+      "letters": [
+        "3 days later:",
+        "The fix kept brackets around some comma splits."
+      ],
+      "marks": [],
+      "preferShape": "any",
+      "question": "How could one comma make a second run change the output?",
+      "route": "style",
+      "routeQuestion": "Where could Black change its formatting safely?",
+      "tag": "3 days later:"
+    },
+    "cut:event:comma/beat0": {
+      "asset": "comma/beat0",
+      "caption": "A comma added on the first pass could tell Black to split on the next.",
+      "dialogue": [],
+      "facts": [
+        "source:a24e1f79"
+      ],
+      "grade": "medium",
+      "kind": "pic",
+      "labels": [],
+      "legs": [
+        {
+          "evidence": [
+            "32dd9ecb",
+            "a24e1f79"
+          ],
+          "from": "two-pass",
+          "kind": "fixes",
+          "to": "comma"
+        },
+        {
+          "evidence": [
+            "a24e1f79",
+            "stable-note"
+          ],
+          "from": "comma",
+          "kind": "published_in",
+          "to": "stable"
+        }
+      ],
+      "letters": [
+        null,
+        "A comma added on the first pass could tell Black to split on the next."
+      ],
+      "marks": [],
+      "preferShape": "any",
+      "route": "style",
+      "routeQuestion": "Where could Black change its formatting safely?",
+      "tag": null,
+      "text": null,
+      "why": null
+    },
+    "cut:event:comma/beat1": {
+      "asset": "comma/beat1",
+      "caption": "Black dropped a shortcut that could remove the brackets around a split.",
+      "dialogue": [],
+      "facts": [
+        "source:a24e1f79",
+        "source:comma-fixture"
+      ],
+      "grade": "large",
+      "kind": "pic",
+      "labels": [],
+      "legs": [
+        {
+          "evidence": [
+            "32dd9ecb",
+            "a24e1f79"
+          ],
+          "from": "two-pass",
+          "kind": "fixes",
+          "to": "comma"
+        },
+        {
+          "evidence": [
+            "a24e1f79",
+            "stable-note"
+          ],
+          "from": "comma",
+          "kind": "published_in",
+          "to": "stable"
+        }
+      ],
+      "letters": [
+        null,
+        "Black dropped a shortcut that could remove the brackets around a split."
+      ],
+      "marks": [],
+      "preferShape": "any",
+      "route": "style",
+      "routeQuestion": "Where could Black change its formatting safely?",
+      "tag": null,
+      "text": null,
+      "why": null
+    },
+    "cut:event:cross-repo": {
+      "asset": "cross-repo/face",
+      "caption": "Tests on real projects show which files a proposed change would reformat.",
+      "details": {
+        "cards": [
+          {
+            "assets": [],
+            "excerpt": "/sources/565f9c92/excerpt",
+            "facts": [
+              "source:565f9c92"
+            ],
+            "id": "card:565f9c92",
+            "locator": "565f9c92b79a72deb7faec7503749979c791b6e1",
+            "source": "565f9c92",
+            "url": "https://github.com/psf/black/commit/565f9c92b79a72deb7faec7503749979c791b6e1"
+          },
+          {
+            "assets": [],
+            "excerpt": "/sources/98db4abc/excerpt",
+            "facts": [
+              "source:98db4abc"
+            ],
+            "id": "card:98db4abc",
+            "locator": "98db4abc21477cbd247c8fbd4cf9e8d1cf61ca0f",
+            "source": "98db4abc",
+            "url": "https://github.com/psf/black/commit/98db4abc21477cbd247c8fbd4cf9e8d1cf61ca0f"
+          },
+          {
+            "assets": [],
+            "excerpt": "/sources/9bd4134f/excerpt",
+            "facts": [
+              "source:9bd4134f"
+            ],
+            "id": "card:9bd4134f",
+            "locator": "9bd4134f3138448eb92af7031d994b2cec7d08ad",
+            "source": "9bd4134f",
+            "url": "https://github.com/psf/black/commit/9bd4134f3138448eb92af7031d994b2cec7d08ad"
+          },
+          {
+            "assets": [],
+            "excerpt": "/sources/b517dfb3/excerpt",
+            "facts": [
+              "source:b517dfb3"
+            ],
+            "id": "card:b517dfb3",
+            "locator": "b517dfb396a82ef263f0d366c4dc107451cf0c3c",
+            "source": "b517dfb3",
+            "url": "https://github.com/psf/black/commit/b517dfb396a82ef263f0d366c4dc107451cf0c3c"
+          },
+          {
+            "assets": [],
+            "excerpt": "/sources/pr-baseline/excerpt",
+            "facts": [
+              "source:pr-baseline"
+            ],
+            "id": "card:pr-baseline",
+            "locator": "d038a24ca200da9dacc1dcb05090c9e5b45b7869:docs/contributing/gauging_changes.md#L34-L34",
+            "source": "pr-baseline",
+            "url": "https://github.com/psf/black/blob/d038a24ca200da9dacc1dcb05090c9e5b45b7869/docs/contributing/gauging_changes.md#L34-L34"
+          },
+          {
+            "assets": [],
+            "excerpt": "/sources/old-primer/excerpt",
+            "facts": [
+              "source:old-primer"
+            ],
+            "id": "card:old-primer",
+            "locator": "b517dfb396a82ef263f0d366c4dc107451cf0c3c:docs/contributing/gauging_changes.md#L12-L12",
+            "source": "old-primer",
+            "url": "https://github.com/psf/black/blob/b517dfb396a82ef263f0d366c4dc107451cf0c3c/docs/contributing/gauging_changes.md#L12-L12"
+          }
+        ],
+        "unknown": "No hosted diff-shades run, result artifact or pull request comment was verified."
+      },
+      "dialogue": [],
+      "emphasisType": "gyeol",
+      "grade": "medium",
+      "head": "Compare output",
+      "kind": "pic",
+      "labels": [],
+      "legs": [
+        {
+          "evidence": [
+            "pr-baseline",
+            "fixture-registration"
+          ],
+          "from": "cross-repo",
+          "kind": "same_surface",
+          "to": "regression"
+        }
+      ],
+      "letters": [
+        null,
+        "Tests on real projects show which files a proposed change would reformat."
+      ],
+      "marks": [],
+      "preferShape": "wide",
+      "question": "What did the workflow hold constant between two runs?",
+      "route": "checks",
+      "routeQuestion": "How did the team look for formatting surprises?",
+      "tag": null
+    },
+    "cut:event:cross-repo/beat0": {
+      "asset": "cross-repo/beat0",
+      "caption": "The old tool sampled open-source projects.",
+      "dialogue": [],
+      "facts": [
+        "source:old-primer"
+      ],
+      "grade": "medium",
+      "kind": "pic",
+      "labels": [],
+      "legs": [
+        {
+          "evidence": [
+            "pr-baseline",
+            "fixture-registration"
+          ],
+          "from": "cross-repo",
+          "kind": "same_surface",
+          "to": "regression"
+        }
+      ],
+      "letters": [
+        null,
+        "The old tool sampled open-source projects."
+      ],
+      "marks": [],
+      "preferShape": "any",
+      "route": "checks",
+      "routeQuestion": "How did the team look for formatting surprises?",
+      "tag": null,
+      "text": null,
+      "why": null
+    },
+    "cut:event:cross-repo/beat1": {
+      "asset": "cross-repo/beat1",
+      "caption": "The new workflow formats the same projects with two versions of Black.",
+      "dialogue": [],
+      "facts": [
+        "source:565f9c92",
+        "source:pr-baseline"
+      ],
+      "grade": "large",
+      "kind": "pic",
+      "labels": [],
+      "legs": [
+        {
+          "evidence": [
+            "pr-baseline",
+            "fixture-registration"
+          ],
+          "from": "cross-repo",
+          "kind": "same_surface",
+          "to": "regression"
+        }
+      ],
+      "letters": [
+        null,
+        "The new workflow formats the same projects with two versions of Black."
+      ],
+      "marks": [],
+      "preferShape": "any",
+      "route": "checks",
+      "routeQuestion": "How did the team look for formatting surprises?",
+      "tag": null,
+      "text": null,
+      "why": null
+    },
+    "cut:event:default-syntax": {
+      "asset": "default-syntax/face",
+      "caption": "Black then tried the pattern grammar even when you left the version unset.",
+      "details": {
+        "cards": [
+          {
+            "assets": [],
+            "excerpt": "/sources/022f8962/excerpt",
+            "facts": [
+              "source:022f8962"
+            ],
+            "id": "card:022f8962",
+            "locator": "022f89625f9bb33ab55c82c45ec0eb8512623fd3",
+            "source": "022f8962",
+            "url": "https://github.com/psf/black/commit/022f89625f9bb33ab55c82c45ec0eb8512623fd3"
+          },
+          {
+            "assets": [],
+            "excerpt": "/sources/e401b6bb/excerpt",
+            "facts": [
+              "source:e401b6bb"
+            ],
+            "id": "card:e401b6bb",
+            "locator": "e401b6bb1e1c0ed534bba59d9dc908caf7ba898c",
+            "source": "e401b6bb",
+            "url": "https://github.com/psf/black/commit/e401b6bb1e1c0ed534bba59d9dc908caf7ba898c"
+          },
+          {
+            "assets": [],
+            "excerpt": "/sources/ab865137/excerpt",
+            "facts": [
+              "source:ab865137"
+            ],
+            "id": "card:ab865137",
+            "locator": "ab8651371075ced6f58f519e48fc4e8ac529e8ce",
+            "source": "ab865137",
+            "url": "https://github.com/psf/black/commit/ab8651371075ced6f58f519e48fc4e8ac529e8ce"
+          },
+          {
+            "assets": [],
+            "excerpt": "/sources/dc90d495/excerpt",
+            "facts": [
+              "source:dc90d495"
+            ],
+            "id": "card:dc90d495",
+            "locator": "dc90d4951f66ac665582159537b902017d9a0361",
+            "source": "dc90d495",
+            "url": "https://github.com/psf/black/commit/dc90d4951f66ac665582159537b902017d9a0361"
+          },
+          {
+            "assets": [],
+            "excerpt": "/sources/b97ec623/excerpt",
+            "facts": [
+              "source:b97ec623"
+            ],
+            "id": "card:b97ec623",
+            "locator": "b97ec62368ac57b29a0ccd5fc68ba875418eb8cc",
+            "source": "b97ec623",
+            "url": "https://github.com/psf/black/commit/b97ec62368ac57b29a0ccd5fc68ba875418eb8cc"
+          },
+          {
+            "assets": [],
+            "excerpt": "/sources/default-grammar/excerpt",
+            "facts": [
+              "source:default-grammar"
+            ],
+            "id": "card:default-grammar",
+            "locator": "022f89625f9bb33ab55c82c45ec0eb8512623fd3:src/black/parsing.py#L61-L61",
+            "source": "default-grammar",
+            "url": "https://github.com/psf/black/blob/022f89625f9bb33ab55c82c45ec0eb8512623fd3/src/black/parsing.py#L61-L61"
+          }
+        ],
+        "unknown": null
+      },
+      "dialogue": [],
+      "emphasisType": "gyeol",
+      "grade": "large",
+      "head": "Match by default",
+      "kind": "pic",
+      "labels": [],
+      "legs": [
+        {
+          "evidence": [
+            "call-lookahead",
+            "default-grammar"
+          ],
+          "from": "lookahead",
+          "kind": "same_surface",
+          "to": "default-syntax"
+        },
+        {
+          "evidence": [
+            "022f8962",
+            "stable-note"
+          ],
+          "from": "default-syntax",
+          "kind": "published_in",
+          "to": "stable"
+        }
+      ],
+      "letters": [
+        "12 days later:",
+        "Black then tried the pattern grammar even when you left the version unset."
+      ],
+      "marks": [],
+      "preferShape": "wide",
+      "question": "What happens when you leave the Python version unset?",
+      "route": "syntax",
+      "routeQuestion": "How did Black learn to read Python 3.10 patterns?",
+      "tag": "12 days later:"
+    },
+    "cut:event:default-syntax/beat0": {
+      "asset": "default-syntax/beat0",
+      "caption": "Black used to ask for a 3.10 target.",
+      "dialogue": [],
+      "facts": [
+        "source:022f8962"
+      ],
+      "grade": "medium",
+      "kind": "pic",
+      "labels": [],
+      "legs": [
+        {
+          "evidence": [
+            "call-lookahead",
+            "default-grammar"
+          ],
+          "from": "lookahead",
+          "kind": "same_surface",
+          "to": "default-syntax"
+        },
+        {
+          "evidence": [
+            "022f8962",
+            "stable-note"
+          ],
+          "from": "default-syntax",
+          "kind": "published_in",
+          "to": "stable"
+        }
+      ],
+      "letters": [
+        null,
+        "Black used to ask for a 3.10 target."
+      ],
+      "marks": [],
+      "preferShape": "any",
+      "route": "syntax",
+      "routeQuestion": "How did Black learn to read Python 3.10 patterns?",
+      "tag": null,
+      "text": null,
+      "why": null
+    },
+    "cut:event:default-syntax/fallback": {
+      "asset": "default-syntax/fallback",
+      "caption": "With the version unset, Black can try the pattern grammar after older ones.",
+      "dialogue": [],
+      "emphasisType": "gyeol",
+      "facts": [
+        "source:default-grammar"
+      ],
+      "grade": "large",
+      "kind": "pic",
+      "labels": [],
+      "legs": [
+        {
+          "evidence": [
+            "call-lookahead",
+            "default-grammar"
+          ],
+          "from": "lookahead",
+          "kind": "same_surface",
+          "to": "default-syntax"
+        },
+        {
+          "evidence": [
+            "022f8962",
+            "stable-note"
+          ],
+          "from": "default-syntax",
+          "kind": "published_in",
+          "to": "stable"
+        }
+      ],
+      "letters": [
+        null,
+        "With the version unset, Black can try the pattern grammar after older ones."
+      ],
+      "marks": [],
+      "preferShape": "any",
+      "question": "Why can match still be a function name?",
+      "route": "syntax",
+      "routeQuestion": "How did Black learn to read Python 3.10 patterns?",
+      "tag": null,
+      "text": null,
+      "why": null
+    },
+    "cut:event:default-syntax/fallback/beat0": {
+      "asset": "default-syntax/fallback/beat0",
+      "caption": "An older grammar can read an ordinary call.",
+      "dialogue": [],
+      "facts": [
+        "source:default-grammar",
+        "source:022f8962"
+      ],
+      "grade": "medium",
+      "kind": "pic",
+      "labels": [],
+      "legs": [
+        {
+          "evidence": [
+            "call-lookahead",
+            "default-grammar"
+          ],
+          "from": "lookahead",
+          "kind": "same_surface",
+          "to": "default-syntax"
+        },
+        {
+          "evidence": [
+            "022f8962",
+            "stable-note"
+          ],
+          "from": "default-syntax",
+          "kind": "published_in",
+          "to": "stable"
+        }
+      ],
+      "letters": [
+        null,
+        "An older grammar can read an ordinary call."
+      ],
+      "marks": [],
+      "preferShape": "any",
+      "route": "syntax",
+      "routeQuestion": "How did Black learn to read Python 3.10 patterns?",
+      "tag": null,
+      "text": null,
+      "why": null
+    },
+    "cut:event:default-syntax/fallback/beat1": {
+      "asset": "default-syntax/fallback/beat1",
+      "caption": "When earlier grammars fail, Black can try the one that reads patterns.",
+      "dialogue": [],
+      "facts": [
+        "source:default-grammar",
+        "source:022f8962"
+      ],
+      "grade": "large",
+      "kind": "pic",
+      "labels": [],
+      "legs": [
+        {
+          "evidence": [
+            "call-lookahead",
+            "default-grammar"
+          ],
+          "from": "lookahead",
+          "kind": "same_surface",
+          "to": "default-syntax"
+        },
+        {
+          "evidence": [
+            "022f8962",
+            "stable-note"
+          ],
+          "from": "default-syntax",
+          "kind": "published_in",
+          "to": "stable"
+        }
+      ],
+      "letters": [
+        null,
+        "When earlier grammars fail, Black can try the one that reads patterns."
+      ],
+      "marks": [],
+      "preferShape": "any",
+      "route": "syntax",
+      "routeQuestion": "How did Black learn to read Python 3.10 patterns?",
+      "tag": null,
+      "text": null,
+      "why": null
+    },
+    "cut:event:lookahead": {
+      "asset": "lookahead/face",
+      "caption": "Black cut the work of trying meanings for match and case.",
+      "details": {
+        "cards": [
+          {
+            "assets": [],
+            "excerpt": "/sources/3e731527/excerpt",
+            "facts": [
+              "source:3e731527"
+            ],
+            "id": "card:3e731527",
+            "locator": "3e731527e4418b0b6d9791d6e32caee9227ba69d",
+            "source": "3e731527",
+            "url": "https://github.com/psf/black/commit/3e731527e4418b0b6d9791d6e32caee9227ba69d"
+          },
+          {
+            "assets": [],
+            "excerpt": "/sources/0f26a036/excerpt",
+            "facts": [
+              "source:0f26a036"
+            ],
+            "id": "card:0f26a036",
+            "locator": "0f26a0369efc7305a1a0120355f78d85b3030e56",
+            "source": "0f26a036",
+            "url": "https://github.com/psf/black/commit/0f26a0369efc7305a1a0120355f78d85b3030e56"
+          },
+          {
+            "assets": [],
+            "excerpt": "/sources/7a295681/excerpt",
+            "facts": [
+              "source:7a295681"
+            ],
+            "id": "card:7a295681",
+            "locator": "7a2956811534d7d20128ba6e911721749052b627",
+            "source": "7a295681",
+            "url": "https://github.com/psf/black/commit/7a2956811534d7d20128ba6e911721749052b627"
+          },
+          {
+            "assets": [],
+            "excerpt": "/sources/dummy-stack/excerpt",
+            "facts": [
+              "source:dummy-stack"
+            ],
+            "id": "card:dummy-stack",
+            "locator": "3e731527e4418b0b6d9791d6e32caee9227ba69d:src/blib2to3/pgen2/parse.py#L56-L56",
+            "source": "dummy-stack",
+            "url": "https://github.com/psf/black/blob/3e731527e4418b0b6d9791d6e32caee9227ba69d/src/blib2to3/pgen2/parse.py#L56-L56"
+          },
+          {
+            "assets": [],
+            "excerpt": "/sources/call-lookahead/excerpt",
+            "facts": [
+              "source:call-lookahead"
+            ],
+            "id": "card:call-lookahead",
+            "locator": "0f26a0369efc7305a1a0120355f78d85b3030e56:src/blib2to3/pgen2/parse.py#L272-L272",
+            "source": "call-lookahead",
+            "url": "https://github.com/psf/black/blob/0f26a0369efc7305a1a0120355f78d85b3030e56/src/blib2to3/pgen2/parse.py#L272-L272"
+          }
+        ],
+        "unknown": null
+      },
+      "dialogue": [],
+      "emphasisType": "gyeol",
+      "grade": "medium",
+      "head": "Parser trials",
+      "kind": "pic",
+      "labels": [],
+      "legs": [
+        {
+          "evidence": [
+            "mapping-case",
+            "dummy-stack"
+          ],
+          "from": "case-bindings",
+          "kind": "same_surface",
+          "to": "lookahead"
+        },
+        {
+          "evidence": [
+            "call-lookahead",
+            "default-grammar"
+          ],
+          "from": "lookahead",
+          "kind": "same_surface",
+          "to": "default-syntax"
+        }
+      ],
+      "letters": [
+        "4 weeks later:",
+        "Black cut the work of trying meanings for match and case."
+      ],
+      "marks": [],
+      "preferShape": "wide",
+      "question": "What can the parser skip while it tries a meaning?",
+      "route": "syntax",
+      "routeQuestion": "How did Black learn to read Python 3.10 patterns?",
+      "tag": "4 weeks later:"
+    },
+    "cut:event:lookahead/beat0": {
+      "asset": "lookahead/beat0",
+      "caption": "The same word can also name a function.",
+      "dialogue": [],
+      "facts": [
+        "source:0f26a036"
+      ],
+      "grade": "medium",
+      "kind": "pic",
+      "labels": [],
+      "legs": [
+        {
+          "evidence": [
+            "mapping-case",
+            "dummy-stack"
+          ],
+          "from": "case-bindings",
+          "kind": "same_surface",
+          "to": "lookahead"
+        },
+        {
+          "evidence": [
+            "call-lookahead",
+            "default-grammar"
+          ],
+          "from": "lookahead",
+          "kind": "same_surface",
+          "to": "default-syntax"
+        }
+      ],
+      "letters": [
+        null,
+        "The same word can also name a function."
+      ],
+      "marks": [],
+      "preferShape": "any",
+      "route": "syntax",
+      "routeQuestion": "How did Black learn to read Python 3.10 patterns?",
+      "tag": null,
+      "text": null,
+      "why": null
+    },
+    "cut:event:lookahead/beat1": {
+      "asset": "lookahead/beat1",
+      "caption": "The parser now tries each meaning without building a syntax tree.",
+      "dialogue": [],
+      "facts": [
+        "source:dummy-stack"
+      ],
+      "grade": "large",
+      "kind": "pic",
+      "labels": [],
+      "legs": [
+        {
+          "evidence": [
+            "mapping-case",
+            "dummy-stack"
+          ],
+          "from": "case-bindings",
+          "kind": "same_surface",
+          "to": "lookahead"
+        },
+        {
+          "evidence": [
+            "call-lookahead",
+            "default-grammar"
+          ],
+          "from": "lookahead",
+          "kind": "same_surface",
+          "to": "default-syntax"
+        }
+      ],
+      "letters": [
+        null,
+        "The parser now tries each meaning without building a syntax tree."
+      ],
+      "marks": [],
+      "preferShape": "any",
+      "route": "syntax",
+      "routeQuestion": "How did Black learn to read Python 3.10 patterns?",
+      "tag": null,
+      "text": null,
+      "why": null
+    },
+    "cut:event:preview": {
+      "asset": "preview/face",
+      "caption": "Black gives code a consistent style. A new switch lets you try experiments.",
+      "details": {
+        "cards": [
+          {
+            "assets": [],
+            "excerpt": "/sources/8c22d232/excerpt",
+            "facts": [
+              "source:8c22d232"
+            ],
+            "id": "card:8c22d232",
+            "locator": "8c22d232b56104376a12d1e68eaf216d04979830",
+            "source": "8c22d232",
+            "url": "https://github.com/psf/black/commit/8c22d232b56104376a12d1e68eaf216d04979830"
+          },
+          {
+            "assets": [],
+            "excerpt": "/sources/6e97c5f4/excerpt",
+            "facts": [
+              "source:6e97c5f4"
+            ],
+            "id": "card:6e97c5f4",
+            "locator": "6e97c5f47cbec72c72c27aefb206589dd84707a7",
+            "source": "6e97c5f4",
+            "url": "https://github.com/psf/black/commit/6e97c5f47cbec72c72c27aefb206589dd84707a7"
+          },
+          {
+            "assets": [],
+            "excerpt": "/sources/df0aeeee/excerpt",
+            "facts": [
+              "source:df0aeeee"
+            ],
+            "id": "card:df0aeeee",
+            "locator": "df0aeeeee0378f2d2cdc33cbb38e17c3b8b53bde",
+            "source": "df0aeeee",
+            "url": "https://github.com/psf/black/commit/df0aeeeee0378f2d2cdc33cbb38e17c3b8b53bde"
+          },
+          {
+            "assets": [],
+            "excerpt": "/sources/preview-strings/excerpt",
+            "facts": [
+              "source:preview-strings"
+            ],
+            "id": "card:preview-strings",
+            "locator": "6e97c5f47cbec72c72c27aefb206589dd84707a7:docs/the_black_code_style/future_style.md#L46-L46",
+            "source": "preview-strings",
+            "url": "https://github.com/psf/black/blob/6e97c5f47cbec72c72c27aefb206589dd84707a7/docs/the_black_code_style/future_style.md#L46-L46"
+          },
+          {
+            "assets": [],
+            "excerpt": "/sources/year-policy/excerpt",
+            "facts": [
+              "source:year-policy"
+            ],
+            "id": "card:year-policy",
+            "locator": "d038a24ca200da9dacc1dcb05090c9e5b45b7869:docs/the_black_code_style/index.rst#L27-L27",
+            "source": "year-policy",
+            "url": "https://github.com/psf/black/blob/d038a24ca200da9dacc1dcb05090c9e5b45b7869/docs/the_black_code_style/index.rst#L27-L27"
+          }
+        ],
+        "unknown": null
+      },
+      "dialogue": [],
+      "emphasisType": "gyeol",
+      "grade": "medium",
+      "head": "Preview",
+      "kind": "pic",
+      "labels": [],
+      "legs": [
+        {
+          "evidence": [
+            "year-policy",
+            "8c22d232",
+            "32dd9ecb"
+          ],
+          "from": "preview",
+          "kind": "followup",
+          "to": "two-pass"
+        }
+      ],
+      "letters": [
+        null,
+        "Black gives code a consistent style. A new switch lets you try experiments."
+      ],
+      "marks": [],
+      "preferShape": "wide",
+      "question": "How do you try the new string handling?",
+      "route": "style",
+      "routeQuestion": "Where could Black change its formatting safely?",
+      "tag": null
+    },
+    "cut:event:preview/beat0": {
+      "asset": "preview/beat0",
+      "caption": null,
+      "dialogue": [
+        {
+          "facts": [
+            "source:8c22d232",
+            "source:preview-strings"
+          ],
+          "say": "Can I try the new string layout?",
+          "who": "A"
+        },
+        {
+          "facts": [
+            "source:8c22d232",
+            "source:preview-strings"
+          ],
+          "say": "Yes. Turn on preview.",
+          "who": "B"
+        }
+      ],
+      "facts": [
+        "source:8c22d232",
+        "source:preview-strings"
+      ],
+      "grade": "medium",
+      "kind": "talk",
+      "labels": [],
+      "legs": [
+        {
+          "evidence": [
+            "year-policy",
+            "8c22d232",
+            "32dd9ecb"
+          ],
+          "from": "preview",
+          "kind": "followup",
+          "to": "two-pass"
+        }
+      ],
+      "letters": [
+        null,
+        null,
+        "Can I try the new string layout?",
+        "Yes. Turn on preview."
+      ],
+      "marks": [],
+      "preferShape": "any",
+      "route": "style",
+      "routeQuestion": "Where could Black change its formatting safely?",
+      "tag": null,
+      "text": null,
+      "why": null
+    },
+    "cut:event:preview/beat1": {
+      "asset": "preview/beat1",
+      "caption": "Under preview, Black can break one long quoted string into shorter pieces.",
+      "dialogue": [],
+      "facts": [
+        "source:preview-strings"
+      ],
+      "grade": "large",
+      "kind": "pic",
+      "labels": [],
+      "legs": [
+        {
+          "evidence": [
+            "year-policy",
+            "8c22d232",
+            "32dd9ecb"
+          ],
+          "from": "preview",
+          "kind": "followup",
+          "to": "two-pass"
+        }
+      ],
+      "letters": [
+        null,
+        "Under preview, Black can break one long quoted string into shorter pieces."
+      ],
+      "marks": [],
+      "preferShape": "any",
+      "route": "style",
+      "routeQuestion": "Where could Black change its formatting safely?",
+      "tag": null,
+      "text": null,
+      "why": null
+    },
+    "cut:event:regression": {
+      "asset": "regression/face",
+      "caption": "Small tests guard code that changed on a rerun.",
+      "details": {
+        "cards": [
+          {
+            "assets": [],
+            "excerpt": "/sources/4ce049db/excerpt",
+            "facts": [
+              "source:4ce049db"
+            ],
+            "id": "card:4ce049db",
+            "locator": "4ce049dbfa8ddd00bff3656cbca6ecf5f85c413e",
+            "source": "4ce049db",
+            "url": "https://github.com/psf/black/commit/4ce049dbfa8ddd00bff3656cbca6ecf5f85c413e"
+          },
+          {
+            "assets": [],
+            "excerpt": "/sources/a4992b4d/excerpt",
+            "facts": [
+              "source:a4992b4d"
+            ],
+            "id": "card:a4992b4d",
+            "locator": "a4992b4d50d6efa41b49ed0f804c5ed3723399db",
+            "source": "a4992b4d",
+            "url": "https://github.com/psf/black/commit/a4992b4d50d6efa41b49ed0f804c5ed3723399db"
+          },
+          {
+            "assets": [],
+            "excerpt": "/sources/fda2561f/excerpt",
+            "facts": [
+              "source:fda2561f"
+            ],
+            "id": "card:fda2561f",
+            "locator": "fda2561f79e10826dbdeb900b6124d642766229f",
+            "source": "fda2561f",
+            "url": "https://github.com/psf/black/commit/fda2561f79e10826dbdeb900b6124d642766229f"
+          },
+          {
+            "assets": [],
+            "excerpt": "/sources/3905173c/excerpt",
+            "facts": [
+              "source:3905173c"
+            ],
+            "id": "card:3905173c",
+            "locator": "3905173cb32922b580bad184e724586f359c8c7e",
+            "source": "3905173c",
+            "url": "https://github.com/psf/black/commit/3905173cb32922b580bad184e724586f359c8c7e"
+          },
+          {
+            "assets": [],
+            "excerpt": "/sources/arithmetic-fixture/excerpt",
+            "facts": [
+              "source:arithmetic-fixture"
+            ],
+            "id": "card:arithmetic-fixture",
+            "locator": "4ce049dbfa8ddd00bff3656cbca6ecf5f85c413e:tests/data/torture.py#L11-L11",
+            "source": "arithmetic-fixture",
+            "url": "https://github.com/psf/black/blob/4ce049dbfa8ddd00bff3656cbca6ecf5f85c413e/tests/data/torture.py#L11-L11"
+          },
+          {
+            "assets": [],
+            "excerpt": "/sources/fixture-registration/excerpt",
+            "facts": [
+              "source:fixture-registration"
+            ],
+            "id": "card:fixture-registration",
+            "locator": "4ce049dbfa8ddd00bff3656cbca6ecf5f85c413e:tests/test_format.py#L56-L56",
+            "source": "fixture-registration",
+            "url": "https://github.com/psf/black/blob/4ce049dbfa8ddd00bff3656cbca6ecf5f85c413e/tests/test_format.py#L56-L56"
+          }
+        ],
+        "unknown": null
+      },
+      "dialogue": [],
+      "emphasisType": "gyeol",
+      "grade": "medium",
+      "head": "Small regressions",
+      "kind": "pic",
+      "labels": [],
+      "legs": [
+        {
+          "evidence": [
+            "pr-baseline",
+            "fixture-registration"
+          ],
+          "from": "cross-repo",
+          "kind": "same_surface",
+          "to": "regression"
+        },
+        {
+          "evidence": [
+            "4ce049db",
+            "stable-note"
+          ],
+          "from": "regression",
+          "kind": "published_in",
+          "to": "stable"
+        }
+      ],
+      "letters": [
+        "2 weeks later:",
+        "Small tests guard code that changed on a rerun."
+      ],
+      "marks": [],
+      "preferShape": "any",
+      "question": "How did a reported failure become a repeatable test?",
+      "route": "checks",
+      "routeQuestion": "How did the team look for formatting surprises?",
+      "tag": "2 weeks later:"
+    },
+    "cut:event:regression/beat0": {
+      "asset": "regression/beat0",
+      "caption": "One bug involved two statements on one line.",
+      "dialogue": [],
+      "facts": [
+        "source:arithmetic-fixture"
+      ],
+      "grade": "medium",
+      "kind": "pic",
+      "labels": [],
+      "legs": [
+        {
+          "evidence": [
+            "pr-baseline",
+            "fixture-registration"
+          ],
+          "from": "cross-repo",
+          "kind": "same_surface",
+          "to": "regression"
+        },
+        {
+          "evidence": [
+            "4ce049db",
+            "stable-note"
+          ],
+          "from": "regression",
+          "kind": "published_in",
+          "to": "stable"
+        }
+      ],
+      "letters": [
+        null,
+        "One bug involved two statements on one line."
+      ],
+      "marks": [],
+      "preferShape": "any",
+      "route": "checks",
+      "routeQuestion": "How did the team look for formatting surprises?",
+      "tag": null,
+      "text": null,
+      "why": null
+    },
+    "cut:event:regression/beat1": {
+      "asset": "regression/beat1",
+      "caption": "The test suite keeps that input alongside the expected result.",
+      "dialogue": [],
+      "facts": [
+        "source:arithmetic-fixture",
+        "source:fixture-registration"
+      ],
+      "grade": "large",
+      "kind": "pic",
+      "labels": [],
+      "legs": [
+        {
+          "evidence": [
+            "pr-baseline",
+            "fixture-registration"
+          ],
+          "from": "cross-repo",
+          "kind": "same_surface",
+          "to": "regression"
+        },
+        {
+          "evidence": [
+            "4ce049db",
+            "stable-note"
+          ],
+          "from": "regression",
+          "kind": "published_in",
+          "to": "stable"
+        }
+      ],
+      "letters": [
+        null,
+        "The test suite keeps that input alongside the expected result."
+      ],
+      "marks": [],
+      "preferShape": "any",
+      "route": "checks",
+      "routeQuestion": "How did the team look for formatting surprises?",
+      "tag": null,
+      "text": null,
+      "why": null
+    },
+    "cut:event:stable": {
+      "asset": "stable/face",
+      "caption": "Those checks accompanied Black’s first release under its stability policy.",
+      "details": {
+        "cards": [
+          {
+            "assets": [],
+            "excerpt": "/sources/d038a24c/excerpt",
+            "facts": [
+              "source:d038a24c"
+            ],
+            "id": "card:d038a24c",
+            "locator": "d038a24ca200da9dacc1dcb05090c9e5b45b7869",
+            "source": "d038a24c",
+            "url": "https://github.com/psf/black/commit/d038a24ca200da9dacc1dcb05090c9e5b45b7869"
+          },
+          {
+            "assets": [],
+            "excerpt": "/sources/d2c938eb/excerpt",
+            "facts": [
+              "source:d2c938eb"
+            ],
+            "id": "card:d2c938eb",
+            "locator": "d2c938eb02c414057aa2186c7ae695d5d0d14377",
+            "source": "d2c938eb",
+            "url": "https://github.com/psf/black/commit/d2c938eb02c414057aa2186c7ae695d5d0d14377"
+          },
+          {
+            "assets": [],
+            "excerpt": "/sources/e1506769/excerpt",
+            "facts": [
+              "source:e1506769"
+            ],
+            "id": "card:e1506769",
+            "locator": "e1506769a428889bc66964edabf76476433c031a",
+            "source": "e1506769",
+            "url": "https://github.com/psf/black/commit/e1506769a428889bc66964edabf76476433c031a"
+          },
+          {
+            "assets": [],
+            "excerpt": "/sources/5f01b872/excerpt",
+            "facts": [
+              "source:5f01b872"
+            ],
+            "id": "card:5f01b872",
+            "locator": "5f01b872e0553e17af1543ea27e500f79f716a29",
+            "source": "5f01b872",
+            "url": "https://github.com/psf/black/commit/5f01b872e0553e17af1543ea27e500f79f716a29"
+          },
+          {
+            "assets": [],
+            "excerpt": "/sources/8acb8548/excerpt",
+            "facts": [
+              "source:8acb8548"
+            ],
+            "id": "card:8acb8548",
+            "locator": "8acb8548c36882a124127d25287f4f38de3c2ff8",
+            "source": "8acb8548",
+            "url": "https://github.com/psf/black/commit/8acb8548c36882a124127d25287f4f38de3c2ff8"
+          },
+          {
+            "assets": [],
+            "excerpt": "/sources/c5f8e8bd/excerpt",
+            "facts": [
+              "source:c5f8e8bd"
+            ],
+            "id": "card:c5f8e8bd",
+            "locator": "c5f8e8bd5904ed21742b28afd7b1d84782a6a6e9",
+            "source": "c5f8e8bd",
+            "url": "https://github.com/psf/black/commit/c5f8e8bd5904ed21742b28afd7b1d84782a6a6e9"
+          },
+          {
+            "assets": [],
+            "excerpt": "/sources/dea2f94e/excerpt",
+            "facts": [
+              "source:dea2f94e"
+            ],
+            "id": "card:dea2f94e",
+            "locator": "dea2f94ebd33081bdf8fa75611424890fcb3cace",
+            "source": "dea2f94e",
+            "url": "https://github.com/psf/black/commit/dea2f94ebd33081bdf8fa75611424890fcb3cace"
+          },
+          {
+            "assets": [],
+            "excerpt": "/sources/61fe8418/excerpt",
+            "facts": [
+              "source:61fe8418"
+            ],
+            "id": "card:61fe8418",
+            "locator": "61fe8418cc868723759fb08d76adab1542bb7630",
+            "source": "61fe8418",
+            "url": "https://github.com/psf/black/commit/61fe8418cc868723759fb08d76adab1542bb7630"
+          },
+          {
+            "assets": [],
+            "excerpt": "/sources/0d768e58/excerpt",
+            "facts": [
+              "source:0d768e58"
+            ],
+            "id": "card:0d768e58",
+            "locator": "0d768e58f42d9aec20637d21ad261f7f9eaacae8",
+            "source": "0d768e58",
+            "url": "https://github.com/psf/black/commit/0d768e58f42d9aec20637d21ad261f7f9eaacae8"
+          },
+          {
+            "assets": [],
+            "excerpt": "/sources/stable-note/excerpt",
+            "facts": [
+              "source:stable-note"
+            ],
+            "id": "card:stable-note",
+            "locator": "d038a24ca200da9dacc1dcb05090c9e5b45b7869:CHANGES.md#L5-L5",
+            "source": "stable-note",
+            "url": "https://github.com/psf/black/blob/d038a24ca200da9dacc1dcb05090c9e5b45b7869/CHANGES.md#L5-L5"
+          },
+          {
+            "assets": [],
+            "excerpt": "/sources/black-purpose/excerpt",
+            "facts": [
+              "source:black-purpose"
+            ],
+            "id": "card:black-purpose",
+            "locator": "d038a24ca200da9dacc1dcb05090c9e5b45b7869:README.md#L18-L18",
+            "source": "black-purpose",
+            "url": "https://github.com/psf/black/blob/d038a24ca200da9dacc1dcb05090c9e5b45b7869/README.md#L18-L18"
+          },
+          {
+            "assets": [],
+            "excerpt": "/sources/upload-trigger/excerpt",
+            "facts": [
+              "source:upload-trigger"
+            ],
+            "id": "card:upload-trigger",
+            "locator": "d038a24ca200da9dacc1dcb05090c9e5b45b7869:.github/workflows/pypi_upload.yml#L5-L5",
+            "source": "upload-trigger",
+            "url": "https://github.com/psf/black/blob/d038a24ca200da9dacc1dcb05090c9e5b45b7869/.github/workflows/pypi_upload.yml#L5-L5"
+          }
+        ],
+        "unknown": "The local tag, changelog and workflow are available. Hosted release runs, package upload and downstream adoption were not verified."
+      },
+      "dialogue": [],
+      "emphasisType": "gyeol",
+      "grade": "large",
+      "head": "22.1.0",
+      "kind": "pic",
+      "labels": [],
+      "legs": [
+        {
+          "evidence": [
+            "4ce049db",
+            "stable-note"
+          ],
+          "from": "regression",
+          "kind": "published_in",
+          "to": "stable"
+        }
+      ],
+      "letters": [
+        "The next day:",
+        "Those checks accompanied Black’s first release under its stability policy."
+      ],
+      "marks": [],
+      "preferShape": "any",
+      "question": "What exactly does the stable label promise?",
+      "route": "checks",
+      "routeQuestion": "How did the team look for formatting surprises?",
+      "tag": "The next day:"
+    },
+    "cut:event:stable/beat0": {
+      "asset": "stable/beat0",
+      "caption": "With the same code and options, style stays the same within the year.",
+      "dialogue": [],
+      "facts": [
+        "event:stable"
+      ],
+      "grade": "medium",
+      "kind": "pic",
+      "labels": [],
+      "legs": [
+        {
+          "evidence": [
+            "4ce049db",
+            "stable-note"
+          ],
+          "from": "regression",
+          "kind": "published_in",
+          "to": "stable"
+        }
+      ],
+      "letters": [
+        null,
+        "With the same code and options, style stays the same within the year."
+      ],
+      "marks": [],
+      "preferShape": "any",
+      "route": "checks",
+      "routeQuestion": "How did the team look for formatting surprises?",
+      "tag": null,
+      "text": null,
+      "why": null
+    },
+    "cut:event:stable/beat1": {
+      "asset": "stable/beat1",
+      "caption": "The tag records a stable release. The hosted upload remains unverified here.",
+      "dialogue": [],
+      "facts": [
+        "source:stable-note",
+        "source:upload-trigger",
+        "unknown:stable"
+      ],
+      "grade": "large",
+      "kind": "pic",
+      "labels": [],
+      "legs": [
+        {
+          "evidence": [
+            "4ce049db",
+            "stable-note"
+          ],
+          "from": "regression",
+          "kind": "published_in",
+          "to": "stable"
+        }
+      ],
+      "letters": [
+        null,
+        "The tag records a stable release. The hosted upload remains unverified here."
+      ],
+      "marks": [],
+      "preferShape": "any",
+      "route": "checks",
+      "routeQuestion": "How did the team look for formatting surprises?",
+      "tag": null,
+      "text": null,
+      "why": null
+    },
+    "cut:event:two-pass": {
+      "asset": "two-pass/face",
+      "caption": "Even regular style could change on a second run.",
+      "details": {
+        "cards": [
+          {
+            "assets": [],
+            "excerpt": "/sources/32dd9ecb/excerpt",
+            "facts": [
+              "source:32dd9ecb"
+            ],
+            "id": "card:32dd9ecb",
+            "locator": "32dd9ecb2e9dec8b29c07726d5713ed5b4c36547",
+            "source": "32dd9ecb",
+            "url": "https://github.com/psf/black/commit/32dd9ecb2e9dec8b29c07726d5713ed5b4c36547"
+          },
+          {
+            "assets": [],
+            "excerpt": "/sources/b92822af/excerpt",
+            "facts": [
+              "source:b92822af"
+            ],
+            "id": "card:b92822af",
+            "locator": "b92822afeedd45daa3b1d094a502daf936f7fa9d",
+            "source": "b92822af",
+            "url": "https://github.com/psf/black/commit/b92822afeedd45daa3b1d094a502daf936f7fa9d"
+          },
+          {
+            "assets": [],
+            "excerpt": "/sources/second-output/excerpt",
+            "facts": [
+              "source:second-output"
+            ],
+            "id": "card:second-output",
+            "locator": "32dd9ecb2e9dec8b29c07726d5713ed5b4c36547:src/black/__init__.py#L1136-L1136",
+            "source": "second-output",
+            "url": "https://github.com/psf/black/blob/32dd9ecb2e9dec8b29c07726d5713ed5b4c36547/src/black/__init__.py#L1136-L1136"
+          },
+          {
+            "assets": [],
+            "excerpt": "/sources/one-pass-check/excerpt",
+            "facts": [
+              "source:one-pass-check"
+            ],
+            "id": "card:one-pass-check",
+            "locator": "32dd9ecb2e9dec8b29c07726d5713ed5b4c36547:src/black/__init__.py#L1373-L1373",
+            "source": "one-pass-check",
+            "url": "https://github.com/psf/black/blob/32dd9ecb2e9dec8b29c07726d5713ed5b4c36547/src/black/__init__.py#L1373-L1373"
+          }
+        ],
+        "unknown": null
+      },
+      "dialogue": [],
+      "emphasisType": "gyeol",
+      "grade": "medium",
+      "head": "Two passes",
+      "kind": "pic",
+      "labels": [],
+      "legs": [
+        {
+          "evidence": [
+            "year-policy",
+            "8c22d232",
+            "32dd9ecb"
+          ],
+          "from": "preview",
+          "kind": "followup",
+          "to": "two-pass"
+        },
+        {
+          "evidence": [
+            "32dd9ecb",
+            "a24e1f79"
+          ],
+          "from": "two-pass",
+          "kind": "fixes",
+          "to": "comma"
+        }
+      ],
+      "letters": [
+        "6 days later:",
+        "Even regular style could change on a second run."
+      ],
+      "marks": [],
+      "preferShape": "any",
+      "question": "Why did checking twice still leave a first-pass result?",
+      "route": "style",
+      "routeQuestion": "Where could Black change its formatting safely?",
+      "tag": "6 days later:"
+    },
+    "cut:event:two-pass/beat0": {
+      "asset": "two-pass/beat0",
+      "caption": "It checked pass two but handed you pass one.",
+      "dialogue": [],
+      "facts": [
+        "source:32dd9ecb"
+      ],
+      "grade": "medium",
+      "kind": "pic",
+      "labels": [],
+      "legs": [
+        {
+          "evidence": [
+            "year-policy",
+            "8c22d232",
+            "32dd9ecb"
+          ],
+          "from": "preview",
+          "kind": "followup",
+          "to": "two-pass"
+        },
+        {
+          "evidence": [
+            "32dd9ecb",
+            "a24e1f79"
+          ],
+          "from": "two-pass",
+          "kind": "fixes",
+          "to": "comma"
+        }
+      ],
+      "letters": [
+        null,
+        "It checked pass two but handed you pass one."
+      ],
+      "marks": [],
+      "preferShape": "any",
+      "route": "style",
+      "routeQuestion": "Where could Black change its formatting safely?",
+      "tag": null,
+      "text": null,
+      "why": null
+    },
+    "cut:event:two-pass/return": {
+      "asset": "two-pass/return",
+      "caption": "Black now sends back the second pass if the first one changes the code.",
+      "dialogue": [],
+      "emphasisType": "gyeol",
+      "facts": [
+        "source:second-output"
+      ],
+      "grade": "large",
+      "kind": "pic",
+      "labels": [],
+      "legs": [
+        {
+          "evidence": [
+            "year-policy",
+            "8c22d232",
+            "32dd9ecb"
+          ],
+          "from": "preview",
+          "kind": "followup",
+          "to": "two-pass"
+        },
+        {
+          "evidence": [
+            "32dd9ecb",
+            "a24e1f79"
+          ],
+          "from": "two-pass",
+          "kind": "fixes",
+          "to": "comma"
+        }
+      ],
+      "letters": [
+        null,
+        "Black now sends back the second pass if the first one changes the code."
+      ],
+      "marks": [],
+      "preferShape": "any",
+      "question": "Why does the stability check use one pass?",
+      "route": "style",
+      "routeQuestion": "Where could Black change its formatting safely?",
+      "tag": null,
+      "text": null,
+      "why": null
+    },
+    "cut:event:two-pass/return/beat0": {
+      "asset": "two-pass/return/beat0",
+      "caption": "Two passes could hide a bug that flips the layout back and forth.",
+      "dialogue": [],
+      "facts": [
+        "source:one-pass-check"
+      ],
+      "grade": "medium",
+      "kind": "pic",
+      "labels": [],
+      "legs": [
+        {
+          "evidence": [
+            "year-policy",
+            "8c22d232",
+            "32dd9ecb"
+          ],
+          "from": "preview",
+          "kind": "followup",
+          "to": "two-pass"
+        },
+        {
+          "evidence": [
+            "32dd9ecb",
+            "a24e1f79"
+          ],
+          "from": "two-pass",
+          "kind": "fixes",
+          "to": "comma"
+        }
+      ],
+      "letters": [
+        null,
+        "Two passes could hide a bug that flips the layout back and forth."
+      ],
+      "marks": [],
+      "preferShape": "any",
+      "route": "style",
+      "routeQuestion": "Where could Black change its formatting safely?",
+      "tag": null,
+      "text": null,
+      "why": null
+    },
+    "cut:event:two-pass/return/beat1": {
+      "asset": "two-pass/return/beat1",
+      "caption": "The check runs once so it can see even a single flip.",
+      "dialogue": [],
+      "facts": [
+        "source:one-pass-check"
+      ],
+      "grade": "large",
+      "kind": "pic",
+      "labels": [],
+      "legs": [
+        {
+          "evidence": [
+            "year-policy",
+            "8c22d232",
+            "32dd9ecb"
+          ],
+          "from": "preview",
+          "kind": "followup",
+          "to": "two-pass"
+        },
+        {
+          "evidence": [
+            "32dd9ecb",
+            "a24e1f79"
+          ],
+          "from": "two-pass",
+          "kind": "fixes",
+          "to": "comma"
+        }
+      ],
+      "letters": [
+        null,
+        "The check runs once so it can see even a single flip."
+      ],
+      "marks": [],
+      "preferShape": "any",
+      "route": "style",
+      "routeQuestion": "Where could Black change its formatting safely?",
+      "tag": null,
+      "text": null,
+      "why": null
+    },
+    "cut:link:style:stable": {
+      "caption": null,
+      "dialogue": [],
+      "goto": "cut:event:stable",
+      "grade": "small",
+      "head": "22.1.0",
+      "kind": "link",
+      "legs": [
+        {
+          "evidence": [
+            "a24e1f79",
+            "stable-note"
+          ],
+          "from": "comma",
+          "kind": "published_in",
+          "to": "stable"
+        }
+      ],
+      "letters": [
+        null,
+        "22.1.0",
+        null
+      ],
+      "preferShape": "any",
+      "route": "style",
+      "routeQuestion": "Where could Black change its formatting safely?",
+      "tag": null
+    },
+    "cut:link:syntax:stable": {
+      "caption": null,
+      "dialogue": [],
+      "goto": "cut:event:stable",
+      "grade": "small",
+      "head": "22.1.0",
+      "kind": "link",
+      "legs": [
+        {
+          "evidence": [
+            "022f8962",
+            "stable-note"
+          ],
+          "from": "default-syntax",
+          "kind": "published_in",
+          "to": "stable"
+        }
+      ],
+      "letters": [
+        null,
+        "22.1.0",
+        null
+      ],
+      "preferShape": "any",
+      "route": "syntax",
+      "routeQuestion": "How did Black learn to read Python 3.10 patterns?",
+      "tag": null
+    },
+    "cut:root": {
+      "caption": "Three threads in Black’s first stable release.",
+      "dialogue": [],
+      "goto": null,
+      "grade": "large",
+      "head": "Black 22.1.0",
+      "kind": "root",
+      "legs": [],
+      "letters": [
+        null,
+        "Black 22.1.0",
+        "Three threads in Black’s first stable release."
+      ],
+      "preferShape": "any",
+      "route": null,
+      "routeQuestion": null,
+      "tag": null
+    },
+    "cut:route:checks": {
+      "asset": "cut:route:checks/cover",
+      "caption": "Project comparisons and small tests catch different kinds of surprises.",
+      "dialogue": [],
+      "emphasisType": "gyeol",
+      "facts": [
+        "event:cross-repo",
+        "event:regression"
+      ],
+      "goto": null,
+      "grade": "medium",
+      "head": "Release checks",
+      "kind": "route",
+      "labels": [],
+      "legs": [
+        {
+          "evidence": [
+            "pr-baseline",
+            "fixture-registration"
+          ],
+          "from": "cross-repo",
+          "kind": "same_surface",
+          "to": "regression"
+        },
+        {
+          "evidence": [
+            "4ce049db",
+            "stable-note"
+          ],
+          "from": "regression",
+          "kind": "published_in",
+          "to": "stable"
+        }
+      ],
+      "letters": [
+        null,
+        "Release checks",
+        "Project comparisons and small tests catch different kinds of surprises."
+      ],
+      "marks": [],
+      "preferShape": "tall",
+      "question": "How did the team look for formatting surprises?",
+      "route": "checks",
+      "routeQuestion": "How did the team look for formatting surprises?",
+      "tag": null
+    },
+    "cut:route:style": {
+      "asset": "cut:route:style/cover",
+      "caption": "A second run should leave the same code on the page.",
+      "dialogue": [],
+      "emphasisType": "jeon",
+      "facts": [
+        "event:two-pass",
+        "event:comma",
+        "event:preview"
+      ],
+      "goto": null,
+      "grade": "medium",
+      "head": "Stable style",
+      "kind": "route",
+      "labels": [],
+      "legs": [
+        {
+          "evidence": [
+            "year-policy",
+            "8c22d232",
+            "32dd9ecb"
+          ],
+          "from": "preview",
+          "kind": "followup",
+          "to": "two-pass"
+        },
+        {
+          "evidence": [
+            "32dd9ecb",
+            "a24e1f79"
+          ],
+          "from": "two-pass",
+          "kind": "fixes",
+          "to": "comma"
+        },
+        {
+          "evidence": [
+            "a24e1f79",
+            "stable-note"
+          ],
+          "from": "comma",
+          "kind": "published_in",
+          "to": "stable"
+        }
+      ],
+      "letters": [
+        null,
+        "Stable style",
+        "A second run should leave the same code on the page."
+      ],
+      "marks": [],
+      "preferShape": "tall",
+      "question": "Where could Black change its formatting safely?",
+      "route": "style",
+      "routeQuestion": "Where could Black change its formatting safely?",
+      "tag": null
+    },
+    "cut:route:syntax": {
+      "asset": "cut:route:syntax/cover",
+      "caption": "Black needs to read a Python pattern before it can format it.",
+      "dialogue": [],
+      "emphasisType": "jeon",
+      "facts": [
+        "event:case-bindings",
+        "event:default-syntax"
+      ],
+      "goto": null,
+      "grade": "medium",
+      "head": "Python syntax",
+      "kind": "route",
+      "labels": [],
+      "legs": [
+        {
+          "evidence": [
+            "mapping-case",
+            "dummy-stack"
+          ],
+          "from": "case-bindings",
+          "kind": "same_surface",
+          "to": "lookahead"
+        },
+        {
+          "evidence": [
+            "call-lookahead",
+            "default-grammar"
+          ],
+          "from": "lookahead",
+          "kind": "same_surface",
+          "to": "default-syntax"
+        },
+        {
+          "evidence": [
+            "022f8962",
+            "stable-note"
+          ],
+          "from": "default-syntax",
+          "kind": "published_in",
+          "to": "stable"
+        }
+      ],
+      "letters": [
+        null,
+        "Python syntax",
+        "Black needs to read a Python pattern before it can format it."
+      ],
+      "marks": [],
+      "preferShape": "tall",
+      "question": "How did Black learn to read Python 3.10 patterns?",
+      "route": "syntax",
+      "routeQuestion": "How did Black learn to read Python 3.10 patterns?",
+      "tag": null
+    }
+  },
+  "pictures": {
+    "case-bindings/beat0": {
+      "area": [
+        46,
+        521,
+        316,
+        311
+      ],
+      "node": "cut:event:case-bindings/beat0",
+      "sheet": "cut_event_case-bindings-9597fdf1"
+    },
+    "case-bindings/beat1": {
+      "area": [
+        475,
+        338,
+        970,
+        483
+      ],
+      "node": "cut:event:case-bindings/beat1",
+      "sheet": "cut_event_case-bindings-9597fdf1"
+    },
+    "case-bindings/face": {
+      "area": [
+        68,
+        358,
+        644,
+        132
+      ],
+      "node": "cut:event:case-bindings",
+      "sheet": "cut_route_syntax-63646105"
+    },
+    "comma/beat0": {
+      "area": [
+        83,
+        246,
+        858,
+        136
+      ],
+      "node": "cut:event:comma/beat0",
+      "sheet": "cut_event_comma-4914c863"
+    },
+    "comma/beat1": {
+      "area": [
+        83,
+        689,
+        858,
+        750
+      ],
+      "node": "cut:event:comma/beat1",
+      "sheet": "cut_event_comma-4914c863"
+    },
+    "comma/face": {
+      "area": [
+        162,
+        1104,
+        434,
+        381
+      ],
+      "node": "cut:event:comma",
+      "sheet": "cut_route_style-41a873b3"
+    },
+    "cross-repo/beat0": {
+      "area": [
+        46,
+        425,
+        316,
+        410
+      ],
+      "node": "cut:event:cross-repo/beat0",
+      "sheet": "cut_event_cross-repo-01bdd1ef"
+    },
+    "cross-repo/beat1": {
+      "area": [
+        475,
+        332,
+        970,
+        497
+      ],
+      "node": "cut:event:cross-repo/beat1",
+      "sheet": "cut_event_cross-repo-01bdd1ef"
+    },
+    "cross-repo/face": {
+      "area": [
+        178,
+        227,
+        668,
+        146
+      ],
+      "node": "cut:event:cross-repo",
+      "sheet": "cut_route_checks-8c35cbca"
+    },
+    "cut:route:checks/cover": {
+      "area": [
+        555,
+        1016,
+        416,
+        429
+      ],
+      "node": "cut:route:checks",
+      "sheet": "cut_root-3f6f1067"
+    },
+    "cut:route:style/cover": {
+      "area": [
+        53,
+        910,
+        416,
+        528
+      ],
+      "node": "cut:route:style",
+      "sheet": "cut_root-3f6f1067"
+    },
+    "cut:route:syntax/cover": {
+      "area": [
+        83,
+        290,
+        858,
+        213
+      ],
+      "node": "cut:route:syntax",
+      "sheet": "cut_root-3f6f1067"
+    },
+    "default-syntax/beat0": {
+      "area": [
+        46,
+        438,
+        318,
+        307
+      ],
+      "node": "cut:event:default-syntax/beat0",
+      "sheet": "cut_event_default-syntax-c9061f7f"
+    },
+    "default-syntax/face": {
+      "area": [
+        83,
+        719,
+        862,
+        132
+      ],
+      "node": "cut:event:default-syntax",
+      "sheet": "cut_route_syntax-63646105"
+    },
+    "default-syntax/fallback": {
+      "area": [
+        473,
+        398,
+        972,
+        345
+      ],
+      "node": "cut:event:default-syntax/fallback",
+      "sheet": "cut_event_default-syntax-c9061f7f"
+    },
+    "default-syntax/fallback/beat0": {
+      "area": [
+        46,
+        475,
+        316,
+        356
+      ],
+      "node": "cut:event:default-syntax/fallback/beat0",
+      "sheet": "cut_event_default-syntax_fallback-c59d9a1c"
+    },
+    "default-syntax/fallback/beat1": {
+      "area": [
+        475,
+        338,
+        970,
+        484
+      ],
+      "node": "cut:event:default-syntax/fallback/beat1",
+      "sheet": "cut_event_default-syntax_fallback-c59d9a1c"
+    },
+    "lookahead/beat0": {
+      "area": [
+        46,
+        384,
+        316,
+        440
+      ],
+      "node": "cut:event:lookahead/beat0",
+      "sheet": "cut_event_lookahead-9f3e8cd0"
+    },
+    "lookahead/beat1": {
+      "area": [
+        475,
+        338,
+        970,
+        483
+      ],
+      "node": "cut:event:lookahead/beat1",
+      "sheet": "cut_event_lookahead-9f3e8cd0"
+    },
+    "lookahead/face": {
+      "area": [
+        824,
+        358,
+        644,
+        132
+      ],
+      "node": "cut:event:lookahead",
+      "sheet": "cut_route_syntax-63646105"
+    },
+    "preview/beat0": {
+      "area": [
+        46,
+        517,
+        316,
+        324
+      ],
+      "node": "cut:event:preview/beat0",
+      "sheet": "cut_event_preview-19d2031e"
+    },
+    "preview/beat1": {
+      "area": [
+        475,
+        332,
+        970,
+        497
+      ],
+      "node": "cut:event:preview/beat1",
+      "sheet": "cut_event_preview-19d2031e"
+    },
+    "preview/face": {
+      "area": [
+        178,
+        231,
+        668,
+        142
+      ],
+      "node": "cut:event:preview",
+      "sheet": "cut_route_style-41a873b3"
+    },
+    "regression/beat0": {
+      "area": [
+        46,
+        431,
+        316,
+        394
+      ],
+      "node": "cut:event:regression/beat0",
+      "sheet": "cut_event_regression-fbf2a838"
+    },
+    "regression/beat1": {
+      "area": [
+        475,
+        340,
+        970,
+        479
+      ],
+      "node": "cut:event:regression/beat1",
+      "sheet": "cut_event_regression-fbf2a838"
+    },
+    "regression/face": {
+      "area": [
+        178,
+        609,
+        668,
+        136
+      ],
+      "node": "cut:event:regression",
+      "sheet": "cut_route_checks-8c35cbca"
+    },
+    "stable/beat0": {
+      "area": [
+        83,
+        437,
+        858,
+        152
+      ],
+      "node": "cut:event:stable/beat0",
+      "sheet": "cut_event_stable-816af721"
+    },
+    "stable/beat1": {
+      "area": [
+        83,
+        781,
+        858,
+        427
+      ],
+      "node": "cut:event:stable/beat1",
+      "sheet": "cut_event_stable-816af721"
+    },
+    "stable/face": {
+      "area": [
+        178,
+        1056,
+        668,
+        426
+      ],
+      "node": "cut:event:stable",
+      "sheet": "cut_route_checks-8c35cbca"
+    },
+    "two-pass/beat0": {
+      "area": [
+        46,
+        431,
+        316,
+        394
+      ],
+      "node": "cut:event:two-pass/beat0",
+      "sheet": "cut_event_two-pass-14eddd71"
+    },
+    "two-pass/face": {
+      "area": [
+        178,
+        609,
+        668,
+        136
+      ],
+      "node": "cut:event:two-pass",
+      "sheet": "cut_route_style-41a873b3"
+    },
+    "two-pass/return": {
+      "area": [
+        475,
+        340,
+        970,
+        479
+      ],
+      "node": "cut:event:two-pass/return",
+      "sheet": "cut_event_two-pass-14eddd71"
+    },
+    "two-pass/return/beat0": {
+      "area": [
+        53,
+        415,
+        424,
+        519
+      ],
+      "node": "cut:event:two-pass/return/beat0",
+      "sheet": "cut_event_two-pass_return-e5c87b58"
+    },
+    "two-pass/return/beat1": {
+      "area": [
+        593,
+        256,
+        860,
+        668
+      ],
+      "node": "cut:event:two-pass/return/beat1",
+      "sheet": "cut_event_two-pass_return-e5c87b58"
+    }
+  },
+  "schema": "manga/metro-comic-frames/v1",
+  "warnings": []
+}

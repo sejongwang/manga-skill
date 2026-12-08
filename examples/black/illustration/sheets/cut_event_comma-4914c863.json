@@ -1,0 +1,92 @@
+{
+  "cells": [
+    {
+      "area": [
+        83,
+        246,
+        858,
+        136
+      ],
+      "band": [
+        "top",
+        0.55
+      ],
+      "frame": [
+        24,
+        45,
+        976,
+        347
+      ],
+      "guide": [
+        24,
+        236,
+        976,
+        156
+      ],
+      "kind": "pic",
+      "node": "cut:event:comma/beat0",
+      "output": [
+        24,
+        236,
+        976,
+        156
+      ],
+      "picture": "comma/beat0",
+      "rect": [
+        24,
+        236,
+        976,
+        156
+      ],
+      "speakers": []
+    },
+    {
+      "area": [
+        83,
+        689,
+        858,
+        750
+      ],
+      "band": [
+        "top",
+        0.2021
+      ],
+      "frame": [
+        24,
+        421,
+        976,
+        1070
+      ],
+      "guide": [
+        24,
+        637,
+        976,
+        854
+      ],
+      "kind": "pic",
+      "node": "cut:event:comma/beat1",
+      "output": [
+        24,
+        637,
+        976,
+        854
+      ],
+      "picture": "comma/beat1",
+      "rect": [
+        24,
+        637,
+        976,
+        854
+      ],
+      "speakers": []
+    }
+  ],
+  "lettering": "overlay",
+  "node": "cut:event:comma",
+  "registration": "red-frames/v1",
+  "sheet": "cut_event_comma-4914c863",
+  "size": [
+    1024,
+    1536
+  ]
+}
