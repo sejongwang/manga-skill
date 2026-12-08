@@ -381,9 +381,9 @@ def visual_covers(script, ctx, owners):
 
 def cover_caption_problems(script, nid, cover, ctx):
     """A cover caption is a sentence that frames the reader's question, not a second copy of the heading."""
-    caption = cover.get("cap")
-    if not isinstance(caption, str) or not caption:
+    if not isinstance(cover.get("cap"), str):
         return []
+    caption = " ".join(cover["cap"].split())
     written = (script.get("texts") or {}).get(f"{nid}#head") or {}
     planned = text_slot(ctx.plan["nodes"][nid], "head") or {}
     route = next((route for route in ctx.metro["routes"] if route["id"] == cover.get("route")), {})
