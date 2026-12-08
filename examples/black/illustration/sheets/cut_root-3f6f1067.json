@@ -1,0 +1,132 @@
+{
+  "cells": [
+    {
+      "area": [
+        83,
+        290,
+        858,
+        213
+      ],
+      "band": [
+        "top",
+        0.4678
+      ],
+      "frame": [
+        24,
+        61,
+        976,
+        457
+      ],
+      "guide": [
+        24,
+        275,
+        976,
+        243
+      ],
+      "kind": "pic",
+      "node": "cut:route:syntax",
+      "output": [
+        24,
+        275,
+        976,
+        243
+      ],
+      "picture": "cut:route:syntax/cover",
+      "rect": [
+        24,
+        275,
+        976,
+        243
+      ],
+      "speakers": []
+    },
+    {
+      "area": [
+        53,
+        910,
+        416,
+        528
+      ],
+      "band": [
+        "top",
+        0.3522
+      ],
+      "frame": [
+        24,
+        546,
+        474,
+        929
+      ],
+      "guide": [
+        24,
+        873,
+        474,
+        602
+      ],
+      "kind": "pic",
+      "node": "cut:route:style",
+      "output": [
+        24,
+        873,
+        474,
+        602
+      ],
+      "picture": "cut:route:style/cover",
+      "rect": [
+        24,
+        873,
+        474,
+        602
+      ],
+      "speakers": []
+    },
+    {
+      "area": [
+        555,
+        1016,
+        416,
+        429
+      ],
+      "band": [
+        "top",
+        0.474
+      ],
+      "frame": [
+        526,
+        546,
+        474,
+        929
+      ],
+      "guide": [
+        526,
+        986,
+        474,
+        489
+      ],
+      "kind": "pic",
+      "node": "cut:route:checks",
+      "output": [
+        526,
+        986,
+        474,
+        489
+      ],
+      "picture": "cut:route:checks/cover",
+      "rect": [
+        526,
+        986,
+        474,
+        489
+      ],
+      "speakers": []
+    }
+  ],
+  "lettering": "overlay",
+  "node": "cut:root",
+  "registration": "red-frames/v1",
+  "sheet": "cut_root-3f6f1067",
+  "size": [
+    1024,
+    1536
+  ]
+}

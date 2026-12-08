@@ -1,0 +1,92 @@
+{
+  "cells": [
+    {
+      "area": [
+        46,
+        431,
+        316,
+        394
+      ],
+      "band": [
+        "top",
+        0.3408
+      ],
+      "frame": [
+        24,
+        172,
+        360,
+        680
+      ],
+      "guide": [
+        24,
+        404,
+        360,
+        448
+      ],
+      "kind": "pic",
+      "node": "cut:event:regression/beat0",
+      "output": [
+        24,
+        404,
+        360,
+        448
+      ],
+      "picture": "regression/beat0",
+      "rect": [
+        24,
+        404,
+        360,
+        448
+      ],
+      "speakers": []
+    },
+    {
+      "area": [
+        475,
+        340,
+        970,
+        479
+      ],
+      "band": [
+        "top",
+        0.1983
+      ],
+      "frame": [
+        408,
+        172,
+        1104,
+        680
+      ],
+      "guide": [
+        408,
+        307,
+        1104,
+        545
+      ],
+      "kind": "pic",
+      "node": "cut:event:regression/beat1",
+      "output": [
+        408,
+        307,
+        1104,
+        545
+      ],
+      "picture": "regression/beat1",
+      "rect": [
+        408,
+        307,
+        1104,
+        545
+      ],
+      "speakers": []
+    }
+  ],
+  "lettering": "overlay",
+  "node": "cut:event:regression",
+  "registration": "red-frames/v1",
+  "sheet": "cut_event_regression-fbf2a838",
+  "size": [
+    1536,
+    1024
+  ]
+}

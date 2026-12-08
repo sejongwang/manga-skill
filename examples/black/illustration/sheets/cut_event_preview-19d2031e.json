@@ -1,0 +1,95 @@
+{
+  "cells": [
+    {
+      "area": [
+        46,
+        517,
+        316,
+        324
+      ],
+      "band": [
+        "top",
+        0.4747
+      ],
+      "frame": [
+        24,
+        160,
+        360,
+        704
+      ],
+      "guide": [
+        24,
+        494,
+        360,
+        370
+      ],
+      "kind": "talk",
+      "node": "cut:event:preview/beat0",
+      "output": [
+        24,
+        494,
+        360,
+        370
+      ],
+      "picture": "preview/beat0",
+      "rect": [
+        24,
+        494,
+        360,
+        370
+      ],
+      "speakers": [
+        "A",
+        "B"
+      ]
+    },
+    {
+      "area": [
+        475,
+        332,
+        970,
+        497
+      ],
+      "band": [
+        "top",
+        0.1947
+      ],
+      "frame": [
+        408,
+        160,
+        1104,
+        704
+      ],
+      "guide": [
+        408,
+        297,
+        1104,
+        567
+      ],
+      "kind": "pic",
+      "node": "cut:event:preview/beat1",
+      "output": [
+        408,
+        297,
+        1104,
+        567
+      ],
+      "picture": "preview/beat1",
+      "rect": [
+        408,
+        297,
+        1104,
+        567
+      ],
+      "speakers": []
+    }
+  ],
+  "lettering": "overlay",
+  "node": "cut:event:preview",
+  "registration": "red-frames/v1",
+  "sheet": "cut_event_preview-19d2031e",
+  "size": [
+    1536,
+    1024
+  ]
+}

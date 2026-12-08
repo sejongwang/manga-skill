@@ -1,0 +1,92 @@
+{
+  "cells": [
+    {
+      "area": [
+        83,
+        437,
+        858,
+        152
+      ],
+      "band": [
+        "top",
+        0.425
+      ],
+      "frame": [
+        24,
+        298,
+        976,
+        302
+      ],
+      "guide": [
+        24,
+        426,
+        976,
+        174
+      ],
+      "kind": "pic",
+      "node": "cut:event:stable/beat0",
+      "output": [
+        24,
+        426,
+        976,
+        174
+      ],
+      "picture": "stable/beat0",
+      "rect": [
+        24,
+        426,
+        976,
+        174
+      ],
+      "speakers": []
+    },
+    {
+      "area": [
+        83,
+        781,
+        858,
+        427
+      ],
+      "band": [
+        "top",
+        0.2085
+      ],
+      "frame": [
+        24,
+        623,
+        976,
+        615
+      ],
+      "guide": [
+        24,
+        751,
+        976,
+        487
+      ],
+      "kind": "pic",
+      "node": "cut:event:stable/beat1",
+      "output": [
+        24,
+        751,
+        976,
+        487
+      ],
+      "picture": "stable/beat1",
+      "rect": [
+        24,
+        751,
+        976,
+        487
+      ],
+      "speakers": []
+    }
+  ],
+  "lettering": "overlay",
+  "node": "cut:event:stable",
+  "registration": "red-frames/v1",
+  "sheet": "cut_event_stable-816af721",
+  "size": [
+    1024,
+    1536
+  ]
+}

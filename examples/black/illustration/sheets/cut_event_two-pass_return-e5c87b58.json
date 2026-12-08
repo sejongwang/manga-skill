@@ -1,0 +1,92 @@
+{
+  "cells": [
+    {
+      "area": [
+        53,
+        415,
+        424,
+        519
+      ],
+      "band": [
+        "top",
+        0.355
+      ],
+      "frame": [
+        24,
+        54,
+        482,
+        916
+      ],
+      "guide": [
+        24,
+        379,
+        482,
+        591
+      ],
+      "kind": "pic",
+      "node": "cut:event:two-pass/return/beat0",
+      "output": [
+        24,
+        379,
+        482,
+        591
+      ],
+      "picture": "two-pass/return/beat0",
+      "rect": [
+        24,
+        379,
+        482,
+        591
+      ],
+      "speakers": []
+    },
+    {
+      "area": [
+        593,
+        256,
+        860,
+        668
+      ],
+      "band": [
+        "top",
+        0.1708
+      ],
+      "frame": [
+        534,
+        54,
+        978,
+        916
+      ],
+      "guide": [
+        534,
+        210,
+        978,
+        760
+      ],
+      "kind": "pic",
+      "node": "cut:event:two-pass/return/beat1",
+      "output": [
+        534,
+        210,
+        978,
+        760
+      ],
+      "picture": "two-pass/return/beat1",
+      "rect": [
+        534,
+        210,
+        978,
+        760
+      ],
+      "speakers": []
+    }
+  ],
+  "lettering": "overlay",
+  "node": "cut:event:two-pass/return",
+  "registration": "red-frames/v1",
+  "sheet": "cut_event_two-pass_return-e5c87b58",
+  "size": [
+    1536,
+    1024
+  ]
+}

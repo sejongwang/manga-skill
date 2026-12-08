@@ -1,0 +1,92 @@
+{
+  "cells": [
+    {
+      "area": [
+        46,
+        475,
+        316,
+        356
+      ],
+      "band": [
+        "top",
+        0.4095
+      ],
+      "frame": [
+        24,
+        168,
+        360,
+        688
+      ],
+      "guide": [
+        24,
+        450,
+        360,
+        406
+      ],
+      "kind": "pic",
+      "node": "cut:event:default-syntax/fallback/beat0",
+      "output": [
+        24,
+        450,
+        360,
+        406
+      ],
+      "picture": "default-syntax/fallback/beat0",
+      "rect": [
+        24,
+        450,
+        360,
+        406
+      ],
+      "speakers": []
+    },
+    {
+      "area": [
+        475,
+        338,
+        970,
+        484
+      ],
+      "band": [
+        "top",
+        0.197
+      ],
+      "frame": [
+        408,
+        168,
+        1104,
+        688
+      ],
+      "guide": [
+        408,
+        304,
+        1104,
+        552
+      ],
+      "kind": "pic",
+      "node": "cut:event:default-syntax/fallback/beat1",
+      "output": [
+        408,
+        304,
+        1104,
+        552
+      ],
+      "picture": "default-syntax/fallback/beat1",
+      "rect": [
+        408,
+        304,
+        1104,
+        552
+      ],
+      "speakers": []
+    }
+  ],
+  "lettering": "overlay",
+  "node": "cut:event:default-syntax/fallback",
+  "registration": "red-frames/v1",
+  "sheet": "cut_event_default-syntax_fallback-c59d9a1c",
+  "size": [
+    1536,
+    1024
+  ]
+}

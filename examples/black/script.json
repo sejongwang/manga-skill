@@ -1,0 +1,1011 @@
+{
+  "covers": {
+    "cut:route:checks": {
+      "cap": "Project comparisons and small tests catch different kinds of surprises.",
+      "emphasisType": "gyeol",
+      "facts": [
+        "event:cross-repo",
+        "event:regression"
+      ],
+      "grade": "medium",
+      "labels": [],
+      "pic": "Group the objects around the center, filling both axes. A pair of offset project page stacks feeds into a two-compartment test tray, with an orange marker on the one line that differs.",
+      "preferShape": "tall",
+      "question": "How did the team look for formatting surprises?",
+      "route": "checks",
+      "visual": {
+        "accent": "files",
+        "kind": "structure",
+        "props": [
+          "files",
+          "tray",
+          "press"
+        ],
+        "readWithoutCaption": "The same folded pages feed two comparison compartments."
+      }
+    },
+    "cut:route:style": {
+      "cap": "A second run should leave the same code on the page.",
+      "emphasisType": "jeon",
+      "facts": [
+        "event:two-pass",
+        "event:comma",
+        "event:preview"
+      ],
+      "grade": "medium",
+      "labels": [],
+      "pic": "Group the objects around the center, filling both axes. Two aligned code strips come out of the formatter slot, with identical orange comma markers and matching curves.",
+      "preferShape": "tall",
+      "question": "Where could Black change its formatting safely?",
+      "route": "style",
+      "visual": {
+        "accent": "clip",
+        "kind": "comparison",
+        "props": [
+          "strip",
+          "press",
+          "clip",
+          "brace"
+        ],
+        "readWithoutCaption": "Both emerging strips show the same line pattern."
+      }
+    },
+    "cut:route:syntax": {
+      "cap": "Black needs to read a Python pattern before it can format it.",
+      "emphasisType": "jeon",
+      "facts": [
+        "event:case-bindings",
+        "event:default-syntax"
+      ],
+      "grade": "medium",
+      "labels": [],
+      "pic": "Spread the action left to right across the full width. A code card with a round capture tile passes under the parser arch into a branching shape.",
+      "preferShape": "tall",
+      "question": "How did Black learn to read Python 3.10 patterns?",
+      "route": "syntax",
+      "visual": {
+        "accent": "tile",
+        "kind": "structure",
+        "props": [
+          "card",
+          "tile",
+          "gate",
+          "paths"
+        ],
+        "readWithoutCaption": "A paper card fits into the arch and a tile locks onto it."
+      }
+    }
+  },
+  "depthProfile": "asymmetric",
+  "events": {
+    "case-bindings": {
+      "avoid": [],
+      "beats": [
+        {
+          "dramatized": true,
+          "facts": [
+            "source:mapping-case"
+          ],
+          "grade": "medium",
+          "kind": "talk",
+          "labels": [],
+          "lines": [
+            {
+              "facts": [
+                "source:mapping-case"
+              ],
+              "say": "Why give the match a name?",
+              "who": "A"
+            },
+            {
+              "facts": [
+                "source:mapping-case"
+              ],
+              "say": "So the case can use the value it found.",
+              "who": "B"
+            }
+          ],
+          "pic": "Group the objects around the center, filling both axes. Person A holds a code card and its separate orange round token. Person B brings an empty capture tile to that token."
+        },
+        {
+          "cap": "Black learned to read the capture inside the mapping.",
+          "facts": [
+            "source:mapping-case"
+          ],
+          "grade": "large",
+          "kind": "pic",
+          "labels": [],
+          "pic": "Spread the action left to right across the full width. A square capture tile now holds the orange disc, inside the large outlined braces printed on the clipped code card.",
+          "preferShape": "any",
+          "visual": {
+            "accent": "tile",
+            "kind": "structure",
+            "props": [
+              "card",
+              "tile"
+            ],
+            "readWithoutCaption": "The slotted tile is nested entirely inside the two braces."
+          }
+        }
+      ],
+      "change": "A mapping case that binds a value gets a grammar rule that can read the capture.",
+      "emphasisType": "gyeol",
+      "face": {
+        "cap": "A Python pattern checks a value and can give it a name.",
+        "facts": [
+          "source:mapping-case"
+        ],
+        "labels": [],
+        "pic": "Spread the action left to right across the full width. One large clipped-corner code card carries a square capture tile with an orange disc seated in it.",
+        "preferShape": "wide",
+        "visual": {
+          "accent": "tile",
+          "kind": "structure",
+          "props": [
+            "card",
+            "tile"
+          ],
+          "readWithoutCaption": "The round disc snaps into the socket."
+        }
+      },
+      "grade": "medium",
+      "lead": null,
+      "route": "syntax"
+    },
+    "comma": {
+      "avoid": [
+        "The fixture and implementation are present at the tag. This audit did not run the historical Black test suite."
+      ],
+      "beats": [
+        {
+          "cap": "A comma added on the first pass could tell Black to split on the next.",
+          "facts": [
+            "source:a24e1f79"
+          ],
+          "grade": "medium",
+          "kind": "pic",
+          "labels": [],
+          "pic": "Spread the action left to right across the full width. A strip passes the formatter and acquires a bold orange comma; a second strip fans into shorter rows beside it.",
+          "preferShape": "any"
+        },
+        {
+          "cap": "Black dropped a shortcut that could remove the brackets around a split.",
+          "facts": [
+            "source:a24e1f79",
+            "source:comma-fixture"
+          ],
+          "grade": "large",
+          "kind": "pic",
+          "labels": [],
+          "pic": "Group the objects around the center, filling both axes. The large parentheses stay around the short rows of the max-call strip and a tiny plus sign on the lowest row.",
+          "preferShape": "any"
+        }
+      ],
+      "change": "The line splitter stops using a special comma shortcut to drop optional parentheses.",
+      "emphasisType": "gyeol",
+      "face": {
+        "cap": "The fix kept brackets around some comma splits.",
+        "facts": [
+          "source:a24e1f79",
+          "source:comma-fixture"
+        ],
+        "labels": [],
+        "pic": "Group the objects around the center, filling both axes. A large pair of curved brackets encloses a multiline code strip and its orange trailing comma. A faint outline shows where the discarded brackets would have been.",
+        "preferShape": "any",
+        "visual": {
+          "accent": "clip",
+          "kind": "structure",
+          "props": [
+            "brace",
+            "strip",
+            "clip"
+          ],
+          "readWithoutCaption": "The orange comma stays inside a pair of visible curves."
+        }
+      },
+      "grade": "large",
+      "lead": {
+        "connector": "Then",
+        "from": "two-pass",
+        "hours": 74.24,
+        "legKind": "fixes",
+        "tag": "3 days later:"
+      },
+      "route": "style"
+    },
+    "cross-repo": {
+      "avoid": [
+        "No hosted diff-shades run, result artifact or pull request comment was verified."
+      ],
+      "beats": [
+        {
+          "cap": "The old tool sampled open-source projects.",
+          "facts": [
+            "source:old-primer"
+          ],
+          "grade": "medium",
+          "kind": "pic",
+          "labels": [],
+          "pic": "Group the objects around the center, filling both axes. One tray holds a short stack of folded pages as a single formatter feeds into it.",
+          "preferShape": "any"
+        },
+        {
+          "cap": "The new workflow formats the same projects with two versions of Black.",
+          "facts": [
+            "source:565f9c92",
+            "source:pr-baseline"
+          ],
+          "grade": "large",
+          "kind": "pic",
+          "labels": [],
+          "pic": "Spread the action left to right across the full width. Identical folded pages fan into two matching formatter slots, each slot feeding a compartment of one comparison tray.",
+          "preferShape": "any"
+        }
+      ],
+      "change": "The project impact check now compares the output of two Black revisions.",
+      "emphasisType": "gyeol",
+      "face": {
+        "cap": "Tests on real projects show which files a proposed change would reformat.",
+        "facts": [
+          "source:565f9c92",
+          "source:pr-baseline"
+        ],
+        "labels": [],
+        "pic": "Spread the action left to right across the full width. A single stack of clipped project pages goes through two matching rectangular slots. Their output stacks differ by one orange-edged line.",
+        "preferShape": "wide",
+        "visual": {
+          "accent": "files",
+          "kind": "comparison",
+          "props": [
+            "files",
+            "press",
+            "tray"
+          ],
+          "readWithoutCaption": "Two output stacks differ by one highlighted line."
+        }
+      },
+      "grade": "medium",
+      "lead": null,
+      "route": "checks"
+    },
+    "default-syntax": {
+      "avoid": [],
+      "beats": [
+        {
+          "cap": "Black used to ask for a 3.10 target.",
+          "facts": [
+            "source:022f8962"
+          ],
+          "grade": "medium",
+          "kind": "pic",
+          "labels": [],
+          "pic": "Group the objects around the center, filling both axes. An orange capture disc in its code card stops before a narrow arch. A hand-sized blank switch plate sits apart from the card.",
+          "preferShape": "any"
+        },
+        {
+          "beats": [
+            {
+              "cap": "An older grammar can read an ordinary call.",
+              "facts": [
+                "source:default-grammar",
+                "source:022f8962"
+              ],
+              "grade": "medium",
+              "kind": "pic",
+              "labels": [],
+              "pic": "Group the objects around the center, filling both axes. The first parser arch admits a clipped card with an open pair of curved parentheses.",
+              "preferShape": "any"
+            },
+            {
+              "cap": "When earlier grammars fail, Black can try the one that reads patterns.",
+              "facts": [
+                "source:default-grammar",
+                "source:022f8962"
+              ],
+              "grade": "large",
+              "kind": "pic",
+              "labels": [],
+              "pic": "Spread the action left to right across the full width. A rejected clipped card follows an orange fork to the wider third arch, with a capture tile already printed on the card.",
+              "preferShape": "any"
+            }
+          ],
+          "cap": "With the version unset, Black can try the pattern grammar after older ones.",
+          "emphasisType": "gyeol",
+          "facts": [
+            "source:default-grammar"
+          ],
+          "grade": "large",
+          "id": "fallback",
+          "kind": "pic",
+          "labels": [],
+          "pic": "Spread the action left to right across the full width. Three nested parser arches stand at progressively deeper positions, and a single clipped card enters the last opening.",
+          "preferShape": "any",
+          "question": "Why can match still be a function name?"
+        }
+      ],
+      "change": "Without a target setting, the grammar list grows to include Python 3.10.",
+      "emphasisType": "gyeol",
+      "face": {
+        "cap": "Black then tried the pattern grammar even when you left the version unset.",
+        "facts": [
+          "source:default-grammar"
+        ],
+        "labels": [],
+        "pic": "Spread the action left to right across the full width. A clipped code card advances through the widest of three simple archways joined by a grammar fork.",
+        "preferShape": "wide",
+        "visual": {
+          "accent": "paths",
+          "kind": "structure",
+          "props": [
+            "card",
+            "gate",
+            "paths"
+          ],
+          "readWithoutCaption": "The lane divides into three routes and the third gate admits the card."
+        }
+      },
+      "grade": "large",
+      "lead": {
+        "connector": "In the same place",
+        "from": "lookahead",
+        "hours": 289.72,
+        "legKind": "same_surface",
+        "tag": "12 days later:"
+      },
+      "route": "syntax"
+    },
+    "lookahead": {
+      "avoid": [],
+      "beats": [
+        {
+          "cap": "The same word can also name a function.",
+          "facts": [
+            "source:0f26a036"
+          ],
+          "grade": "medium",
+          "kind": "pic",
+          "labels": [],
+          "pic": "Group the objects around the center, filling both axes. Two clipped cards show the same outlined token by different symbols: a colon on one and a round pair of parentheses on the other.",
+          "preferShape": "any"
+        },
+        {
+          "cap": "The parser now tries each meaning without building a syntax tree.",
+          "facts": [
+            "source:dummy-stack"
+          ],
+          "grade": "large",
+          "kind": "pic",
+          "labels": [],
+          "pic": "Spread the action left to right across the full width. A large fork has light dotted lanes with only one orange token per lane; the chosen solid lane alone reaches a full branch-shaped card.",
+          "preferShape": "any"
+        }
+      ],
+      "change": "Parser trials stop copying and building the full syntax tree.",
+      "emphasisType": "gyeol",
+      "face": {
+        "cap": "Black cut the work of trying meanings for match and case.",
+        "facts": [
+          "source:dummy-stack"
+        ],
+        "labels": [],
+        "pic": "Spread the action left to right across the full width. An arch feeds a fork. Each dotted trial lane carries just an orange disc, while the output has one branching tree on a code card.",
+        "preferShape": "wide",
+        "visual": {
+          "accent": "tile",
+          "kind": "comparison",
+          "props": [
+            "card",
+            "paths",
+            "gate",
+            "tile"
+          ],
+          "readWithoutCaption": "Only the finished output carries branches."
+        }
+      },
+      "grade": "medium",
+      "lead": {
+        "connector": "In the same place",
+        "from": "case-bindings",
+        "hours": 693.19,
+        "legKind": "same_surface",
+        "tag": "4 weeks later:"
+      },
+      "route": "syntax"
+    },
+    "preview": {
+      "avoid": [],
+      "beats": [
+        {
+          "dramatized": true,
+          "facts": [
+            "source:8c22d232",
+            "source:preview-strings"
+          ],
+          "grade": "medium",
+          "kind": "talk",
+          "labels": [],
+          "lines": [
+            {
+              "facts": [
+                "source:8c22d232",
+                "source:preview-strings"
+              ],
+              "say": "Can I try the new string layout?",
+              "who": "A"
+            },
+            {
+              "facts": [
+                "source:8c22d232",
+                "source:preview-strings"
+              ],
+              "say": "Yes. Turn on preview.",
+              "who": "B"
+            }
+          ],
+          "pic": "Group the objects around the center, filling both axes. Person A feeds a long quoted code strip into the formatter. Person B holds the round preview switch at the side of the paper feed."
+        },
+        {
+          "cap": "Under preview, Black can break one long quoted string into shorter pieces.",
+          "facts": [
+            "source:preview-strings"
+          ],
+          "grade": "large",
+          "kind": "pic",
+          "labels": [],
+          "pic": "Spread the action left to right across the full width. A long quoted strip enters the plain slot. Two short quoted strips under it emerge aligned as the orange switch rests to the right.",
+          "preferShape": "any"
+        }
+      ],
+      "change": "A special experimental string flag gives way to the general preview switch.",
+      "emphasisType": "gyeol",
+      "face": {
+        "cap": "Black gives code a consistent style. A new switch lets you try experiments.",
+        "facts": [
+          "source:8c22d232",
+          "source:preview-strings"
+        ],
+        "labels": [],
+        "pic": "Spread the action left to right across the full width. A large round orange-handled switch toggles beside a formatter slot and a pair of split quote marks.",
+        "preferShape": "wide",
+        "visual": {
+          "accent": "switch",
+          "kind": "before-after",
+          "props": [
+            "switch",
+            "strip",
+            "press"
+          ],
+          "readWithoutCaption": "The handle points toward the strip with shorter lines."
+        }
+      },
+      "grade": "medium",
+      "lead": null,
+      "route": "style"
+    },
+    "regression": {
+      "avoid": [],
+      "beats": [
+        {
+          "cap": "One bug involved two statements on one line.",
+          "facts": [
+            "source:arithmetic-fixture"
+          ],
+          "grade": "medium",
+          "kind": "pic",
+          "labels": [],
+          "pic": "Group the objects around the center, filling both axes. A close-up of a folded specimen card with two short black expressions on one line, parted by a single orange semicolon.",
+          "preferShape": "any"
+        },
+        {
+          "cap": "The test suite keeps that input alongside the expected result.",
+          "facts": [
+            "source:arithmetic-fixture",
+            "source:fixture-registration"
+          ],
+          "grade": "large",
+          "kind": "pic",
+          "labels": [],
+          "pic": "Spread the action left to right across the full width. The test tray holds two specimens. One has both marks on the same line, and the other lays the marks on separate lines.",
+          "preferShape": "any"
+        }
+      ],
+      "change": "Previously reported edge cases become a fixture on the built-in test list.",
+      "emphasisType": "gyeol",
+      "face": {
+        "cap": "Small tests guard code that changed on a rerun.",
+        "facts": [
+          "source:arithmetic-fixture",
+          "source:fixture-registration"
+        ],
+        "labels": [],
+        "pic": "Spread the action left to right across the full width. One tiny folded page sits apart from the project stack in the test tray, with an orange division between two inked marks.",
+        "preferShape": "any",
+        "visual": {
+          "accent": "files",
+          "kind": "structure",
+          "props": [
+            "files",
+            "tray"
+          ],
+          "readWithoutCaption": "A single page sits in a compartment alongside matched test output."
+        }
+      },
+      "grade": "medium",
+      "lead": {
+        "connector": "In the same place",
+        "from": "cross-repo",
+        "hours": 357.98,
+        "legKind": "same_surface",
+        "tag": "2 weeks later:"
+      },
+      "route": "checks"
+    },
+    "stable": {
+      "avoid": [
+        "The local tag, changelog and workflow are available. Hosted release runs, package upload and downstream adoption were not verified."
+      ],
+      "beats": [
+        {
+          "cap": "With the same code and options, style stays the same within the year.",
+          "facts": [
+            "event:stable"
+          ],
+          "grade": "medium",
+          "kind": "pic",
+          "labels": [],
+          "pic": "Spread the action left to right across the full width. Two folded sheets with identical black line arrangements sit inside one broad ring, with the orange release stamp centered above.",
+          "preferShape": "any"
+        },
+        {
+          "cap": "The tag records a stable release. The hosted upload remains unverified here.",
+          "facts": [
+            "source:stable-note",
+            "source:upload-trigger",
+            "unknown:stable"
+          ],
+          "grade": "large",
+          "kind": "pic",
+          "labels": [],
+          "pic": "Spread the action left to right across the full width. An orange filled stamp on a tagged folded page sits beside a hollow unstamped circle on a separate page. Both outlines are equally crisp.",
+          "preferShape": "any"
+        }
+      ],
+      "change": "The beta label gives way to a stable tag with a documented style policy.",
+      "emphasisType": "gyeol",
+      "face": {
+        "cap": "Those checks accompanied Black’s first release under its stability policy.",
+        "facts": [
+          "source:stable-note",
+          "event:stable",
+          "unknown:stable"
+        ],
+        "labels": [],
+        "pic": "Spread the action left to right across the full width. A round release stamp with an orange center sits above one clean folded page. A smaller hollow outline to the side marks external results left open.",
+        "preferShape": "any",
+        "visual": {
+          "accent": "stamp",
+          "kind": "before-after",
+          "props": [
+            "files",
+            "stamp",
+            "tray"
+          ],
+          "readWithoutCaption": "The filled release stamp and the hollow external marker convey different states."
+        }
+      },
+      "grade": "large",
+      "lead": {
+        "connector": "And",
+        "from": "regression",
+        "hours": 18.7,
+        "legKind": "published_in",
+        "tag": "The next day:"
+      },
+      "route": "checks"
+    },
+    "two-pass": {
+      "avoid": [],
+      "beats": [
+        {
+          "cap": "It checked pass two but handed you pass one.",
+          "facts": [
+            "source:32dd9ecb"
+          ],
+          "grade": "medium",
+          "kind": "pic",
+          "labels": [],
+          "pic": "Group the objects around the center, filling both axes. One stripped-down formatter ejects an orange-comma slip toward the edge. A differently wrapped copy remains behind an internal window.",
+          "preferShape": "any"
+        },
+        {
+          "beats": [
+            {
+              "cap": "Two passes could hide a bug that flips the layout back and forth.",
+              "facts": [
+                "source:one-pass-check"
+              ],
+              "grade": "medium",
+              "kind": "pic",
+              "labels": [],
+              "pic": "Group the objects around the center, filling both axes. Two distinct strips chase each other around a U-shaped track: one has upright parentheses and the other has two short rows.",
+              "preferShape": "any"
+            },
+            {
+              "cap": "The check runs once so it can see even a single flip.",
+              "facts": [
+                "source:one-pass-check"
+              ],
+              "grade": "large",
+              "kind": "pic",
+              "labels": [],
+              "pic": "Group the objects around the center, filling both axes. A one-way formatter slot has one input strip and one different output. The orange comma lines up while the parentheses differ.",
+              "preferShape": "any"
+            }
+          ],
+          "cap": "Black now sends back the second pass if the first one changes the code.",
+          "emphasisType": "gyeol",
+          "facts": [
+            "source:second-output"
+          ],
+          "grade": "large",
+          "id": "return",
+          "kind": "pic",
+          "labels": [],
+          "pic": "Spread the action left to right across the full width. A first formatted strip loops back through the plain formatter slot and a second, differently wrapped strip emerges.",
+          "preferShape": "any",
+          "question": "Why does the stability check use one pass?"
+        }
+      ],
+      "change": "The second formatted version moves from a private check to the output.",
+      "emphasisType": "gyeol",
+      "face": {
+        "cap": "Even regular style could change on a second run.",
+        "facts": [
+          "source:32dd9ecb",
+          "source:second-output"
+        ],
+        "labels": [],
+        "pic": "Spread the action left to right across the full width. Two strips from the same formatter have mismatched parentheses. Match their clipped corners so the difference is unmistakable.",
+        "preferShape": "any",
+        "visual": {
+          "accent": "clip",
+          "kind": "comparison",
+          "props": [
+            "press",
+            "strip",
+            "brace",
+            "clip"
+          ],
+          "readWithoutCaption": "The first strip is tight and the second is expanded."
+        }
+      },
+      "grade": "medium",
+      "lead": {
+        "connector": "Then",
+        "from": "preview",
+        "hours": 142.4,
+        "legKind": "followup",
+        "tag": "6 days later:"
+      },
+      "route": "style"
+    }
+  },
+  "input": {
+    "metro": {
+      "sha256": "898f6287cb8e864ba1219d1617bfe0f948e4173a0bef243cb416c4ccea6d0429"
+    },
+    "plan": {
+      "sha256": "2a8db357de6ced19a245129c72c11e31cfc55f81fe104b37050957a0efd2cccb"
+    }
+  },
+  "lang": "en",
+  "leafGrain": "one input fixture, parser branch, or formatting pass",
+  "linkCaps": {
+    "cut:link:style:stable": {
+      "cap": "22.1.0 sets the policy.",
+      "facts": [
+        "event:stable"
+      ]
+    },
+    "cut:link:syntax:stable": {
+      "cap": "The new default is in 22.1.0.",
+      "facts": [
+        "event:stable"
+      ]
+    }
+  },
+  "mode": "history",
+  "questions": [
+    {
+      "cut": "cut:event:case-bindings",
+      "facts": [
+        "event:case-bindings"
+      ],
+      "question": "How did a value in a mapping pattern get a name?"
+    },
+    {
+      "cut": "cut:event:lookahead",
+      "facts": [
+        "event:lookahead"
+      ],
+      "question": "What can the parser skip while it tries a meaning?"
+    },
+    {
+      "cut": "cut:event:default-syntax",
+      "facts": [
+        "event:default-syntax"
+      ],
+      "question": "What happens when you leave the Python version unset?"
+    },
+    {
+      "cut": "cut:event:preview",
+      "facts": [
+        "event:preview"
+      ],
+      "question": "How do you try the new string handling?"
+    },
+    {
+      "cut": "cut:event:two-pass",
+      "facts": [
+        "event:two-pass"
+      ],
+      "question": "Why did checking twice still leave a first-pass result?"
+    },
+    {
+      "cut": "cut:event:comma",
+      "facts": [
+        "event:comma"
+      ],
+      "question": "How could one comma make a second run change the output?"
+    },
+    {
+      "cut": "cut:event:cross-repo",
+      "facts": [
+        "event:cross-repo"
+      ],
+      "question": "What did the workflow hold constant between two runs?"
+    },
+    {
+      "cut": "cut:event:regression",
+      "facts": [
+        "event:regression"
+      ],
+      "question": "How did a reported failure become a repeatable test?"
+    },
+    {
+      "cut": "cut:event:stable",
+      "facts": [
+        "event:stable"
+      ],
+      "question": "What exactly does the stable label promise?"
+    }
+  ],
+  "schema": "manga/metro-comic-script/v1",
+  "stages": {
+    "checks": {
+      "cast": [],
+      "props": [
+        {
+          "id": "files",
+          "look": "Three offset rectangles with folded corners.",
+          "name": "Project pages",
+          "states": {
+            "input": "Loose and uneven lines.",
+            "output": "Straight lines with one orange difference tick."
+          }
+        },
+        {
+          "id": "tray",
+          "look": "A square tray with two compartments and a rim.",
+          "name": "Test tray",
+          "states": {
+            "empty": "One open compartment.",
+            "filled": "A single folded page fills each compartment."
+          }
+        },
+        {
+          "id": "stamp",
+          "look": "A circle above a flat rectangular handle.",
+          "name": "Release stamp",
+          "states": {
+            "open": "Hollow circle with an unfilled center.",
+            "tagged": "A filled center dot with a simple border."
+          }
+        },
+        {
+          "id": "press",
+          "look": "A rectangular slot beneath a flat top bar.",
+          "name": "Formatter",
+          "states": {
+            "feeding": "One strip projects from the slot.",
+            "waiting": "The slot is empty."
+          }
+        }
+      ]
+    },
+    "style": {
+      "cast": [
+        {
+          "id": "A",
+          "look": "Round bare head. The person on the left."
+        },
+        {
+          "id": "B",
+          "look": "Round head with one short hair stroke. The person on the right."
+        }
+      ],
+      "props": [
+        {
+          "id": "strip",
+          "look": "A thin rectangle with a bent corner.",
+          "name": "Code strip",
+          "states": {
+            "long": "One long line between quote marks.",
+            "split": "Two short lines, one under the other."
+          }
+        },
+        {
+          "id": "press",
+          "look": "A rectangular slot beneath a flat top bar.",
+          "name": "Formatter",
+          "states": {
+            "feeding": "One strip projects from the slot.",
+            "waiting": "The slot is empty."
+          }
+        },
+        {
+          "id": "switch",
+          "look": "A circle with one short handle.",
+          "name": "Preview switch",
+          "states": {
+            "off": "Handle to the left.",
+            "on": "Handle to the right."
+          }
+        },
+        {
+          "id": "clip",
+          "look": "A round dot with a curved tail.",
+          "name": "Comma marker",
+          "states": {
+            "absent": "An empty round socket.",
+            "present": "A filled orange comma."
+          }
+        },
+        {
+          "id": "brace",
+          "look": "A pair of upright curves.",
+          "name": "Parentheses",
+          "states": {
+            "holding": "The two curves enclose the strip.",
+            "open": "The curves stand apart."
+          }
+        }
+      ]
+    },
+    "syntax": {
+      "cast": [
+        {
+          "id": "A",
+          "look": "Round bare head. The person on the left."
+        },
+        {
+          "id": "B",
+          "look": "Round head with one short hair stroke. The person on the right."
+        }
+      ],
+      "props": [
+        {
+          "id": "card",
+          "look": "A paper rectangle with one clipped corner.",
+          "name": "Code card",
+          "states": {
+            "parsed": "A branching line reaches the corners.",
+            "raw": "A single ragged line."
+          }
+        },
+        {
+          "id": "tile",
+          "look": "A square with a small outlined circular socket.",
+          "name": "Capture tile",
+          "states": {
+            "bound": "An orange round token sits in the socket.",
+            "empty": "The round socket is open."
+          }
+        },
+        {
+          "id": "gate",
+          "look": "A flat arch with two uprights and one lintel.",
+          "name": "Parser",
+          "states": {
+            "narrow": "A small inner opening.",
+            "wide": "A code card fits the opening."
+          }
+        },
+        {
+          "id": "paths",
+          "look": "Two plain parallel lanes with curved forks.",
+          "name": "Grammar paths",
+          "states": {
+            "chosen": "One continuous lane.",
+            "trial": "Dotted lanes."
+          }
+        }
+      ]
+    }
+  },
+  "texts": {
+    "cut:event:case-bindings#head": {
+      "facts": [
+        "event:case-bindings"
+      ],
+      "text": "Pattern names"
+    },
+    "cut:event:comma#head": {
+      "facts": [
+        "event:comma"
+      ],
+      "text": "Trailing comma"
+    },
+    "cut:event:cross-repo#head": {
+      "facts": [
+        "event:cross-repo"
+      ],
+      "text": "Compare output"
+    },
+    "cut:event:lookahead#head": {
+      "facts": [
+        "event:lookahead"
+      ],
+      "text": "Parser trials"
+    },
+    "cut:event:preview#head": {
+      "facts": [
+        "event:preview"
+      ],
+      "text": "Preview"
+    },
+    "cut:event:regression#head": {
+      "facts": [
+        "event:regression"
+      ],
+      "text": "Small regressions"
+    },
+    "cut:event:stable#head": {
+      "facts": [
+        "event:stable"
+      ],
+      "text": "22.1.0"
+    },
+    "cut:event:two-pass#head": {
+      "facts": [
+        "event:two-pass"
+      ],
+      "text": "Two passes"
+    },
+    "cut:link:style:stable#head": {
+      "facts": [
+        "event:stable"
+      ],
+      "text": "22.1.0"
+    },
+    "cut:link:syntax:stable#head": {
+      "facts": [
+        "event:stable"
+      ],
+      "text": "22.1.0"
+    },
+    "cut:root#body": {
+      "facts": [
+        "event:stable"
+      ],
+      "text": "Three threads in Black’s first stable release."
+    },
+    "cut:root#head": {
+      "facts": [
+        "event:stable"
+      ],
+      "text": "Black 22.1.0"
+    }
+  },
+  "writing": "visual-first"
+}

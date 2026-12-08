@@ -1,0 +1,132 @@
+{
+  "cells": [
+    {
+      "area": [
+        178,
+        227,
+        668,
+        146
+      ],
+      "band": [
+        "top",
+        0.5387
+      ],
+      "frame": [
+        132,
+        24,
+        760,
+        359
+      ],
+      "guide": [
+        132,
+        217,
+        760,
+        166
+      ],
+      "kind": "pic",
+      "node": "cut:event:cross-repo",
+      "output": [
+        132,
+        217,
+        760,
+        166
+      ],
+      "picture": "cross-repo/face",
+      "rect": [
+        132,
+        217,
+        760,
+        166
+      ],
+      "speakers": []
+    },
+    {
+      "area": [
+        178,
+        609,
+        668,
+        136
+      ],
+      "band": [
+        "top",
+        0.55
+      ],
+      "frame": [
+        132,
+        409,
+        760,
+        346
+      ],
+      "guide": [
+        132,
+        599,
+        760,
+        156
+      ],
+      "kind": "pic",
+      "node": "cut:event:regression",
+      "output": [
+        132,
+        599,
+        760,
+        156
+      ],
+      "picture": "regression/face",
+      "rect": [
+        132,
+        599,
+        760,
+        156
+      ],
+      "speakers": []
+    },
+    {
+      "area": [
+        178,
+        1056,
+        668,
+        426
+      ],
+      "band": [
+        "top",
+        0.3347
+      ],
+      "frame": [
+        132,
+        781,
+        760,
+        731
+      ],
+      "guide": [
+        132,
+        1026,
+        760,
+        486
+      ],
+      "kind": "pic",
+      "node": "cut:event:stable",
+      "output": [
+        132,
+        1026,
+        760,
+        486
+      ],
+      "picture": "stable/face",
+      "rect": [
+        132,
+        1026,
+        760,
+        486
+      ],
+      "speakers": []
+    }
+  ],
+  "lettering": "overlay",
+  "node": "cut:route:checks",
+  "registration": "red-frames/v1",
+  "sheet": "cut_route_checks-8c35cbca",
+  "size": [
+    1024,
+    1536
+  ]
+}
