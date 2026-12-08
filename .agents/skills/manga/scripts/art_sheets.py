@@ -5,14 +5,14 @@ import math
 
 from PIL import Image, ImageDraw, ImageFont
 
-from lettering import wrapped_rows
+from frame_tree import sheet_box
+from lettering import READER_FONT, caption_capacity, wrapped_rows  # noqa: F401 (caption_capacity re-exported)
 
 BORDER = 5
 MARGIN = 24
 EDIT_SIZE = (1024, 1536)
 REGISTRATION = "red-frames/v1"
-# The reader's base lettering size in page units (reader.js CONFIG.font) and its role multiples (reader.css).
-READER_FONT = 12.5
+# The lettering roles' multiples of READER_FONT (reader.css).
 ROLE_SIZES = {"caption and dialogue": 1, "panel head": 1.2, "date tag": .8}
 STAGING = {
     "tall": ("Use vertical staging inside the safe 6% white inner margin. Stack 2-3 visual elements top-to-bottom "
@@ -56,11 +56,6 @@ Use the same anonymous stick figures with blank round heads and line limbs acros
 
 LIMITS = """[Do not assert]
 Show only the visible observations described for each panel. Use the illustrations to represent recorded contrasts, changes, or chronology. Leave the cause, scale, duration, and resolution of an unverified outcome visually open. Omit evidence-free mechanisms, effect arrows, and success or failure marks that would settle an open question."""
-
-
-def sheet_box(frames, child):
-    """The cut in the coordinate system used to draw its parent's sheet."""
-    return frames["nodes"][child]["stageBox" if frames.get("pageMode") == "in-place" else "box"]
 
 
 def sheet_stage(frames, parent):
@@ -150,27 +145,6 @@ def estimated_band_share(w, h, letters, *, has_badge=False):
     pad_h = (2.3 if has_badge else 0.7) * READER_FONT
     band_h = pad_h + rows * (1.24 * READER_FONT)
     return band_h / max(h, 1.0)
-
-
-def caption_capacity(w, h, *, lang="en", has_badge=False, has_tag=False):
-    """Estimated max caption code points that fit cleanly inside LETTER_MAX (0.58) for this cut's geometry."""
-    from lettering import limits
-    cap_limit = limits(lang)["caption"]
-    max_band_h = 0.56 * h
-    top_pad = 0.7 * READER_FONT + (1.2 * READER_FONT if has_tag else 0.0)
-    # Try beside badge first (3.1em right reserve), then under badge (1.7em top reserve).
-    best = 0
-    attempts = [((3.8 * READER_FONT), top_pad), ((1.4 * READER_FONT), top_pad + 1.7 * READER_FONT)] if has_badge else [((1.4 * READER_FONT), top_pad)]
-    char_em = 0.72 if lang == "ko" else 0.45
-    for pad_w, pad_h in attempts:
-        avail_h = max_band_h - pad_h
-        max_rows = min(3 if lang != "ko" else 4, math.floor(avail_h / (1.24 * READER_FONT)))
-        if max_rows <= 0:
-            continue
-        usable_w = max(0.0, w - pad_w)
-        chars_per_row = max(1, math.floor((usable_w / (char_em * READER_FONT)) * 0.88))
-        best = max(best, max_rows * chars_per_row)
-    return min(cap_limit, max(12, best))
 
 
 def area_for(rect, letters, talk=False):

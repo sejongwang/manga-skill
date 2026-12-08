@@ -8,6 +8,7 @@ from pathlib import Path
 
 import check_placement
 import check_script
+from artwork import cover_room_problems, plan_frames
 from comic_lib import STRINGS, dumps, load_json, load_strings, sha256_file, write_json, write_json_atomically
 from compile_metro import compile_metro
 from merge_script import merge
@@ -53,6 +54,9 @@ def prepare(args):
     write_json(out / "placement-plan.json", plan)
     script = scaffold(plan, metro, sha256_file(out / "placement-plan.json"), metro_sha, strings, args.lang)
     write_json(out / "script.scaffold.json", script)
+    for problem in cover_room_problems(plan_frames(out, plan, script)[0], args.lang):
+        print(f"WARN {problem}: its page is too crowded for this cover. Before writing, group the routes into "
+              "chapters in an editorial file and prepare again with --editorial.")
     write_briefs(plan, metro, strings, args.lang, out / "briefs")
     (out / "script.parts").mkdir(exist_ok=True)
     print(f"Ready for writing: {out / 'briefs'}")
@@ -87,6 +91,13 @@ def finish(args):
     if errors:
         raise ValueError("\n".join(errors))
     if not show_checks(check_script.check(script, plan, metro, sha, strict=True)):
+        return 1
+    crowded = cover_room_problems(plan_frames(out, plan, script)[0], script["lang"])
+    print(f"{'FAIL' if crowded else 'PASS'} cover-room")
+    for problem in crowded:
+        print(f"  {problem}. Bring sibling cover grades closer together, or group the routes into chapters "
+              "with prepare --editorial.")
+    if crowded:
         return 1
     path = out / "script.json"
     write_json_atomically(path, script)

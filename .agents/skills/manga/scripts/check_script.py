@@ -5,8 +5,8 @@ import sys
 from pathlib import Path
 
 from comic_lib import (SKILL, STRINGS, event_nodes, event_scope_problem, linked_events, load_json, load_strings,
-                       needs_text, sha256_file, text_scope_problem)
-from lettering import limits, scaled
+                       needs_text, sha256_file, text_scope_problem, text_slot)
+from lettering import COVER_CAP_MIN, limits, scaled
 from frame_tree import event_page_depths, scene_problems, scene_rows
 from scaffold_script import WRITING_MODE, cover_owners, scaffold, writer_slots
 
@@ -375,6 +375,28 @@ def visual_covers(script, ctx, owners):
         else:
             stage = script["stages"].get(cover["route"], {})
             failures += visual_problems(cover, f"covers.{nid}", stage, None, ctx.limits, talking=bool(cover.get("lines")))
+            failures += cover_caption_problems(script, nid, cover, ctx)
+    return failures
+
+
+def cover_caption_problems(script, nid, cover, ctx):
+    """A cover caption is a sentence that frames the reader's question, not a second copy of the heading."""
+    caption = cover.get("cap")
+    if not isinstance(caption, str) or not caption:
+        return []
+    written = (script.get("texts") or {}).get(f"{nid}#head") or {}
+    planned = text_slot(ctx.plan["nodes"][nid], "head") or {}
+    route = next((route for route in ctx.metro["routes"] if route["id"] == cover.get("route")), {})
+    head = written.get("text") or planned.get("text") or route.get("title") or ""
+    failures = []
+    prose = normalized(caption)
+    if prose and prose in normalized(head):
+        failures.append(f"covers.{nid}.cap: repeats the heading {head!r}; frame the reader's question or situation, "
+                        "or delete cap to show the route question")
+    shortest = scaled(COVER_CAP_MIN, ctx.lang)
+    if len(caption) < shortest:
+        failures.append(f"covers.{nid}.cap: {len(caption)} code points, under {shortest}; a cover caption is a "
+                        "sentence, not a label")
     return failures
 
 

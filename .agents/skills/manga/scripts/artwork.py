@@ -10,7 +10,8 @@ from contextlib import contextmanager
 from pathlib import Path
 
 from comic_lib import load_json, sha256_file, slug, write_json, write_json_atomically
-from frame_tree import frame_tree, panel_entries, walk
+from frame_tree import frame_tree, panel_entries, sheet_box, walk
+from lettering import COVER_ROOM, caption_capacity, scaled
 
 CHOOSER = Path(__file__).with_name("choose_frames.cjs")
 INDEX = "image-jobs.json"
@@ -91,8 +92,24 @@ def plan_frames(edition, plan, script):
     return frames, by_id
 
 
+def cut_capacity(frames, node, lang):
+    """Caption code points the cut's sheet box holds after its depth badge and date tag take their room."""
+    box = sheet_box(frames, node)
+    return caption_capacity(box[2], box[3], lang=lang, has_badge=bool(frames["nodes"][node].get("kids")),
+                            has_tag=bool(frames["panels"][node].get("tag")))
+
+
+def cover_room_problems(frames, lang):
+    """One line for each route or chapter cover too small to letter a one-sentence caption."""
+    need = scaled(COVER_ROOM, lang)
+    rooms = {node: cut_capacity(frames, node, lang) for node, panel in sorted(frames["panels"].items())
+             if panel.get("kind") in ("route", "chapter")}
+    return [f"{node} holds about {room} caption code points, fewer than the {need} one cover sentence needs"
+            for node, room in rooms.items() if room < need]
+
+
 def write_geometry(frames, out, *, lang="en"):
-    from art_sheets import art_geometry, caption_capacity, sheet_box, sheet_stage
+    from art_sheets import art_geometry, sheet_stage
 
     integrated = frames.get("lettering") == "integrated"
     rows = []
@@ -101,12 +118,9 @@ def write_geometry(frames, out, *, lang="en"):
         box = sheet_box(frames, node)
         (_, _, pw, ph), size = sheet_stage(frames, record.get("parent") or node)
         area = art_geometry(box, panel.get("letters", []), panel.get("kind") == "talk", integrated=integrated)
-        est_max = caption_capacity(box[2], box[3], lang=lang,
-                                   has_badge=bool(record.get("kids")),
-                                   has_tag=bool(panel.get("tag")))
         rows.append({"node": node, "asset": panel.get("asset"), "box": record["box"],
                      **({"stageBox": box} if "stageBox" in record else {}), "parentStage": [pw, ph],
-                     "sheetSize": size, **area, "estMaxChars": est_max,
+                     "sheetSize": size, **area, "estMaxChars": cut_capacity(frames, node, lang),
                      "preferShape": panel.get("preferShape", "any")})
     out.mkdir(parents=True, exist_ok=True)
     write_json_atomically(out / "panel-geometry.json", rows)

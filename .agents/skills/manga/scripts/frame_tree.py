@@ -259,6 +259,11 @@ def walk(tree):
             yield from walk(child)
 
 
+def sheet_box(frames, child):
+    """The cut in the coordinate system used to draw its parent's sheet."""
+    return frames["nodes"][child]["stageBox" if frames.get("pageMode") == "in-place" else "box"]
+
+
 def panel_entries(by_id, nodes):
     """Expose the fixed nodes' artwork, lettering and source affordances."""
     assets = {node["picture"]["id"]: node["picture"] for node in by_id.values() if node["picture"]}
