@@ -10,7 +10,7 @@ import sys
 from pathlib import Path
 from urllib.parse import urlsplit
 
-from artwork import choose_frames, inputs, kept_layout, layout_fingerprint, visual_script_sha
+from artwork import choose_frames, drawn_for, inputs, kept_layout, layout_fingerprint
 from comic_lib import SKILL, load_json, write_json_atomically
 from frame_tree import frame_tree, panel_entries, scene_key, text_of, walk
 
@@ -20,8 +20,9 @@ TEMPLATE_FIELD = re.compile(r"\{\{(lang|title|css|data|js)\}\}")
 
 def edition_frames(plan, script, script_sha, art, *, metro=None, rebuild=False):
     path = art / "frames.json" if art is not None else None
-    fingerprint = layout_fingerprint(script, script_sha, script["input"]["plan"]["sha256"])
     cached = load_json(path) if path and path.is_file() else {}
+    fingerprint = layout_fingerprint(script, script_sha, script["input"]["plan"]["sha256"],
+                                     cached.get("lettering", "overlay"))
     tree = frame_tree(plan, script, metro)
     if kept_layout(cached, fingerprint, rebuild=rebuild):
         frames = cached
@@ -30,9 +31,6 @@ def edition_frames(plan, script, script_sha, art, *, metro=None, rebuild=False):
         frames["layoutFingerprint"] = fingerprint
         if "lettering" in cached:
             frames["lettering"] = cached["lettering"]
-        # The same inputs give the same layout, so the run's pictures still fit it.
-        if "pictures" in cached and kept_layout(cached, fingerprint):
-            frames["pictures"] = cached["pictures"]
     frames["panels"] = panel_entries({node["id"]: node for node in walk(tree)}, frames["nodes"])
     if path:
         path.parent.mkdir(parents=True, exist_ok=True)
@@ -507,15 +505,11 @@ def build_reader(edition, out, art=None, root=None, *, require_art=False, rebuil
     script, plan, script_sha = inputs(edition)
     metro = load_json(edition / "development-metro.json")
     art = art if art is not None else edition / "illustration"
-    frames = edition_frames(plan, script, script_sha, art, metro=metro, rebuild=rebuild_frames)
     manifest_path = art / "art" / "manifest.json"
     manifest = load_json(manifest_path) if manifest_path.is_file() else {"pictures": {}}
-    manifest_sha = manifest.get("scriptSha256")
-    manifest_visual = manifest.get("visualScriptSha256")
-    integrated = manifest.get("lettering", frames.get("lettering", "overlay")) == "integrated"
-    if manifest_sha and manifest_sha != script_sha:
-        if integrated or not manifest_visual or manifest_visual != visual_script_sha(script):
-            raise ValueError("The artwork was generated for a different script.")
+    if manifest_path.is_file() and not drawn_for(manifest, script, script_sha):
+        raise ValueError("The artwork was generated for a different script.")
+    frames = edition_frames(plan, script, script_sha, art, metro=metro, rebuild=rebuild_frames)
     data, missing = reader_data(plan, metro, script, frames, manifest, art, root or plan["root"])
     if require_art and missing:
         raise ValueError(f"Missing artwork for {len(missing)} pictures: {', '.join(missing)}")

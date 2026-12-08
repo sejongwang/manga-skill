@@ -20,13 +20,16 @@ MANIFEST_SCHEMA = "manga/artwork/v1"
 DRIFT_LIMIT = 0.10
 
 
-def visual_script_sha(script):
+def visual_script_sha(script, lettering="overlay"):
     """Hash only the visual and structural fields of script.json that affect generated artwork.
 
     Pure overlay prose edits (captions, dialogue lines, texts, linkCaps, change, questions) leave
     this hash unchanged so authors can polish narrative flow without invalidating illustrations.
+    Integrated lettering draws the words into the art, so there the hash also covers every word a sheet quotes.
     The hashes of the plan and metro files are left out too: the pictures do not draw on them.
     """
+    integrated = lettering == "integrated"
+
     def _visual_row(row):
         if not isinstance(row, dict):
             return None
@@ -37,6 +40,9 @@ def visual_script_sha(script):
             out["speakers"] = [line.get("who") for line in row["lines"] if isinstance(line, dict)]
         if isinstance(row.get("beats"), list):
             out["beats"] = [_visual_row(b) for b in row["beats"]]
+        if integrated:
+            out["words"] = [row.get(key) for key in ("tag", "cap", "question")] + [
+                line.get("say") for line in row.get("lines") or [] if isinstance(line, dict)]
         return out
 
     payload = {
@@ -50,28 +56,45 @@ def visual_script_sha(script):
                 "featuredBeat": v.get("featuredBeat"),
                 "face": _visual_row(v.get("face")),
                 "beats": [_visual_row(b) for b in (v.get("beats") or [])],
+                **({"leadTag": (v.get("lead") or {}).get("tag")} if integrated else {}),
             }
             for k, v in sorted((script.get("events") or {}).items())
         },
     }
+    if integrated:
+        # A cover letters its head and a cut its body from the texts when the row has no caption of its own.
+        payload["writing"] = script.get("writing")
+        payload["texts"] = {key: (entry or {}).get("text") for key, entry in sorted((script.get("texts") or {}).items())
+                            if key.endswith(("#head", "#body"))}
     raw = json.dumps(payload, sort_keys=True, ensure_ascii=False, separators=(",", ":")).encode("utf-8")
     return hashlib.sha256(raw).hexdigest()
 
 
-def layout_fingerprint(script, script_sha, plan_sha):
+def drawn_for(record, script, script_sha):
+    """Whether the artwork an illustration run recorded (its image-jobs.json or art manifest) belongs to `script`.
+
+    It does when the visual fingerprint the run recorded equals the script's own for the run's lettering. A record
+    from before visual fingerprints names only the hash of the script file it was drawn from, and a hand-made one may
+    name no script."""
+    if "visualScriptSha256" not in record:
+        return record.get("scriptSha256", script_sha) == script_sha
+    return record["visualScriptSha256"] == visual_script_sha(script, record.get("lettering", "overlay"))
+
+
+def layout_fingerprint(script, script_sha, plan_sha, lettering="overlay"):
     """What a layout is computed from: the chooser, the whole script and its visual part, and the plan."""
     return {"chooseFramesSha256": sha256_file(CHOOSER), "scriptSha256": script_sha,
-            "visualScriptSha256": visual_script_sha(script), "planSha256": plan_sha, "pageMode": "in-place"}
+            "visualScriptSha256": visual_script_sha(script, lettering), "planSha256": plan_sha, "pageMode": "in-place"}
 
 
 def kept_layout(frames, fingerprint, *, rebuild=False):
     """Whether saved frames still give the edition's layout.
 
     Art drawn on frames (they list an illustration run's pictures) fixes their geometry for as long as the chooser,
-    the plan and the visual script stay the same, so editing words or citations never moves a cut under its art.
-    Integrated lettering draws the words into the art, so there the whole script must stay the same. Frames without
-    art hold only while the whole script does, and a rebuild recomputes them."""
-    drawn = "pictures" in frames and frames.get("lettering") != "integrated"
+    the plan and the visual script for their lettering stay the same, so editing words the reader letters or
+    citations never moves a cut under its art. Frames without art hold only while the whole script does, and a
+    rebuild recomputes them."""
+    drawn = "pictures" in frames
     saved = frames.get("layoutFingerprint") or {}
     held = [key for key in fingerprint if not (drawn and key == "scriptSha256")]
     return (frames.get("schema") == FRAME_SCHEMA and frames.get("pageMode") == fingerprint["pageMode"]
@@ -167,9 +190,9 @@ def geometry(args):
     if not frames or ("layoutFingerprint" in frames and not (path.parent / INDEX).is_file()):
         script, plan, script_sha = inputs(args.edition)
         lang = script.get("lang", "en")
-        fingerprint = layout_fingerprint(script, script_sha, script["input"]["plan"]["sha256"])
+        lettering = frames.get("lettering", "overlay")
+        fingerprint = layout_fingerprint(script, script_sha, script["input"]["plan"]["sha256"], lettering)
         if not kept_layout(frames, fingerprint):
-            lettering = frames.get("lettering", "overlay")
             frames, _ = plan_frames(args.edition, plan, script)
             frames.update(layoutFingerprint=fingerprint, lettering=lettering)
             args.out.mkdir(parents=True, exist_ok=True)
@@ -182,7 +205,7 @@ def prepare(args):
     from art_sheets import REGISTRATION, draw_sheet
 
     script, plan, script_sha = inputs(args.edition)
-    fingerprint = layout_fingerprint(script, script_sha, script["input"]["plan"]["sha256"])
+    fingerprint = layout_fingerprint(script, script_sha, script["input"]["plan"]["sha256"], args.lettering)
     sheet_sha = sha256_file(Path(__file__).with_name("art_sheets.py"))
     routes = set(args.route)
     known_routes = {home["route"] for home in plan["homes"].values()}
@@ -194,11 +217,11 @@ def prepare(args):
     frames_path = out / "frames.json"
     rebuild = getattr(args, "rebuild_frames", False)
     cached = load_json(frames_path) if frames_path.is_file() else {}
-    # The run this folder holds goes on while its script, or the layout its art was drawn on, holds.
+    # The run this folder holds goes on while its artwork belongs to the script.
     run_sha = script_sha
     if index_path.exists():
         existing = load_json(index_path)
-        if (existing["scriptSha256"] != script_sha and not kept_layout(cached, fingerprint)) or (
+        if not drawn_for(existing, script, script_sha) or (
                 existing["routes"], existing.get("parents", []), existing.get("lettering", "overlay"),
                 existing.get("registration"), existing.get("fullFrameGuides", False)) != (
                     sorted(routes), sorted(parents), args.lettering, REGISTRATION, args.full_frame_guides):
@@ -254,7 +277,7 @@ def prepare(args):
     write_geometry(frames, out, lang=script.get("lang", "en"))
     write_json_atomically(index_path, {
         "layoutFingerprint": frames["layoutFingerprint"], "scriptSha256": run_sha,
-        "visualScriptSha256": visual_script_sha(script), "routes": sorted(routes),
+        "visualScriptSha256": fingerprint["visualScriptSha256"], "routes": sorted(routes),
         "artSheetsSha256": sheet_sha,
         "parents": sorted(parents), "registration": REGISTRATION, "fullFrameGuides": args.full_frame_guides,
         "jobs": jobs, "unframed": unframed, "lettering": args.lettering,
@@ -403,13 +426,13 @@ def ingest_job(args):
 
     manifest_path = out / "art" / "manifest.json"
     manifest = (load_json(manifest_path) if manifest_path.exists() else
-                {"schema": MANIFEST_SCHEMA, "scriptSha256": index["scriptSha256"],
-                 **({"visualScriptSha256": index["visualScriptSha256"]} if index.get("visualScriptSha256") else {}),
-                 "pictures": {}})
-    if index.get("visualScriptSha256") and "visualScriptSha256" not in manifest:
-        manifest["visualScriptSha256"] = index["visualScriptSha256"]
-    if manifest.get("scriptSha256") != index["scriptSha256"]:
+                {"schema": MANIFEST_SCHEMA, "scriptSha256": index["scriptSha256"], "pictures": {}})
+    # A manifest from before visual fingerprints joins the run that started from the same script file.
+    if (manifest.get("visualScriptSha256") != index.get("visualScriptSha256") if "visualScriptSha256" in manifest
+            else manifest.get("scriptSha256") != index["scriptSha256"]):
         raise ValueError("The artwork manifest belongs to another script")
+    if "visualScriptSha256" in index:
+        manifest["visualScriptSha256"] = index["visualScriptSha256"]
     pictures = dict(manifest["pictures"])
     reject_clones(out, load_json(out / "frames.json"), pictures, result)
     manifest_path.parent.mkdir(parents=True, exist_ok=True)
