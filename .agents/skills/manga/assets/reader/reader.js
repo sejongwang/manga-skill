@@ -296,10 +296,10 @@ function addMetro(parent, c) {
 // Connectors and dates are single lines over narrow stop columns. When neighbours collide, connectors go
 // (the labels carry the story) and the dates alternate between two rows, so each may use two columns' width.
 function metroOk(C) {
-  const m = C.body.querySelector('.metro'); if (!m) return true;
+  const m = C.body.querySelector('.metro'); if (!m || m.hidden) return true;
   const R = C.el.getBoundingClientRect(), rows = new Map(); // edge dates may hang into the cell's padding
   for (const e of m.querySelectorAll('.conn, .time')) {
-    if (!e.textContent || getComputedStyle(e).visibility === 'hidden') continue;
+    if (!e.textContent || !e.getClientRects().length || getComputedStyle(e).visibility === 'hidden') continue;
     const r = e.getBoundingClientRect(); if (r.left < R.left - 1 || r.right > R.right + 1) return false;
     const k = Math.round(r.top); if (!rows.has(k)) rows.set(k, []); rows.get(k).push(r);
   }
@@ -314,6 +314,11 @@ const letterOf = c => c.letter ?? .25;
 const LETTER_MAX = .58, LETTER_STEP = .02;
 // How a lettering band keeps clear of a "+N" badge, from the most room beside it to words set under it (reader.css).
 const BADGE_STEPS = ['', 'badge-snug', 'badge-above'];
+// A cut without a picture first keeps the badge beside its first line, then gives it a strip above its words.
+const TEXT_BADGE_STEPS = ['badge-beside', ''];
+// The room a "+N" badge takes in its cut's top-right corner, in lettering bases (reader.css .has-badge, drawCorner).
+const BADGE_W = 2.7, BADGE_H = 1.7;
+const ownText = x => [...x.childNodes].some(t => t.nodeType === 3 && t.textContent.trim());
 const goButton = (parent, text, id, cls) => {
   const b = h('button', cls, null, parent); b.type = 'button'; h('span', 'arrow', '→', b); h('span', null, text, b);
   b.addEventListener('click', e => { e.stopPropagation(); jump(id); }); return b;
@@ -471,7 +476,17 @@ function layoutCell(C, n, T, fw) {
   const setLetter = s => { C.letter = s; if (C.band) el.style.setProperty('--letter', s); };
   const ok = () => {
     if (metro) { metro.classList.remove('stagger'); if (!metroOk(C)) metro.classList.add('stagger'); }
-    return (!n.talk || placeTalk(C, 1)) && fits(C) && badgeRoom() && wholeWords();
+    return (!n.talk || placeTalk(C, 1)) && fits(C) && badgeRoom() && wholeWords() && besideBadge();
+  };
+  // a badge beside the first line of a cut without a picture has its corner to itself: no lettering reaches into it
+  const besideBadge = () => {
+    if (!el.classList.contains('badge-beside')) return true;
+    const R = el.getBoundingClientRect(), x0 = R.right - PX * BADGE_W, y1 = R.top + PX * BADGE_H;
+    return [...C.body.querySelectorAll('*')].every(x => {
+      if (!ownText(x) || x.closest('[hidden]')) return true;
+      const b = x.getBoundingClientRect();
+      return !b.width || b.right <= x0 + .5 || b.top >= y1 - .5;
+    });
   };
   // with words kept whole, a word wider than its line runs out of its own box, into the band's padding and under a
   // badge, where the band's own scroll size does not show it
@@ -482,15 +497,22 @@ function layoutCell(C, n, T, fw) {
     (el.classList.contains('side-left') ? C.band.offsetWidth >= PX * 2.7 : C.band.offsetHeight >= PX * 1.7);
   el.style.fontSize = PX + 'px';
   // Extras (a transfer card's context lines) give way, the last first and line by line, before a cut counts as
-  // clipped; then a picture cell's band grows. True when the cell fits.
+  // clipped; then a picture cell's band grows; then code-drawn chrome gives way, never a writer's words: a station
+  // strip drops its connector and date rows, then goes (the opened route shows its stations). True when it fits.
   const extras = [...C.body.querySelectorAll('.extra')].reverse();
-  const settle = () => {
-    extras.forEach(e => { e.classList.remove('clamp'); e.style.webkitLineClamp = ''; e.hidden = false; });
-    setLetter(base);
-    if (ok() || extras.some(e => shed(e, 0, ok))) return true;
+  const chrome = metro ? [() => metro.classList.add('lean'), () => { metro.hidden = true; }] : [];
+  const grow = () => {
+    if (ok()) return true;
     if (C.band) for (let s = base + LETTER_STEP; s <= Math.max(LETTER_MAX, base) + 1e-9; s += LETTER_STEP) { setLetter(+s.toFixed(3)); if (ok()) return true; }
     setLetter(base);
     return false;
+  };
+  const settle = () => {
+    extras.forEach(e => { e.classList.remove('clamp'); e.style.webkitLineClamp = ''; e.hidden = false; });
+    if (metro) { metro.classList.remove('lean'); metro.hidden = false; }
+    setLetter(base);
+    if (ok() || extras.some(e => shed(e, 0, ok))) return true;
+    return grow() || chrome.some(give => { give(); return grow(); });
   };
   // A cut that opens keeps its top-right corner clear for its "+N" badge, growing its lettering band for the room
   // first. A band over its picture that cannot fit its words keeps clear only the badge's own width, then sets the
@@ -499,10 +521,11 @@ function layoutCell(C, n, T, fw) {
   // fit no step are clipped.
   const badge = openable(n.node), ladder = badge && !!C.band && !el.classList.contains('side-left');
   el.classList.toggle('has-badge', badge);
-  const tries = ladder ? [true, false].flatMap(whole => BADGE_STEPS.map(step => [step, whole])) : [['', false]];
+  const tries = ladder ? [true, false].flatMap(whole => BADGE_STEPS.map(step => [step, whole]))
+    : badge && !C.band ? TEXT_BADGE_STEPS.map(step => [step, false]) : [['', false]];
   C.fit = 1;
   for (const [step, whole] of tries) {
-    el.classList.remove(...BADGE_STEPS.filter(Boolean)); if (step) el.classList.add(step);
+    el.classList.remove(...BADGE_STEPS.filter(Boolean), ...TEXT_BADGE_STEPS.filter(Boolean)); if (step) el.classList.add(step);
     el.classList.toggle('whole-words', whole);
     if (!(C.clipped = !settle())) break;
   }
