@@ -39,28 +39,36 @@ def beats_of(script):
             yield e, path, beat
 
 
+def cuts(script):
+    """(event id or None, cover node id or None, key, row) for every drawn cut the script writes. These are the
+    only rows whose schema allows dialogue `lines`: covers, event faces, and scenes at any depth."""
+    for nid, cover in items(script, "covers"):
+        yield None, nid, f"covers.{nid}", cover
+    for e, event in items(script, "events"):
+        if isinstance(event.get("face"), dict):
+            yield e, None, f"events.{e}.face", event["face"]
+    for e, at, beat in beats_of(script):
+        yield e, None, at, beat
+
+
+def dialogue(script):
+    """(event id or None, cover node id or None, key, line) for every line of dialogue the reader can show."""
+    for e, nid, at, row in cuts(script):
+        for j, line in enumerate(row.get("lines") or []):
+            yield e, nid, f"{at}.lines[{j}]", line
+
+
 def sentences(script):
     """(event id or None, key, facts, text node id or None) for every sentence that must cite facts."""
     for key, entry in items(script, "texts"):
         yield None, f"texts.{key}", entry.get("facts"), key.rpartition("#")[0]
-    for nid, entry in items(script, "covers"):
-        yield None, f"covers.{nid}", entry.get("facts"), nid
     for nid, entry in items(script, "linkCaps"):
         yield None, f"linkCaps.{nid}", entry.get("facts"), nid
-    for e, event in items(script, "events"):
-        if event.get("face") is not None:
-            face = event["face"]
-            yield e, f"events.{e}.face", face.get("facts"), None
-            for j, line in enumerate(face.get("lines", [])):
-                yield e, f"events.{e}.face.lines[{j}]", line.get("facts"), None
-    for e, at, beat in beats_of(script):
-        if beat.get("kind") == "talk":
-            for j, line in enumerate(beat.get("lines") or []):
-                yield e, f"{at}.lines[{j}]", line.get("facts"), None
-            if any(key in beat for key in ("cap", "tag", "facts", "visual")):
-                yield e, at, beat.get("facts"), None
-        else:
-            yield e, at, beat.get("facts"), None
+    for e, nid, at, row in cuts(script):
+        if row.get("kind") != "talk" or any(key in row for key in ("cap", "tag", "facts", "visual")):
+            yield e, at, row.get("facts"), nid
+    for e, nid, at, line in dialogue(script):
+        yield e, at, line.get("facts"), nid
 
 
 def check_shape(script, ctx):
@@ -204,14 +212,12 @@ def check_stages(script, ctx):
     for rid in sorted({ctx.plan["homes"][e]["route"] for e in ctx.event_nodes}):
         if not (stages.get(rid) or {}).get("props"):
             bad.append(f"stages.{rid}: a home route needs a stage with at least one prop")
-    talking = [(e, f"events.{e}.face", event["face"]) for e, event in items(script, "events")
-               if (event.get("face") or {}).get("lines")]
-    talking += [(e, at, beat) for e, at, beat in beats_of(script) if beat.get("kind") == "talk"]
-    for e, at, beat in talking:
-        rid = ctx.plan["homes"].get(e, {}).get("route")
+    covers = dict(items(script, "covers"))
+    for e, nid, at, line in dialogue(script):
+        rid = covers[nid].get("route") if nid is not None else ctx.plan["homes"].get(e, {}).get("route")
         cast = {member.get("id") for member in (stages.get(rid) or {}).get("cast") or []}
-        bad += [f"{at}.lines[{j}].who: {line.get('who')!r} is not in stages.{rid}.cast"
-                for j, line in enumerate(beat.get("lines") or []) if line.get("who") not in cast]
+        if line.get("who") not in cast:
+            bad.append(f"{at}.who: {line.get('who')!r} is not in stages.{rid}.cast")
     return bad
 
 
@@ -419,8 +425,7 @@ def check_dialogue(script, ctx):
     events = [event for _, event in items(script, "events")]
     if not ctx.visual_first or ctx.routes or not any(event.get("beats") for event in events):
         return []
-    rows = [cover for _, cover in items(script, "covers")] + [event.get("face") or {} for event in events]
-    if any(row.get("lines") for row in rows + [beat for _, _, beat in beats_of(script)]):
+    if any(dialogue(script)):
         return []
     return ["no cut uses dialogue. Where a newcomer's question and a short answer would introduce a term, explain "
             "why a bug happened, show a user interaction, or weigh a tradeoff faster than narration, write that "
@@ -436,11 +441,14 @@ WARNINGS = {"text-share", "dialogue"}  # listed always, never failing
 UNFINISHED = {check_stages, check_beats}  # rules that fail only because a route is not written yet
 
 
-def in_routes(line, ctx, routes):
+def in_routes(line, ctx, routes, script):
     """Whether a rule 8 or 9 failure belongs to one of the routes being checked."""
     kind, _, rest = line.partition(".")
     if kind == "stages":
         return rest.split(":")[0] in routes
+    if kind == "covers":
+        return next((cover.get("route") in routes for nid, cover in items(script, "covers")
+                     if rest.startswith(nid + ".")), True)
     event = next((e for e in ctx.plan["homes"] if rest.startswith((e + ".", e + ":"))), None)
     return event is None or ctx.plan["homes"][event].get("route") in routes
 
@@ -461,7 +469,7 @@ def check(script, plan, metro, sha, strings=STRINGS, strict=False, routes=None):
         except Exception as exc:  # a malformed script must report, not stop the other rules
             bad = [f"check crashed: {type(exc).__name__}: {exc}"]
         if routes and fn in UNFINISHED:
-            bad = [line for line in bad if in_routes(line, ctx, routes)]
+            bad = [line for line in bad if in_routes(line, ctx, routes, script)]
         ok = not bad or name in WARNINGS or (name in ADVISORY and not strict)
         results.append({"number": number, "name": name, "ok": ok, "count": len(bad), "failures": bad[:SHOWN]})
     events = {key: value for key, value in items(script, "events") if isinstance(value, dict)}
