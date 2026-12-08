@@ -323,8 +323,9 @@ const goButton = (parent, text, id, cls) => {
   const b = h('button', cls, null, parent); b.type = 'button'; h('span', 'arrow', '→', b); h('span', null, text, b);
   b.addEventListener('click', e => { e.stopPropagation(); jump(id); }); return b;
 };
-// An illustrated cover of a route, chapter or group letters its head above its caption, so no cover is silent.
-const COVERS = new Set(['route', 'chapter', 'group']);
+// An illustrated cover of the root, a route, a chapter or a group letters its head above its caption, so no cover
+// is silent.
+const COVERS = new Set(['root', 'route', 'chapter', 'group']);
 function drawPicture(b, c, n) {
   const L = letterBand(b);
   addTag(L, c.tag);
@@ -684,7 +685,8 @@ function render(now) {
   // open shows its face under them, fading as they come in. Nothing else is drawn: the opened cut has no face.
   const walk = (node, a) => {
     const o = openOf(node), kids = kidsOf(node);
-    if (!kids.length || o < .995) { const n = cutOf(node); emit(n, a * faceAlpha(o) * dimOf(n, isDim(node) ? 1 : 0), e, now); }
+    // a face fades only as its children come in; the root is always open, so a root without children stays drawn
+    if (!kids.length || o < .995) { const n = cutOf(node); emit(n, a * (kids.length ? faceAlpha(o) : 1) * dimOf(n, isDim(node) ? 1 : 0), e, now); }
     if (kids.length && o > .005) kids.forEach(k => walk(k, a * kidAlpha(o)));
   };
   walk(ROOT, 1);
