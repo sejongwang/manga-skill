@@ -76,12 +76,13 @@ def drawn_for(record, edition, script, script_sha):
 
 def keep_fingerprints(edition):
     """Before script.json, its plan or its metro is replaced, record the script's visual fingerprints under its file
-    hash, for drawn_for. A script whose plan or metro is already gone was recorded when they were replaced."""
+    hash, for drawn_for. A script whose plan or metro is already missing or replaced cannot be resolved, and is not
+    recorded."""
     if not (edition / "script.json").is_file():
         return
     try:
         script, plan, script_sha = inputs(edition)
-    except ValueError:
+    except (OSError, ValueError):
         return
     tree = edition_tree(edition, script, plan)
     store = edition / FINGERPRINTS
