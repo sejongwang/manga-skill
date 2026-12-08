@@ -61,11 +61,11 @@ when referring to it by name. A beat may specify its `question`, `grade`, and re
 Write captions and dialogue for a reader who has never opened the repository. Every caption should
 read as a natural, self-contained sentence stating what problem or situation triggered the step,
 what changed, and what effect it had—never a cryptic commit-title fragment or unexplained code
-token (for example, do not write "cursor -1" or "returns 409"; explain why it resets or rejects).
+token (for example, do not write "rev 0" or "returns 409"; explain why it resets or rejects).
 Make every page (both a route's stops and an event's opened beats) read top-to-bottom as ONE
 continuous story, never as isolated changelog bullets. Each caption after the first must visibly
 bridge from the previous cut's state, cause, or shared subsystem thread (for example: "이 병합 직후...",
-"하지만...", "같은 배틀 루프에서 이번엔...", "그 결과...") so a reader feels the handoff between panels.
+"하지만...", "같은 동기화 단계에서 이번엔...", "그 결과...") so a reader feels the handoff between panels.
 Apply the shuffle test: if shuffling the captions on a page leaves every sentence unchanged, they lack
 narrative flow—rewrite them to connect. Reuse at least one stage prop or visual anchor across adjacent
 cuts on a route so the drawings also read as one evolving world.

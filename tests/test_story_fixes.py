@@ -10,6 +10,9 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 import test_pipeline
 from test_pipeline import picture, read, write
 
+sys.path.insert(0, str(test_pipeline.SKILL / "scripts"))
+from lettering import COVER_CAP_MIN, scaled  # noqa: E402
+
 TOPICS = ("sync", "search", "themes", "backup")
 CROWDED = re.compile(r"(cut:route:\S+) holds about (\d+) caption code points, fewer than the 30")
 
@@ -92,6 +95,8 @@ class StoryFixesTest(unittest.TestCase):
 
         self.set_cover(cap="Closing the editor mid-export left half a file behind. What stopped it?")
         self.finish()
+        guide = (test_pipeline.SKILL / "references" / "script.md").read_text(encoding="utf-8")
+        self.assertIn(f"at least {COVER_CAP_MIN} code points ({scaled(COVER_CAP_MIN, 'ko')} in Korean)", guide)
 
     def test_a_crowded_first_page_warns_at_prepare_and_fails_finish_until_chapters_make_room(self):
         crowd(self.pipe.draft)

@@ -118,7 +118,7 @@ class BudgetTest(unittest.TestCase):
 
     def test_explanatory_korean_caption_fits_within_budget(self):
         # Full cause-and-effect sentence rather than cryptic commit-log shorthand.
-        sample = "대상 선택 창을 닫을 때 선택 커서를 초기화해, 잘못된 대상이 남는 버그를 막았다."
+        sample = "두 기기에서 고친 메모를 동기화가 덮어쓰지 않도록, 충돌하면 두 사본을 함께 남겼다."
         self.assertGreater(len(sample), 40)
         self.assertLessEqual(len(sample), limits("ko")["caption"])
 
