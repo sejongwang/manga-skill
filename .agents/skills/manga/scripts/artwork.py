@@ -18,6 +18,8 @@ INDEX = "image-jobs.json"
 FINGERPRINTS = "script-fingerprints.json"
 FRAME_SCHEMA = "manga/metro-comic-frames/v1"
 MANIFEST_SCHEMA = "manga/artwork/v1"
+# Prefixes every visual fingerprint this code computes. Earlier releases recorded bare digests of other payloads.
+VISUAL_FORMAT = "v3"
 DRIFT_LIMIT = 0.10
 
 
@@ -48,7 +50,12 @@ def visual_script_sha(tree, stages, lettering="overlay"):
     payload = {"lettering": lettering, "cuts": cuts, "pictures": pictures,
                "stages": {route: stages.get(route) for route in routes}}
     raw = json.dumps(payload, sort_keys=True, ensure_ascii=False, separators=(",", ":")).encode("utf-8")
-    return hashlib.sha256(raw).hexdigest()
+    return f"{VISUAL_FORMAT}:{hashlib.sha256(raw).hexdigest()}"
+
+
+def current_format(visual):
+    """Whether a recorded visual fingerprint was computed the way visual_script_sha computes it now."""
+    return isinstance(visual, str) and visual.startswith(f"{VISUAL_FORMAT}:")
 
 
 def edition_tree(edition, script, plan=None):
@@ -57,21 +64,36 @@ def edition_tree(edition, script, plan=None):
     return frame_tree(plan, script, load_json(edition / "development-metro.json"))
 
 
-def drawn_for(record, edition, script, script_sha):
-    """Whether the artwork an illustration run recorded (its image-jobs.json or art manifest) belongs to `script`.
+class Drawing:
+    """What an edition's current script draws, to judge the records of illustration runs against."""
 
-    It does when the visual fingerprint the run recorded equals the script's own for the run's lettering. A record
-    from before visual fingerprints names only the hash of the script file it was drawn from: that file is the
-    current script, or one `finish` or `prepare` replaced and fingerprinted (keep_fingerprints). A hand-made record
-    may name no script."""
-    lettering = record.get("lettering", "overlay")
-    drawn = record.get("visualScriptSha256")
-    if drawn is None:
-        if record.get("scriptSha256", script_sha) == script_sha:
+    def __init__(self, edition, script, script_sha, tree=None):
+        self.tree = tree if tree is not None else edition_tree(edition, script)
+        self.stages, self.script_sha = script["stages"], script_sha
+        store = edition / FINGERPRINTS if edition is not None else None
+        self.known = load_json(store) if store is not None and store.is_file() else {}
+
+    def holds(self, visual, drawn_from, lettering):
+        """Whether a run that recorded the visual fingerprint `visual` for `lettering`, drawn from the script file
+        hashed `drawn_from`, drew what this script draws.
+
+        A fingerprint in the current format answers by equality. One in an older format, or none, leaves the script
+        file: it is this script, or one whose current-format fingerprint the store kept (keep_fingerprints) equals
+        this script's."""
+        here = visual_script_sha(self.tree, self.stages, lettering)
+        if current_format(visual):
+            return visual == here
+        if drawn_from == self.script_sha:
             return True
-        store = edition / FINGERPRINTS
-        drawn = (load_json(store) if store.is_file() else {}).get(record["scriptSha256"], {}).get(lettering)
-    return drawn == visual_script_sha(edition_tree(edition, script), script["stages"], lettering)
+        kept = self.known.get(drawn_from)
+        return isinstance(kept, dict) and current_format(kept.get(lettering)) and kept[lettering] == here
+
+
+def drawn_for(record, drawing):
+    """Whether the artwork an illustration run recorded (its image-jobs.json or art manifest) belongs to the script
+    `drawing` describes. A hand-made record may name no script."""
+    return drawing.holds(record.get("visualScriptSha256"), record.get("scriptSha256", drawing.script_sha),
+                         record.get("lettering", "overlay"))
 
 
 def keep_fingerprints(edition):
@@ -85,7 +107,7 @@ def keep_fingerprints(edition):
     if not path.is_file():
         return
     known = load_json(store) if store.is_file() else {}
-    if sha256_file(path) in known:
+    if current_format((known.get(sha256_file(path)) or {}).get("overlay")):
         return
     try:
         script, plan, script_sha = inputs(edition)
@@ -104,19 +126,20 @@ def layout_fingerprint(tree, script, script_sha, plan_sha, lettering="overlay"):
             "pageMode": "in-place"}
 
 
-def kept_layout(frames, fingerprint, *, rebuild=False):
-    """Whether saved frames still give the edition's layout.
+def kept_layout(frames, fingerprint, drawing, lettering, *, rebuild=False):
+    """Whether saved frames still give the edition's layout, for `lettering`.
 
-    Frames that list an illustration run's pictures hold the rectangles that art was drawn for while the visual
-    fingerprint for their lettering stays the same. It covers each cut's place in the tree, so words, citations, the
-    plan's recorded input hashes and a new chooser never move a drawn cut; when it changes, the art no longer belongs
-    to the script either (drawn_for). Frames without art hold only while the chooser, the whole script and the plan
-    stay the same, and a rebuild recomputes them."""
-    drawn = "pictures" in frames
+    Frames that list an illustration run's pictures hold the rectangles that art was drawn for while `drawing` holds
+    the visual fingerprint and script file they recorded. The fingerprint covers each cut's place in the tree, so
+    words, citations, the plan's recorded input hashes and a new chooser never move a drawn cut; when it changes, the
+    art no longer belongs to the script either (drawn_for). Frames without art hold only while the chooser, the whole
+    script and the plan stay the same, and a rebuild recomputes them."""
+    if frames.get("schema") != FRAME_SCHEMA or frames.get("pageMode") != fingerprint["pageMode"]:
+        return False
     saved = frames.get("layoutFingerprint") or {}
-    held = ["visualScriptSha256"] if drawn else list(fingerprint)
-    return (frames.get("schema") == FRAME_SCHEMA and frames.get("pageMode") == fingerprint["pageMode"]
-            and all(saved.get(key) == fingerprint[key] for key in held) and (drawn or not rebuild))
+    if "pictures" in frames:
+        return drawing.holds(saved.get("visualScriptSha256"), saved.get("scriptSha256"), lettering)
+    return all(saved.get(key) == value for key, value in fingerprint.items()) and not rebuild
 
 
 def choose_frames(tree):
@@ -222,9 +245,9 @@ def geometry(args):
         script, plan, script_sha = inputs(args.edition)
         lang = script.get("lang", "en")
         lettering = frames.get("lettering", "overlay")
-        fingerprint = layout_fingerprint(edition_tree(args.edition, script, plan), script, script_sha,
-                                         script["input"]["plan"]["sha256"], lettering)
-        if kept_layout(frames, fingerprint):
+        drawing = Drawing(args.edition, script, script_sha, edition_tree(args.edition, script, plan))
+        fingerprint = layout_fingerprint(drawing.tree, script, script_sha, script["input"]["plan"]["sha256"], lettering)
+        if kept_layout(frames, fingerprint, drawing, lettering):
             # The kept layout, lettered from the current script.
             frames, _ = plan_frames(args.edition, plan, script, saved=frames)
         elif not frames or ("layoutFingerprint" in frames and not (path.parent / INDEX).is_file()):
@@ -246,8 +269,9 @@ def prepare_run(args):
     from art_sheets import REGISTRATION, draw_sheet
 
     script, plan, script_sha = inputs(args.edition)
-    fingerprint = layout_fingerprint(edition_tree(args.edition, script, plan), script, script_sha,
-                                     script["input"]["plan"]["sha256"], args.lettering)
+    drawing = Drawing(args.edition, script, script_sha, edition_tree(args.edition, script, plan))
+    fingerprint = layout_fingerprint(drawing.tree, script, script_sha, script["input"]["plan"]["sha256"],
+                                     args.lettering)
     sheet_sha = sha256_file(Path(__file__).with_name("art_sheets.py"))
     routes = set(args.route)
     known_routes = {home["route"] for home in plan["homes"].values()}
@@ -263,20 +287,21 @@ def prepare_run(args):
     run_sha = script_sha
     if index_path.exists():
         existing = load_json(index_path)
-        if not drawn_for(existing, args.edition, script, script_sha) or (
+        if not drawn_for(existing, drawing) or (
                 existing["routes"], existing.get("parents", []), existing.get("lettering", "overlay"),
                 existing.get("registration"), existing.get("fullFrameGuides", False)) != (
                     sorted(routes), sorted(parents), args.lettering, REGISTRATION, args.full_frame_guides):
             raise ValueError("This output folder already holds a different illustration run. Choose a new folder.")
         run_sha = existing["scriptSha256"]
-        if not rebuild and "pictures" in cached and kept_layout(cached, fingerprint) and existing.get("artSheetsSha256") == sheet_sha:
+        if (not rebuild and "pictures" in cached and kept_layout(cached, fingerprint, drawing, args.lettering)
+                and existing.get("artSheetsSha256") == sheet_sha):
             frames, _ = plan_frames(args.edition, plan, script, saved=cached)
             write_json_atomically(frames_path, frames)
             print(f"Using existing image jobs: {index_path}")
             write_geometry(frames, out, lang=script.get("lang", "en"))
             return 0
 
-    drawn = "pictures" in cached and kept_layout(cached, fingerprint, rebuild=rebuild)
+    drawn = "pictures" in cached and kept_layout(cached, fingerprint, drawing, args.lettering, rebuild=rebuild)
     frames, by_id = plan_frames(args.edition, plan, script, saved=cached if drawn else None)
     if not drawn:
         frames["layoutFingerprint"] = fingerprint
@@ -478,8 +503,9 @@ def ingest_job(args):
         raise ValueError(f"This folder's artwork manifest holds {len(kept)} pictures drawn for {held} lettering, and "
                          f"this sheet is for {lettering} lettering. Prepare this folder with --lettering {held}, "
                          f"or illustrate with --lettering {lettering} in a new folder. Raw sheet saved at {raw}")
-    # A manifest from before visual fingerprints joins the run that started from the same script file.
-    if (manifest.get("visualScriptSha256") != index.get("visualScriptSha256") if "visualScriptSha256" in manifest
+    # A manifest without a current-format fingerprint joins the run that started from the same script file.
+    if (manifest["visualScriptSha256"] != index.get("visualScriptSha256")
+            if current_format(manifest.get("visualScriptSha256"))
             else manifest.get("scriptSha256") != index["scriptSha256"]):
         raise ValueError("The artwork manifest belongs to another script")
     if "visualScriptSha256" in index:
