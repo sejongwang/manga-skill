@@ -1,6 +1,6 @@
 {
   "layoutFingerprint": {
-    "chooseFramesSha256": "59ab43fe951ca538291493c9f620b61cd303f8b6540294d6b1e7a6ba2801eb00",
+    "chooseFramesSha256": "c1750e6c6a79c59234d6c548e967b018b61b4bd40dd94b2534f0809f3f5b0eca",
     "pageMode": "in-place",
     "planSha256": "a24928d8e84f0fd43b790a573ae0c07a43f68bfa629a8b7964efe01bb0f588bc",
     "scriptSha256": "b67e07847630264e01dd11a33a0de73f7be440a8ae081b183d5c3af3d422b1f6",
@@ -560,7 +560,7 @@
         "inversions": 0,
         "monoOk": true,
         "nbPen": 0,
-        "pool": 114,
+        "pool": 113,
         "shapePenalty": 0,
         "source": "inner+stretched",
         "stretch": 0.084,
