@@ -1,7 +1,11 @@
 """Artwork belongs to the script whose visual fingerprint its illustration run recorded, and to no other."""
 
 import json
+import shutil
+import signal
+import subprocess
 import sys
+import time
 import unittest
 from pathlib import Path
 from unittest.mock import patch
@@ -126,6 +130,45 @@ class ArtworkIdentityTest(unittest.TestCase):
                 error = ed.run("artwork.py", "ingest", "--out", archive, "--job", job, "--image", raw, status=2)
                 self.assertIn("--lettering overlay", error)
                 self.assertEqual(read(archive / "art" / "manifest.json"), manifest)
+
+    @unittest.skipIf(sys.platform == "win32", "pauses a process with SIGSTOP")
+    def test_a_prepare_waits_for_another_prepare_of_the_same_folder(self):
+        ed = test_lettering.Edition(self)
+        ed.script("en")
+        other = ed.pipe.root / "edition-b"
+        shutil.copytree(ed.out, other)
+        path = other / "script.parts" / "export.json"
+        parts = read(path)
+        parts["covers"]["cut:route:export"]["pic"] = "A black triangular flag on an otherwise empty rail."
+        write(path, parts)
+        ed.run("manga.py", "finish", "--out", other)
+        art = ed.pipe.root / "shared"
+        scripts = Path(__file__).resolve().parents[1] / ".agents" / "skills" / "manga" / "scripts"
+        first = subprocess.Popen([sys.executable, str(scripts / "artwork.py"), "prepare", "--edition", str(ed.out),
+                                  "--out", str(art)], stdout=subprocess.PIPE, stderr=subprocess.PIPE, text=True)
+        try:
+            # Pause the first run between its first prompt and its job index, then start the second.
+            deadline = time.monotonic() + 30
+            while not any(prompt.stat().st_size for prompt in art.glob("sheets/*.prompt.txt")):
+                self.assertTrue(first.poll() is None and time.monotonic() < deadline, "the first prepare finished")
+                time.sleep(.0005)
+            first.send_signal(signal.SIGSTOP)
+            second = subprocess.Popen([sys.executable, str(scripts / "artwork.py"), "prepare", "--edition", str(other),
+                                       "--out", str(art), "--parent", "cut:root"],
+                                      stdout=subprocess.PIPE, stderr=subprocess.PIPE, text=True)
+            try:
+                second.wait(timeout=3)
+            except subprocess.TimeoutExpired:
+                pass
+        finally:
+            first.send_signal(signal.SIGCONT)
+        out, err = first.communicate(timeout=60)
+        self.assertEqual(first.returncode, 0, out + err)
+        _, err = second.communicate(timeout=60)
+        self.assertEqual(second.returncode, 2)
+        self.assertIn("different illustration run", err)
+        self.assertFalse(any("triangular flag" in prompt.read_text() for prompt in art.glob("sheets/*.prompt.txt")))
+
 
 # Fields that fix where a cut sits in the tree, and so where its picture is drawn, without changing the prompts of a
 # saved layout, and the keys that name a cut, its picture or its stage.
