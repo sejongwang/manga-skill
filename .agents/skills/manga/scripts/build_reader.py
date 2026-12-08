@@ -65,19 +65,54 @@ def source_card(source_id, source):
     }
 
 
+def resolve_claims(refs, metro):
+    """(ID, claim) for each reference that names a claim with text: a metro claim ID or an inline claim."""
+    rows = []
+    for ref in refs:
+        if isinstance(ref, dict):
+            cid, claim = ref.get("id"), ref
+        else:
+            cid, claim = ref, metro.get("claims", {}).get(ref)
+        if isinstance(claim, str):
+            claim = {"text": claim}
+        if claim and claim.get("text"):
+            rows.append((cid, claim))
+    return rows
+
+
 def get_details(panel, event, metro):
+    """The evidence dialog of a cut. The sources and claims the cut cites itself come before its station's, so the
+    scenes of one station open on their own evidence."""
     fields = panel.get("details") or {}
     unknown = fields.get("unknown") or event.get("unknown")
-    direct = [fact.removeprefix("source:") for fact in panel.get("facts", []) if fact.startswith("source:")]
-    ids = dict.fromkeys(direct + [card["source"] for card in fields.get("cards", [])] + event.get("evidence", []))
-    cards = [source_card(key, metro["sources"][key]) for key in ids if key in metro["sources"]]
+    facts = panel.get("facts", [])
+    direct = [fact.removeprefix("source:") for fact in facts if fact.startswith("source:")]
+    own = resolve_claims([fact.removeprefix("claim:") for fact in facts if fact.startswith("claim:")], metro)
+    station = resolve_claims(event.get("claims", []), metro)
+    evidence = direct + [card["source"] for card in fields.get("cards", [])]
+    evidence += [key for _, claim in own for key in claim.get("evidence", [])] + event.get("evidence", [])
+    evidence += [key for _, claim in station for key in claim.get("evidence", [])]
+    claims, seen = [], set()
+    for cid, claim in own + station:
+        if cid is None or cid not in seen:
+            seen.add(cid)
+            claims.append({"id": cid, "level": claim.get("level"), "text": claim["text"]})
     unique = {}
-    for card in cards:
-        key = card["url"] or card["locator"] or card["title"]
-        if key not in unique or (not unique[key]["excerpt"] and card["excerpt"]):
-            unique[key] = card
-    cards = list(unique.values())
-    return {"unknown": unknown, "cards": cards} if unknown or cards else None
+    for key in dict.fromkeys(evidence):
+        if key in metro.get("sources", {}):
+            source = metro["sources"][key]
+            card = source_card(key, source)
+            location = card["url"] or card["locator"] or card["title"]
+            unique.setdefault((location, source.get("excerpt")), card)
+    details = {"unknown": unknown, "cards": list(unique.values())}
+    detail, summary = event.get("detail"), event.get("summary")
+    if isinstance(detail, str) and detail.strip():
+        details["detail"] = detail
+    if isinstance(summary, str) and summary.strip() and summary not in (detail, panel.get("caption")):
+        details["summary"] = summary
+    if claims:
+        details["claims"] = claims
+    return details if any(details.values()) else None
 
 
 def art_band(entry, w, h, letters, talk):
@@ -232,15 +267,26 @@ def reader_data(plan, metro, script, frames, manifest, art, root):
         x, y, w, h = record["box"]
         plan_node = plan["nodes"].get(node_id, {})
         event = metro["events"].get(plan_node.get("event"), {})
-        owner = plan["nodes"].get(node_id.split("/", 1)[0], {})
+        owner_id, _, beat_path = node_id.partition("/")
+        owner = plan["nodes"].get(owner_id, {})
         route = routes.get(owner.get("route"), {})
         station = owner.get("event")
         legs = [leg for leg in route.get("legs", []) if not station or station in (leg["from"], leg["to"])]
-        head = panel.get("head") or event.get("title") or route.get("title") or head_inherited or metro["repository"]
+        owner_event = metro["events"].get(station, {})
+        if beat_path:
+            # A scene of a station is named by its own caption or its station, never by the route around it.
+            head = (panel.get("head") or event.get("title") or panel.get("caption") or owner_event.get("title")
+                    or head_inherited or route.get("title") or metro["repository"])
+        else:
+            head = panel.get("head") or event.get("title") or route.get("title") or head_inherited or metro["repository"]
+        if panel.get("kind") == "link":
+            # A transfer names its destination station exactly as that station's own cut does.
+            destination = plan["nodes"].get(panel.get("goto"), {})
+            head = metro["events"].get(destination.get("event"), {}).get("title") or head
         body = panel.get("caption") or event.get("summary")
         if not body and plan_node:
             body = text_of(plan_node, "body", script)
-        details = get_details(panel, event, metro)
+        details = get_details(panel, event or owner_event, metro)
         if details and snapshot and not any(snapshot in (card.get("locator") or "") and not card.get("url")
                                             for card in details["cards"]):
             details["cards"].append({"title": "검토한 리비전" if script.get("lang") == "ko" else "Examined revision",
@@ -248,8 +294,12 @@ def reader_data(plan, metro, script, frames, manifest, art, root):
         details = details or inherited
         if details and inherited and not details["unknown"]:
             details = dict(details, unknown=inherited["unknown"])
+        tag = panel.get("tag")
+        if tag and station and beat_path:
+            # Older cached frames copied the station's time gap into its opening beat.
+            tag = asset_row(f"{station}/{beat_path}", script).get("tag")
         entry = {
-            "head": head, "body": body, "tag": panel.get("tag"), "cap": panel.get("caption"),
+            "head": head, "body": body, "tag": tag, "cap": panel.get("caption"),
             "text": panel.get("text"), "details": details,
             "routeQuestion": route.get("question"), "legs": legs,
             "question": panel.get("question") or plan_node.get("question"),

@@ -61,7 +61,8 @@ Read the captions and dialogue in order to check that the setup, change, and out
 Connectors such as "But" introduce concrete actions or observations. Existing storyboard captions
 and lines can carry forward when the records support them.
 Caption: at most {caption} code points in two lines. Dialogue: up to two lines of {say} each. A short `tag`
-is at most {tag} code points. The first beat inherits a time tag from its lead when available.
+is at most {tag} code points. The event face can show the gap from the previous stop. Give a beat
+its own tag only when the record dates the step it depicts.
 Each authored claim or depiction must carry fact IDs. Cite only the brief's scoped facts. Keep
 the do-not-assert boundaries intact even if leaving the outcome unresolved makes the story less tidy.
 A `texts` entry is `{"text":"<text>","facts":["<fact id>"]}` and obeys the budget in the brief.

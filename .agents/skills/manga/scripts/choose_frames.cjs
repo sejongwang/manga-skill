@@ -5,8 +5,8 @@
 // Each cut has a world-space box on the 276 x 400 comic page and a stageBox on its parent's
 // full-resolution illustration stage. Each openable cut has a stage of its own at its world aspect.
 // Rank dictionary frames on that stage, then map the winner's cuts into the parent's world box.
-// Grade order is required. Requested emphasis, grade distance, and marks precede the softer
-// art shape and dictionary shape/neighbor costs.
+// Grade order is required. Requested emphasis, then a visible size step between differently graded
+// siblings, grade distance, and marks precede the softer art shape and dictionary shape/neighbor costs.
 
 const fs = require('fs');
 const path = require('path');
@@ -20,6 +20,8 @@ const GRADE = { small: 0, medium: 1, large: 2 };
 const WEIGHT = [1, 2, 4];
 const MAX_DEPTH = 5;
 const EPS = 1e-3;
+// A cut graded above a sibling is drawn more than this many times its area whenever some legal frame allows it.
+const TIE_SHARE = 1.02;
 const SHAPES = new Set(['wide', 'tall', 'square', 'any']);
 // Art aspect (width over height) below which art reads as tall and above which it reads as wide.
 const TALL_AR = 0.7;
@@ -190,6 +192,16 @@ function inversions(areas, grades) {
   return n;
 }
 
+// Pairs (i, j) where child i is graded above child j but drawn no more than TIE_SHARE larger, so the two read as
+// one size.
+function ties(areas, grades) {
+  let n = 0;
+  for (let i = 0; i < grades.length; i++) for (let j = 0; j < grades.length; j++) {
+    if (grades[i] > grades[j] && areas[i] <= areas[j] * TIE_SHARE) n++;
+  }
+  return n;
+}
+
 // The emphasis a frame gives: the dictionary's classification of its cells' shares of the page,
 // and the size class (0 small, 1 medium, 2 large) of each cell, as the dictionary grades a page.
 function emphasisOf(L, cells) {
@@ -265,9 +277,12 @@ function shapePenalty(prefer, ar) {
 //   bandGrades  one grade per group
 //   requested   an emphasis type id from L.TYPES the node asks for, or null
 //   wants       one {shape, letters} per child in reading order: its preferShape and the lettering over its art
-function chooseFrame(dict, bands, bandGrades, requested = null, wants = [], neighbors = [], worldScale = [1, 1]) {
+//   shares      the grades the dictionary's grade distance reads, grouped like bands: a cut whose tie with its
+//               siblings the build broke (frame_tree tiedGrade) keeps its shared grade here, so it is drawn larger by
+//               the smallest step a frame allows; grade order and the size step still follow bands
+function chooseFrame(dict, bands, bandGrades, requested = null, wants = [], neighbors = [], worldScale = [1, 1], shares = bands) {
   const { L, K, seeds, built } = dict;
-  const target = bands.flat(), k = target.length;
+  const target = bands.flat(), shared = shares.flat(), k = target.length;
   if (k === 0) return null;
   const gap = pageGap(L);
   const shapeOff = wants.some((want) => want.shape !== 'any')
@@ -304,9 +319,11 @@ function chooseFrame(dict, bands, bandGrades, requested = null, wants = [], neig
     const nbPen = neighbors.length ? L.nbPen(pageRect(L), rects, neighbors) : 0;
     // Rounding a width and height independently can change a near-tie in the saved coordinates.
     const areasAt = (sx, sy) => cells.map(c => round4(c.w * sx) * round4(c.h * sy));
+    const stage = areasAt(1, 1), world = areasAt(...worldScale);
     return {
       code, i, e, nbPen, cost: (seed ? seed.score : L.shapePen(rects, code)) + nbPen,
-      inv: inversions(e.areas, target) || inversions(areasAt(1, 1), target) || inversions(areasAt(...worldScale), target),
+      inv: inversions(e.areas, target) || inversions(stage, target) || inversions(world, target),
+      ties: Math.max(ties(e.areas, target), ties(stage, target), ties(world, target)),
       typeMiss: requested ? Number(e.type !== requested) : 0,
       inferredMiss: inferred ? Number(e.type !== inferred) : 0,
       shape: shapeOff(cells),
@@ -316,7 +333,7 @@ function chooseFrame(dict, bands, bandGrades, requested = null, wants = [], neig
   const keep = (ranked) => ranked.filter(c => c.inv === 0);
   const done = (best, how) => ({
     frame: best.code, gap, type: best.e.type, marks: best.e.marks, sig: best.e.sig,
-    how: { ...how, dist: best.dist, cost: round3(best.cost), nbPen: round3(best.nbPen), shapePenalty: round3(best.shape), monoOk: best.inv === 0, inversions: best.inv,
+    how: { ...how, dist: best.dist, cost: round3(best.cost), nbPen: round3(best.nbPen), shapePenalty: round3(best.shape), monoOk: best.inv === 0, inversions: best.inv, ties: best.ties,
       typeMatch: requested ? best.e.type === requested : null, inferredType: inferred },
   });
 
@@ -328,11 +345,11 @@ function chooseFrame(dict, bands, bandGrades, requested = null, wants = [], neig
       const ranked = keep(pool.map((c, i) => {
         const m = measure(c, i);
         const groups = gradeDist(sigOf(c.outer), bandGrades);
-        const inside = bands.reduce((d, b, j) => d + (b.length > 1 ? gradeDist(sigOf(c.inner[j]), b) : 0), 0);
+        const inside = shares.reduce((d, b, j) => d + (b.length > 1 ? gradeDist(sigOf(c.inner[j]), b) : 0), 0);
         const marks = offMark([...builtOf(c.outer).marks], bandGrades) + bands.reduce((d, b, j) => d + (b.length > 1 ? offMark([...builtOf(c.inner[j]).marks], b) : 0), 0);
         return { ...m, groups, inside, marks, dist: groups + inside };
       }));
-      if (ranked.length) return done(first(ranked, ['typeMiss', 'groups', 'inside', 'inferredMiss', 'marks', 'shape', 'cost']), { source: 'nested', pool: pool.length, hierarchy: 'kept' });
+      if (ranked.length) return done(first(ranked, ['typeMiss', 'ties', 'groups', 'inside', 'inferredMiss', 'marks', 'shape', 'cost']), { source: 'nested', pool: pool.length, hierarchy: 'kept' });
     }
     if (k > 8) return { frame: null, how: { source: 'none', monoOk: false, reason: `${k} cells in groups that no nested split fits in grade order` } };
   }
@@ -344,7 +361,7 @@ function chooseFrame(dict, bands, bandGrades, requested = null, wants = [], neig
     const m = measure(c, i + offset);
     const { ranges } = subtreeRanges(parseCode(c.code, K.RAT));
     const b = c.seed || builtOf(c.code);
-    return { ...m, split: together.some((r) => !ranges.has(r)) ? 1 : 0, dist: gradeDist([...b.sig].map(Number), target), marks: offMark(m.e.marks, target) };
+    return { ...m, split: together.some((r) => !ranges.has(r)) ? 1 : 0, dist: gradeDist([...b.sig].map(Number), shared), marks: offMark(m.e.marks, target) };
   }));
   const how = { source: k <= 4 ? 'inner' : 'seeds' };
   const pool = k <= 4
@@ -369,7 +386,7 @@ function chooseFrame(dict, bands, bandGrades, requested = null, wants = [], neig
     how.pool = pool.length;
   }
   if (!ranked.length) return { frame: null, how: { source: 'none', monoOk: false, reason: `no legal frame of ${k} cells on ${W} x ${H} preserves grade order` } };
-  const best = first(ranked, ['typeMiss', 'split', 'dist', 'inferredMiss', 'marks', 'shape', 'cost']);
+  const best = first(ranked, ['typeMiss', 'split', 'ties', 'dist', 'inferredMiss', 'marks', 'shape', 'cost']);
   if (grouped) how.hierarchy = best.split ? 'relaxed' : 'kept';
   return done(best, how);
 }
@@ -428,7 +445,8 @@ function chooseAll(tree, dict = loadDictionary()) {
     // a group's own grade comes from the plan; without one it is its largest member's
     const bandGrades = kept.map((x) => (x.g != null ? grade(x.g) : Math.max(...x.b.map((c) => grade(c.grade)))));
     const wants = kids.map((kid) => ({ shape: shapeOf(kid), letters: kid.letters }));
-    const pick = chooseFrame(at, bands.map((b) => b.map((c) => grade(c.grade))), bandGrades, requested, wants, neighbors, [sx, sy]);
+    const pick = chooseFrame(at, bands.map((b) => b.map((c) => grade(c.grade))), bandGrades, requested, wants, neighbors, [sx, sy],
+      bands.map((b) => b.map((c) => grade(c.tiedGrade ?? c.grade))));
     rec.frame = pick.frame;
     rec.how = pick.how;
     if (!pick.frame) {
@@ -462,5 +480,5 @@ function main(argv) {
   return argv.includes('--strict') && result.warnings.some((w) => w.unframed) ? 2 : 0;
 }
 
-module.exports = { SCHEMA, PAGE_MODE, READER_FONT, loadDictionary, stageOf, dictAt, letteringShare, nestedOptions, groupings, parseCode, nestingViolations, subtreeRanges, cutCells, vis, pageCells, inversions, emphasisOf, artAspect, shapeBucket, shapePenalty, chooseFrame, chooseAll };
+module.exports = { SCHEMA, PAGE_MODE, READER_FONT, TIE_SHARE, loadDictionary, stageOf, dictAt, letteringShare, nestedOptions, groupings, parseCode, nestingViolations, subtreeRanges, cutCells, vis, pageCells, inversions, ties, emphasisOf, artAspect, shapeBucket, shapePenalty, chooseFrame, chooseAll };
 if (require.main === module) process.exitCode = main(process.argv.slice(2));

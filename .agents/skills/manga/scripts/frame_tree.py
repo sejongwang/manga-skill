@@ -56,6 +56,31 @@ def cell(node_id, grade, *, kind="structure", picture=None, letters=None, reuse=
             "letters": letters or [], "reuse": reuse, "preferShape": prefer_shape}
 
 
+def heft(node):
+    """How much a cut holds: the cuts nested in it, then the facts, lines and source cards it cites."""
+    cited = node.get("facts") or [], node.get("dialogue") or [], (node.get("details") or {}).get("cards") or []
+    return sum(1 for _ in walk(node)) - 1, sum(map(len, cited))
+
+
+def separate_tie(kids, authored, requested, *, prefer_last):
+    """Give the heaviest of equally graded siblings the focus, so a page never splits into equal halves by accident.
+
+    Siblings keep their grades when they already differ, when every content cut's grade was written in the script,
+    or when the parent requests an emphasis type (the dictionary then places the weight, and `flat` keeps them
+    equal). A navigation link stays small. Equal heft goes to the last scene of a station or the first cut of a
+    page. A changed cut keeps the grade it shared as `tiedGrade`, so the frame chooser draws the focus larger by the
+    smallest step a frame allows rather than by a full grade."""
+    content = [kid for kid in kids if kid["kind"] != "link"]
+    free = [kid for kid in content if kid["id"] not in authored]
+    if requested is not None or len(content) < 2 or len({kid["grade"] for kid in content}) > 1 or not free:
+        return
+    focal = max(range(len(free)), key=lambda i: (*heft(free[i]), i if prefer_last else -i))
+    changed = [free[focal]] if free[focal]["grade"] != "large" else [kid for i, kid in enumerate(free) if i != focal]
+    for kid in changed:
+        kid["tiedGrade"] = kid["grade"]
+        kid["grade"] = "large" if kid is free[focal] else "medium"
+
+
 def text_of(node, slot, script):
     authored = script["texts"].get(f"{node['id']}#{slot}")
     if authored:
@@ -98,7 +123,7 @@ def event_cell(node, nodes, script, route_info):
     letters += [line["say"] for line in face.get("lines", [])]
     if script.get("writing") != "visual-first":
         letters += [head]
-    out = cell(node["id"], node["grade"], kind=face_kind,
+    out = cell(node["id"], event.get("grade", node["grade"]), kind=face_kind,
                picture=picture(face_asset, route, face, stage, event.get("avoid", ())), letters=letters,
                prefer_shape=face.get("preferShape", "any"))
     out["head"] = head
@@ -108,9 +133,9 @@ def event_cell(node, nodes, script, route_info):
     parts = {nodes[key]["part"]: nodes[key] for key in node["children"]}
     story_grade = parts.get("story", {}).get("grade", "medium")
     featured = event.get("featuredBeat")
-    def scene(beat, node_id, asset, grade, initial_tag=None):
+    def scene(beat, node_id, asset, grade):
         visual = picture(asset, route, beat, stage, event.get("avoid", ())) if "pic" in beat else None
-        tag = beat.get("tag") or initial_tag
+        tag = beat.get("tag")
         dialogue, caption = beat.get("lines", []), beat.get("cap")
         lettering = [tag, caption, *(line["say"] for line in dialogue)]
         if beat["kind"] == "text":
@@ -127,26 +152,40 @@ def event_cell(node, nodes, script, route_info):
         for idx, child in enumerate(beat.get("beats", [])):
             key = scene_key(child, idx)
             children.append(scene(child, f"{node_id}/{key}", f"{asset}/{key}", "medium"))
+        separate_tie(children, written(beat.get("beats", []), children), beat.get("emphasisType"), prefer_last=False)
         if children:
             beat_cell["bands"] = [children]
         return beat_cell
 
-    beats = []
-    for i, beat in enumerate(event["beats"] if len(event["beats"]) >= 2 else []):
+    def written(rows, cells):
+        return {made["id"] for row, made in zip(rows, cells) if "grade" in row}
+
+    beats, rows = [], event["beats"] if len(event["beats"]) >= 2 else []
+    for i, beat in enumerate(rows):
         name = scene_key(beat, i)
         grade = "large" if featured == i + 1 else "medium" if featured else story_grade
-        beats.append(scene(beat, f"{node['id']}/{name}", f"{event_id}/{name}", grade, lead_tag if i == 0 else None))
+        beats.append(scene(beat, f"{node['id']}/{name}", f"{event_id}/{name}", grade))
+    separate_tie(beats, written(rows, beats), event.get("emphasisType"), prefer_last=False)
 
     unknown = text_of(parts.get("unknown") or node, "unknown", script)
     cards = (parts.get("evidence") or node)["cards"]
     details = {"unknown": unknown, "cards": cards}
     out["details"] = details
+    if "emphasisType" in event:
+        out["emphasisType"] = event["emphasisType"]
     return dict(out, **route_info, bands=[beats], bandGrades=[story_grade])
 
 
 def frame_tree(plan, script, metro=None):
     nodes = plan["nodes"]
     routes = {route["id"]: route for route in (metro or {}).get("routes", [])}
+
+    def authored(node_id):
+        """The script's own row for a cut: its event, or its cover."""
+        node = nodes[node_id]
+        if node["kind"] == "event":
+            return script["events"].get(node["event"], {})
+        return script.get("covers", {}).get(node_id, {})
 
     def visit(node_id, depth=0):
         node = nodes[node_id]
@@ -163,19 +202,25 @@ def frame_tree(plan, script, metro=None):
                 if problem:
                     raise ValueError(problem)
                 return event_cell(node, nodes, script, route_info)
-            return dict(cell(node_id, node["grade"], kind="event"), **route_info)
+            return dict(cell(node_id, event.get("grade", node["grade"]), kind="event"), **route_info)
+        cover = script.get("covers", {}).get(node_id, {})
         bands, grades = [], []
         for grade, member_ids in child_bands(node, nodes):
             bands.append([visit(member, depth + 1) for member in member_ids])
             grades.append(grade)
-        cover = script.get("covers", {}).get(node_id, {})
+        kids = [kid for band in bands for kid in band]
+        separate_tie(kids, {kid["id"] for kid in kids if "grade" in authored(kid["id"])}, cover.get("emphasisType"),
+                     prefer_last=False)
+        # A band of one cut takes the grade that cut shares with its siblings; a placement group keeps the plan's.
+        grades = [band[0].get("tiedGrade", band[0]["grade"]) if len(band) == 1 else grade
+                  for band, grade in zip(bands, grades)]
         art = None
         if "pic" in cover:
             cover_route = cover["route"]
             avoid = dict.fromkeys(item for event in script["events"].values() if event["route"] == cover_route
                                   for item in event.get("avoid", []))
             art = picture(f"{node_id}/cover", cover_route, cover, script["stages"][cover_route], avoid)
-        grade = "small" if node["kind"] == "link" else node["grade"]
+        grade = "small" if node["kind"] == "link" else cover.get("grade", node["grade"])
         result = cell(node_id, grade, kind=node["kind"], picture=art,
                       reuse=cover.get("use"), prefer_shape=cover.get("preferShape", "any"))
         result["head"] = text_of(node, "head", script)

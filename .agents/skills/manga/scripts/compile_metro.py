@@ -333,7 +333,6 @@ def compile_metro(draft, git_index=None, repository=None, warnings=None):
         problems.append(str(error))
     if problems:
         raise ValueError("\n".join(problems))
-    repository = name
     transfers = {}
     for key, event in events.items():
         memberships = event["routes"]
@@ -344,7 +343,7 @@ def compile_metro(draft, git_index=None, repository=None, warnings=None):
             transfers[key] = {"routes": memberships, "evidence": event["evidence"]}
     entry = draft.get("entry", routes[0]["stops"][0])
     require(isinstance(entry, str) and entry in events, "entry must name a station")
-    metro = dict(schemaVersion=1, mode=mode, repository=repository, entry=entry, events=events,
+    metro = dict(schemaVersion=1, mode=mode, repository=name, entry=entry, events=events,
                  routes=routes, transfers=transfers, sources=sources)
     metro.update(select(draft, ("depthProfile", "leafGrain", "questions", "unknowns")))
     if claims:
@@ -353,7 +352,30 @@ def compile_metro(draft, git_index=None, repository=None, warnings=None):
         metro["revision"] = select(git_index, ("head", "baseExclusive", "shallow"))
     elif "revision" in draft:
         metro["revision"] = record(draft["revision"], "revision")
-    for name in ("window", "coverage"):
-        if name in draft:
-            metro[name] = record(draft[name], name)
+    if "window" in draft:
+        metro["window"] = record(draft["window"], "window")
+    if "coverage" in draft:
+        metro["coverage"] = grounded_coverage(record(draft["coverage"], "coverage"), git_index, repository)
     return metro
+
+
+def grounded_coverage(coverage, git_index, repository):
+    """The draft's coverage, with a missing or non-positive commit count and the author tally read from Git."""
+    coverage = dict(coverage)
+    count = coverage.get("commitCount")
+    if isinstance(count, bool) or not isinstance(count, int) or count <= 0:
+        counted = None
+        if git_index is not None and "records" in git_index:
+            counted = len(git_index["records"])
+        elif git_index is None and repository is not None:
+            try:
+                counted = int(GitSources(None, repository).git("rev-list", "--count", "HEAD"))
+            except (OSError, subprocess.CalledProcessError, ValueError):
+                pass
+        if counted is not None:
+            coverage["commitCount"] = counted
+    authors = ((git_index or {}).get("summary") or {}).get("authors") or []
+    if authors and "authors" not in coverage:
+        coverage["authors"] = [f"{row['author']}: {row['commits']} ({row['mergeCommits']} "
+                               f"merge{'' if row['mergeCommits'] == 1 else 's'})" for row in authors]
+    return coverage

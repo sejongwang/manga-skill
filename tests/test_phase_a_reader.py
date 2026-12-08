@@ -615,7 +615,7 @@ class RealClickGateTest(unittest.TestCase):
             self.assertTrue(any(line.startswith(f"{w}x{h}") and "the zoom stopped short" in line for line in problems), problems)
 
     def test_a_reader_that_drops_the_page_around_an_opened_cut_fails_the_gate(self):
-        problems = self.mutant("no-context.html", "  dim: .18,", "  dim: 0,", [(1440, 900)])
+        problems = self.mutant("no-context.html", "  dim: .14,", "  dim: 0,", [(1440, 900)])
         self.assertTrue(any("no dimmed cut stays around" in line for line in problems), problems)
 
     def test_a_reader_that_frames_every_cut_on_the_first_pages_stage_fails_the_gate(self):

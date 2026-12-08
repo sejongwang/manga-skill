@@ -15,9 +15,12 @@ REGISTRATION = "red-frames/v1"
 READER_FONT = 12.5
 ROLE_SIZES = {"caption and dialogue": 1, "panel head": 1.2, "date tag": .8}
 STAGING = {
-    "tall": "Use vertical staging. Stack the sequence or visual hierarchy top-to-bottom to fill the tall axis.",
-    "wide": "Use horizontal staging. Spread the contrast or flow left-to-right across the full width.",
-    "square": "Use a balanced focal composition that fills the square art area evenly.",
+    "tall": ("Use vertical staging inside the safe 6% white inner margin. Stack 2-3 visual elements top-to-bottom "
+             "along the tall axis — avoid placing a short horizontal icon strip under an empty white band."),
+    "wide": ("Use horizontal staging inside the safe 6% white inner margin. Spread the contrast or flow "
+             "left-to-right across the width — avoid floating a thin ribbon between tall empty bands."),
+    "square": ("Use a balanced focal composition inside the safe 6% white inner margin with clear silhouettes "
+               "and bold legible labels (omit tiny unreadable sub-label text)."),
 }
 STYLE = """[Drawing style]
 - Draw an explanatory black-and-white science webcomic. People have round heads, line bodies and line limbs, with blank faces. Show reactions through posture and gesture.
@@ -27,7 +30,7 @@ STYLE = """[Drawing style]
 - Preserve each named prop's shape, relative proportions and usual position across the route. Show the difference through the named visible change.
 - Every red guide MUST remain a strict 90-degree axis-aligned rectangle with perfectly straight horizontal top/bottom and vertical left/right lines — NEVER slant, tilt, curve, or taper any panel edge into a trapezoid.
 - Compose for each supplied rectangle. Stack related elements in tall areas and arrange them side by side in shallow ones.
-- Keep all ink at least 6% inside every red guide edge, never crop figures or objects against the bottom border, and keep the bottom-right 14% corner clear of the depth badge.
+- Keep all ink at least 6% inside every red guide edge, never crop figures or objects against the bottom border, and keep the bottom 12% corners clear of corner controls.
 - Make the figures, props and labels large enough to read on the whole page. Use white space to separate elements and keep the main action prominent."""
 
 DIALOGUE = """[Dialogue cells]

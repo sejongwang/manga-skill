@@ -15,11 +15,11 @@ const CONFIG = Object.assign({
   maxDepth: 5,                 // levels a cut can open below the page
   fill: .86,                   // an opened cut fills this share of the view along its tighter side
   fillNarrow: .95,             // ...this share on a phone, where every pixel of the screen counts
-  fillMax: .96,                // ...or up to this share on a desktop view, where its lettering would read under minPx
+  fillMax: .98,                // ...or up to this share on a desktop view, where its lettering would read under minPx
   minPx: 16,                   // the smallest lettering base an opened cut's fit gives on a desktop view
   closeZoom: 6,                // zoom stop 3 as a multiple of the opened cut's fit
   font: 12.5,                  // base lettering size in stage units, the same at every level
-  dim: .18,                    // opacity of the cuts outside the opened one
+  dim: .14,                    // opacity of the cuts outside the opened one, which also lose their colour
   headDim: .12,                // opacity of the sheet header while a cut is open
   miniBreak: 1000,             // the mini-map shows above this viewport width
   narrow: 480,                 // at or under this width a tapped cut opens in focused reading
@@ -271,7 +271,11 @@ const fontWorld = n => CONFIG.font * SCALE.get(PARENT.get(n.node) || n.node);
 // A stop time is an ISO stamp; it shows as a short date in the page language. Other text is kept as written.
 const shortDate = (() => {
   let f = null; try { f = new Intl.DateTimeFormat(DATA.lang || 'ko', {month: 'short', day: 'numeric', timeZone: 'UTC'}); } catch (_) {}
-  return t => { const s = String(t || ''); return f && /^\d{4}-\d\d-\d\d/.test(s) && !isNaN(new Date(s)) ? f.format(new Date(s)) : s; };
+  return t => {
+    const s = String(t || ''), day = /^(\d{4})-(\d\d)-(\d\d)/.exec(s);
+    if (!f || !day || isNaN(Date.parse(s))) return s;
+    return f.format(new Date(Date.UTC(+day[1], +day[2] - 1, +day[3])));
+  };
 })();
 function addTag(parent, tag) { if (tag) h('span', 'tag', tag, parent); }
 function addLettering(parent, text, cls) {
@@ -308,6 +312,8 @@ function metroOk(C) {
 const letterBand = b => h('div', 'band', null, b);
 const letterOf = c => c.letter ?? .25;
 const LETTER_MAX = .58, LETTER_STEP = .02;
+// How a lettering band keeps clear of a "+N" badge, from the most room beside it to words set under it (reader.css).
+const BADGE_STEPS = ['', 'badge-snug', 'badge-above'];
 const goButton = (parent, text, id, cls) => {
   const b = h('button', cls, null, parent); b.type = 'button'; h('span', 'arrow', '→', b); h('span', null, text, b);
   b.addEventListener('click', e => { e.stopPropagation(); jump(id); }); return b;
@@ -377,7 +383,8 @@ function placeTalk(C, f) {
   const ox = (W - dw) / 2, oy = LB + (A - dh) / 2;
   const lastOf = q => lines.reduce((a, l, j) => l.id === q ? j : a, -1);
   const labels = [...C.band.querySelectorAll('.cap:not([hidden]), .tag')];
-  const top = labels.length ? Math.max(...labels.map(el => el.offsetTop + el.offsetHeight)) + fs * .3 : fs * .45;
+  const top = labels.length ? Math.max(...labels.map(el => el.offsetTop + el.offsetHeight)) + fs * .3
+    : Math.max(fs * .45, parseFloat(getComputedStyle(C.band).paddingTop) || 0);
   const heads = pic.headAnchors || {};
   const hx = who.map((q, i) => heads[q] ? ox + heads[q][0] * dw : W * (i + 1) / (who.length + 1));
   const hy = who.map(q => heads[q] ? oy + heads[q][1] * dh : LB);
@@ -441,8 +448,12 @@ function layoutCell(C, n, T, fw) {
   const setLetter = s => { C.letter = s; if (C.band) el.style.setProperty('--letter', s); };
   const ok = () => {
     if (metro) { metro.classList.remove('stagger'); if (!metroOk(C)) metro.classList.add('stagger'); }
-    return (!n.talk || placeTalk(C, 1)) && fits(C) && badgeRoom();
+    return (!n.talk || placeTalk(C, 1)) && fits(C) && badgeRoom() && wholeWords();
   };
+  // with words kept whole, a word wider than its line runs out of its own box, into the band's padding and under a
+  // badge, where the band's own scroll size does not show it
+  const wholeWords = () => !el.classList.contains('whole-words') ||
+    [...C.band.querySelectorAll('*')].every(x => x.scrollWidth <= x.clientWidth + 1);
   // a lettering band that holds a "+N" badge is at least the badge's room tall, or wide when it stands beside the picture
   const badgeRoom = () => !C.band || !el.classList.contains('has-badge') ||
     (el.classList.contains('side-left') ? C.band.offsetWidth >= PX * 2.7 : C.band.offsetHeight >= PX * 1.7);
@@ -458,12 +469,20 @@ function layoutCell(C, n, T, fw) {
     setLetter(base);
     return false;
   };
-  // a cut that opens keeps its top-right corner clear for its "+N" badge while its text still fits, growing its
-  // lettering band for the room first
-  const badge = openable(n.node);
+  // A cut that opens keeps its top-right corner clear for its "+N" badge, growing its lettering band for the room
+  // first. A band over its picture that cannot fit its words keeps clear only the badge's own width, then sets the
+  // words under the badge. Each step is tried first with every word whole, so a short title in a narrow cut moves
+  // under the badge instead of breaking letter by letter beside it. The badge never covers lettering: words that
+  // fit no step are clipped.
+  const badge = openable(n.node), ladder = badge && !!C.band && !el.classList.contains('side-left');
   el.classList.toggle('has-badge', badge);
-  C.fit = 1; C.clipped = !settle();
-  if (C.clipped && badge) { el.classList.remove('has-badge'); C.clipped = !settle(); }
+  const tries = ladder ? [true, false].flatMap(whole => BADGE_STEPS.map(step => [step, whole])) : [['', false]];
+  C.fit = 1;
+  for (const [step, whole] of tries) {
+    el.classList.remove(...BADGE_STEPS.filter(Boolean)); if (step) el.classList.add(step);
+    el.classList.toggle('whole-words', whole);
+    if (!(C.clipped = !settle())) break;
+  }
   if (C.clipped) clip(C, ok);
 }
 const onScreen = r => !!r && r.right > 0 && r.bottom > 0 && r.left < vw && r.top < vh;
@@ -541,7 +560,9 @@ function emit(n, a, e, now) {
   const cls = 'pn' + (r.image ? ' panel-outline' : '') + (openable(n.node) ? ' opens' : '') + (n === hov ? ' hov' : '');
   if (cls !== r.cls) { r.frame.setAttribute('class', cls); r.cls = cls; }
   r.el.style.opacity = a.toFixed(3);
-  const c = n.node.cell || {}, C = c.baked ? null : paint(n, a, e);
+  const c = n.node.cell || {}, C = c.baked ? null : paint(n, a, e), dimmed = isDim(n.node);
+  r.el.classList.toggle('dimmed', dimmed);
+  if (C) C.el.classList.toggle('dimmed', dimmed);
   if (r.image) {
     const letter = c.baked ? 0 : C && C.band ? C.letter : c.letter || 0;
     const left = c.side === 'left' ? v.w * letter : 0, top = c.side !== 'left' ? v.h * letter : 0;
@@ -550,7 +571,8 @@ function emit(n, a, e, now) {
   }
 }
 // A cut that opens wears "+N" in its top-right corner, N the levels inside it, so it never reads as a
-// reading-order number; a cut that only reads may wear its sources link in its bottom-right corner instead.
+// reading-order number; a cut that only reads may wear its sources link in its bottom-right corner instead, or in
+// its bottom-left corner when its "go there" chip holds the bottom right.
 function makeCorner(n, levels) {
   if (levels > 0) {
     const el = h('button', 'panel-corner depth-badge', fmt(UI.depthBadge || '+{n}', {n: levels}), panelCornersEl);
@@ -579,14 +601,15 @@ function drawCorner(n, camera) {
   // the cut's lettering base: 0.7 of it, up to 12 px. A cut lettered beside its picture leaves that room at the top
   // right of its lettering column. A picture with its lettering baked in has no such room; its badge keeps to the
   // bottom-right corner its drawing leaves clear.
-  const C = cells.get(n.node.id), top = levels > 0 && !!C;
-  let x = (v.x + v.w - camera.x) * s, y = (v.y + v.h - camera.y) * s, inset = 6, em = 0;
+  const C = cells.get(n.node.id), top = levels > 0 && !!C, left = !levels && !!C && !!C.chip && !C.chip.hidden;
+  let x = (v.x + (left ? 0 : v.w) - camera.x) * s, y = (v.y + v.h - camera.y) * s, inset = 6, em = 0;
   if (top) {
     const b = fontWorld(n) * s;
     if (C.el.matches('.side-left.has-badge')) x = (v.x + v.w * C.letter - camera.x) * s;
     y = (v.y - camera.y) * s; inset = Math.min(6, b * .25); em = Math.min(12, b * .7);
     if (x < 28 || x > vw || y < 0 || y > vh - 24) return;
-  } else if (x < 28 || y < 24 || x > vw || y > vh) return;
+  } else if (left ? x < 0 || x > vw - 28 : x < 28 || x > vw) return;
+  else if (y < 24 || y > vh) return;
   let corner = panelCorners.get(n.node.id);
   if (!corner) {
     const el = makeCorner(n, levels);
@@ -597,9 +620,13 @@ function drawCorner(n, camera) {
   }
   corner.fr = fr;
   corner.el.classList.toggle('top', top);
+  corner.el.classList.toggle('left', left);
   corner.el.style.fontSize = em ? em.toFixed(2) + 'px' : '';
-  corner.el.style.left = (x - inset) + 'px';
+  corner.el.style.left = (left ? x + inset : x - inset) + 'px';
   corner.el.style.top = (top ? y + inset : y - inset) + 'px';
+  // a cut too narrow for both keeps its chip; its sources stay one tap away in focused reading
+  corner.el.hidden = false;
+  if (left) corner.el.hidden = x + inset + corner.el.offsetWidth > C.screen.x + C.chip.offsetLeft * C.k - 2;
 }
 function render(now) {
   const e = ec = effCam(), s = e.s;
@@ -751,10 +778,26 @@ function updDepth() { const d = stack.length - 1; [...depthEl.children].forEach(
 function nope(cut, t) { if (!reduce) shake = {id: cut.node.id, t0: performance.now()}; say(t); kick(); }
 function describe() { if (updDepth()) ask(focus()); else say(UI.hint); }
 function showSources(node) {
-  const {unknown, cards} = node.cell.details;
+  const {summary, detail, claims = [], unknown, cards = []} = node.cell.details;
   $('source-title').textContent = node.cell.head || UI.details;
   const surface = $('source-body');
   surface.replaceChildren();
+  if (summary || detail) {
+    const note = h('section', 'source-note', null, surface);
+    h('h3', null, UI.stationNotes, note);
+    if (summary) h('p', null, summary, note);
+    if (detail) h('p', null, detail, note);
+  }
+  if (claims.length) {
+    const section = h('section', 'source-claims', null, surface);
+    h('h3', null, UI.claims, section);
+    const list = h('ul', null, null, section);
+    claims.forEach(claim => {
+      const item = h('li', null, null, list);
+      if (claim.level) h('strong', null, (UI['claim_' + claim.level] || claim.level) + ' · ', item);
+      item.append(claim.text);
+    });
+  }
   if (unknown) {
     const note = h('p', 'source-unknown', null, surface);
     h('strong', null, STR.unknown, note);
@@ -1210,9 +1253,11 @@ function state() {
     const tails = drawn && n.talk ? [...C.el.querySelectorAll('.tails path')].map(p => p.getAttribute('d')) : [];
     const capEl = drawn && n.talk && C.band ? C.band.querySelector('.cap:not([hidden])') : null;   // [caption bottom, first line top]
     const cap = capEl ? [capEl.getBoundingClientRect().bottom, Math.min(...n.talk.say.map(e => e.getBoundingClientRect().top))] : null;
-    const parent = PARENT.get(n.node);
+    const parent = PARENT.get(n.node), chip = drawn && C.chip && !C.chip.hidden ? C.chip.getBoundingClientRect() : null;
     return {id: n.node.id, kind: n.node.kind, box: n.node.box, depth: DEPTH.get(n.node), parent: parent ? parent.id : null,
       active: act.has(n), dimmed: !act.has(n), opens: openable(n.node), rect: R, overflow: over,
+      dimmedClass: !!rects.get(n.node.id)?.el.classList.contains('dimmed'), cellDimmedClass: !!C && C.el.classList.contains('dimmed'),
+      chip: chip && {x: chip.x, y: chip.y, w: chip.width, h: chip.height}, badgeAbove: !!C && C.el.classList.contains('badge-above'),
       clipped: !!(drawn && C.clipped), fit: C && C.fit, alpha: +(rects.get(n.node.id)?.alpha ?? 0).toFixed(3), letter: C && C.band ? {drawn: letterOf(n.node.cell || {}), shown: C.letter} : null, base: drawn ? +(PX * C.k).toFixed(2) : 0, sizes, least: isFinite(least) ? +least.toFixed(3) : null,
       times: drawn ? [...C.el.querySelectorAll('.metro .time')].map(e => e.textContent) : [], tails, cap,
       visible: !!R && R.x < vw && R.y < vh && R.x + R.w > 0 && R.y + R.h > 0};
@@ -1222,8 +1267,9 @@ function state() {
   // the focus drawn at its fit, in screen px: centred unless the mini-map pushed it
   const R = focusRect(), framed = {x: (R.x - frameCam.x) * sBase, y: (R.y - frameCam.y) * sBase, w: R.w * sBase, h: R.h * sBase};
   const badges = [...panelCornersEl.querySelectorAll('.depth-badge')].map(e => { const r = e.getBoundingClientRect(); return {id: e.dataset.id, text: e.textContent, rect: {x: r.x, y: r.y, w: r.width, h: r.height}, covers: badgeCovers(e.dataset.id, r)}; });
+  const corners = [...panelCornersEl.querySelectorAll('.panel-corner')].map(e => { const r = e.getBoundingClientRect(); return {id: e.dataset.id, kind: e.classList.contains('depth-badge') ? 'badge' : 'source', left: e.classList.contains('left'), hidden: e.hidden, rect: {x: r.x, y: r.y, w: r.width, h: r.height}}; });
   return {focus: stack.length > 1 ? focus().id : null, leaves, errors: errors.slice(), cam: {...cam}, stops: {sAll, sBase, sClose}, stop: stopIdx,
-    stage: stageOf(focus()), framed, insets: {...INS}, crumbs: text('#crumbs .crumb'), badges,
+    stage: stageOf(focus()), framed, insets: {...INS}, crumbs: text('#crumbs .crumb'), badges, corners,
     header: {overflow: !!header.overflow, opacity: +header.el.style.opacity, rect: {x: hb.x, y: hb.y, w: hb.width, h: hb.height}, base: +(CONFIG.font * (ec || cam).s).toFixed(2),
       sizes: Object.fromEntries([['sheet', 'h1'], ['label', '.sub, .note']].map(([role, sel]) => [role,
         [...header.el.querySelectorAll(sel)].map(x => +(parseFloat(getComputedStyle(x).fontSize) * hb.width / header.el.offsetWidth).toFixed(2))]))},

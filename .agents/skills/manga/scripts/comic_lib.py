@@ -207,7 +207,7 @@ def gap_tag(strings, start, end):
     hours = (end - start).total_seconds() / 3600
     if hours < 1:
         return None
-    days = (end.astimezone(timezone.utc).date() - start.astimezone(timezone.utc).date()).days
+    days = (end.date() - start.astimezone(end.tzinfo).date()).days
     gap = strings["gap"]
     if days == 0:
         return gap["sameDay"].replace("{n}", str(int(hours)))

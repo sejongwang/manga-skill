@@ -103,8 +103,9 @@ class PhaseA5Tests(unittest.TestCase):
 
         job, = read(self.art / "image-jobs.json")["jobs"]
         sheet = read(self.art / job["layout"])
+        pw, ph = frames["nodes"][cover]["stage"]
         with Image.open(self.art / job["reference"]) as ref:
-            self.assertEqual(ref.size, (1536, 1024))
+            self.assertEqual(ref.size, (1536, 1024) if pw > ph * 1.15 else (1024, 1536))
             returned = ref.copy()
         draw = ImageDraw.Draw(returned)
         for cell in sheet["cells"]:

@@ -261,6 +261,12 @@
             "minimum": 1,
             "maximum": 3
           },
+          "grade": {
+            "$ref": "#/definitions/grade"
+          },
+          "emphasisType": {
+            "$ref": "#/definitions/emphasisType"
+          },
           "change": {
             "type": [
               "string",
@@ -364,25 +370,10 @@
           "minLength": 1
         },
         "grade": {
-          "enum": [
-            "small",
-            "medium",
-            "large"
-          ]
+          "$ref": "#/definitions/grade"
         },
         "emphasisType": {
-          "enum": [
-            "gi",
-            "seung",
-            "jeon",
-            "gyeol",
-            "ends",
-            "up",
-            "down",
-            "alt",
-            "flat",
-            "multi"
-          ]
+          "$ref": "#/definitions/emphasisType"
         },
         "beats": {
           "type": "array",
@@ -666,6 +657,9 @@
         "lines": {
           "$ref": "#/definitions/lines"
         },
+        "grade": {
+          "$ref": "#/definitions/grade"
+        },
         "emphasisType": {
           "$ref": "#/definitions/emphasisType"
         },
@@ -718,6 +712,27 @@
         "tall",
         "square",
         "any"
+      ]
+    },
+    "grade": {
+      "enum": [
+        "small",
+        "medium",
+        "large"
+      ]
+    },
+    "emphasisType": {
+      "enum": [
+        "gi",
+        "seung",
+        "jeon",
+        "gyeol",
+        "ends",
+        "up",
+        "down",
+        "alt",
+        "flat",
+        "multi"
       ]
     }
   }

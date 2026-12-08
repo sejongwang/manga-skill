@@ -26,6 +26,12 @@ Choose the mode and two-axis depth contract before drafting:
 ## 2. Build the story and lossless metro
 
 1. Resolve the repository and scope from the request. With no repository argument, use the current project and its committed `HEAD`. Write to a new edition directory outside the analyzed checkout unless the user supplies a destination. Follow [Evidence and metro drafting](references/metro.md).
+   - For whole-repository editions, place every major pillar in a cut or its cited evidence dialog before developing a branch to depth four or five. Keep one canonical name per route and subsystem, and use each exact author label throughout the reader.
+   - For history, use the Git index digest to account for the window and each author’s work. Cover product and team framing, intermediate architecture changes, runtime defaults and limits, security enforcement, and the CI and deployment record.
+   - For design, cover the audience and runtime stack, all architectural layers and owning files, API boundaries, states and interpretation limits, processing and layout rules, and credential and data boundaries.
+   - Complete the mode-specific [whole-repository audit](references/metro.md#whole-repository-audit). Identify peripheral items and secondary endpoints outside the edition in `coverage.omitted` with a reason.
+   - Account for every contiguous stretch of time or commits in the window. Cover it in a cut, or name the skipped range and the reason in `coverage.omitted`. Check each commit or PR number against `git show --stat` before naming it.
+   - Give each store, service or component one short label in the artwork and keep it at every level. Never rename the same box between a parent cut and its children.
 2. Write `metro-draft.json` with `mode`, `depthProfile`, `leafGrain`, a `question` for every route, typed `legs`, shared station IDs for transfers, `coverage` boundaries (`window`, `examined`, `gap`, `omitted`), and `sources` (for line-range citations `#Lfirst-Llast`, the `excerpt` must come from those exact lines).
 3. Run `prepare` and inspect placement warnings:
 
@@ -56,7 +62,7 @@ python3 "$skill/scripts/build_reader.py" --edition "$edition" --rebuild-frames
 python3 "$skill/scripts/check_invariants.py" --edition "$edition"
 ```
 
-Every openable cut maps its dedicated children in-place into its world rectangle on the 276 × 400 page, while drawing its illustration sheet on a matching full-area stage (110,400 world units, aspect clamped to 0.45–3.0). Sheets use 1536 × 1024 pixels for stages wider than 1.15 times their height and 1024 × 1536 pixels otherwise. Edit each job in place with ImageGen (`--lettering overlay` by default), keep every `#FF0000` guide a strict 90° axis-aligned rectangle (never slanted or trapezoidal), and import via `artwork.py ingest`. Each child cut needs a dedicated drawing. [Illustrating fixed cuts](references/illustration.md)
+Every openable cut maps its dedicated children in-place into its world rectangle on the 276 × 400 page, while drawing its illustration sheet on a matching full-area stage (110,400 world units, aspect clamped to 0.45–3.0). Sheets use 1536 × 1024 pixels for stages wider than 1.15 times their height and 1024 × 1536 pixels otherwise. Edit each job in place with ImageGen (`--lettering overlay` by default), keep every `#FF0000` guide a strict 90° axis-aligned rectangle (never slanted or trapezoidal), and import via `artwork.py ingest` (use `--recover-guides` if clean ImageGen art only drifted slightly at a red guide, or regenerate/edit the job with ImageGen — never substitute programmatic PIL/SVG box-and-arrow diagrams for ImageGen comic art). Each child cut needs a dedicated drawing. [Illustrating fixed cuts](references/illustration.md)
 
 ## 4. Publish and verify every gate
 

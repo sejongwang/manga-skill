@@ -226,7 +226,7 @@ class ReaderFramingTest(unittest.TestCase):
             with self.subTest(viewport=view["viewport"], open=view["open"]):
                 dimmed = [leaf["alpha"] for leaf in state["leaves"] if leaf["dimmed"]]
                 self.assertTrue(dimmed)
-                self.assertTrue(all(abs(alpha - .18) < .005 for alpha in dimmed), dimmed)
+                self.assertTrue(all(abs(alpha - .14) < .005 for alpha in dimmed), dimmed)
                 self.assertTrue(all(leaf["alpha"] == 1 for leaf in state["leaves"] if leaf["active"]))
                 self.assertGreaterEqual(view["manga"]["dimmedContextCount"], 1)
                 self.assertAlmostEqual(state["header"]["opacity"], .12, places=3)
