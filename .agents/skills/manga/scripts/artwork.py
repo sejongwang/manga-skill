@@ -103,13 +103,14 @@ def layout_fingerprint(tree, script, script_sha, plan_sha, lettering="overlay"):
 def kept_layout(frames, fingerprint, *, rebuild=False):
     """Whether saved frames still give the edition's layout.
 
-    Art drawn on frames (they list an illustration run's pictures) fixes their geometry for as long as the chooser,
-    the plan and the visual script for their lettering stay the same, so editing words the reader letters or
-    citations never moves a cut under its art. Frames without art hold only while the whole script does, and a
-    rebuild recomputes them."""
+    Frames that list an illustration run's pictures hold the rectangles that art was drawn for while the visual
+    fingerprint for their lettering stays the same. It covers each cut's place in the tree, so words, citations, the
+    plan's recorded input hashes and a new chooser never move a drawn cut; when it changes, the art no longer belongs
+    to the script either (drawn_for). Frames without art hold only while the chooser, the whole script and the plan
+    stay the same, and a rebuild recomputes them."""
     drawn = "pictures" in frames
     saved = frames.get("layoutFingerprint") or {}
-    held = [key for key in fingerprint if not (drawn and key == "scriptSha256")]
+    held = ["visualScriptSha256"] if drawn else list(fingerprint)
     return (frames.get("schema") == FRAME_SCHEMA and frames.get("pageMode") == fingerprint["pageMode"]
             and all(saved.get(key) == fingerprint[key] for key in held) and (drawn or not rebuild))
 
