@@ -2,6 +2,7 @@
 
 import json
 import re
+import shutil
 import subprocess
 import sys
 import unittest
@@ -82,6 +83,36 @@ class TextOnlyReaderTest(unittest.TestCase):
         self.assertEqual(chrome, [], "a check failure names code-drawn chrome a writer cannot shorten")
         self.assertTrue(found["ok"], found["problems"])
 
+
+@unittest.skipUnless(BROWSER and check_reader.node_ready(), "needs Node.js 22 or later and a Chromium browser")
+class RootCoverTest(unittest.TestCase):
+    def test_a_drawn_root_cover_shows_with_its_title(self):
+        pipe = test_pipeline.PipelineTest("test_shared_station_keeps_one_home_and_finishes")
+        pipe.setUp()
+        self.addCleanup(pipe.doCleanups)
+        ed = pipe.root / "requests"
+        shutil.copytree(test_pipeline.ROOT / "examples" / "requests", ed)
+        out = pipe.root / "leaf.html"
+        pipe.run_tool("build_reader.py", "--edition", ed, "--root", "cut:event:preserved-test", "--out", out)
+        html = out.read_text(encoding="utf-8")
+        match, data = reader_data(html)
+        self.assertTrue(data["root"]["cell"].get("pic"), "the scoped root keeps its drawing")
+        view, = check_reader.measure(out, BROWSER, [(1280, 800)], opens=False)
+        leaf, = view["state"]["leaves"]
+        self.assertEqual(leaf["id"], "cut:event:preserved-test")
+        self.assertGreater(leaf["alpha"], .99, "the only cut on the page is drawn")
+        self.assertIn("cap", leaf["sizes"])
+
+        # The same drawn cut as the comic's own root cover letters the title above its caption.
+        data["root"].update(id="cut:root", kind="root")
+        data["root"]["cell"]["head"] = "Keeping the request body"
+        out.write_text(html[:match.start(1)] + json.dumps(data, ensure_ascii=False) + html[match.end(1):],
+                       encoding="utf-8", newline="\n")
+        view, = check_reader.measure(out, BROWSER, [(1280, 800)], opens=False)
+        leaf, = view["state"]["leaves"]
+        self.assertGreater(leaf["alpha"], .99)
+        self.assertIn("head", leaf["sizes"], "a drawn root cover letters its title")
+        self.assertEqual(leaf["overflow"], [])
 
 if __name__ == "__main__":
     unittest.main()
