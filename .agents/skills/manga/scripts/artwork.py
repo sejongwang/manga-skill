@@ -200,20 +200,22 @@ def write_geometry(frames, out, *, lang="en"):
 
 
 def geometry(args):
-    frames = {}
-    for path in (args.out / "frames.json", args.edition / "illustration/frames.json"):
-        if path.is_file():
-            frames = load_json(path)
+    frames, path = {}, args.out / "frames.json"
+    for candidate in (path, args.edition / "illustration/frames.json"):
+        if candidate.is_file():
+            frames, path = load_json(candidate), candidate
             break
-    script_path = args.edition / "script.json"
-    lang = load_json(script_path).get("lang", "en") if script_path.is_file() else "en"
-    # Prepared sheets and returns refer to their saved frames. Refresh only a pre-export layout.
-    if not frames or ("layoutFingerprint" in frames and not (path.parent / INDEX).is_file()):
+    lang = "en"
+    if not frames or (args.edition / "script.json").is_file():
         script, plan, script_sha = inputs(args.edition)
         lang = script.get("lang", "en")
         lettering = frames.get("lettering", "overlay")
         fingerprint = layout_fingerprint(script, script_sha, script["input"]["plan"]["sha256"], lettering)
-        if not kept_layout(frames, fingerprint):
+        if kept_layout(frames, fingerprint):
+            # The kept layout, lettered from the current script.
+            frames, _ = plan_frames(args.edition, plan, script, saved=frames)
+        elif not frames or ("layoutFingerprint" in frames and not (path.parent / INDEX).is_file()):
+            # Prepared sheets and returns refer to their saved frames. Refresh only a pre-export layout.
             frames, _ = plan_frames(args.edition, plan, script)
             frames.update(layoutFingerprint=fingerprint, lettering=lettering)
             args.out.mkdir(parents=True, exist_ok=True)
