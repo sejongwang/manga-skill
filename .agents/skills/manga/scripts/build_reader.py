@@ -507,7 +507,7 @@ def build_reader(edition, out, art=None, root=None, *, require_art=False, rebuil
     art = art if art is not None else edition / "illustration"
     manifest_path = art / "art" / "manifest.json"
     manifest = load_json(manifest_path) if manifest_path.is_file() else {"pictures": {}}
-    if manifest_path.is_file() and not drawn_for(manifest, script, script_sha):
+    if manifest_path.is_file() and not drawn_for(manifest, edition, script, script_sha):
         raise ValueError("The artwork was generated for a different script.")
     frames = edition_frames(plan, script, script_sha, art, metro=metro, rebuild=rebuild_frames)
     data, missing = reader_data(plan, metro, script, frames, manifest, art, root or plan["root"])

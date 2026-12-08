@@ -15,6 +15,7 @@ from lettering import COVER_ROOM, caption_capacity, scaled
 
 CHOOSER = Path(__file__).with_name("choose_frames.cjs")
 INDEX = "image-jobs.json"
+FINGERPRINTS = "script-fingerprints.json"
 FRAME_SCHEMA = "manga/metro-comic-frames/v1"
 MANIFEST_SCHEMA = "manga/artwork/v1"
 DRIFT_LIMIT = 0.10
@@ -72,15 +73,33 @@ def visual_script_sha(script, lettering="overlay"):
     return hashlib.sha256(raw).hexdigest()
 
 
-def drawn_for(record, script, script_sha):
+def drawn_for(record, edition, script, script_sha):
     """Whether the artwork an illustration run recorded (its image-jobs.json or art manifest) belongs to `script`.
 
     It does when the visual fingerprint the run recorded equals the script's own for the run's lettering. A record
-    from before visual fingerprints names only the hash of the script file it was drawn from, and a hand-made one may
-    name no script."""
-    if "visualScriptSha256" not in record:
-        return record.get("scriptSha256", script_sha) == script_sha
-    return record["visualScriptSha256"] == visual_script_sha(script, record.get("lettering", "overlay"))
+    from before visual fingerprints names only the hash of the script file it was drawn from: that file is the
+    current script, or one `finish` replaced and fingerprinted (keep_fingerprints). A hand-made record may name no
+    script."""
+    lettering = record.get("lettering", "overlay")
+    drawn = record.get("visualScriptSha256")
+    if drawn is None:
+        if record.get("scriptSha256", script_sha) == script_sha:
+            return True
+        store = edition / FINGERPRINTS
+        drawn = (load_json(store) if store.is_file() else {}).get(record["scriptSha256"], {}).get(lettering)
+    return drawn == visual_script_sha(script, lettering)
+
+
+def keep_fingerprints(edition):
+    """Before script.json is replaced, record its visual fingerprints under its file hash, for drawn_for."""
+    path = edition / "script.json"
+    if not path.is_file():
+        return
+    store = edition / FINGERPRINTS
+    known = load_json(store) if store.is_file() else {}
+    script = load_json(path)
+    known[sha256_file(path)] = {lettering: visual_script_sha(script, lettering) for lettering in ("overlay", "integrated")}
+    write_json_atomically(store, known)
 
 
 def layout_fingerprint(script, script_sha, plan_sha, lettering="overlay"):
@@ -223,7 +242,7 @@ def prepare(args):
     run_sha = script_sha
     if index_path.exists():
         existing = load_json(index_path)
-        if not drawn_for(existing, script, script_sha) or (
+        if not drawn_for(existing, args.edition, script, script_sha) or (
                 existing["routes"], existing.get("parents", []), existing.get("lettering", "overlay"),
                 existing.get("registration"), existing.get("fullFrameGuides", False)) != (
                     sorted(routes), sorted(parents), args.lettering, REGISTRATION, args.full_frame_guides):

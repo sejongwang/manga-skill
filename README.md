@@ -84,8 +84,9 @@ flowchart TD
 | `development-metro.json` | Ordered routes, shared events, evidence for relationships, and known gaps |
 | `placement-plan.json` | Cut hierarchy, reading order, story roles, emphasis grades, lettering budgets, and fact positions |
 | `script.json` | Drawing directions, captions, optional dramatized dialogue, and fact references |
+| `script-fingerprints.json` | The visual fingerprints of each script `finish` replaced, so artwork drawn from it can still be matched |
 | `illustration/frames.json` | Fixed cut rectangles and reserved picture areas |
-| `illustration/art/manifest.json` | Paths to imported PNGs and original ImageGen sheets, plus artwork warnings |
+| `illustration/art/manifest.json` | Paths to imported PNGs and original ImageGen sheets, the visual fingerprint of the script they were drawn from, plus artwork warnings |
 | `reader/index.html` | Offline comic with zoom, in-place expansion, and source details |
 
 Keep the event routes, cut plan, script, frames, and artwork together to revise or rebuild an edition.
