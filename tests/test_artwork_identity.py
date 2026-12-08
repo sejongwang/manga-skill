@@ -63,6 +63,44 @@ class ArtworkIdentityTest(unittest.TestCase):
         self.assertIn("different script", error)
         ed.run("build_reader.py", "--edition", ed.out, "--art", run_a, "--require-art")
 
+    def test_an_integrated_cover_is_refused_after_the_route_question_it_letters_changes(self):
+        # The export cover has no caption of its own, so it letters the route's question from the metro.
+        ed = test_lettering.Edition(self)
+        ed.script("en")
+        art = ed.illustrate("--lettering", "integrated")
+        question = ed.pipe.draft["routes"][0]["question"]
+        cover = next(job for job in read(art / "image-jobs.json")["jobs"] if question in (art / job["prompt"]).read_text())
+        ed.run("build_reader.py", "--edition", ed.out, "--require-art")
+        ed.pipe.draft["routes"][0]["question"] = "Which export step preserves the complete file?"
+        ed.pipe.prepare("--lang", "en")
+        ed.run("manga.py", "finish", "--out", ed.out)
+        error = ed.run("build_reader.py", "--edition", ed.out, "--require-art", "--rebuild-frames", status=2)
+        self.assertIn("different script", error)
+        self.assertTrue((art / cover["prompt"]).is_file())
+
+    def test_integrated_art_outlives_an_edit_to_words_no_sheet_letters(self):
+        for legacy in (False, True):
+            with self.subTest(legacy=legacy):
+                ed = test_lettering.Edition(self)
+                ed.script("en")
+                art = ed.illustrate("--lettering", "integrated")
+                if legacy:
+                    # A run recorded before visual fingerprints names only the script file it was drawn from.
+                    for name in ("art/manifest.json", "image-jobs.json", "frames.json"):
+                        doc = read(art / name)
+                        doc.pop("visualScriptSha256", None)
+                        doc.pop("layoutFingerprint", None)
+                        write(art / name, doc)
+                prompts = {path.name: path.read_text() for path in art.glob("sheets/*.prompt.txt")}
+                path = ed.out / "script.parts" / "export.json"
+                parts = read(path)
+                body = parts["texts"]["cut:root#body"]
+                self.assertFalse(any(body["text"] in prompt for prompt in prompts.values()))
+                body["text"] = "A safer export kept the old file intact."
+                write(path, parts)
+                ed.run("manga.py", "finish", "--out", ed.out)
+                ed.run("build_reader.py", "--edition", ed.out, "--require-art")
+
 
 
 # Fields that fix where a picture's cut sits (and so its rectangle on a sheet) without changing a saved layout's
