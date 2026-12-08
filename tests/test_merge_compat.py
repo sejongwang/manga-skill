@@ -1,7 +1,9 @@
 """Editions written before this branch keep working, and the docs' instructions match what the code accepts."""
 
 import json
+import os
 import re
+import subprocess
 import sys
 import unittest
 from pathlib import Path
@@ -101,6 +103,34 @@ class CoverCaptionTest(unittest.TestCase):
 
     def test_blank_caption_is_rejected(self):
         self.assertIn("0 code points, under 20", self.finish_with_caption(" " * 20))
+
+
+class WithoutNodeTest(unittest.TestCase):
+    """Only the cover-room check needs Node.js; prepare and finish say when they skip it."""
+
+    def run_without_node(self, pipe, *args):
+        empty = pipe.root / "no-node"
+        empty.mkdir(exist_ok=True)
+        command = [sys.executable, str(SKILL / "scripts" / "manga.py"), *map(str, args)]
+        return subprocess.run(command, cwd=pipe.root, capture_output=True, text=True,
+                              env=dict(os.environ, PATH=str(empty)))
+
+    def test_prepare_and_finish_skip_only_the_cover_room_check(self):
+        pipe = PipelineTest("test_shared_station_keeps_one_home_and_finishes")
+        pipe.setUp()
+        self.addCleanup(pipe.doCleanups)
+        write(pipe.draft_path, pipe.draft)
+        skipped = "SKIP cover-room: Node.js is missing"
+        prepared = self.run_without_node(pipe, "prepare", "--draft", pipe.draft_path, "--out", pipe.out)
+        self.assertEqual(prepared.returncode, 0, prepared.stdout + prepared.stderr)
+        self.assertIn(skipped, prepared.stdout)
+        pipe.write_parts()
+        finished = self.run_without_node(pipe, "finish", "--out", pipe.out)
+        self.assertEqual(finished.returncode, 0, finished.stdout + finished.stderr)
+        cover_room = [line for line in finished.stdout.splitlines() if "cover-room" in line]
+        self.assertEqual(len(cover_room), 1)
+        self.assertTrue(cover_room[0].startswith(skipped), cover_room)
+        self.assertTrue((pipe.out / "script.json").is_file())
 
 
 if __name__ == "__main__":
