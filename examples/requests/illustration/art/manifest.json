@@ -4,22 +4,29 @@
     "cut:route:regression/cover": {
       "band": [
         "top",
-        0.21
+        0.2912
       ],
       "cleanPaper": true,
       "crop": [
         24,
-        207,
+        332,
         976,
-        547
+        658
       ],
       "drift": 0,
-      "expectedAspect": 1.7843,
-      "file": "art/cut_route_regression_cover-e922f022-2ae1e9bf1b38.png",
-      "guideOffsetPx": 0.0,
-      "h": 547,
+      "expectedAspect": 1.4833,
+      "file": "art/cut_route_regression_cover-e922f022-2dd8b93faf76.png",
+      "guideOffsetPx": 0.5,
+      "h": 658,
       "index": 0,
-      "original": "returns/cut_root-3f6f1067-2ae1e9bf1b38.png",
+      "inkFill": {
+        "ar": 1.4833,
+        "heightFill": 0.541,
+        "longAxis": null,
+        "longAxisFill": null,
+        "widthFill": 0.9652
+      },
+      "original": "returns/cut_root-3f6f1067-2dd8b93faf76.png",
       "registration": "red-frames/v1",
       "sheet": "cut_root-3f6f1067",
       "speakers": [],
@@ -29,22 +36,29 @@
     "cut:route:repair/cover": {
       "band": [
         "top",
-        0.21
+        0.55
       ],
       "cleanPaper": true,
       "crop": [
         24,
-        928,
+        1269,
         976,
-        547
+        206
       ],
       "drift": 0,
-      "expectedAspect": 1.7843,
-      "file": "art/cut_route_repair_cover-358350e6-2ae1e9bf1b38.png",
-      "guideOffsetPx": 0.0,
-      "h": 547,
+      "expectedAspect": 4.7379,
+      "file": "art/cut_route_repair_cover-358350e6-2dd8b93faf76.png",
+      "guideOffsetPx": 0.5,
+      "h": 206,
       "index": 1,
-      "original": "returns/cut_root-3f6f1067-2ae1e9bf1b38.png",
+      "inkFill": {
+        "ar": 4.7379,
+        "heightFill": 0.8398,
+        "longAxis": "width",
+        "longAxisFill": 0.9129,
+        "widthFill": 0.9129
+      },
+      "original": "returns/cut_root-3f6f1067-2dd8b93faf76.png",
       "registration": "red-frames/v1",
       "sheet": "cut_root-3f6f1067",
       "speakers": [],
@@ -54,314 +68,410 @@
     "header-stripped/beat0": {
       "band": [
         "top",
-        0.31
+        0.1507
       ],
       "cleanPaper": true,
       "crop": [
         24,
-        640,
-        644,
-        466
+        221,
+        976,
+        885
       ],
       "drift": 0,
-      "expectedAspect": 1.382,
-      "file": "art/header-stripped_beat0-c5288641-0cb2e979c362.png",
-      "guideOffsetPx": 0.0,
-      "h": 466,
+      "expectedAspect": 1.1028,
+      "file": "art/header-stripped_beat0-c5288641-1c567bd45b53.png",
+      "guideOffsetPx": 1.0,
+      "h": 885,
       "index": 0,
-      "original": "returns/cut_event_header-stripped-7ad29798-0cb2e979c362.png",
+      "inkFill": {
+        "ar": 1.1028,
+        "heightFill": 0.4655,
+        "longAxis": null,
+        "longAxisFill": null,
+        "widthFill": 0.4898
+      },
+      "original": "returns/cut_event_header-stripped-7ad29798-1c567bd45b53.png",
       "registration": "red-frames/v1",
       "sheet": "cut_event_header-stripped-7ad29798",
       "speakers": [],
-      "w": 644,
+      "w": 976,
       "warnings": []
     },
     "header-stripped/beat1": {
       "band": [
         "top",
-        0.58
+        0.4646
       ],
       "cleanPaper": true,
       "crop": [
-        675,
-        822,
-        325,
-        284
+        24,
+        1291,
+        976,
+        181
       ],
       "drift": 0,
-      "expectedAspect": 1.1444,
-      "file": "art/header-stripped_beat1-342a2fc1-0cb2e979c362.png",
-      "guideOffsetPx": 0.0,
-      "h": 284,
+      "expectedAspect": 5.3923,
+      "file": "art/header-stripped_beat1-342a2fc1-1c567bd45b53.png",
+      "guideOffsetPx": 0.5,
+      "h": 181,
       "heads": [
         [
-          0.186,
-          0.095
+          0.293,
+          0.077
         ],
         [
-          0.799,
-          0.313
+          0.708,
+          0.077
         ]
       ],
       "index": 1,
-      "original": "returns/cut_event_header-stripped-7ad29798-0cb2e979c362.png",
+      "inkFill": {
+        "ar": 5.3923,
+        "heightFill": 0.8619,
+        "longAxis": "width",
+        "longAxisFill": 0.4969,
+        "widthFill": 0.4969
+      },
+      "original": "returns/cut_event_header-stripped-7ad29798-1c567bd45b53.png",
       "registration": "red-frames/v1",
       "sheet": "cut_event_header-stripped-7ad29798",
       "speakers": [
         "A",
         "B"
       ],
-      "w": 325,
+      "w": 976,
       "warnings": []
     },
     "header-stripped/face": {
       "band": [
         "top",
-        0.31
+        0.484
       ],
       "cleanPaper": true,
       "crop": [
-        517,
-        884,
-        483,
-        231
+        686,
+        998,
+        314,
+        234
       ],
       "drift": 0,
-      "expectedAspect": 2.0909,
-      "file": "art/header-stripped_face-8b50dd3c-96d37afb4cc0.png",
+      "expectedAspect": 1.3419,
+      "file": "art/header-stripped_face-8b50dd3c-b018e67613fa.png",
       "guideOffsetPx": 0.0,
-      "h": 231,
+      "h": 234,
       "index": 3,
-      "original": "returns/cut_route_regression-6f6761c9-96d37afb4cc0.png",
+      "inkFill": {
+        "ar": 1.3419,
+        "heightFill": 0.8291,
+        "longAxis": null,
+        "longAxisFill": null,
+        "widthFill": 0.9236
+      },
+      "original": "returns/cut_route_regression-6f6761c9-b018e67613fa.png",
+      "rawRegistrationError": "red guide does not align with the fixed frame for cut:event:merged-5681: 300 of 300 lines across its bottom edge find no red guide",
+      "registeredSheet": "registered/cut_route_regression-6f6761c9-b018e67613fa.png",
       "registration": "red-frames/v1",
       "sheet": "cut_route_regression-6f6761c9",
       "speakers": [],
-      "w": 483,
+      "w": 314,
       "warnings": []
     },
     "merged-5681/face": {
       "band": [
         "top",
-        0.41500000000000004
+        0.55
       ],
       "cleanPaper": true,
       "crop": [
-        517,
-        566,
-        483,
+        24,
+        1028,
+        314,
         204
       ],
       "drift": 0,
-      "expectedAspect": 2.3676,
-      "file": "art/merged-5681_face-1efa99fd-96d37afb4cc0.png",
+      "expectedAspect": 1.5392,
+      "file": "art/merged-5681_face-1efa99fd-b018e67613fa.png",
       "guideOffsetPx": 0.0,
       "h": 204,
       "index": 1,
-      "original": "returns/cut_route_regression-6f6761c9-96d37afb4cc0.png",
+      "inkFill": {
+        "ar": 1.5392,
+        "heightFill": 0.8725,
+        "longAxis": "width",
+        "longAxisFill": 0.758,
+        "widthFill": 0.758
+      },
+      "original": "returns/cut_route_regression-6f6761c9-b018e67613fa.png",
+      "rawRegistrationError": "red guide does not align with the fixed frame for cut:event:merged-5681: 300 of 300 lines across its bottom edge find no red guide",
+      "registeredSheet": "registered/cut_route_regression-6f6761c9-b018e67613fa.png",
       "registration": "red-frames/v1",
       "sheet": "cut_route_regression-6f6761c9",
       "speakers": [],
-      "w": 483,
+      "w": 314,
       "warnings": []
     },
     "preserved-test/face": {
       "band": [
         "top",
-        0.31
+        0.4056
       ],
       "cleanPaper": true,
       "crop": [
-        24,
-        874,
-        483,
-        241
+        408,
+        661,
+        813,
+        200
       ],
       "drift": 0,
-      "expectedAspect": 2.0041,
-      "file": "art/preserved-test_face-2736b841-4d7789a6ecca.png",
+      "expectedAspect": 4.065,
+      "file": "art/preserved-test_face-2736b841-4bff2631bc45.png",
       "guideOffsetPx": 0.0,
-      "h": 241,
+      "h": 200,
       "index": 2,
-      "original": "returns/cut_route_repair-3ea97cfa-4d7789a6ecca.png",
+      "inkFill": {
+        "ar": 4.065,
+        "heightFill": 0.885,
+        "longAxis": "width",
+        "longAxisFill": 0.8819,
+        "widthFill": 0.8819
+      },
+      "original": "returns/cut_route_repair-3ea97cfa-4bff2631bc45.png",
+      "rawRegistrationError": "red guide does not align with the fixed frame for cut:event:preserved-test: 24 of 799 lines across its top edge find no red guide",
+      "registeredSheet": "registered/cut_route_repair-3ea97cfa-4bff2631bc45.png",
       "registration": "red-frames/v1",
       "sheet": "cut_route_repair-3ea97cfa",
       "speakers": [],
-      "w": 483,
+      "w": 813,
       "warnings": []
     },
     "resolve-proxies-fix/beat0": {
       "band": [
         "top",
-        0.58
+        0.4822
       ],
       "cleanPaper": true,
       "crop": [
         24,
-        804,
-        236,
-        189
+        503,
+        362,
+        257
       ],
       "drift": 0,
-      "expectedAspect": 1.2487,
-      "file": "art/resolve-proxies-fix_beat0-511cc614-e1b4b6ab51da.png",
-      "guideOffsetPx": 0.0,
-      "h": 189,
+      "expectedAspect": 1.4086,
+      "file": "art/resolve-proxies-fix_beat0-511cc614-39e8d0778f57.png",
+      "guideOffsetPx": 1.0,
+      "h": 257,
       "index": 0,
-      "original": "returns/cut_event_resolve-proxies-fix-50f78fcd-e1b4b6ab51da.png",
+      "inkFill": {
+        "ar": 1.4086,
+        "heightFill": 0.8132,
+        "longAxis": null,
+        "longAxisFill": null,
+        "widthFill": 0.942
+      },
+      "original": "returns/cut_event_resolve-proxies-fix-50f78fcd-39e8d0778f57.png",
       "registration": "red-frames/v1",
       "sheet": "cut_event_resolve-proxies-fix-50f78fcd",
       "speakers": [],
-      "w": 236,
+      "w": 362,
       "warnings": []
     },
     "resolve-proxies-fix/beat1": {
       "band": [
         "top",
-        0.31
+        0.1486
       ],
       "cleanPaper": true,
       "crop": [
-        266,
-        683,
-        734,
-        310
+        406,
+        338,
+        1106,
+        422
       ],
       "drift": 0,
-      "expectedAspect": 2.3677,
-      "file": "art/resolve-proxies-fix_beat1-ef6650aa-e1b4b6ab51da.png",
-      "guideOffsetPx": 0.0,
-      "h": 310,
+      "expectedAspect": 2.6209,
+      "file": "art/resolve-proxies-fix_beat1-ef6650aa-39e8d0778f57.png",
+      "guideOffsetPx": 1.0,
+      "h": 422,
       "index": 1,
-      "original": "returns/cut_event_resolve-proxies-fix-50f78fcd-e1b4b6ab51da.png",
+      "inkFill": {
+        "ar": 2.6209,
+        "heightFill": 0.8436,
+        "longAxis": "width",
+        "longAxisFill": 0.859,
+        "widthFill": 0.859
+      },
+      "original": "returns/cut_event_resolve-proxies-fix-50f78fcd-39e8d0778f57.png",
       "registration": "red-frames/v1",
       "sheet": "cut_event_resolve-proxies-fix-50f78fcd",
       "speakers": [],
-      "w": 734,
+      "w": 1106,
       "warnings": []
     },
     "resolve-proxies-fix/face": {
       "band": [
         "top",
-        0.21
+        0.2597
       ],
       "cleanPaper": true,
       "crop": [
-        273,
-        491,
-        727,
-        265
+        408,
+        251,
+        1104,
+        249
       ],
       "drift": 0,
-      "expectedAspect": 2.7434,
-      "file": "art/resolve-proxies-fix_face-dd438d21-4d7789a6ecca.png",
+      "expectedAspect": 4.4337,
+      "file": "art/resolve-proxies-fix_face-dd438d21-4bff2631bc45.png",
       "guideOffsetPx": 0.0,
-      "h": 265,
+      "h": 249,
       "index": 1,
-      "original": "returns/cut_route_repair-3ea97cfa-4d7789a6ecca.png",
+      "inkFill": {
+        "ar": 4.4337,
+        "heightFill": 0.8554,
+        "longAxis": "width",
+        "longAxisFill": 0.9049,
+        "widthFill": 0.9049
+      },
+      "original": "returns/cut_route_repair-3ea97cfa-4bff2631bc45.png",
+      "rawRegistrationError": "red guide does not align with the fixed frame for cut:event:preserved-test: 24 of 799 lines across its top edge find no red guide",
+      "registeredSheet": "registered/cut_route_repair-3ea97cfa-4bff2631bc45.png",
       "registration": "red-frames/v1",
       "sheet": "cut_route_repair-3ea97cfa",
       "speakers": [],
-      "w": 727,
+      "w": 1104,
       "warnings": []
     },
     "send-rebuilds-proxies/beat0": {
       "band": [
         "top",
-        0.58
+        0.4086
       ],
       "cleanPaper": true,
       "crop": [
         24,
-        824,
-        325,
-        296
+        449,
+        360,
+        408
       ],
       "drift": 0,
-      "expectedAspect": 1.098,
-      "file": "art/send-rebuilds-proxies_beat0-b41caa04-e317acbb74b0.png",
+      "expectedAspect": 0.8824,
+      "file": "art/send-rebuilds-proxies_beat0-b41caa04-30f86959cb85.png",
       "guideOffsetPx": 1.0,
-      "h": 296,
+      "h": 408,
       "index": 0,
-      "original": "returns/cut_event_send-rebuilds-proxies-f33cf724-e317acbb74b0.png",
+      "inkFill": {
+        "ar": 0.8824,
+        "heightFill": 0.8211,
+        "longAxis": null,
+        "longAxisFill": null,
+        "widthFill": 0.9028
+      },
+      "original": "returns/cut_event_send-rebuilds-proxies-f33cf724-30f86959cb85.png",
       "registration": "red-frames/v1",
       "sheet": "cut_event_send-rebuilds-proxies-f33cf724",
       "speakers": [],
-      "w": 325,
+      "w": 360,
       "warnings": []
     },
     "send-rebuilds-proxies/beat1": {
       "band": [
         "top",
-        0.31
+        0.14
       ],
       "cleanPaper": true,
       "crop": [
-        356,
-        634,
-        644,
-        486
+        408,
+        264,
+        1104,
+        593
       ],
       "drift": 0,
-      "expectedAspect": 1.3251,
-      "file": "art/send-rebuilds-proxies_beat1-87555e2a-e317acbb74b0.png",
-      "guideOffsetPx": 0.5,
-      "h": 486,
+      "expectedAspect": 1.8617,
+      "file": "art/send-rebuilds-proxies_beat1-87555e2a-30f86959cb85.png",
+      "guideOffsetPx": 1.0,
+      "h": 593,
       "index": 1,
-      "original": "returns/cut_event_send-rebuilds-proxies-f33cf724-e317acbb74b0.png",
+      "inkFill": {
+        "ar": 1.8617,
+        "heightFill": 0.3862,
+        "longAxis": "width",
+        "longAxisFill": 0.9538,
+        "widthFill": 0.9538
+      },
+      "original": "returns/cut_event_send-rebuilds-proxies-f33cf724-30f86959cb85.png",
       "registration": "red-frames/v1",
       "sheet": "cut_event_send-rebuilds-proxies-f33cf724",
       "speakers": [],
-      "w": 644,
+      "w": 1104,
       "warnings": []
     },
     "send-rebuilds-proxies/face": {
       "band": [
         "top",
-        0.31
+        0.2815
       ],
       "cleanPaper": true,
       "crop": [
         24,
-        529,
-        483,
-        241
+        432,
+        976,
+        325
       ],
       "drift": 0,
-      "expectedAspect": 2.0041,
-      "file": "art/send-rebuilds-proxies_face-20b9952b-96d37afb4cc0.png",
+      "expectedAspect": 3.0031,
+      "file": "art/send-rebuilds-proxies_face-20b9952b-b018e67613fa.png",
       "guideOffsetPx": 0.0,
-      "h": 241,
+      "h": 325,
       "index": 0,
-      "original": "returns/cut_route_regression-6f6761c9-96d37afb4cc0.png",
+      "inkFill": {
+        "ar": 3.0031,
+        "heightFill": 0.8523,
+        "longAxis": "width",
+        "longAxisFill": 0.9611,
+        "widthFill": 0.9611
+      },
+      "original": "returns/cut_route_regression-6f6761c9-b018e67613fa.png",
+      "rawRegistrationError": "red guide does not align with the fixed frame for cut:event:merged-5681: 300 of 300 lines across its bottom edge find no red guide",
+      "registeredSheet": "registered/cut_route_regression-6f6761c9-b018e67613fa.png",
       "registration": "red-frames/v1",
       "sheet": "cut_route_regression-6f6761c9",
       "speakers": [],
-      "w": 483,
+      "w": 976,
       "warnings": []
     },
     "shipped-2-26/face": {
       "band": [
         "top",
-        0.31
+        0.484
       ],
       "cleanPaper": true,
       "crop": [
-        24,
-        884,
-        483,
-        231
+        361,
+        998,
+        302,
+        234
       ],
       "drift": 0,
-      "expectedAspect": 2.0909,
-      "file": "art/shipped-2-26_face-82b0d4ca-96d37afb4cc0.png",
+      "expectedAspect": 1.2906,
+      "file": "art/shipped-2-26_face-82b0d4ca-b018e67613fa.png",
       "guideOffsetPx": 0.0,
-      "h": 231,
+      "h": 234,
       "index": 2,
-      "original": "returns/cut_route_regression-6f6761c9-96d37afb4cc0.png",
+      "inkFill": {
+        "ar": 1.2906,
+        "heightFill": 0.906,
+        "longAxis": null,
+        "longAxisFill": null,
+        "widthFill": 0.798
+      },
+      "original": "returns/cut_route_regression-6f6761c9-b018e67613fa.png",
+      "rawRegistrationError": "red guide does not align with the fixed frame for cut:event:merged-5681: 300 of 300 lines across its bottom edge find no red guide",
+      "registeredSheet": "registered/cut_route_regression-6f6761c9-b018e67613fa.png",
       "registration": "red-frames/v1",
       "sheet": "cut_route_regression-6f6761c9",
       "speakers": [],
-      "w": 483,
+      "w": 302,
       "warnings": []
     },
     "shipped-2-27/face": {
@@ -371,25 +481,35 @@
       ],
       "cleanPaper": true,
       "crop": [
-        517,
-        766,
-        483,
-        349
+        1245,
+        524,
+        267,
+        337
       ],
       "drift": 0,
-      "expectedAspect": 1.384,
-      "file": "art/shipped-2-27_face-108bfce0-4d7789a6ecca.png",
+      "expectedAspect": 0.7923,
+      "file": "art/shipped-2-27_face-108bfce0-4bff2631bc45.png",
       "guideOffsetPx": 0.0,
-      "h": 349,
+      "h": 337,
       "index": 3,
-      "original": "returns/cut_route_repair-3ea97cfa-4d7789a6ecca.png",
+      "inkFill": {
+        "ar": 0.7923,
+        "heightFill": 0.5935,
+        "longAxis": null,
+        "longAxisFill": null,
+        "widthFill": 0.8951
+      },
+      "original": "returns/cut_route_repair-3ea97cfa-4bff2631bc45.png",
+      "rawRegistrationError": "red guide does not align with the fixed frame for cut:event:preserved-test: 24 of 799 lines across its top edge find no red guide",
+      "registeredSheet": "registered/cut_route_repair-3ea97cfa-4bff2631bc45.png",
       "registration": "red-frames/v1",
       "sheet": "cut_route_repair-3ea97cfa",
       "speakers": [],
-      "w": 483,
+      "w": 267,
       "warnings": []
     }
   },
   "schema": "manga/artwork/v1",
-  "scriptSha256": "2bdf9a2f8f8f18fba2947e539141400139ce38db115bd172f0c4967bbab3accb"
+  "scriptSha256": "b67e07847630264e01dd11a33a0de73f7be440a8ae081b183d5c3af3d422b1f6",
+  "visualScriptSha256": "0febda53a783324442c4e248f604c4f72e81f0f0d0ad30311aad36e316831ba4"
 }

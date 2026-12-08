@@ -30,7 +30,7 @@ python3 "$skill/scripts/check_reader.py" --edition "$edition"
 
 ## Artwork
 
-All six ImageGen jobs in `illustration/image-jobs.json` are drawn and imported (15 pictures, overlay lettering). They were run with Codex's built-in `image_gen` through `codex exec`; the original returns are in `illustration/returns/` and the imported crops in `illustration/art/`. The composed-reader review, including the three jobs that were redrawn, is in [review/REVIEW.md](review/REVIEW.md).
+All six ImageGen jobs in `illustration/image-jobs.json` are drawn and imported (15 pictures, overlay lettering). They were drawn with Codex's built-in `image_gen` for the cut rectangles the in-place reader lays out; the return each job was imported from is in `illustration/returns/` and the imported crops in `illustration/art/`. The composed-reader review, including how many returns each job took, is in [review/REVIEW.md](review/REVIEW.md).
 
 To redraw a job, edit `illustration/<reference>` with `image_gen` and the prompt in `illustration/<prompt>`, then import it:
 

@@ -964,5 +964,688 @@
       "subject": "v2.27.0",
       "body": ""
     }
-  ]
+  ],
+  "summary": {
+    "totalCommits": 74,
+    "firstParentCommits": 58,
+    "mergeCommits": 13,
+    "nonMergeCommits": 61,
+    "span": {
+      "firstSha": "f6072f1e14d2635d4af1f4c5b1925d3e902cc2a2",
+      "firstDate": "2021-01-19T17:27:56-08:00",
+      "lastSha": "0192aac24123735b3eaf9b08df46429bb770c283",
+      "lastDate": "2021-12-28T21:51:40-07:00"
+    },
+    "authors": [
+      {
+        "author": "Nate Prewitt",
+        "commits": 20,
+        "mergeCommits": 2,
+        "topPaths": [
+          "requests",
+          ".github/workflows",
+          "tests",
+          "HISTORY.md",
+          "README.md"
+        ],
+        "subjectPrefixes": [
+          "add",
+          "fix",
+          "merge",
+          "refactor"
+        ]
+      },
+      {
+        "author": "Ian Stapleton Cordasco",
+        "commits": 14,
+        "mergeCommits": 11,
+        "topPaths": [
+          "requests",
+          ".github/workflows",
+          "tests",
+          "docs/user",
+          "Makefile"
+        ],
+        "subjectPrefixes": [
+          "merge",
+          "add"
+        ]
+      },
+      {
+        "author": "Christian Clauss",
+        "commits": 3,
+        "mergeCommits": 0,
+        "topPaths": [
+          "docs/user",
+          "requests"
+        ],
+        "subjectPrefixes": [
+          "quickstart.rst"
+        ]
+      },
+      {
+        "author": "Ben Li-Sauerwine",
+        "commits": 2,
+        "mergeCommits": 0,
+        "topPaths": [
+          ".github/workflows",
+          "tests"
+        ],
+        "subjectPrefixes": [
+          "add"
+        ]
+      },
+      {
+        "author": "Michał Górny",
+        "commits": 2,
+        "mergeCommits": 0,
+        "topPaths": [
+          "tests",
+          "tests/testserver"
+        ],
+        "subjectPrefixes": [
+          "fix"
+        ]
+      },
+      {
+        "author": "Steve Berdy",
+        "commits": 2,
+        "mergeCommits": 0,
+        "topPaths": [
+          "HISTORY.md",
+          "docs",
+          "docs/user",
+          "requests",
+          "tests"
+        ],
+        "subjectPrefixes": [
+          "fix"
+        ]
+      },
+      {
+        "author": "Борис Верховский",
+        "commits": 2,
+        "mergeCommits": 0,
+        "topPaths": [
+          "docs/community",
+          "docs/user"
+        ],
+        "subjectPrefixes": []
+      },
+      {
+        "author": "Abhinav Vashisth",
+        "commits": 1,
+        "mergeCommits": 0,
+        "topPaths": [
+          "README.md"
+        ],
+        "subjectPrefixes": []
+      },
+      {
+        "author": "Alan Yee",
+        "commits": 1,
+        "mergeCommits": 0,
+        "topPaths": [
+          ".github/ISSUE_TEMPLATE"
+        ],
+        "subjectPrefixes": []
+      },
+      {
+        "author": "Andrew M. White",
+        "commits": 1,
+        "mergeCommits": 0,
+        "topPaths": [
+          "docs/user"
+        ],
+        "subjectPrefixes": [
+          "fix"
+        ]
+      },
+      {
+        "author": "Ash Berlin-Taylor",
+        "commits": 1,
+        "mergeCommits": 0,
+        "topPaths": [
+          ".gitignore",
+          "HISTORY.md",
+          "docs/user",
+          "requests",
+          "setup.py"
+        ],
+        "subjectPrefixes": []
+      },
+      {
+        "author": "Ben Bodenmiller",
+        "commits": 1,
+        "mergeCommits": 0,
+        "topPaths": [
+          "docs/user"
+        ],
+        "subjectPrefixes": []
+      },
+      {
+        "author": "Bernát Gábor",
+        "commits": 1,
+        "mergeCommits": 0,
+        "topPaths": [
+          "requests"
+        ],
+        "subjectPrefixes": []
+      },
+      {
+        "author": "Coco Mishra",
+        "commits": 1,
+        "mergeCommits": 0,
+        "topPaths": [
+          "README.md"
+        ],
+        "subjectPrefixes": []
+      },
+      {
+        "author": "David Glick",
+        "commits": 1,
+        "mergeCommits": 0,
+        "topPaths": [
+          "Makefile"
+        ],
+        "subjectPrefixes": []
+      },
+      {
+        "author": "David Hotham",
+        "commits": 1,
+        "mergeCommits": 0,
+        "topPaths": [
+          "HISTORY.md",
+          "requests",
+          "tests"
+        ],
+        "subjectPrefixes": []
+      },
+      {
+        "author": "Egor",
+        "commits": 1,
+        "mergeCommits": 0,
+        "topPaths": [
+          "docs/user"
+        ],
+        "subjectPrefixes": []
+      },
+      {
+        "author": "Francois Marier",
+        "commits": 1,
+        "mergeCommits": 0,
+        "topPaths": [
+          "docs/community",
+          "docs/user"
+        ],
+        "subjectPrefixes": [
+          "fix"
+        ]
+      },
+      {
+        "author": "Greg Dubicki",
+        "commits": 1,
+        "mergeCommits": 0,
+        "topPaths": [
+          "docs/user"
+        ],
+        "subjectPrefixes": []
+      },
+      {
+        "author": "Hans96",
+        "commits": 1,
+        "mergeCommits": 0,
+        "topPaths": [
+          "setup.py"
+        ],
+        "subjectPrefixes": []
+      },
+      {
+        "author": "Israel Tsadok",
+        "commits": 1,
+        "mergeCommits": 0,
+        "topPaths": [
+          "docs/user"
+        ],
+        "subjectPrefixes": [
+          "fix"
+        ]
+      },
+      {
+        "author": "Jeremy Cline",
+        "commits": 1,
+        "mergeCommits": 0,
+        "topPaths": [
+          "docs/community"
+        ],
+        "subjectPrefixes": [
+          "docs"
+        ]
+      },
+      {
+        "author": "Kevin Kirsche",
+        "commits": 1,
+        "mergeCommits": 0,
+        "topPaths": [
+          "HISTORY.md",
+          "docs/user",
+          "requests"
+        ],
+        "subjectPrefixes": [
+          "fix"
+        ]
+      },
+      {
+        "author": "Mark Bell",
+        "commits": 1,
+        "mergeCommits": 0,
+        "topPaths": [
+          ".github",
+          "docs/dev"
+        ],
+        "subjectPrefixes": []
+      },
+      {
+        "author": "Mateus Dubiela Oliveira",
+        "commits": 1,
+        "mergeCommits": 0,
+        "topPaths": [
+          "requests",
+          "tests"
+        ],
+        "subjectPrefixes": []
+      },
+      {
+        "author": "Naor Livne",
+        "commits": 1,
+        "mergeCommits": 0,
+        "topPaths": [
+          "setup.py"
+        ],
+        "subjectPrefixes": []
+      },
+      {
+        "author": "Peter David McCormick",
+        "commits": 1,
+        "mergeCommits": 0,
+        "topPaths": [
+          "README.md"
+        ],
+        "subjectPrefixes": []
+      },
+      {
+        "author": "Quentin Pradet",
+        "commits": 1,
+        "mergeCommits": 0,
+        "topPaths": [
+          "requirements-dev.txt",
+          "tests"
+        ],
+        "subjectPrefixes": []
+      },
+      {
+        "author": "TAHRI Ahmed R",
+        "commits": 1,
+        "mergeCommits": 0,
+        "topPaths": [
+          "requirements-dev.txt"
+        ],
+        "subjectPrefixes": []
+      },
+      {
+        "author": "Thomas Lam",
+        "commits": 1,
+        "mergeCommits": 0,
+        "topPaths": [
+          "requests",
+          "tests"
+        ],
+        "subjectPrefixes": [
+          "fix"
+        ]
+      },
+      {
+        "author": "XiaojueGuan",
+        "commits": 1,
+        "mergeCommits": 0,
+        "topPaths": [
+          "docs/user"
+        ],
+        "subjectPrefixes": [
+          "fix"
+        ]
+      },
+      {
+        "author": "hodbn",
+        "commits": 1,
+        "mergeCommits": 0,
+        "topPaths": [
+          "AUTHORS.rst",
+          "requests",
+          "tests"
+        ],
+        "subjectPrefixes": []
+      },
+      {
+        "author": "laggardkernel",
+        "commits": 1,
+        "mergeCommits": 0,
+        "topPaths": [
+          "requests"
+        ],
+        "subjectPrefixes": [
+          "remove"
+        ]
+      },
+      {
+        "author": "tallalnparis4ev",
+        "commits": 1,
+        "mergeCommits": 0,
+        "topPaths": [
+          "requests",
+          "tests"
+        ],
+        "subjectPrefixes": []
+      },
+      {
+        "author": "Álvaro Mondéjar",
+        "commits": 1,
+        "mergeCommits": 0,
+        "topPaths": [
+          "requests",
+          "tests"
+        ],
+        "subjectPrefixes": []
+      },
+      {
+        "author": "Дилян Палаузов",
+        "commits": 1,
+        "mergeCommits": 0,
+        "topPaths": [
+          "HISTORY.md",
+          "docs/community",
+          "docs/user",
+          "requests"
+        ],
+        "subjectPrefixes": [
+          "add"
+        ]
+      }
+    ],
+    "milestones": [
+      {
+        "sha": "083aa67a0d33",
+        "date": "2021-01-20T08:58:35-06:00",
+        "author": "Ian Stapleton Cordasco",
+        "merge": true,
+        "subject": "Merge pull request #5723 from bbodenmiller/patch-2"
+      },
+      {
+        "sha": "74b728004909",
+        "date": "2021-01-22T21:41:39+08:00",
+        "author": "XiaojueGuan",
+        "merge": false,
+        "subject": "Fix typo request -> requests"
+      },
+      {
+        "sha": "8c211a96cdbe",
+        "date": "2021-01-24T16:59:46-06:00",
+        "author": "Ian Stapleton Cordasco",
+        "merge": true,
+        "subject": "Merge pull request #5681 from mateusduboli/5677"
+      },
+      {
+        "sha": "bdc00eb0978d",
+        "date": "2021-02-17T15:37:02-06:00",
+        "author": "Ian Stapleton Cordasco",
+        "merge": true,
+        "subject": "Merge pull request #5755 from pdmccormick/master"
+      },
+      {
+        "sha": "913880c45a3a",
+        "date": "2021-02-24T09:09:13-08:00",
+        "author": "Andrew M. White",
+        "merge": false,
+        "subject": "Fix typo"
+      },
+      {
+        "sha": "54336568789e",
+        "date": "2021-03-18T09:36:34-05:00",
+        "author": "Ian Stapleton Cordasco",
+        "merge": true,
+        "subject": "Merge pull request #5777 from cclauss/patch-1"
+      },
+      {
+        "sha": "c26741588260",
+        "date": "2021-03-20T00:44:19+08:00",
+        "author": "laggardkernel",
+        "merge": false,
+        "subject": "Remove call to set default value for allow_redirects"
+      },
+      {
+        "sha": "c45a4dfe6bfc",
+        "date": "2021-04-11T11:25:49-05:00",
+        "author": "Coco Mishra",
+        "merge": false,
+        "subject": "grammar fix (#5791)"
+      },
+      {
+        "sha": "1466ad713cf8",
+        "date": "2021-05-31T21:23:54-07:00",
+        "author": "Francois Marier",
+        "merge": false,
+        "subject": "Fix GitHub links (#5835)"
+      },
+      {
+        "sha": "5351469472ec",
+        "date": "2021-07-07T16:16:28+03:00",
+        "author": "Дилян Палаузов",
+        "merge": false,
+        "subject": "Add support for brotli decoding (#5783)"
+      },
+      {
+        "sha": "f6c0619d892a",
+        "date": "2021-07-09T11:51:07-07:00",
+        "author": "Nate Prewitt",
+        "merge": false,
+        "subject": "Disable requests[security] and remove 3.5 support references"
+      },
+      {
+        "sha": "db575eeedcfd",
+        "date": "2021-07-26T11:56:44-04:00",
+        "author": "Steve Berdy",
+        "merge": false,
+        "subject": "Fix inconsistent exception type in response.json() method (#5856)"
+      },
+      {
+        "sha": "b227e3cb82c8",
+        "date": "2021-07-28T18:23:08+02:00",
+        "author": "Michał Górny",
+        "merge": false,
+        "subject": "Fix creating non-listening sockets in tests on some platforms (#5890)"
+      },
+      {
+        "sha": "d8829f9f2421",
+        "date": "2021-08-02T19:40:34-05:00",
+        "author": "Thomas Lam",
+        "merge": false,
+        "subject": "Fix extract_zipped_paths infinite loop when provided invalid unc path (#5851)"
+      },
+      {
+        "sha": "b0e025ade7ed",
+        "date": "2021-08-04T08:58:51+03:00",
+        "author": "Israel Tsadok",
+        "merge": false,
+        "subject": "Fix broken link to adapters essay (#5899)"
+      },
+      {
+        "sha": "2d30aeb7c6d7",
+        "date": "2021-08-24T22:00:17-04:00",
+        "author": "Ben Li-Sauerwine",
+        "merge": false,
+        "subject": "Add a test which verifies that ChunkedEncodingError is emitted if an invalid Transfer-Encoding: chunked response is returned. (#5906)"
+      },
+      {
+        "sha": "7adb8686ac01",
+        "date": "2021-08-25T13:21:35-05:00",
+        "author": "Ian Stapleton Cordasco",
+        "merge": false,
+        "subject": "Add thread locker workflow (#5909)"
+      },
+      {
+        "sha": "8ea90a5ce7b0",
+        "date": "2021-08-25T13:23:34-05:00",
+        "author": "Ian Stapleton Cordasco",
+        "merge": false,
+        "subject": "Shorten the window before we lock threads"
+      },
+      {
+        "sha": "70a13e2a2639",
+        "date": "2021-08-25T18:04:43-07:00",
+        "author": "Nate Prewitt",
+        "merge": false,
+        "subject": "Fix syntax error in lock action (#5912)"
+      },
+      {
+        "sha": "b351e906b620",
+        "date": "2021-08-26T03:58:35-07:00",
+        "author": "Nate Prewitt",
+        "merge": false,
+        "subject": "Update codeql branch target (#5913)"
+      },
+      {
+        "sha": "aae78010e987",
+        "date": "2021-08-27T14:49:51-04:00",
+        "author": "Ben Li-Sauerwine",
+        "merge": false,
+        "subject": "Time out requests' tests after 10 minutes. (#5916)"
+      },
+      {
+        "sha": "9572d6a29936",
+        "date": "2021-09-02T08:53:46-07:00",
+        "author": "Nate Prewitt",
+        "merge": false,
+        "subject": "General doc updates (#5923)"
+      },
+      {
+        "sha": "248122a69787",
+        "date": "2021-09-03T19:03:15-07:00",
+        "author": "Nate Prewitt",
+        "merge": false,
+        "subject": "Add support for 3.10 (#5928)"
+      },
+      {
+        "sha": "1e5fad743377",
+        "date": "2021-09-07T19:00:31-05:00",
+        "author": "Ian Stapleton Cordasco",
+        "merge": false,
+        "subject": "Update lock-issues.yml (#5930)"
+      },
+      {
+        "sha": "fc106ab586b9",
+        "date": "2021-09-15T07:43:12-04:00",
+        "author": "Kevin Kirsche",
+        "merge": false,
+        "subject": "fix minor typos (#5934)"
+      },
+      {
+        "sha": "9dd6e47b5b4d",
+        "date": "2021-10-09T15:03:33-07:00",
+        "author": "Nate Prewitt",
+        "merge": false,
+        "subject": "Add doc build requirements for RTD (#5956)"
+      },
+      {
+        "sha": "99b3b492418d",
+        "date": "2021-11-24T11:21:01-08:00",
+        "author": "Nate Prewitt",
+        "merge": false,
+        "subject": "Refactor rebuild_proxies to allow proxy resolution (#5924)"
+      },
+      {
+        "sha": "e77dd8de6e3b",
+        "date": "2021-11-27T19:20:17-06:00",
+        "author": "Ian Stapleton Cordasco",
+        "merge": true,
+        "subject": "Merge pull request #5990 from mgorny/trustme-test-dep"
+      },
+      {
+        "sha": "7556ea421387",
+        "date": "2021-11-29T07:58:31-08:00",
+        "author": "Nate Prewitt",
+        "merge": true,
+        "subject": "Merge pull request #5391 from hodbn/fix-5274"
+      },
+      {
+        "sha": "c193d9742ed5",
+        "date": "2021-11-30T08:07:59-06:00",
+        "author": "Ian Stapleton Cordasco",
+        "merge": true,
+        "subject": "Merge pull request #5993 from davisagli/tox-parallel"
+      },
+      {
+        "sha": "39d0fdd9096f",
+        "date": "2021-12-05T16:22:10+05:30",
+        "author": "Abhinav Vashisth",
+        "merge": false,
+        "subject": "Update README.md (#5998)"
+      },
+      {
+        "sha": "e2064a2c0512",
+        "date": "2021-12-28T19:38:35-06:00",
+        "author": "Ian Stapleton Cordasco",
+        "merge": true,
+        "subject": "Merge pull request #6018 from nateprewitt/basic_auth_update"
+      },
+      {
+        "sha": "2b06a952a9e6",
+        "date": "2021-12-28T19:39:08-06:00",
+        "author": "Ian Stapleton Cordasco",
+        "merge": true,
+        "subject": "Merge pull request #6017 from nateprewitt/schema2scheme"
+      },
+      {
+        "sha": "d09659997cd1",
+        "date": "2021-12-28T19:39:36-06:00",
+        "author": "Ian Stapleton Cordasco",
+        "merge": true,
+        "subject": "Merge pull request #5414 from mondeja/5367"
+      },
+      {
+        "sha": "28d537dde33b",
+        "date": "2021-12-29T07:31:40-06:00",
+        "author": "Ian Stapleton Cordasco",
+        "merge": true,
+        "subject": "Merge pull request #5917 from nateprewitt/proxy_scheme_unknown_fix"
+      },
+      {
+        "sha": "b0829a869081",
+        "date": "2021-12-29T07:32:11-06:00",
+        "author": "Ian Stapleton Cordasco",
+        "merge": true,
+        "subject": "Merge pull request #6020 from nateprewitt/pypy_37"
+      },
+      {
+        "sha": "77d1e9aa3e00",
+        "date": "2021-12-29T10:06:05-07:00",
+        "author": "Nate Prewitt",
+        "merge": true,
+        "subject": "Merge pull request #5894 from dbaxa/do-not-re-build-proxies-when-proxies-have-been-provided"
+      },
+      {
+        "sha": "17e6e27a9313",
+        "date": "2021-12-29T15:29:09-07:00",
+        "author": "Nate Prewitt",
+        "merge": false,
+        "subject": "General cleanup for 2.27.0"
+      },
+      {
+        "sha": "e50dc12b0f62",
+        "date": "2022-01-02T22:19:00-07:00",
+        "author": "Nate Prewitt",
+        "merge": false,
+        "subject": "Fix doc link"
+      }
+    ]
+  }
 }

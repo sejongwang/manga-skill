@@ -1,0 +1,580 @@
+[
+  {
+    "ah": 81.56412,
+    "art_ar": 1.3428698795499785,
+    "asset": "header-stripped/face",
+    "aw": 109.53,
+    "band": [
+      "top",
+      0.484
+    ],
+    "box": [
+      187.2414,
+      134.5747,
+      88.7586,
+      128.092
+    ],
+    "bucket": "square",
+    "estMaxChars": 42,
+    "node": "cut:event:header-stripped",
+    "parentStage": [
+      340.59,
+      324.14
+    ],
+    "preferShape": "any",
+    "sheetSize": [
+      1024,
+      1536
+    ],
+    "stageBox": [
+      231.06,
+      166.07,
+      109.53,
+      158.07
+    ]
+  },
+  {
+    "ah": 250.85137125,
+    "art_ar": 1.1026050948884338,
+    "asset": "header-stripped/beat0",
+    "aw": 276.59,
+    "band": [
+      "top",
+      0.1507
+    ],
+    "box": [
+      187.2414,
+      134.5747,
+      88.7586,
+      94.7854
+    ],
+    "bucket": "square",
+    "estMaxChars": 84,
+    "node": "cut:event:header-stripped/beat0",
+    "parentStage": [
+      276.59,
+      399.15
+    ],
+    "preferShape": "any",
+    "sheetSize": [
+      1024,
+      1536
+    ],
+    "stageBox": [
+      0,
+      0,
+      276.59,
+      295.3625
+    ]
+  },
+  {
+    "ah": 51.2846275,
+    "art_ar": 5.393234064145244,
+    "asset": "header-stripped/beat1",
+    "aw": 276.59,
+    "band": [
+      "top",
+      0.4646
+    ],
+    "box": [
+      187.2414,
+      231.9273,
+      88.7586,
+      30.7394
+    ],
+    "bucket": "wide",
+    "estMaxChars": 0,
+    "node": "cut:event:header-stripped/beat1",
+    "parentStage": [
+      276.59,
+      399.15
+    ],
+    "preferShape": "any",
+    "sheetSize": [
+      1024,
+      1536
+    ],
+    "stageBox": [
+      0,
+      303.3625,
+      276.59,
+      95.7875
+    ]
+  },
+  {
+    "ah": 71.13149999999999,
+    "art_ar": 1.5398241285506424,
+    "asset": "merged-5681/face",
+    "aw": 109.53,
+    "band": [
+      "top",
+      0.55
+    ],
+    "box": [
+      0,
+      134.5747,
+      88.7586,
+      128.092
+    ],
+    "bucket": "wide",
+    "estMaxChars": 42,
+    "node": "cut:event:merged-5681",
+    "parentStage": [
+      340.59,
+      324.14
+    ],
+    "preferShape": "any",
+    "sheetSize": [
+      1024,
+      1536
+    ],
+    "stageBox": [
+      0,
+      166.07,
+      109.53,
+      158.07
+    ]
+  },
+  {
+    "ah": 65.22054,
+    "art_ar": 4.063540412268895,
+    "asset": "preserved-test/face",
+    "aw": 265.0263,
+    "band": [
+      "top",
+      0.4056
+    ],
+    "box": [
+      71.2745,
+      337.6078,
+      150.701,
+      62.3922
+    ],
+    "bucket": "wide",
+    "estMaxChars": 84,
+    "node": "cut:event:preserved-test",
+    "parentStage": [
+      485.38,
+      227.45
+    ],
+    "preferShape": "any",
+    "sheetSize": [
+      1536,
+      1024
+    ],
+    "stageBox": [
+      125.345,
+      117.725,
+      265.0263,
+      109.725
+    ]
+  },
+  {
+    "ah": 81.2294175,
+    "art_ar": 4.4323228096520575,
+    "asset": "resolve-proxies-fix/face",
+    "aw": 360.035,
+    "band": [
+      "top",
+      0.2597
+    ],
+    "box": [
+      71.2745,
+      270.6667,
+      204.7255,
+      62.3922
+    ],
+    "bucket": "wide",
+    "estMaxChars": 84,
+    "node": "cut:event:resolve-proxies-fix",
+    "parentStage": [
+      485.38,
+      227.45
+    ],
+    "preferShape": "any",
+    "sheetSize": [
+      1536,
+      1024
+    ],
+    "stageBox": [
+      125.345,
+      0,
+      360.035,
+      109.725
+    ]
+  },
+  {
+    "ah": 99.32957400000001,
+    "art_ar": 1.4081908777742265,
+    "asset": "resolve-proxies-fix/beat0",
+    "aw": 139.875,
+    "band": [
+      "top",
+      0.4822
+    ],
+    "box": [
+      71.2745,
+      270.6667,
+      49.7584,
+      62.3922
+    ],
+    "bucket": "wide",
+    "estMaxChars": 57,
+    "node": "cut:event:resolve-proxies-fix/beat0",
+    "parentStage": [
+      575.5,
+      191.83
+    ],
+    "preferShape": "any",
+    "sheetSize": [
+      1536,
+      1024
+    ],
+    "stageBox": [
+      0,
+      0,
+      139.875,
+      191.83
+    ]
+  },
+  {
+    "ah": 163.324062,
+    "art_ar": 2.618260865934133,
+    "asset": "resolve-proxies-fix/beat1",
+    "aw": 427.625,
+    "band": [
+      "top",
+      0.1486
+    ],
+    "box": [
+      123.8788,
+      270.6667,
+      152.1212,
+      62.3922
+    ],
+    "bucket": "wide",
+    "estMaxChars": 84,
+    "node": "cut:event:resolve-proxies-fix/beat1",
+    "parentStage": [
+      575.5,
+      191.83
+    ],
+    "preferShape": "any",
+    "sheetSize": [
+      1536,
+      1024
+    ],
+    "stageBox": [
+      147.875,
+      0,
+      427.625,
+      191.83
+    ]
+  },
+  {
+    "ah": 113.573295,
+    "art_ar": 2.9988563772848185,
+    "asset": "send-rebuilds-proxies/face",
+    "aw": 340.59,
+    "band": [
+      "top",
+      0.2815
+    ],
+    "box": [
+      0,
+      0,
+      276,
+      128.092
+    ],
+    "bucket": "wide",
+    "estMaxChars": 84,
+    "node": "cut:event:send-rebuilds-proxies",
+    "parentStage": [
+      340.59,
+      324.14
+    ],
+    "preferShape": "any",
+    "sheetSize": [
+      1024,
+      1536
+    ],
+    "stageBox": [
+      0,
+      0,
+      340.59,
+      158.07
+    ]
+  },
+  {
+    "ah": 133.869304,
+    "art_ar": 0.8809525147004574,
+    "asset": "send-rebuilds-proxies/beat0",
+    "aw": 117.9325,
+    "band": [
+      "top",
+      0.4086
+    ],
+    "box": [
+      0,
+      0,
+      66.7365,
+      128.092
+    ],
+    "bucket": "square",
+    "estMaxChars": 45,
+    "node": "cut:event:send-rebuilds-proxies/beat0",
+    "parentStage": [
+      487.73,
+      226.36
+    ],
+    "preferShape": "any",
+    "sheetSize": [
+      1536,
+      1024
+    ],
+    "stageBox": [
+      0,
+      0,
+      117.9325,
+      226.36
+    ]
+  },
+  {
+    "ah": 194.6696,
+    "art_ar": 1.858520796261974,
+    "asset": "send-rebuilds-proxies/beat1",
+    "aw": 361.7975,
+    "band": [
+      "top",
+      0.14
+    ],
+    "box": [
+      71.2635,
+      0,
+      204.7365,
+      128.092
+    ],
+    "bucket": "wide",
+    "estMaxChars": 84,
+    "node": "cut:event:send-rebuilds-proxies/beat1",
+    "parentStage": [
+      487.73,
+      226.36
+    ],
+    "preferShape": "any",
+    "sheetSize": [
+      1536,
+      1024
+    ],
+    "stageBox": [
+      125.9325,
+      0,
+      361.7975,
+      226.36
+    ]
+  },
+  {
+    "ah": 81.56412,
+    "art_ar": 1.29382870801524,
+    "asset": "shipped-2-26/face",
+    "aw": 105.53,
+    "band": [
+      "top",
+      0.484
+    ],
+    "box": [
+      95.2414,
+      134.5747,
+      85.5171,
+      128.092
+    ],
+    "bucket": "square",
+    "estMaxChars": 39,
+    "node": "cut:event:shipped-2-26",
+    "parentStage": [
+      340.59,
+      324.14
+    ],
+    "preferShape": "any",
+    "sheetSize": [
+      1024,
+      1536
+    ],
+    "stageBox": [
+      117.53,
+      166.07,
+      105.53,
+      158.07
+    ]
+  },
+  {
+    "ah": 109.725,
+    "art_ar": 0.7929706083390294,
+    "asset": "shipped-2-27/face",
+    "aw": 87.0087,
+    "band": [
+      "top",
+      0
+    ],
+    "box": [
+      226.5245,
+      337.6078,
+      49.4755,
+      62.3922
+    ],
+    "bucket": "square",
+    "estMaxChars": 30,
+    "node": "cut:event:shipped-2-27",
+    "parentStage": [
+      485.38,
+      227.45
+    ],
+    "preferShape": "any",
+    "sheetSize": [
+      1536,
+      1024
+    ],
+    "stageBox": [
+      398.3713,
+      117.725,
+      87.0087,
+      109.725
+    ]
+  },
+  {
+    "ah": 195.607,
+    "art_ar": 0.5999018440035377,
+    "asset": null,
+    "aw": 117.345,
+    "band": [
+      "top",
+      0.14
+    ],
+    "box": [
+      0,
+      270.6667,
+      66.7255,
+      129.3333
+    ],
+    "bucket": "tall",
+    "estMaxChars": 45,
+    "node": "cut:link:repair:header-stripped",
+    "parentStage": [
+      485.38,
+      227.45
+    ],
+    "preferShape": "any",
+    "sheetSize": [
+      1536,
+      1024
+    ],
+    "stageBox": [
+      0,
+      0,
+      117.345,
+      227.45
+    ]
+  },
+  {
+    "ah": 323.48,
+    "art_ar": 0.8532212192407567,
+    "asset": null,
+    "aw": 276,
+    "band": [
+      "top",
+      0.1913
+    ],
+    "box": [
+      0,
+      0,
+      276,
+      400
+    ],
+    "bucket": "square",
+    "estMaxChars": 84,
+    "node": "cut:root",
+    "parentStage": [
+      276,
+      400
+    ],
+    "preferShape": "any",
+    "sheetSize": [
+      1024,
+      1536
+    ],
+    "stageBox": [
+      0,
+      0,
+      276,
+      400
+    ]
+  },
+  {
+    "ah": 186.17815696,
+    "art_ar": 1.4824510270519975,
+    "asset": "cut:route:regression/cover",
+    "aw": 276,
+    "band": [
+      "top",
+      0.2912
+    ],
+    "box": [
+      0,
+      0,
+      276,
+      262.6667
+    ],
+    "bucket": "wide",
+    "estMaxChars": 84,
+    "node": "cut:route:regression",
+    "parentStage": [
+      276,
+      400
+    ],
+    "preferShape": "any",
+    "sheetSize": [
+      1024,
+      1536
+    ],
+    "stageBox": [
+      0,
+      0,
+      276,
+      262.6667
+    ]
+  },
+  {
+    "ah": 58.199985,
+    "art_ar": 4.74226926347146,
+    "asset": "cut:route:repair/cover",
+    "aw": 276,
+    "band": [
+      "top",
+      0.55
+    ],
+    "box": [
+      0,
+      270.6667,
+      276,
+      129.3333
+    ],
+    "bucket": "wide",
+    "estMaxChars": 84,
+    "node": "cut:route:repair",
+    "parentStage": [
+      276,
+      400
+    ],
+    "preferShape": "any",
+    "sheetSize": [
+      1024,
+      1536
+    ],
+    "stageBox": [
+      0,
+      270.6667,
+      276,
+      129.3333
+    ]
+  }
+]

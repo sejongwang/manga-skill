@@ -2,81 +2,81 @@
   "cells": [
     {
       "area": [
-        39,
-        837,
-        295,
-        270
+        46,
+        474,
+        316,
+        358
       ],
       "band": [
         "top",
-        0.58
+        0.4086
       ],
       "frame": [
         24,
-        416,
-        325,
-        704
+        167,
+        360,
+        690
       ],
       "guide": [
         24,
-        824,
-        325,
-        296
+        449,
+        360,
+        408
       ],
       "kind": "pic",
       "node": "cut:event:send-rebuilds-proxies/beat0",
       "output": [
         24,
-        824,
-        325,
-        296
+        449,
+        360,
+        408
       ],
       "picture": "send-rebuilds-proxies/beat0",
       "rect": [
         24,
-        824,
-        325,
-        296
+        449,
+        360,
+        408
       ],
       "speakers": []
     },
     {
       "area": [
-        385,
-        656,
-        586,
-        442
+        475,
+        300,
+        970,
+        521
       ],
       "band": [
         "top",
-        0.31
+        0.14
       ],
       "frame": [
-        356,
-        416,
-        644,
-        704
+        408,
+        167,
+        1104,
+        690
       ],
       "guide": [
-        356,
-        634,
-        644,
-        486
+        408,
+        264,
+        1104,
+        593
       ],
       "kind": "pic",
       "node": "cut:event:send-rebuilds-proxies/beat1",
       "output": [
-        356,
-        634,
-        644,
-        486
+        408,
+        264,
+        1104,
+        593
       ],
       "picture": "send-rebuilds-proxies/beat1",
       "rect": [
-        356,
-        634,
-        644,
-        486
+        408,
+        264,
+        1104,
+        593
       ],
       "speakers": []
     }
@@ -86,7 +86,7 @@
   "registration": "red-frames/v1",
   "sheet": "cut_event_send-rebuilds-proxies-f33cf724",
   "size": [
-    1024,
-    1536
+    1536,
+    1024
   ]
 }

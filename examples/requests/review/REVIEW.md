@@ -1,37 +1,40 @@
 # Composed reader review
 
-Reviewed on 2026-12-07, and again on 2026-12-08 after the cover redraw, following [Review the composed reader](../../../.agents/skills/manga/references/illustration.md#review-the-composed-reader). The screenshots in this folder come from `check_reader.py --edition examples/requests --screenshots examples/requests/review`.
+Reviewed on 2026-12-08 after the cuts were redrawn for the in-place reader, following [Review the composed reader](../../../.agents/skills/manga/references/illustration.md#review-the-composed-reader). The script, its fragments, the metro and the placement plan are the ones the earlier artwork was drawn for. The frames changed: the in-place reader sizes each cut by its grade, so 16 of the 17 cut rectangles moved and the earlier drawings no longer matched their cells.
+
+## Gates
+
+- `manga.py finish`, then `build_reader.py --edition examples/requests --require-art`, built the reader with all 15 pictures.
+- `check_invariants.py --edition examples/requests` passed.
+- `check_reader.py --edition examples/requests --min-px 16` passed all 62 views at 1280 × 800, 1440 × 900, 1920 × 1080, 390 × 844 and 320 × 568. The screenshots in this folder are the 1280 × 800 views of that run.
 
 ## How the art was made
 
-The six jobs were run with Codex CLI 0.174.0 (`codex exec`, built-in `image_gen`), with each sheet attached and its `.prompt.txt` as the instructions. Codex reported that it placed the generated drawing into the paint regions of the reference sheet before saving, so the files given to `ingest` are Codex's composed pages, not untouched model returns. The registration result below therefore measures that pipeline, not raw ImageGen output.
+The six jobs were drawn with Codex's built-in `image_gen`, each sheet attached with its `.prompt.txt` as the instructions. Fourteen returns were made across the six jobs. `illustration/returns/` keeps the one each job was imported from.
 
-## Registration
+| Job | Returns | Import |
+| --- | --- | --- |
+| `cut_root-3f6f1067` | 2 | The first return broke the lower guide where the date labels spilled. The second registered as drawn. |
+| `cut_route_regression-6f6761c9` | 1 | The bottom edge of one cell had shifted. Guide recovery registered all four pictures; the recovered sheet is in `illustration/registered/`. |
+| `cut_event_send-rebuilds-proxies-f33cf724` | 2 | The first return needed guide recovery. The second registered as drawn, within 1 px. |
+| `cut_event_header-stripped-7ad29798` | 3 | The first two returns moved or joined the guides. The third registered as drawn, within 1 px. |
+| `cut_route_repair-3ea97cfa` | 5 | Four returns moved borders, lost a guide or left the test bench too narrow. The fifth registered after guide recovery; the recovered sheet is in `illustration/registered/`. |
+| `cut_event_resolve-proxies-fix-50f78fcd` | 1 | Registered as drawn, within 1 px. |
 
-| Job | First return | Second return | Used |
-| --- | --- | --- | --- |
-| `cut_root-3f6f1067` | accepted, 0 px | accepted, 0 px | second |
-| `cut_route_regression-6f6761c9` | accepted, 0 px | | first |
-| `cut_event_send-rebuilds-proxies-f33cf724` | accepted, 1.0 / 0.5 px | | first |
-| `cut_event_header-stripped-7ad29798` | accepted, 0 px | | first |
-| `cut_route_repair-3ea97cfa` | accepted, 0 px | accepted, 0 px | second |
-| `cut_event_resolve-proxies-fix-50f78fcd` | accepted, 0 px | accepted, 0 px | second |
-
-9 of 9 returns registered (6 of 6 jobs on the first return). The first `cut_root` return was drawn on the earlier sheet, before the covers reserved a band for their titles; its sheet was regenerated and redrawn. Every return of the redrawn jobs is kept in `illustration/returns/`.
+The picture directions ask for an orange-only accent and also for a green test lamp. The lamp is green, as the passing test was recorded; everything else coloured is orange.
 
 ## Composition
 
-`check_reader.py` passes all six views at 1280 × 800: Gaegu and the system face only, route titles at 16.38 px, captions and dialogue at 13.65 px, tags and labels at 10.92 px, nothing clipped.
-
 | View | Result |
 | --- | --- |
-| Page fit (two route covers) | Needs work on the first `cut_root` return: the covers had no route title at page fit, and the regression cover showed the badge in the machine tray at the start of the line instead of only at the end. Pass on the second return: "Header lost" and "Header restored" are lettered above each drawing, the badge stays clipped along the regression line and lies in the tray only at its end, and the last envelope of the repair line keeps it. |
-| `regression` opened (four faces) | Pass. The badge in the tray reads in the last face without its caption. The first face draws the old route as a rail track, which is a looser match to "dashed old track". |
-| `send-rebuilds-proxies` opened | Pass with a note: the first scene's machine sits low in a tall cell and leaves white space above. |
-| `header-stripped` opened | Pass. The claw holding the badge and the dialogue pointing at the tray read clearly; speech leaders reach both figures. |
-| `repair` opened (three faces) | Needs work on the first return: blue, green and wood fills broke the black-and-white style. Pass on the second return, which is line art with orange only on the badge and lamp. |
-| `resolve-proxies-fix` opened | Needs work on the first return: the first scene was small in its cell and a faint red line remained at the cell edge. Pass on the second return. |
+| Page fit (two route covers) | Pass with a note: "Header lost" is the larger cover and its drawing sits at the bottom of the cell, which leaves white paper between the question and the conveyor. |
+| `regression` opened (four faces) | Pass with a note: the link chip to the shared station is cut short as "How the heade…". |
+| `send-rebuilds-proxies` opened | Pass. |
+| `header-stripped` opened | Pass with a note: the first scene's machine is small in a tall cell. Speech leaders reach both figures in the second. |
+| `repair` opened (three faces) | Pass. |
+| `resolve-proxies-fix` opened | Pass. |
 
 ## Still open
 
+- Labels drawn inside the pictures ("send", "sorter", the dates) are in the illustrator's hand and do not match the reader's lettering.
 - Two or more people should confirm that most cuts read with the captions covered. This has not been done yet.
