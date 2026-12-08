@@ -21,20 +21,21 @@ DRIFT_LIMIT = 0.10
 
 
 def visual_script_sha(script, lettering="overlay"):
-    """Hash only the visual and structural fields of script.json that affect generated artwork.
+    """Hash the fields of script.json an illustration run draws from, and nothing else.
 
-    Pure overlay prose edits (captions, dialogue lines, texts, linkCaps, change, questions) leave
-    this hash unchanged so authors can polish narrative flow without invalidating illustrations.
-    Integrated lettering draws the words into the art, so there the hash also covers every word a sheet quotes.
-    The hashes of the plan and metro files are left out too: the pictures do not draw on them.
+    Those are the stages, and for each picture (frame_tree.picture, read by art_sheets.draw_sheet) its direction,
+    visual, marks, labels, speakers and its event's avoid list, plus the fields that place its cut on a sheet: IDs,
+    routes, grades, emphasis types, preferred shapes and the featured beat. Integrated lettering draws the words into
+    the art, so there the hash also covers every word a sheet may quote. Overlay prose edits (captions, dialogue
+    lines, texts, linkCaps, change, questions) and the recorded plan and metro hashes leave it unchanged.
     """
     integrated = lettering == "integrated"
 
     def _visual_row(row):
         if not isinstance(row, dict):
             return None
-        out = {k: row[k] for k in ("id", "kind", "route", "pic", "labels", "marks", "visual",
-                                   "grade", "emphasisType", "preferShape", "use", "dramatized")
+        out = {k: row[k] for k in ("id", "route", "pic", "labels", "marks", "visual",
+                                   "grade", "emphasisType", "preferShape")
                if k in row}
         if isinstance(row.get("lines"), list):
             out["speakers"] = [line.get("who") for line in row["lines"] if isinstance(line, dict)]
@@ -54,6 +55,7 @@ def visual_script_sha(script, lettering="overlay"):
                 "grade": v.get("grade"),
                 "emphasisType": v.get("emphasisType"),
                 "featuredBeat": v.get("featuredBeat"),
+                "avoid": v.get("avoid"),
                 "face": _visual_row(v.get("face")),
                 "beats": [_visual_row(b) for b in (v.get("beats") or [])],
                 **({"leadTag": (v.get("lead") or {}).get("tag")} if integrated else {}),
