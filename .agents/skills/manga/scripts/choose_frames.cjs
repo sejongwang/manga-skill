@@ -107,9 +107,10 @@ function nestingViolations(tpl, parentDir = null, out = []) {
 // Frames the dictionary's grammar writes for cuts of these grades (layout-logic.js innerOptions without its size and
 // aspect limits: ratios from RAT, a split never nests the same direction, inside a column split only the last cell
 // holds stacked rows) whose cells, drawn on L's page with its gutters as cutCells draws them, show every cut graded
-// above a sibling more than TIE_SHARE times its area. Walked depth first in reading order, a branch dropped as soon
-// as a placed cell breaks that; stops after `limit` frames or `budget` placed cells.
-function separatingFrames(grades, L, RAT, limit = 2000, budget = 4e6) {
+// above a sibling more than TIE_SHARE times its area. With `groups`, [first, last] leaf ranges, only frames in which
+// every group is one subtree. Walked depth first in reading order, a branch dropped as soon as a placed cell or a
+// split breaks that; stops after `limit` frames or `budget` placed cells.
+function separatingFrames(grades, L, RAT, limit = 2000, budget = 4e6, groups = []) {
   const out = [], areas = [], gap = pageGap(L);
   const fits = () => {
     const j = areas.length - 1, s = areas[j];
@@ -119,6 +120,9 @@ function separatingFrames(grades, L, RAT, limit = 2000, budget = 4e6) {
     }
     return true;
   };
+  // Whether a child of a split over leaves ns..ne may take leaves cs..ce: each group it touches lies inside it, or
+  // the whole split lies inside that group.
+  const keeps = (cs, ce, ns, ne) => groups.every(([gs, ge]) => ge < cs || gs > ce || (gs >= cs && ge <= ce) || (gs <= ns && ge >= ne));
   // The codes of a subtree of n cells in the cell R under a split in direction `last`; while one is yielded its
   // cells' drawn areas sit on top of `areas`.
   function* tree(n, last, R) {
@@ -132,20 +136,22 @@ function separatingFrames(grades, L, RAT, limit = 2000, budget = 4e6) {
     }
     for (const d of ['r', 'c']) {
       if (d === last) continue;
-      for (let ri = 0; ri < RAT.length; ri++) if (RAT[ri].length <= n) yield* kids(d, ri, 0, n, R, 0, `${d}${ri}(`);
+      for (let ri = 0; ri < RAT.length; ri++) if (RAT[ri].length <= n) yield* kids(d, ri, 0, n, R, 0, `${d}${ri}(`, areas.length);
     }
   }
   // Child j of R split in direction d by ratio ri onward, the children before it taking `o` of R.
-  function* kids(d, ri, j, left, R, o, code) {
+  function* kids(d, ri, j, left, R, o, code, ns) {
     const r = RAT[ri], end = r.length - 1;
     if (j > end) { if (!left) yield `${code})`; return; }
     const c = d === 'r'
       ? { x: R.x, y: R.y + o, w: R.w, h: R.h * r[j], eg: [R.eg[0], j ? gap : R.eg[1], R.eg[2], j < end ? gap : R.eg[3]] }
       : { x: R.x + o, y: R.y, w: R.w * r[j], h: R.h, eg: [j ? gap : R.eg[0], R.eg[1], j < end ? gap : R.eg[2], R.eg[3]] };
     const next = o + (d === 'r' ? c.h : c.w);
+    const cs = areas.length, ne = cs + left - 1;
     for (let m = 1; m <= left - (end - j) && budget > 0; m++) {
       if (d === 'c' && m > 1 && j < end) continue;
-      for (const sub of tree(m, d, c)) yield* kids(d, ri, j + 1, left - m, R, next, code + sub);
+      if (!keeps(cs, cs + m - 1, ns, ne)) continue;
+      for (const sub of tree(m, d, c)) yield* kids(d, ri, j + 1, left - m, R, next, code + sub, ns);
     }
   }
   for (const code of tree(grades.length, null, pageRect(L))) {
@@ -415,21 +421,29 @@ function chooseFrame(dict, bands, bandGrades, requested = null, wants = [], neig
       }), ['inv', 'ties', 'typeMiss', 'groups', 'inside', 'inferredMiss', 'marks', 'shape', 'cost']);
       if (!nested.inv && !nested.ties) return done(nested, { source: 'nested', pool: pool.length, hierarchy: 'kept' });
     }
-    if (k > 8) {
-      return nested ? done(nested, { source: 'nested', pool: pool.length, hierarchy: 'kept' })
-        : { frame: null, how: { source: 'none', monoOk: false, reason: `${k} cells in groups that no nested split fits` } };
-    }
   }
 
   // The groups could not be nested (too many, or no nested split fits): keep them together if any frame can.
   let at = 0;
-  const together = bands.map((b) => { const r = [at, at + b.length - 1]; at += b.length; return r; }).filter((r) => r[1] > r[0]).map((r) => r.join('-'));
+  const spans = bands.map((b) => { const r = [at, at + b.length - 1]; at += b.length; return r; }).filter((r) => r[1] > r[0]);
+  const together = spans.map((r) => r.join('-'));
   const rank = (pool, offset = 0) => pool.map((c, i) => {
     const m = measure(c, i + offset);
     const { ranges } = subtreeRanges(parseCode(c.code, K.RAT));
     const b = c.seed || builtOf(c.code);
     return { ...m, split: together.some((r) => !ranges.has(r)) ? 1 : 0, dist: gradeDist([...b.sig].map(Number), shared), marks: offMark(m.e.marks, target) };
   });
+  const flatKeys = ['inv', 'ties', 'stretch', 'typeMiss', 'split', 'dist', 'inferredMiss', 'marks', 'shape', 'cost'];
+  const better = (a, b) => a.inv - b.inv || a.ties - b.ties;
+  // The dictionary has no frames of its own past eight cuts. When no nested split draws every higher grade visibly
+  // larger, a frame its grammar writes beyond the leaf aspect that keeps each group in one subtree may.
+  if (k > 8) {
+    const stretched = rank(separatingFrames(target, L, K.RAT, undefined, undefined, spans).map((code) => ({ code, seed: builtOf(code) })));
+    const best = stretched.length ? first(stretched, flatKeys) : null;
+    if (best && (!nested || better(best, nested) < 0)) return done(best, { source: 'stretched', pool: stretched.length, hierarchy: 'kept' });
+    return nested ? done(nested, { source: 'nested', pool: nestedPool, hierarchy: 'kept' })
+      : { frame: null, how: { source: 'none', monoOk: false, reason: `${k} cells in groups that no nested split fits` } };
+  }
   const how = { source: k <= 4 ? 'inner' : 'seeds' };
   const pool = k <= 4
     ? L.innerOptions(W, H, gap).filter(o => o.rc.length === k).map(o => ({ code: o.t }))
@@ -451,8 +465,7 @@ function chooseFrame(dict, bands, bandGrades, requested = null, wants = [], neig
     extend(separatingFrames(target, L, K.RAT), '+stretched');
   }
   how.pool = ranked.length;
-  const flat = first(ranked, ['inv', 'ties', 'stretch', 'typeMiss', 'split', 'dist', 'inferredMiss', 'marks', 'shape', 'cost']);
-  const better = (a, b) => a.inv - b.inv || a.ties - b.ties;
+  const flat = first(ranked, flatKeys);
   if (nested && better(flat, nested) >= 0) return done(nested, { source: 'nested', pool: nestedPool, hierarchy: 'kept' });
   if (grouped) how.hierarchy = flat.split ? 'relaxed' : 'kept';
   return done(flat, how);

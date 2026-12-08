@@ -115,6 +115,18 @@ class ChooserTest(unittest.TestCase):
         self.assertLessEqual({"0-2", "3-5", "6-8"}, set(ranges), root["frame"])
         self.assertEqual(frames["warnings"], [])
 
+    def test_grouped_cuts_no_frame_steps_keep_their_groups_and_get_a_warning(self):
+        # Four groups of three, each ordering its grades differently: no frame the grammar writes keeps the groups
+        # and steps every grade, so the chooser keeps the best nested split and says so.
+        orders = [["small", "medium", "large"], ["large", "medium", "small"], ["small", "large", "medium"],
+                  ["medium", "small", "large"]]
+        bands = [[{"id": f"k{3 * j + i}", "grade": g} for i, g in enumerate(order)] for j, order in enumerate(orders)]
+        frames = choose_frames({"id": "r", "bands": bands, "bandGrades": ["large"] * 4})
+        root = frames["nodes"]["r"]
+        self.assertIsNotNone(root["frame"])
+        self.assertEqual(root["how"]["hierarchy"], "kept", root)
+        self.assertTrue(any(w["id"] == "r" and "regrade" in w["note"] for w in frames["warnings"]), frames["warnings"])
+
 
 class FeaturedBeatTest(unittest.TestCase):
     """`featuredBeat` through finish and the illustration layout, on the pipeline test's first route alone: its
