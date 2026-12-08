@@ -1,0 +1,44 @@
+{
+  "artSheetsSha256": "1688db9f10a049e7b0eb3bffcc521060606cc17f58560821478e711f6dd7e0ca",
+  "fullFrameGuides": false,
+  "jobs": [
+    {
+      "id": "cut_root-3f6f1067",
+      "layout": "sheets/cut_root-3f6f1067.json",
+      "prompt": "sheets/cut_root-3f6f1067.prompt.txt",
+      "reference": "sheets/cut_root-3f6f1067.png"
+    },
+    {
+      "id": "cut_route_fit-a2bf3a2a",
+      "layout": "sheets/cut_route_fit-a2bf3a2a.json",
+      "prompt": "sheets/cut_route_fit-a2bf3a2a.prompt.txt",
+      "reference": "sheets/cut_route_fit-a2bf3a2a.png"
+    },
+    {
+      "id": "cut_route_trust-e178e54e",
+      "layout": "sheets/cut_route_trust-e178e54e.json",
+      "prompt": "sheets/cut_route_trust-e178e54e.prompt.txt",
+      "reference": "sheets/cut_route_trust-e178e54e.png"
+    },
+    {
+      "id": "cut_route_read-dbf061bc",
+      "layout": "sheets/cut_route_read-dbf061bc.json",
+      "prompt": "sheets/cut_route_read-dbf061bc.prompt.txt",
+      "reference": "sheets/cut_route_read-dbf061bc.png"
+    }
+  ],
+  "layoutFingerprint": {
+    "chooseFramesSha256": "c1750e6c6a79c59234d6c548e967b018b61b4bd40dd94b2534f0809f3f5b0eca",
+    "pageMode": "in-place",
+    "planSha256": "7b3f18b6c212d900c9abf29ef7f52a0c1d61098e3752663a658ad948bb42476f",
+    "scriptSha256": "ab7110ff35a9aa6776324ec00f6e57bcffde71e633cd5578ae32a9cd8d1a6282",
+    "visualScriptSha256": "v3:914f0d0354196b7dc78f9dbcbe1fdd51c1452665136a021ce9f494ab692ef769"
+  },
+  "lettering": "overlay",
+  "parents": [],
+  "registration": "red-frames/v1",
+  "routes": [],
+  "scriptSha256": "ab7110ff35a9aa6776324ec00f6e57bcffde71e633cd5578ae32a9cd8d1a6282",
+  "unframed": [],
+  "visualScriptSha256": "v3:914f0d0354196b7dc78f9dbcbe1fdd51c1452665136a021ce9f494ab692ef769"
+}

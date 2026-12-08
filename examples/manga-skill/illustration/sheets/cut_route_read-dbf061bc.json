@@ -1,0 +1,172 @@
+{
+  "cells": [
+    {
+      "area": [
+        43,
+        458,
+        273,
+        277
+      ],
+      "band": [
+        "top",
+        0.55
+      ],
+      "frame": [
+        24,
+        54,
+        311,
+        700
+      ],
+      "guide": [
+        24,
+        439,
+        311,
+        315
+      ],
+      "kind": "pic",
+      "node": "cut:event:panel-expansion",
+      "output": [
+        24,
+        439,
+        311,
+        315
+      ],
+      "picture": "panel-expansion/face",
+      "rect": [
+        24,
+        439,
+        311,
+        315
+      ],
+      "speakers": []
+    },
+    {
+      "area": [
+        403,
+        406,
+        558,
+        325
+      ],
+      "band": [
+        "top",
+        0.4697
+      ],
+      "frame": [
+        364,
+        54,
+        636,
+        700
+      ],
+      "guide": [
+        364,
+        383,
+        636,
+        371
+      ],
+      "kind": "pic",
+      "node": "cut:event:lettering",
+      "output": [
+        364,
+        383,
+        636,
+        371
+      ],
+      "picture": "lettering/face",
+      "rect": [
+        364,
+        383,
+        636,
+        371
+      ],
+      "speakers": []
+    },
+    {
+      "area": [
+        53,
+        1134,
+        416,
+        325
+      ],
+      "band": [
+        "top",
+        0.4697
+      ],
+      "frame": [
+        24,
+        782,
+        474,
+        700
+      ],
+      "guide": [
+        24,
+        1111,
+        474,
+        371
+      ],
+      "kind": "pic",
+      "node": "cut:event:cover-titles",
+      "output": [
+        24,
+        1111,
+        474,
+        371
+      ],
+      "picture": "cover-titles/face",
+      "rect": [
+        24,
+        1111,
+        474,
+        371
+      ],
+      "speakers": []
+    },
+    {
+      "area": [
+        555,
+        1134,
+        416,
+        325
+      ],
+      "band": [
+        "top",
+        0.4697
+      ],
+      "frame": [
+        526,
+        782,
+        474,
+        700
+      ],
+      "guide": [
+        526,
+        1111,
+        474,
+        371
+      ],
+      "kind": "pic",
+      "node": "cut:event:zoom-reader",
+      "output": [
+        526,
+        1111,
+        474,
+        371
+      ],
+      "picture": "zoom-reader/face",
+      "rect": [
+        526,
+        1111,
+        474,
+        371
+      ],
+      "speakers": []
+    }
+  ],
+  "lettering": "overlay",
+  "node": "cut:route:read",
+  "registration": "red-frames/v1",
+  "sheet": "cut_route_read-dbf061bc",
+  "size": [
+    1024,
+    1536
+  ]
+}

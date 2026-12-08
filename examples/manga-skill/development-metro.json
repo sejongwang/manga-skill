@@ -1,0 +1,438 @@
+{
+  "coverage": {
+    "authors": [
+      "J1SE0K: 15 (1 merge)",
+      "sejongwang: 6 (0 merges)"
+    ],
+    "commitCount": 21,
+    "examined": [
+      "로컬 Git 색인과 21개 커밋 전부의 메시지와 변경 파일 목록. 노선에 쓴 커밋은 메시지와 해당 파일 줄을 직접 읽었다.",
+      "작성자 표기는 Git 기록 그대로다: J1SE0K 15개, sejongwang 6개."
+    ],
+    "gap": [
+      "GitHub의 PR 리뷰 대화, 이슈, CI 실행 기록은 읽지 않았다. 리뷰에서 무엇이 지적됐는지는 커밋 메시지에 적힌 만큼만 쓴다."
+    ],
+    "omitted": [
+      "cd4911a · sejongwang · docs(readme): explain Manga’s review workflow — README 설명 변경이라 세 노선의 검사와 직접 관련이 없다.",
+      "082f1bc · J1SE0K · fix: write LF and read UTF-8 explicitly so the pipeline works on Windows — Windows 줄바꿈 수정은 만화 품질 이야기 밖이다.",
+      "ee18229 · J1SE0K · docs(illustration): state the registration position limits exactly — 허용 오차 문서 정리로, 허용 오차 역의 근거와 겹친다.",
+      "b8f0788 · J1SE0K · fix: check the repository up front and label every source link unchecked — 출처 검사 역의 리뷰 후속 수정이다.",
+      "974ef9c · J1SE0K · fix: keep drawn bands, check opened cuts, and fit generated subtitles — 글자 크기 역의 후속 수정이다.",
+      "920f835 · J1SE0K · Merge remote-tracking branch 'origin/feat/source-verification' into feat/requests-example — 브랜치 합치기 기록이다.",
+      "d2ea3d9 · J1SE0K · fix(artwork): store job and manifest paths with forward slashes — 경로 구분자 수정은 세 노선 밖이다.",
+      "4710cea · J1SE0K · fix(examples): keep requests scenes within their sources and read old manifests — requests 예시의 리뷰 후속 수정이다.",
+      "0668be5 · J1SE0K · docs(examples): illustrate the requests edition and show it in the README — requests 예시에 그림을 더한 후속 작업이라 실제 저장소 시험 역(9c21169)과 겹친다."
+    ],
+    "window": "저장소의 첫 커밋부터 1bb88ad(PR #6 머지)까지. 2026년 12월 6일 23:59부터 12월 8일 23:24(+09:00)까지, 21개 커밋, 머지 커밋 1개."
+  },
+  "depthProfile": "shallow",
+  "entry": "imagegen",
+  "events": {
+    "cover-titles": {
+      "evidence": [
+        "cover-commit"
+      ],
+      "id": "cover-titles",
+      "label": "표지 제목",
+      "routes": [
+        "read"
+      ],
+      "summary": "그림을 넣은 표지에서 사라지던 제목을 표지의 글자 띠에 다시 넣었다.",
+      "time": "2026-12-08T01:50:36+09:00",
+      "title": "표지 제목"
+    },
+    "exact-check": {
+      "evidence": [
+        "exact-commit",
+        "exact-code"
+      ],
+      "id": "exact-check",
+      "label": "정합 검사",
+      "routes": [
+        "fit"
+      ],
+      "summary": "돌려받은 그림의 빨간 안내선이 칸 자리와 정확히 맞아야 받도록 했다.",
+      "time": "2026-12-07T01:01:49+09:00",
+      "title": "빨간 안내선 검사"
+    },
+    "first-skill": {
+      "evidence": [
+        "skill-commit",
+        "skill-readme"
+      ],
+      "id": "first-skill",
+      "label": "첫 버전",
+      "routes": [
+        "trust"
+      ],
+      "summary": "저장소와 기록으로 근거 있는 만화 계획을 만드는 스킬을 처음 올렸다.",
+      "time": "2026-12-06T23:59:34+09:00",
+      "title": "근거로 만드는 만화"
+    },
+    "imagegen": {
+      "evidence": [
+        "imagegen-commit"
+      ],
+      "id": "imagegen",
+      "label": "그림 생성",
+      "routes": [
+        "fit"
+      ],
+      "summary": "칸에 들어갈 그림을 Codex의 ImageGen이 그리게 했다.",
+      "time": "2026-12-07T00:02:35+09:00",
+      "title": "ImageGen이 그린다"
+    },
+    "lettering": {
+      "evidence": [
+        "lettering-commit",
+        "lettering-limit"
+      ],
+      "id": "lettering",
+      "label": "글자 검사",
+      "routes": [
+        "read"
+      ],
+      "summary": "글자를 칸에 맞춰 줄이지 않게 하고, 1280×800 화면에서 본문이 12px보다 작으면 실패하는 검사를 넣었다.",
+      "time": "2026-12-07T17:05:06+09:00",
+      "title": "글자 크기 고정"
+    },
+    "line-fix": {
+      "evidence": [
+        "line-commit",
+        "line-locator"
+      ],
+      "id": "line-fix",
+      "label": "인용 수정",
+      "routes": [
+        "trust"
+      ],
+      "summary": "리다이렉트 출처가 가리키던 214번 줄을 실제 코드가 있는 215번 줄로 고쳤다.",
+      "time": "2026-12-07T21:44:46+09:00",
+      "title": "한 줄 어긋난 인용"
+    },
+    "panel-expansion": {
+      "evidence": [
+        "expansion-commit"
+      ],
+      "id": "panel-expansion",
+      "label": "칸 펼치기",
+      "routes": [
+        "read"
+      ],
+      "summary": "칸을 누르면 그 자리에서 다음 장면으로 펼쳐지는 그림 만화를 만들었다.",
+      "time": "2026-12-07T00:46:58+09:00",
+      "title": "칸을 열면 다음 장면"
+    },
+    "partial-edge": {
+      "evidence": [
+        "partial-commit"
+      ],
+      "id": "partial-edge",
+      "label": "부분 거부",
+      "routes": [
+        "fit"
+      ],
+      "summary": "변 위치의 중앙값은 맞아도, 그 변을 가로지르는 줄의 2% 넘게에서 안내선이 2px 넘게 벗어나면 다시 거부하게 했다.",
+      "time": "2026-12-07T03:12:36+09:00",
+      "title": "일부만 어긋난 변"
+    },
+    "requests-edition": {
+      "evidence": [
+        "requests-commit"
+      ],
+      "id": "requests-edition",
+      "label": "requests 예시",
+      "routes": [
+        "trust"
+      ],
+      "summary": "psf/requests의 실제 Git 기록으로 프록시 헤더 이야기를 만들었다.",
+      "time": "2026-12-07T21:34:32+09:00",
+      "title": "실제 저장소로 시험"
+    },
+    "source-check": {
+      "evidence": [
+        "source-commit"
+      ],
+      "id": "source-check",
+      "label": "출처 검사",
+      "routes": [
+        "trust"
+      ],
+      "summary": "커밋을 가리키는 출처마다 그 커밋과 파일, 줄 범위가 실제로 있는지 확인하고 문제를 한 번에 알리게 했다.",
+      "time": "2026-12-07T16:36:46+09:00",
+      "title": "출처 검사"
+    },
+    "tolerance": {
+      "evidence": [
+        "tolerance-commit",
+        "tolerance-code"
+      ],
+      "id": "tolerance",
+      "label": "허용 오차",
+      "routes": [
+        "fit"
+      ],
+      "summary": "실제 ImageGen 그림 4장이 모두 떨어지자, 안내선 위치가 1px 안이고 색이 #FF0000에서 채널당 96 안이면 받도록 바꿨다. 4장 모두 통과했다.",
+      "time": "2026-12-07T03:05:00+09:00",
+      "title": "1px 허용 오차"
+    },
+    "zoom-reader": {
+      "evidence": [
+        "zoom-commit"
+      ],
+      "id": "zoom-reader",
+      "label": "확대 리더",
+      "routes": [
+        "read"
+      ],
+      "summary": "칸을 열면 그 칸이 화면을 채우도록 확대되고, 주변 칸은 흐리게 남는다. 다섯 가지 화면 크기에서 실제 클릭으로 검사한다.",
+      "time": "2026-12-08T23:24:07+09:00",
+      "title": "제자리 확대 리더"
+    }
+  },
+  "leafGrain": "한 커밋이 바꾼 검사 하나",
+  "mode": "history",
+  "repository": "manga-skill",
+  "revision": {
+    "baseExclusive": null,
+    "head": "1bb88adb1309eab133b2e530fce7473f02b7ca94ee8a86b4da7d10a728828dba",
+    "shallow": false
+  },
+  "routes": [
+    {
+      "id": "fit",
+      "legs": [
+        {
+          "evidence": [
+            "exact-commit"
+          ],
+          "from": "imagegen",
+          "kind": "followup",
+          "to": "exact-check"
+        },
+        {
+          "evidence": [
+            "tolerance-commit"
+          ],
+          "from": "exact-check",
+          "kind": "fixes",
+          "to": "tolerance"
+        },
+        {
+          "evidence": [
+            "partial-commit"
+          ],
+          "from": "tolerance",
+          "kind": "followup",
+          "to": "partial-edge"
+        }
+      ],
+      "question": "AI가 그린 그림은 어떻게 만화 칸에 딱 맞게 들어가게 됐을까?",
+      "stops": [
+        "imagegen",
+        "exact-check",
+        "tolerance",
+        "partial-edge"
+      ],
+      "title": "그림이 칸에 맞게"
+    },
+    {
+      "id": "trust",
+      "legs": [
+        {
+          "evidence": [
+            "source-commit"
+          ],
+          "from": "first-skill",
+          "kind": "followup",
+          "to": "source-check"
+        },
+        {
+          "evidence": [
+            "requests-commit"
+          ],
+          "from": "source-check",
+          "kind": "followup",
+          "to": "requests-edition"
+        },
+        {
+          "evidence": [
+            "line-commit"
+          ],
+          "from": "requests-edition",
+          "kind": "fixes",
+          "to": "line-fix"
+        }
+      ],
+      "question": "만화 속 이야기가 지어낸 것이 아니라는 걸 어떻게 확인할까?",
+      "stops": [
+        "first-skill",
+        "source-check",
+        "requests-edition",
+        "line-fix"
+      ],
+      "title": "근거를 믿을 수 있게"
+    },
+    {
+      "id": "read",
+      "legs": [
+        {
+          "evidence": [
+            "lettering-commit"
+          ],
+          "from": "panel-expansion",
+          "kind": "followup",
+          "to": "lettering"
+        },
+        {
+          "evidence": [
+            "cover-commit"
+          ],
+          "from": "lettering",
+          "kind": "followup",
+          "to": "cover-titles"
+        },
+        {
+          "evidence": [
+            "zoom-commit"
+          ],
+          "from": "cover-titles",
+          "kind": "followup",
+          "to": "zoom-reader"
+        }
+      ],
+      "question": "작은 글자와 제목 없는 표지는 어떻게 사라졌을까?",
+      "stops": [
+        "panel-expansion",
+        "lettering",
+        "cover-titles",
+        "zoom-reader"
+      ],
+      "title": "누구나 읽을 수 있게"
+    }
+  ],
+  "schemaVersion": 1,
+  "sources": {
+    "cover-commit": {
+      "excerpt": "so the page-fit view showed two pictures with no title.",
+      "kind": "git",
+      "label": "표지 제목 수정",
+      "locator": "bc60eeef54700fbe342452e3c1888b7353fc9a27b7db246604277876ea723d35",
+      "verified": true
+    },
+    "exact-code": {
+      "excerpt": "\"\"\"Require exact guide pixels before cropping at the original coordinates.\"\"\"",
+      "kind": "git",
+      "label": "안내선 픽셀을 그대로 요구하는 코드",
+      "locator": "077fe62c4ed4bb9d69a092cee56a93cbd6f62bc01c7c888d19d6705a88bec5ec:.agents/skills/manga/scripts/cut_art.py#L195-L195",
+      "verified": true
+    },
+    "exact-commit": {
+      "excerpt": "Check exact comic registration and review composition at reading size",
+      "kind": "git",
+      "label": "정확한 정합 검사",
+      "locator": "077fe62c4ed4bb9d69a092cee56a93cbd6f62bc01c7c888d19d6705a88bec5ec",
+      "verified": true
+    },
+    "expansion-commit": {
+      "excerpt": "Build illustrated comics with in-place panel expansion",
+      "kind": "git",
+      "label": "칸 펼치기",
+      "locator": "36e811807bdeb0cbdb6ae4d0afeb8227a7fd4604586df59855304e8258210968",
+      "verified": true
+    },
+    "imagegen-commit": {
+      "excerpt": "Make Codex the primary Manga host and add ImageGen artwork",
+      "kind": "git",
+      "label": "Codex와 ImageGen 도입",
+      "locator": "9e5300528b5f9d18605239ea7b47b92acd3539b7a098e40990e93cd459ecad15",
+      "verified": true
+    },
+    "lettering-commit": {
+      "excerpt": "reader.js no longer shrinks or grows text to fit",
+      "kind": "git",
+      "label": "글자 체계",
+      "locator": "6e5c5e0ca6d78bab8cfc5c458113e41de75cebf7b0cc9542c61e091fc960d70f",
+      "verified": true
+    },
+    "lettering-limit": {
+      "excerpt": "MIN_BODY_PX = 12",
+      "kind": "git",
+      "label": "본문 최소 크기",
+      "locator": "6e5c5e0ca6d78bab8cfc5c458113e41de75cebf7b0cc9542c61e091fc960d70f:.agents/skills/manga/scripts/lettering.py#L14-L14",
+      "verified": true
+    },
+    "line-commit": {
+      "excerpt": "point the redirect source at its line and name the proxy URL",
+      "kind": "git",
+      "label": "인용 줄 수정",
+      "locator": "2f37940926b9e19e88a0f57161fb87264261a21a5f3d96ce08eba5002b01d6d9",
+      "verified": true
+    },
+    "line-locator": {
+      "excerpt": "\"locator\": \"99b3b492418d0751ca960178d274f89805095e4c:requests/sessions.py#L215-L215\",",
+      "kind": "git",
+      "label": "고친 뒤의 인용 위치",
+      "locator": "2f37940926b9e19e88a0f57161fb87264261a21a5f3d96ce08eba5002b01d6d9:examples/requests/metro-draft.json#L290-L290",
+      "verified": true
+    },
+    "partial-commit": {
+      "excerpt": "Refuse an edge when more than 2% of the lines across it put the guide",
+      "kind": "git",
+      "label": "일부만 어긋난 변 거부",
+      "locator": "1361b6ca524b480e2c19d04a6266b53f09b9c3c07890e303de59f15a54517e7e",
+      "verified": true
+    },
+    "requests-commit": {
+      "excerpt": "add a psf/requests edition built from Git records",
+      "kind": "git",
+      "label": "requests 예시 추가",
+      "locator": "9c21169e7f896fd8d1fa19621034c1e8fd593d635871e5a11073a6eacdf4a835",
+      "verified": true
+    },
+    "skill-commit": {
+      "excerpt": "Add the Manga repository storytelling skill",
+      "kind": "git",
+      "label": "첫 커밋",
+      "locator": "b02d1bab18d5332a4f686799219431af9e8319586d6fa26af861f231fc28f38a",
+      "verified": true
+    },
+    "skill-readme": {
+      "excerpt": "turns a codebase and its available history into an evidence-backed manga plan",
+      "excerptTruncated": true,
+      "kind": "git",
+      "label": "첫 README의 소개",
+      "locator": "b02d1bab18d5332a4f686799219431af9e8319586d6fa26af861f231fc28f38a:README.md#L3-L3",
+      "verified": true
+    },
+    "source-commit": {
+      "excerpt": "compile_metro reports every source problem in one error.",
+      "kind": "git",
+      "label": "출처 검사 추가",
+      "locator": "1077280bab7fdfd8fe37e3f02ed1776651277f5b6953352a682c1c5ea966023b",
+      "verified": true
+    },
+    "tolerance-code": {
+      "excerpt": "GUIDE_SHIFT = 1.0",
+      "kind": "git",
+      "label": "1px 허용 값",
+      "locator": "dfd74c37f415feafc5aaecf30bebc5b3927749141f2d6c43f0116fbcc8642bec:.agents/skills/manga/scripts/cut_art.py#L22-L22",
+      "verified": true
+    },
+    "tolerance-commit": {
+      "excerpt": "0/4 passed before, 4/4 pass now.",
+      "kind": "git",
+      "label": "ImageGen 안내선 잡음 허용",
+      "locator": "dfd74c37f415feafc5aaecf30bebc5b3927749141f2d6c43f0116fbcc8642bec",
+      "verified": true
+    },
+    "zoom-commit": {
+      "excerpt": "Opening a cut now splits it in place inside its own rectangle",
+      "kind": "git",
+      "label": "제자리 확대 리더 (#6)",
+      "locator": "1bb88adb1309eab133b2e530fce7473f02b7ca94ee8a86b4da7d10a728828dba",
+      "verified": true
+    }
+  },
+  "transfers": {}
+}

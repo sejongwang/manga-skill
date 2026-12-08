@@ -1,0 +1,184 @@
+{
+  "covers": {},
+  "depthProfile": "shallow",
+  "events": {
+    "cover-titles": {
+      "avoid": [],
+      "beats": [],
+      "change": null,
+      "face": null,
+      "lead": {
+        "connector": "이어서",
+        "from": "lettering",
+        "hours": 8.76,
+        "legKind": "followup",
+        "tag": "다음 날"
+      },
+      "route": "read"
+    },
+    "exact-check": {
+      "avoid": [],
+      "beats": [],
+      "change": null,
+      "face": null,
+      "lead": {
+        "connector": "이어서",
+        "from": "imagegen",
+        "hours": 0.99,
+        "legKind": "followup",
+        "tag": null
+      },
+      "route": "fit"
+    },
+    "first-skill": {
+      "avoid": [],
+      "beats": [],
+      "change": null,
+      "face": null,
+      "lead": null,
+      "route": "trust"
+    },
+    "imagegen": {
+      "avoid": [],
+      "beats": [],
+      "change": null,
+      "face": null,
+      "lead": null,
+      "route": "fit"
+    },
+    "lettering": {
+      "avoid": [],
+      "beats": [],
+      "change": null,
+      "face": null,
+      "lead": {
+        "connector": "이어서",
+        "from": "panel-expansion",
+        "hours": 16.3,
+        "legKind": "followup",
+        "tag": "16시간 뒤"
+      },
+      "route": "read"
+    },
+    "line-fix": {
+      "avoid": [],
+      "beats": [],
+      "change": null,
+      "face": null,
+      "lead": {
+        "connector": "이어서",
+        "from": "requests-edition",
+        "hours": 0.17,
+        "legKind": "fixes",
+        "tag": null
+      },
+      "route": "trust"
+    },
+    "panel-expansion": {
+      "avoid": [],
+      "beats": [],
+      "change": null,
+      "face": null,
+      "lead": null,
+      "route": "read"
+    },
+    "partial-edge": {
+      "avoid": [],
+      "beats": [],
+      "change": null,
+      "face": null,
+      "lead": {
+        "connector": "이어서",
+        "from": "tolerance",
+        "hours": 0.13,
+        "legKind": "followup",
+        "tag": null
+      },
+      "route": "fit"
+    },
+    "requests-edition": {
+      "avoid": [],
+      "beats": [],
+      "change": null,
+      "face": null,
+      "lead": {
+        "connector": "이어서",
+        "from": "source-check",
+        "hours": 4.96,
+        "legKind": "followup",
+        "tag": "4시간 뒤"
+      },
+      "route": "trust"
+    },
+    "source-check": {
+      "avoid": [],
+      "beats": [],
+      "change": null,
+      "face": null,
+      "lead": {
+        "connector": "이어서",
+        "from": "first-skill",
+        "hours": 16.62,
+        "legKind": "followup",
+        "tag": "다음 날"
+      },
+      "route": "trust"
+    },
+    "tolerance": {
+      "avoid": [],
+      "beats": [],
+      "change": null,
+      "face": null,
+      "lead": {
+        "connector": "이어서",
+        "from": "exact-check",
+        "hours": 2.05,
+        "legKind": "fixes",
+        "tag": "2시간 뒤"
+      },
+      "route": "fit"
+    },
+    "zoom-reader": {
+      "avoid": [],
+      "beats": [],
+      "change": null,
+      "face": null,
+      "lead": {
+        "connector": "이어서",
+        "from": "cover-titles",
+        "hours": 21.56,
+        "legKind": "followup",
+        "tag": "21시간 뒤"
+      },
+      "route": "read"
+    }
+  },
+  "input": {
+    "metro": {
+      "sha256": "da43f29482f5f96320de65fb8cb4df813b54d064eb82c451062be2d753dfd9c1"
+    },
+    "plan": {
+      "sha256": "0c96339c5f645ea9b0f271aa4fd11f909e9f2e7f7830af51d5131f23b8597c57"
+    }
+  },
+  "lang": "ko",
+  "leafGrain": "한 커밋이 바꾼 검사 하나",
+  "mode": "history",
+  "schema": "manga/metro-comic-script/v1",
+  "stages": {
+    "fit": {
+      "cast": [],
+      "props": []
+    },
+    "read": {
+      "cast": [],
+      "props": []
+    },
+    "trust": {
+      "cast": [],
+      "props": []
+    }
+  },
+  "texts": {},
+  "writing": "visual-first"
+}

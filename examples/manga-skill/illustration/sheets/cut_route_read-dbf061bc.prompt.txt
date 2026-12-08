@@ -1,0 +1,54 @@
+Use case: precise-object-edit. Edit the supplied reference PNG in place. Return the same portrait canvas at exactly 1024 by 1536 px. Preserve every opaque #FF0000 guide pixel exactly as supplied, including all four edges and corners. Keep all page margins, panel gaps, the white safety margin just inside each red guide, and blank panels white. Use red exclusively for those existing rectangle guides. Do not draw any black frames, extra red marks, additional boxes around panels, or a newly arranged page. Paint only inside the listed paint regions. Each numbered area receives a drawing. Replace the gray numbers with art. Keep reserved areas, blank cells and gutters white.
+
+[Fixed layout] Coordinates are x, y, width, height in reference pixels.
+- Cell (24, 439, 311, 315): picture 1 at (43, 458, 273, 277). Keep the rest reserved.
+- Cell (364, 383, 636, 371): picture 2 at (403, 406, 558, 325). Keep the rest reserved.
+- Cell (24, 1111, 474, 371): picture 3 at (53, 1134, 416, 325). Keep the rest reserved.
+- Cell (526, 1111, 474, 371): picture 4 at (555, 1134, 416, 325). Keep the rest reserved.
+
+[Drawing style]
+- One house style on every sheet of this comic: a flat explanatory webcomic drawn with one round-tip black marker on pure white. Every line has the same medium weight. Shapes are closed outlines, left white inside.
+- People are stick figures with a round blank head, a line body and line limbs. Show reactions through posture and gesture.
+- Draw each object as a simple icon: its outline plus the few interior lines that make it recognizable. Flat front or side views only. Leave out material texture, ornament and perspective rendering; a wooden drawer is a box with a handle.
+- Never shade. No hatching, cross-hatching, stippling, engraving or woodcut lines, grey tones, gradients, cast shadows, ground lines or background scenery. Solid black fills only small marks such as an arrowhead.
+- Orange is the only accent. Apply it flat to the single named point of attention in each illustrated cell. Keep all other objects black and white, using shapes or positions to show their states.
+- Omit cute mascot styling, emoji-like icons, check marks, X stamps and sparkle lines.
+- Preserve each named prop's shape, relative proportions and usual position across the route. Show the difference through the named visible change.
+- Every red guide MUST remain a strict 90-degree axis-aligned rectangle with perfectly straight horizontal top/bottom and vertical left/right lines — NEVER slant, tilt, curve, or taper any panel edge into a trapezoid.
+- Compose for each supplied rectangle. Stack related elements in tall areas and arrange them side by side in shallow ones.
+- Keep all ink at least 6% inside every red guide edge, never crop figures or objects against the bottom border, and keep the bottom 12% corners clear of corner controls.
+- Make the figures, props and labels large enough to read on the whole page. Use white space to separate elements and keep the main action prominent.
+
+[Dialogue cells]
+- Leave all speech and speech leaders for the compositor. Only explicitly requested object labels belong in the drawing.
+- Keep the figures apart and give them the same silhouettes in every dialogue cell. Place A on the left and B on the right. Follow the cast descriptions in [Stage].
+- The tops of the heads are the highest ink in the picture area. Leave a little white above them and omit punctuation, effects, or speech balloons around the heads.
+- Keep held objects below the heads and close to the body.
+- Draw only the indicated figures and what they hold. Omit ground lines, shadows, scenery and furniture.
+
+[Stage]
+Stage 1. Keep every recurring silhouette consistent.
+- 만화 페이지: A tall rectangle divided into four boxes.
+  - whole: All four boxes are visible at the same size.
+- 열린 칸: One box from the page split into three smaller boxes.
+  - closed: One plain box.
+  - split: The same outline holds three smaller boxes.
+- 글자 줄: A short row of thick dashes standing for text.
+  - steady: The dashes stay the same thick size.
+  - tiny: The dashes are thin and cramped.
+- 화면: A wide rectangle on a short stand.
+  - zoomed: One split box fills the screen; the other boxes show faint at the edges.
+- Figure A: Round bare head, small body.
+
+[Cell directions]
+1. Stage 1. Center one page of four boxes. A fingertip touches the top-right box, which already shows three smaller boxes inside the same outline. Art region (square). Use a balanced focal composition inside the safe 6% white inner margin with clear silhouettes and bold legible labels (omit tiny unreadable sub-label text). Composition: before-after. Recurring props: 만화 페이지, 열린 칸. Visible cue to preserve: One box becomes three smaller boxes in the same place. The single orange accent goes on 열린 칸.
+2. Stage 1. Left: three boxes, the text dashes inside shrinking from thick to thin. Right: the same boxes, every row of dashes equally thick. Art region (wide). Use horizontal staging inside the safe 6% white inner margin. Spread the contrast or flow left-to-right across the width — avoid floating a thin ribbon between tall empty bands. Composition: comparison. Recurring props: 열린 칸, 글자 줄. Visible cue to preserve: Shrinking text on the left, steady text on the right. The single orange accent goes on 글자 줄. Object labels or timeline lettering: "12px".
+3. Stage 1. Center one page of four boxes. Its top box holds a picture with a thick title row laid over its top edge; a faint ghost of the missing title sits beside it. Art region (square). Use a balanced focal composition inside the safe 6% white inner margin with clear silhouettes and bold legible labels (omit tiny unreadable sub-label text). Composition: before-after. Recurring props: 만화 페이지, 글자 줄. Visible cue to preserve: The top box gains a title row. The single orange accent goes on 글자 줄.
+4. Stage 1. A wide screen on a stand. One split box fills the screen at large size; the neighbouring boxes appear faint at the edges. One figure looks at it. Art region (square). Use a balanced focal composition inside the safe 6% white inner margin with clear silhouettes and bold legible labels (omit tiny unreadable sub-label text). Composition: structure. Recurring props: 화면, 열린 칸. Visible cue to preserve: The opened box fills the screen while the rest fades. The single orange accent goes on 열린 칸.
+
+[Lettering]
+Paint only the quoted in-drawing labels listed for the cell. Use clear upright glyphs, copy the exact spelling, and put each word on or beside its object. A thin line to a part and a date printed on a drawn timeline are part of the drawing when specifically requested.
+Leave the reserved strip pure white. The compositor draws all page titles, panel borders, text-only panels, date tags, captions, dialogue and speech leaders. Omit template numbers, bubbles, unquoted writing, signatures, watermarks, and logos.
+
+[Do not assert]
+Show only the visible observations described for each panel. Use the illustrations to represent recorded contrasts, changes, or chronology. Leave the cause, scale, duration, and resolution of an unverified outcome visually open. Omit evidence-free mechanisms, effect arrows, and success or failure marks that would settle an open question.

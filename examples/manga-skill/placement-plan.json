@@ -1,0 +1,2648 @@
+{
+  "homes": {
+    "cover-titles": {
+      "basis": "only-route",
+      "route": "read"
+    },
+    "exact-check": {
+      "basis": "only-route",
+      "route": "fit"
+    },
+    "first-skill": {
+      "basis": "only-route",
+      "route": "trust"
+    },
+    "imagegen": {
+      "basis": "only-route",
+      "route": "fit"
+    },
+    "lettering": {
+      "basis": "only-route",
+      "route": "read"
+    },
+    "line-fix": {
+      "basis": "only-route",
+      "route": "trust"
+    },
+    "panel-expansion": {
+      "basis": "only-route",
+      "route": "read"
+    },
+    "partial-edge": {
+      "basis": "only-route",
+      "route": "fit"
+    },
+    "requests-edition": {
+      "basis": "only-route",
+      "route": "trust"
+    },
+    "source-check": {
+      "basis": "only-route",
+      "route": "trust"
+    },
+    "tolerance": {
+      "basis": "only-route",
+      "route": "fit"
+    },
+    "zoom-reader": {
+      "basis": "only-route",
+      "route": "read"
+    }
+  },
+  "input": {
+    "editorial": null,
+    "metro": {
+      "repository": "manga-skill",
+      "sha256": "da43f29482f5f96320de65fb8cb4df813b54d064eb82c451062be2d753dfd9c1"
+    }
+  },
+  "nodes": {
+    "cut:event:cover-titles": {
+      "budget": {
+        "body": 40,
+        "head": 15
+      },
+      "cards": [
+        {
+          "assets": [],
+          "excerpt": "/sources/cover-commit/excerpt",
+          "facts": [
+            "source:cover-commit"
+          ],
+          "id": "card:cover-commit",
+          "locator": "bc60eeef54700fbe342452e3c1888b7353fc9a27b7db246604277876ea723d35",
+          "source": "cover-commit",
+          "url": null
+        }
+      ],
+      "children": [],
+      "deferred": [],
+      "depth": 2,
+      "elements": [],
+      "event": "cover-titles",
+      "evidenceCard": true,
+      "grade": "medium",
+      "id": "cut:event:cover-titles",
+      "kind": "event",
+      "open": false,
+      "parent": "cut:route:read",
+      "role": {
+        "basis": "in-leg",
+        "legKinds": [
+          "followup"
+        ],
+        "override": null,
+        "value": "development"
+      },
+      "route": "read",
+      "texts": [
+        {
+          "facts": [
+            "event:cover-titles"
+          ],
+          "medium": "image",
+          "slot": "head",
+          "source": {
+            "kind": "field",
+            "path": "/events/cover-titles/title"
+          },
+          "text": "표지 제목"
+        },
+        {
+          "facts": [],
+          "medium": "caption",
+          "slot": "body",
+          "source": {
+            "kind": "field",
+            "path": "/events/cover-titles/summary"
+          },
+          "text": "그림을 넣은 표지에서 사라지던 제목을 표지의 글자 띠에 다시 넣었다."
+        }
+      ],
+      "weight": {
+        "aggregate": null,
+        "components": {
+          "local": 1.585,
+          "published": 0.0,
+          "turn": 0.0
+        },
+        "missing": [
+          "observed",
+          "primary"
+        ],
+        "override": null,
+        "rank": 2,
+        "tie": true,
+        "value": 1.585
+      }
+    },
+    "cut:event:exact-check": {
+      "budget": {
+        "body": 40,
+        "head": 15
+      },
+      "cards": [
+        {
+          "assets": [],
+          "excerpt": "/sources/exact-commit/excerpt",
+          "facts": [
+            "source:exact-commit"
+          ],
+          "id": "card:exact-commit",
+          "locator": "077fe62c4ed4bb9d69a092cee56a93cbd6f62bc01c7c888d19d6705a88bec5ec",
+          "source": "exact-commit",
+          "url": null
+        },
+        {
+          "assets": [],
+          "excerpt": "/sources/exact-code/excerpt",
+          "facts": [
+            "source:exact-code"
+          ],
+          "id": "card:exact-code",
+          "locator": "077fe62c4ed4bb9d69a092cee56a93cbd6f62bc01c7c888d19d6705a88bec5ec:.agents/skills/manga/scripts/cut_art.py#L195-L195",
+          "source": "exact-code",
+          "url": null
+        }
+      ],
+      "children": [],
+      "deferred": [],
+      "depth": 2,
+      "elements": [],
+      "event": "exact-check",
+      "evidenceCard": true,
+      "grade": "medium",
+      "id": "cut:event:exact-check",
+      "kind": "event",
+      "open": false,
+      "parent": "cut:route:fit",
+      "role": {
+        "basis": "in-leg",
+        "legKinds": [
+          "followup"
+        ],
+        "override": null,
+        "value": "development"
+      },
+      "route": "fit",
+      "texts": [
+        {
+          "facts": [
+            "event:exact-check"
+          ],
+          "medium": "image",
+          "slot": "head",
+          "source": {
+            "kind": "field",
+            "path": "/events/exact-check/title"
+          },
+          "text": "빨간 안내선 검사"
+        },
+        {
+          "facts": [],
+          "medium": "caption",
+          "slot": "body",
+          "source": {
+            "kind": "field",
+            "path": "/events/exact-check/summary"
+          },
+          "text": "돌려받은 그림의 빨간 안내선이 칸 자리와 정확히 맞아야 받도록 했다."
+        }
+      ],
+      "weight": {
+        "aggregate": null,
+        "components": {
+          "local": 1.585,
+          "published": 0.0,
+          "turn": 2.0
+        },
+        "missing": [
+          "observed",
+          "primary"
+        ],
+        "override": null,
+        "rank": 1,
+        "tie": true,
+        "value": 3.585
+      }
+    },
+    "cut:event:first-skill": {
+      "budget": {
+        "body": 0,
+        "head": 10
+      },
+      "cards": [],
+      "children": [
+        "cut:part:first-skill:story",
+        "cut:part:first-skill:evidence"
+      ],
+      "deferred": [
+        {
+          "fact": "source:skill-commit",
+          "reason": "below",
+          "to": "cut:part:first-skill:evidence"
+        },
+        {
+          "fact": "source:skill-readme",
+          "reason": "below",
+          "to": "cut:part:first-skill:evidence"
+        }
+      ],
+      "depth": 2,
+      "elements": [],
+      "event": "first-skill",
+      "evidenceCard": false,
+      "grade": "small",
+      "id": "cut:event:first-skill",
+      "kind": "event",
+      "open": true,
+      "parent": "cut:route:trust",
+      "role": {
+        "basis": "first",
+        "legKinds": [],
+        "override": null,
+        "value": "intro"
+      },
+      "route": "trust",
+      "texts": [
+        {
+          "facts": [
+            "event:first-skill"
+          ],
+          "medium": "image",
+          "slot": "head",
+          "source": {
+            "kind": "field",
+            "path": "/events/first-skill/title"
+          },
+          "text": "근거로 만드는 만화"
+        }
+      ],
+      "weight": {
+        "aggregate": null,
+        "components": {
+          "local": 1.0,
+          "published": 0.0,
+          "turn": 0.0
+        },
+        "missing": [
+          "observed",
+          "primary"
+        ],
+        "override": null,
+        "rank": 4,
+        "tie": false,
+        "value": 1.0
+      }
+    },
+    "cut:event:imagegen": {
+      "budget": {
+        "body": 0,
+        "head": 10
+      },
+      "cards": [],
+      "children": [
+        "cut:part:imagegen:story",
+        "cut:part:imagegen:evidence"
+      ],
+      "deferred": [
+        {
+          "fact": "source:imagegen-commit",
+          "reason": "below",
+          "to": "cut:part:imagegen:evidence"
+        }
+      ],
+      "depth": 2,
+      "elements": [],
+      "event": "imagegen",
+      "evidenceCard": false,
+      "grade": "small",
+      "id": "cut:event:imagegen",
+      "kind": "event",
+      "open": true,
+      "parent": "cut:route:fit",
+      "role": {
+        "basis": "first",
+        "legKinds": [],
+        "override": null,
+        "value": "intro"
+      },
+      "route": "fit",
+      "texts": [
+        {
+          "facts": [
+            "event:imagegen"
+          ],
+          "medium": "image",
+          "slot": "head",
+          "source": {
+            "kind": "field",
+            "path": "/events/imagegen/label"
+          },
+          "text": "그림 생성"
+        }
+      ],
+      "weight": {
+        "aggregate": null,
+        "components": {
+          "local": 1.0,
+          "published": 0.0,
+          "turn": 0.0
+        },
+        "missing": [
+          "observed",
+          "primary"
+        ],
+        "override": null,
+        "rank": 3,
+        "tie": true,
+        "value": 1.0
+      }
+    },
+    "cut:event:lettering": {
+      "budget": {
+        "body": 40,
+        "head": 15
+      },
+      "cards": [],
+      "children": [
+        "cut:part:lettering:story",
+        "cut:part:lettering:evidence"
+      ],
+      "deferred": [
+        {
+          "fact": "source:lettering-commit",
+          "reason": "below",
+          "to": "cut:part:lettering:evidence"
+        },
+        {
+          "fact": "source:lettering-limit",
+          "reason": "below",
+          "to": "cut:part:lettering:evidence"
+        }
+      ],
+      "depth": 2,
+      "elements": [],
+      "event": "lettering",
+      "evidenceCard": false,
+      "grade": "medium",
+      "id": "cut:event:lettering",
+      "kind": "event",
+      "open": true,
+      "parent": "cut:route:read",
+      "role": {
+        "basis": "in-leg",
+        "legKinds": [
+          "followup"
+        ],
+        "override": null,
+        "value": "development"
+      },
+      "route": "read",
+      "texts": [
+        {
+          "facts": [
+            "event:lettering"
+          ],
+          "medium": "image",
+          "slot": "head",
+          "source": {
+            "kind": "field",
+            "path": "/events/lettering/title"
+          },
+          "text": "글자 크기 고정"
+        },
+        {
+          "facts": [],
+          "medium": "caption",
+          "needsText": "summary longer than 40 characters",
+          "slot": "body"
+        }
+      ],
+      "weight": {
+        "aggregate": null,
+        "components": {
+          "local": 1.585,
+          "published": 0.0,
+          "turn": 0.0
+        },
+        "missing": [
+          "observed",
+          "primary"
+        ],
+        "override": null,
+        "rank": 1,
+        "tie": true,
+        "value": 1.585
+      }
+    },
+    "cut:event:line-fix": {
+      "budget": {
+        "body": 40,
+        "head": 15
+      },
+      "cards": [],
+      "children": [
+        "cut:part:line-fix:story",
+        "cut:part:line-fix:evidence"
+      ],
+      "deferred": [
+        {
+          "fact": "source:line-commit",
+          "reason": "below",
+          "to": "cut:part:line-fix:evidence"
+        },
+        {
+          "fact": "source:line-locator",
+          "reason": "below",
+          "to": "cut:part:line-fix:evidence"
+        }
+      ],
+      "depth": 2,
+      "elements": [],
+      "event": "line-fix",
+      "evidenceCard": false,
+      "grade": "medium",
+      "id": "cut:event:line-fix",
+      "kind": "event",
+      "open": true,
+      "parent": "cut:route:trust",
+      "role": {
+        "basis": "in-leg",
+        "legKinds": [
+          "fixes"
+        ],
+        "override": null,
+        "value": "turn"
+      },
+      "route": "trust",
+      "texts": [
+        {
+          "facts": [
+            "event:line-fix"
+          ],
+          "medium": "image",
+          "slot": "head",
+          "source": {
+            "kind": "field",
+            "path": "/events/line-fix/title"
+          },
+          "text": "한 줄 어긋난 인용"
+        },
+        {
+          "facts": [],
+          "medium": "caption",
+          "needsText": "summary longer than 40 characters",
+          "slot": "body"
+        }
+      ],
+      "weight": {
+        "aggregate": null,
+        "components": {
+          "local": 1.0,
+          "published": 0.0,
+          "turn": 2.0
+        },
+        "missing": [
+          "observed",
+          "primary"
+        ],
+        "override": null,
+        "rank": 2,
+        "tie": false,
+        "value": 3.0
+      }
+    },
+    "cut:event:panel-expansion": {
+      "budget": {
+        "body": 40,
+        "head": 15
+      },
+      "cards": [
+        {
+          "assets": [],
+          "excerpt": "/sources/expansion-commit/excerpt",
+          "facts": [
+            "source:expansion-commit"
+          ],
+          "id": "card:expansion-commit",
+          "locator": "36e811807bdeb0cbdb6ae4d0afeb8227a7fd4604586df59855304e8258210968",
+          "source": "expansion-commit",
+          "url": null
+        }
+      ],
+      "children": [],
+      "deferred": [],
+      "depth": 2,
+      "elements": [],
+      "event": "panel-expansion",
+      "evidenceCard": true,
+      "grade": "medium",
+      "id": "cut:event:panel-expansion",
+      "kind": "event",
+      "open": false,
+      "parent": "cut:route:read",
+      "role": {
+        "basis": "first",
+        "legKinds": [],
+        "override": null,
+        "value": "intro"
+      },
+      "route": "read",
+      "texts": [
+        {
+          "facts": [
+            "event:panel-expansion"
+          ],
+          "medium": "image",
+          "slot": "head",
+          "source": {
+            "kind": "field",
+            "path": "/events/panel-expansion/title"
+          },
+          "text": "칸을 열면 다음 장면"
+        },
+        {
+          "facts": [],
+          "medium": "caption",
+          "slot": "body",
+          "source": {
+            "kind": "field",
+            "path": "/events/panel-expansion/summary"
+          },
+          "text": "칸을 누르면 그 자리에서 다음 장면으로 펼쳐지는 그림 만화를 만들었다."
+        }
+      ],
+      "weight": {
+        "aggregate": null,
+        "components": {
+          "local": 1.0,
+          "published": 0.0,
+          "turn": 0.0
+        },
+        "missing": [
+          "observed",
+          "primary"
+        ],
+        "override": null,
+        "rank": 3,
+        "tie": true,
+        "value": 1.0
+      }
+    },
+    "cut:event:partial-edge": {
+      "budget": {
+        "body": 0,
+        "head": 10
+      },
+      "cards": [],
+      "children": [
+        "cut:part:partial-edge:story",
+        "cut:part:partial-edge:evidence"
+      ],
+      "deferred": [
+        {
+          "fact": "source:partial-commit",
+          "reason": "below",
+          "to": "cut:part:partial-edge:evidence"
+        }
+      ],
+      "depth": 2,
+      "elements": [],
+      "event": "partial-edge",
+      "evidenceCard": false,
+      "grade": "small",
+      "id": "cut:event:partial-edge",
+      "kind": "event",
+      "open": true,
+      "parent": "cut:route:fit",
+      "role": {
+        "basis": "last",
+        "legKinds": [],
+        "override": null,
+        "value": "ending"
+      },
+      "route": "fit",
+      "texts": [
+        {
+          "facts": [
+            "event:partial-edge"
+          ],
+          "medium": "image",
+          "slot": "head",
+          "source": {
+            "kind": "field",
+            "path": "/events/partial-edge/title"
+          },
+          "text": "일부만 어긋난 변"
+        }
+      ],
+      "weight": {
+        "aggregate": null,
+        "components": {
+          "local": 1.0,
+          "published": 0.0,
+          "turn": 0.0
+        },
+        "missing": [
+          "observed",
+          "primary"
+        ],
+        "override": null,
+        "rank": 4,
+        "tie": true,
+        "value": 1.0
+      }
+    },
+    "cut:event:requests-edition": {
+      "budget": {
+        "body": 40,
+        "head": 15
+      },
+      "cards": [],
+      "children": [
+        "cut:part:requests-edition:story",
+        "cut:part:requests-edition:evidence"
+      ],
+      "deferred": [
+        {
+          "fact": "source:requests-commit",
+          "reason": "below",
+          "to": "cut:part:requests-edition:evidence"
+        }
+      ],
+      "depth": 2,
+      "elements": [],
+      "event": "requests-edition",
+      "evidenceCard": false,
+      "grade": "medium",
+      "id": "cut:event:requests-edition",
+      "kind": "event",
+      "open": true,
+      "parent": "cut:route:trust",
+      "role": {
+        "basis": "in-leg",
+        "legKinds": [
+          "followup"
+        ],
+        "override": null,
+        "value": "development"
+      },
+      "route": "trust",
+      "texts": [
+        {
+          "facts": [
+            "event:requests-edition"
+          ],
+          "medium": "image",
+          "slot": "head",
+          "source": {
+            "kind": "field",
+            "path": "/events/requests-edition/title"
+          },
+          "text": "실제 저장소로 시험"
+        },
+        {
+          "facts": [],
+          "medium": "caption",
+          "needsText": "summary longer than 40 characters",
+          "slot": "body"
+        }
+      ],
+      "weight": {
+        "aggregate": null,
+        "components": {
+          "local": 1.585,
+          "published": 0.0,
+          "turn": 2.0
+        },
+        "missing": [
+          "observed",
+          "primary"
+        ],
+        "override": null,
+        "rank": 1,
+        "tie": false,
+        "value": 3.585
+      }
+    },
+    "cut:event:source-check": {
+      "budget": {
+        "body": 0,
+        "head": 10
+      },
+      "cards": [],
+      "children": [
+        "cut:part:source-check:story",
+        "cut:part:source-check:evidence"
+      ],
+      "deferred": [
+        {
+          "fact": "source:source-commit",
+          "reason": "below",
+          "to": "cut:part:source-check:evidence"
+        }
+      ],
+      "depth": 2,
+      "elements": [],
+      "event": "source-check",
+      "evidenceCard": false,
+      "grade": "small",
+      "id": "cut:event:source-check",
+      "kind": "event",
+      "open": true,
+      "parent": "cut:route:trust",
+      "role": {
+        "basis": "in-leg",
+        "legKinds": [
+          "followup"
+        ],
+        "override": null,
+        "value": "development"
+      },
+      "route": "trust",
+      "texts": [
+        {
+          "facts": [
+            "event:source-check"
+          ],
+          "medium": "image",
+          "slot": "head",
+          "source": {
+            "kind": "field",
+            "path": "/events/source-check/title"
+          },
+          "text": "출처 검사"
+        }
+      ],
+      "weight": {
+        "aggregate": null,
+        "components": {
+          "local": 1.585,
+          "published": 0.0,
+          "turn": 0.0
+        },
+        "missing": [
+          "observed",
+          "primary"
+        ],
+        "override": null,
+        "rank": 3,
+        "tie": false,
+        "value": 1.585
+      }
+    },
+    "cut:event:tolerance": {
+      "budget": {
+        "body": 40,
+        "head": 15
+      },
+      "cards": [],
+      "children": [
+        "cut:part:tolerance:story",
+        "cut:part:tolerance:evidence"
+      ],
+      "deferred": [
+        {
+          "fact": "source:tolerance-commit",
+          "reason": "below",
+          "to": "cut:part:tolerance:evidence"
+        },
+        {
+          "fact": "source:tolerance-code",
+          "reason": "below",
+          "to": "cut:part:tolerance:evidence"
+        }
+      ],
+      "depth": 2,
+      "elements": [],
+      "event": "tolerance",
+      "evidenceCard": false,
+      "grade": "medium",
+      "id": "cut:event:tolerance",
+      "kind": "event",
+      "open": true,
+      "parent": "cut:route:fit",
+      "role": {
+        "basis": "in-leg",
+        "legKinds": [
+          "fixes"
+        ],
+        "override": null,
+        "value": "turn"
+      },
+      "route": "fit",
+      "texts": [
+        {
+          "facts": [
+            "event:tolerance"
+          ],
+          "medium": "image",
+          "slot": "head",
+          "source": {
+            "kind": "field",
+            "path": "/events/tolerance/title"
+          },
+          "text": "1px 허용 오차"
+        },
+        {
+          "facts": [],
+          "medium": "caption",
+          "needsText": "summary longer than 40 characters",
+          "slot": "body"
+        }
+      ],
+      "weight": {
+        "aggregate": null,
+        "components": {
+          "local": 1.585,
+          "published": 0.0,
+          "turn": 2.0
+        },
+        "missing": [
+          "observed",
+          "primary"
+        ],
+        "override": null,
+        "rank": 2,
+        "tie": true,
+        "value": 3.585
+      }
+    },
+    "cut:event:zoom-reader": {
+      "budget": {
+        "body": 40,
+        "head": 15
+      },
+      "cards": [],
+      "children": [
+        "cut:part:zoom-reader:story",
+        "cut:part:zoom-reader:evidence"
+      ],
+      "deferred": [
+        {
+          "fact": "source:zoom-commit",
+          "reason": "below",
+          "to": "cut:part:zoom-reader:evidence"
+        }
+      ],
+      "depth": 2,
+      "elements": [],
+      "event": "zoom-reader",
+      "evidenceCard": false,
+      "grade": "medium",
+      "id": "cut:event:zoom-reader",
+      "kind": "event",
+      "open": true,
+      "parent": "cut:route:read",
+      "role": {
+        "basis": "last",
+        "legKinds": [],
+        "override": null,
+        "value": "ending"
+      },
+      "route": "read",
+      "texts": [
+        {
+          "facts": [
+            "event:zoom-reader"
+          ],
+          "medium": "image",
+          "slot": "head",
+          "source": {
+            "kind": "field",
+            "path": "/events/zoom-reader/title"
+          },
+          "text": "제자리 확대 리더"
+        },
+        {
+          "facts": [],
+          "medium": "caption",
+          "needsText": "summary longer than 40 characters",
+          "slot": "body"
+        }
+      ],
+      "weight": {
+        "aggregate": null,
+        "components": {
+          "local": 1.0,
+          "published": 0.0,
+          "turn": 0.0
+        },
+        "missing": [
+          "observed",
+          "primary"
+        ],
+        "override": null,
+        "rank": 4,
+        "tie": true,
+        "value": 1.0
+      }
+    },
+    "cut:part:first-skill:evidence": {
+      "budget": {
+        "body": 64,
+        "head": 20
+      },
+      "cards": [
+        {
+          "assets": [],
+          "excerpt": "/sources/skill-commit/excerpt",
+          "facts": [
+            "source:skill-commit"
+          ],
+          "id": "card:skill-commit",
+          "locator": "b02d1bab18d5332a4f686799219431af9e8319586d6fa26af861f231fc28f38a",
+          "source": "skill-commit",
+          "url": null
+        },
+        {
+          "assets": [],
+          "excerpt": "/sources/skill-readme/excerpt",
+          "facts": [
+            "source:skill-readme"
+          ],
+          "id": "card:skill-readme",
+          "locator": "b02d1bab18d5332a4f686799219431af9e8319586d6fa26af861f231fc28f38a:README.md#L3-L3",
+          "source": "skill-readme",
+          "url": null
+        }
+      ],
+      "children": [],
+      "deferred": [],
+      "depth": 3,
+      "elements": [],
+      "event": "first-skill",
+      "evidenceCard": true,
+      "grade": "large",
+      "id": "cut:part:first-skill:evidence",
+      "kind": "part",
+      "open": false,
+      "parent": "cut:event:first-skill",
+      "part": "evidence",
+      "role": {
+        "basis": "last",
+        "legKinds": [],
+        "override": null,
+        "value": "ending"
+      },
+      "route": "trust",
+      "texts": [],
+      "weight": {
+        "aggregate": null,
+        "components": {
+          "facts": 1.585
+        },
+        "missing": [],
+        "override": null,
+        "rank": 1,
+        "tie": false,
+        "value": 1.585
+      }
+    },
+    "cut:part:first-skill:story": {
+      "budget": {
+        "body": 40,
+        "head": 15
+      },
+      "cards": [],
+      "children": [],
+      "deferred": [],
+      "depth": 3,
+      "elements": [],
+      "event": "first-skill",
+      "evidenceCard": false,
+      "grade": "medium",
+      "id": "cut:part:first-skill:story",
+      "kind": "part",
+      "open": false,
+      "parent": "cut:event:first-skill",
+      "part": "story",
+      "role": {
+        "basis": "first",
+        "legKinds": [],
+        "override": null,
+        "value": "intro"
+      },
+      "route": "trust",
+      "texts": [
+        {
+          "facts": [],
+          "medium": "caption",
+          "slot": "summary",
+          "source": {
+            "kind": "field",
+            "path": "/events/first-skill/summary"
+          },
+          "text": "저장소와 기록으로 근거 있는 만화 계획을 만드는 스킬을 처음 올렸다."
+        }
+      ],
+      "weight": {
+        "aggregate": null,
+        "components": {
+          "facts": 0.0
+        },
+        "missing": [],
+        "override": null,
+        "rank": 2,
+        "tie": false,
+        "value": 0.0
+      }
+    },
+    "cut:part:imagegen:evidence": {
+      "budget": {
+        "body": 64,
+        "head": 20
+      },
+      "cards": [
+        {
+          "assets": [],
+          "excerpt": "/sources/imagegen-commit/excerpt",
+          "facts": [
+            "source:imagegen-commit"
+          ],
+          "id": "card:imagegen-commit",
+          "locator": "9e5300528b5f9d18605239ea7b47b92acd3539b7a098e40990e93cd459ecad15",
+          "source": "imagegen-commit",
+          "url": null
+        }
+      ],
+      "children": [],
+      "deferred": [],
+      "depth": 3,
+      "elements": [],
+      "event": "imagegen",
+      "evidenceCard": true,
+      "grade": "large",
+      "id": "cut:part:imagegen:evidence",
+      "kind": "part",
+      "open": false,
+      "parent": "cut:event:imagegen",
+      "part": "evidence",
+      "role": {
+        "basis": "last",
+        "legKinds": [],
+        "override": null,
+        "value": "ending"
+      },
+      "route": "fit",
+      "texts": [],
+      "weight": {
+        "aggregate": null,
+        "components": {
+          "facts": 1.0
+        },
+        "missing": [],
+        "override": null,
+        "rank": 1,
+        "tie": false,
+        "value": 1.0
+      }
+    },
+    "cut:part:imagegen:story": {
+      "budget": {
+        "body": 40,
+        "head": 15
+      },
+      "cards": [],
+      "children": [],
+      "deferred": [],
+      "depth": 3,
+      "elements": [],
+      "event": "imagegen",
+      "evidenceCard": false,
+      "grade": "medium",
+      "id": "cut:part:imagegen:story",
+      "kind": "part",
+      "open": false,
+      "parent": "cut:event:imagegen",
+      "part": "story",
+      "role": {
+        "basis": "first",
+        "legKinds": [],
+        "override": null,
+        "value": "intro"
+      },
+      "route": "fit",
+      "texts": [
+        {
+          "facts": [],
+          "medium": "caption",
+          "slot": "title",
+          "source": {
+            "kind": "field",
+            "path": "/events/imagegen/title"
+          },
+          "text": "ImageGen이 그린다"
+        },
+        {
+          "facts": [],
+          "medium": "caption",
+          "slot": "summary",
+          "source": {
+            "kind": "field",
+            "path": "/events/imagegen/summary"
+          },
+          "text": "칸에 들어갈 그림을 Codex의 ImageGen이 그리게 했다."
+        }
+      ],
+      "weight": {
+        "aggregate": null,
+        "components": {
+          "facts": 0.0
+        },
+        "missing": [],
+        "override": null,
+        "rank": 2,
+        "tie": false,
+        "value": 0.0
+      }
+    },
+    "cut:part:lettering:evidence": {
+      "budget": {
+        "body": 64,
+        "head": 20
+      },
+      "cards": [
+        {
+          "assets": [],
+          "excerpt": "/sources/lettering-commit/excerpt",
+          "facts": [
+            "source:lettering-commit"
+          ],
+          "id": "card:lettering-commit",
+          "locator": "6e5c5e0ca6d78bab8cfc5c458113e41de75cebf7b0cc9542c61e091fc960d70f",
+          "source": "lettering-commit",
+          "url": null
+        },
+        {
+          "assets": [],
+          "excerpt": "/sources/lettering-limit/excerpt",
+          "facts": [
+            "source:lettering-limit"
+          ],
+          "id": "card:lettering-limit",
+          "locator": "6e5c5e0ca6d78bab8cfc5c458113e41de75cebf7b0cc9542c61e091fc960d70f:.agents/skills/manga/scripts/lettering.py#L14-L14",
+          "source": "lettering-limit",
+          "url": null
+        }
+      ],
+      "children": [],
+      "deferred": [],
+      "depth": 3,
+      "elements": [],
+      "event": "lettering",
+      "evidenceCard": true,
+      "grade": "large",
+      "id": "cut:part:lettering:evidence",
+      "kind": "part",
+      "open": false,
+      "parent": "cut:event:lettering",
+      "part": "evidence",
+      "role": {
+        "basis": "last",
+        "legKinds": [],
+        "override": null,
+        "value": "ending"
+      },
+      "route": "read",
+      "texts": [],
+      "weight": {
+        "aggregate": null,
+        "components": {
+          "facts": 1.585
+        },
+        "missing": [],
+        "override": null,
+        "rank": 1,
+        "tie": false,
+        "value": 1.585
+      }
+    },
+    "cut:part:lettering:story": {
+      "budget": {
+        "body": 40,
+        "head": 15
+      },
+      "cards": [],
+      "children": [],
+      "deferred": [],
+      "depth": 3,
+      "elements": [],
+      "event": "lettering",
+      "evidenceCard": false,
+      "grade": "medium",
+      "id": "cut:part:lettering:story",
+      "kind": "part",
+      "open": false,
+      "parent": "cut:event:lettering",
+      "part": "story",
+      "role": {
+        "basis": "first",
+        "legKinds": [],
+        "override": null,
+        "value": "intro"
+      },
+      "route": "read",
+      "texts": [
+        {
+          "facts": [],
+          "medium": "caption",
+          "slot": "summary",
+          "source": {
+            "kind": "field",
+            "path": "/events/lettering/summary"
+          },
+          "text": "글자를 칸에 맞춰 줄이지 않게 하고, 1280×800 화면에서 본문이 12px보다 작으면 실패하는 검사를 넣었다."
+        }
+      ],
+      "weight": {
+        "aggregate": null,
+        "components": {
+          "facts": 0.0
+        },
+        "missing": [],
+        "override": null,
+        "rank": 2,
+        "tie": false,
+        "value": 0.0
+      }
+    },
+    "cut:part:line-fix:evidence": {
+      "budget": {
+        "body": 64,
+        "head": 20
+      },
+      "cards": [
+        {
+          "assets": [],
+          "excerpt": "/sources/line-commit/excerpt",
+          "facts": [
+            "source:line-commit"
+          ],
+          "id": "card:line-commit",
+          "locator": "2f37940926b9e19e88a0f57161fb87264261a21a5f3d96ce08eba5002b01d6d9",
+          "source": "line-commit",
+          "url": null
+        },
+        {
+          "assets": [],
+          "excerpt": "/sources/line-locator/excerpt",
+          "facts": [
+            "source:line-locator"
+          ],
+          "id": "card:line-locator",
+          "locator": "2f37940926b9e19e88a0f57161fb87264261a21a5f3d96ce08eba5002b01d6d9:examples/requests/metro-draft.json#L290-L290",
+          "source": "line-locator",
+          "url": null
+        }
+      ],
+      "children": [],
+      "deferred": [],
+      "depth": 3,
+      "elements": [],
+      "event": "line-fix",
+      "evidenceCard": true,
+      "grade": "large",
+      "id": "cut:part:line-fix:evidence",
+      "kind": "part",
+      "open": false,
+      "parent": "cut:event:line-fix",
+      "part": "evidence",
+      "role": {
+        "basis": "last",
+        "legKinds": [],
+        "override": null,
+        "value": "ending"
+      },
+      "route": "trust",
+      "texts": [],
+      "weight": {
+        "aggregate": null,
+        "components": {
+          "facts": 1.585
+        },
+        "missing": [],
+        "override": null,
+        "rank": 1,
+        "tie": false,
+        "value": 1.585
+      }
+    },
+    "cut:part:line-fix:story": {
+      "budget": {
+        "body": 40,
+        "head": 15
+      },
+      "cards": [],
+      "children": [],
+      "deferred": [],
+      "depth": 3,
+      "elements": [],
+      "event": "line-fix",
+      "evidenceCard": false,
+      "grade": "medium",
+      "id": "cut:part:line-fix:story",
+      "kind": "part",
+      "open": false,
+      "parent": "cut:event:line-fix",
+      "part": "story",
+      "role": {
+        "basis": "first",
+        "legKinds": [],
+        "override": null,
+        "value": "intro"
+      },
+      "route": "trust",
+      "texts": [
+        {
+          "facts": [],
+          "medium": "caption",
+          "slot": "summary",
+          "source": {
+            "kind": "field",
+            "path": "/events/line-fix/summary"
+          },
+          "text": "리다이렉트 출처가 가리키던 214번 줄을 실제 코드가 있는 215번 줄로 고쳤다."
+        }
+      ],
+      "weight": {
+        "aggregate": null,
+        "components": {
+          "facts": 0.0
+        },
+        "missing": [],
+        "override": null,
+        "rank": 2,
+        "tie": false,
+        "value": 0.0
+      }
+    },
+    "cut:part:partial-edge:evidence": {
+      "budget": {
+        "body": 64,
+        "head": 20
+      },
+      "cards": [
+        {
+          "assets": [],
+          "excerpt": "/sources/partial-commit/excerpt",
+          "facts": [
+            "source:partial-commit"
+          ],
+          "id": "card:partial-commit",
+          "locator": "1361b6ca524b480e2c19d04a6266b53f09b9c3c07890e303de59f15a54517e7e",
+          "source": "partial-commit",
+          "url": null
+        }
+      ],
+      "children": [],
+      "deferred": [],
+      "depth": 3,
+      "elements": [],
+      "event": "partial-edge",
+      "evidenceCard": true,
+      "grade": "large",
+      "id": "cut:part:partial-edge:evidence",
+      "kind": "part",
+      "open": false,
+      "parent": "cut:event:partial-edge",
+      "part": "evidence",
+      "role": {
+        "basis": "last",
+        "legKinds": [],
+        "override": null,
+        "value": "ending"
+      },
+      "route": "fit",
+      "texts": [],
+      "weight": {
+        "aggregate": null,
+        "components": {
+          "facts": 1.0
+        },
+        "missing": [],
+        "override": null,
+        "rank": 1,
+        "tie": false,
+        "value": 1.0
+      }
+    },
+    "cut:part:partial-edge:story": {
+      "budget": {
+        "body": 40,
+        "head": 15
+      },
+      "cards": [],
+      "children": [],
+      "deferred": [],
+      "depth": 3,
+      "elements": [],
+      "event": "partial-edge",
+      "evidenceCard": false,
+      "grade": "medium",
+      "id": "cut:part:partial-edge:story",
+      "kind": "part",
+      "open": false,
+      "parent": "cut:event:partial-edge",
+      "part": "story",
+      "role": {
+        "basis": "first",
+        "legKinds": [],
+        "override": null,
+        "value": "intro"
+      },
+      "route": "fit",
+      "texts": [
+        {
+          "facts": [],
+          "medium": "caption",
+          "slot": "summary",
+          "source": {
+            "kind": "field",
+            "path": "/events/partial-edge/summary"
+          },
+          "text": "변 위치의 중앙값은 맞아도, 그 변을 가로지르는 줄의 2% 넘게에서 안내선이 2px 넘게 벗어나면 다시 거부하게 했다."
+        }
+      ],
+      "weight": {
+        "aggregate": null,
+        "components": {
+          "facts": 0.0
+        },
+        "missing": [],
+        "override": null,
+        "rank": 2,
+        "tie": false,
+        "value": 0.0
+      }
+    },
+    "cut:part:requests-edition:evidence": {
+      "budget": {
+        "body": 64,
+        "head": 20
+      },
+      "cards": [
+        {
+          "assets": [],
+          "excerpt": "/sources/requests-commit/excerpt",
+          "facts": [
+            "source:requests-commit"
+          ],
+          "id": "card:requests-commit",
+          "locator": "9c21169e7f896fd8d1fa19621034c1e8fd593d635871e5a11073a6eacdf4a835",
+          "source": "requests-commit",
+          "url": null
+        }
+      ],
+      "children": [],
+      "deferred": [],
+      "depth": 3,
+      "elements": [],
+      "event": "requests-edition",
+      "evidenceCard": true,
+      "grade": "large",
+      "id": "cut:part:requests-edition:evidence",
+      "kind": "part",
+      "open": false,
+      "parent": "cut:event:requests-edition",
+      "part": "evidence",
+      "role": {
+        "basis": "last",
+        "legKinds": [],
+        "override": null,
+        "value": "ending"
+      },
+      "route": "trust",
+      "texts": [],
+      "weight": {
+        "aggregate": null,
+        "components": {
+          "facts": 1.0
+        },
+        "missing": [],
+        "override": null,
+        "rank": 1,
+        "tie": false,
+        "value": 1.0
+      }
+    },
+    "cut:part:requests-edition:story": {
+      "budget": {
+        "body": 40,
+        "head": 15
+      },
+      "cards": [],
+      "children": [],
+      "deferred": [],
+      "depth": 3,
+      "elements": [],
+      "event": "requests-edition",
+      "evidenceCard": false,
+      "grade": "medium",
+      "id": "cut:part:requests-edition:story",
+      "kind": "part",
+      "open": false,
+      "parent": "cut:event:requests-edition",
+      "part": "story",
+      "role": {
+        "basis": "first",
+        "legKinds": [],
+        "override": null,
+        "value": "intro"
+      },
+      "route": "trust",
+      "texts": [
+        {
+          "facts": [],
+          "medium": "caption",
+          "slot": "summary",
+          "source": {
+            "kind": "field",
+            "path": "/events/requests-edition/summary"
+          },
+          "text": "psf/requests의 실제 Git 기록으로 프록시 헤더 이야기를 만들었다."
+        }
+      ],
+      "weight": {
+        "aggregate": null,
+        "components": {
+          "facts": 0.0
+        },
+        "missing": [],
+        "override": null,
+        "rank": 2,
+        "tie": false,
+        "value": 0.0
+      }
+    },
+    "cut:part:source-check:evidence": {
+      "budget": {
+        "body": 64,
+        "head": 20
+      },
+      "cards": [
+        {
+          "assets": [],
+          "excerpt": "/sources/source-commit/excerpt",
+          "facts": [
+            "source:source-commit"
+          ],
+          "id": "card:source-commit",
+          "locator": "1077280bab7fdfd8fe37e3f02ed1776651277f5b6953352a682c1c5ea966023b",
+          "source": "source-commit",
+          "url": null
+        }
+      ],
+      "children": [],
+      "deferred": [],
+      "depth": 3,
+      "elements": [],
+      "event": "source-check",
+      "evidenceCard": true,
+      "grade": "large",
+      "id": "cut:part:source-check:evidence",
+      "kind": "part",
+      "open": false,
+      "parent": "cut:event:source-check",
+      "part": "evidence",
+      "role": {
+        "basis": "last",
+        "legKinds": [],
+        "override": null,
+        "value": "ending"
+      },
+      "route": "trust",
+      "texts": [],
+      "weight": {
+        "aggregate": null,
+        "components": {
+          "facts": 1.0
+        },
+        "missing": [],
+        "override": null,
+        "rank": 1,
+        "tie": false,
+        "value": 1.0
+      }
+    },
+    "cut:part:source-check:story": {
+      "budget": {
+        "body": 40,
+        "head": 15
+      },
+      "cards": [],
+      "children": [],
+      "deferred": [],
+      "depth": 3,
+      "elements": [],
+      "event": "source-check",
+      "evidenceCard": false,
+      "grade": "medium",
+      "id": "cut:part:source-check:story",
+      "kind": "part",
+      "open": false,
+      "parent": "cut:event:source-check",
+      "part": "story",
+      "role": {
+        "basis": "first",
+        "legKinds": [],
+        "override": null,
+        "value": "intro"
+      },
+      "route": "trust",
+      "texts": [
+        {
+          "facts": [],
+          "medium": "caption",
+          "slot": "summary",
+          "source": {
+            "kind": "field",
+            "path": "/events/source-check/summary"
+          },
+          "text": "커밋을 가리키는 출처마다 그 커밋과 파일, 줄 범위가 실제로 있는지 확인하고 문제를 한 번에 알리게 했다."
+        }
+      ],
+      "weight": {
+        "aggregate": null,
+        "components": {
+          "facts": 0.0
+        },
+        "missing": [],
+        "override": null,
+        "rank": 2,
+        "tie": false,
+        "value": 0.0
+      }
+    },
+    "cut:part:tolerance:evidence": {
+      "budget": {
+        "body": 64,
+        "head": 20
+      },
+      "cards": [
+        {
+          "assets": [],
+          "excerpt": "/sources/tolerance-commit/excerpt",
+          "facts": [
+            "source:tolerance-commit"
+          ],
+          "id": "card:tolerance-commit",
+          "locator": "dfd74c37f415feafc5aaecf30bebc5b3927749141f2d6c43f0116fbcc8642bec",
+          "source": "tolerance-commit",
+          "url": null
+        },
+        {
+          "assets": [],
+          "excerpt": "/sources/tolerance-code/excerpt",
+          "facts": [
+            "source:tolerance-code"
+          ],
+          "id": "card:tolerance-code",
+          "locator": "dfd74c37f415feafc5aaecf30bebc5b3927749141f2d6c43f0116fbcc8642bec:.agents/skills/manga/scripts/cut_art.py#L22-L22",
+          "source": "tolerance-code",
+          "url": null
+        }
+      ],
+      "children": [],
+      "deferred": [],
+      "depth": 3,
+      "elements": [],
+      "event": "tolerance",
+      "evidenceCard": true,
+      "grade": "large",
+      "id": "cut:part:tolerance:evidence",
+      "kind": "part",
+      "open": false,
+      "parent": "cut:event:tolerance",
+      "part": "evidence",
+      "role": {
+        "basis": "last",
+        "legKinds": [],
+        "override": null,
+        "value": "ending"
+      },
+      "route": "fit",
+      "texts": [],
+      "weight": {
+        "aggregate": null,
+        "components": {
+          "facts": 1.585
+        },
+        "missing": [],
+        "override": null,
+        "rank": 1,
+        "tie": false,
+        "value": 1.585
+      }
+    },
+    "cut:part:tolerance:story": {
+      "budget": {
+        "body": 40,
+        "head": 15
+      },
+      "cards": [],
+      "children": [],
+      "deferred": [],
+      "depth": 3,
+      "elements": [],
+      "event": "tolerance",
+      "evidenceCard": false,
+      "grade": "medium",
+      "id": "cut:part:tolerance:story",
+      "kind": "part",
+      "open": false,
+      "parent": "cut:event:tolerance",
+      "part": "story",
+      "role": {
+        "basis": "first",
+        "legKinds": [],
+        "override": null,
+        "value": "intro"
+      },
+      "route": "fit",
+      "texts": [
+        {
+          "facts": [],
+          "medium": "caption",
+          "slot": "summary",
+          "source": {
+            "kind": "field",
+            "path": "/events/tolerance/summary"
+          },
+          "text": "실제 ImageGen 그림 4장이 모두 떨어지자, 안내선 위치가 1px 안이고 색이 #FF0000에서 채널당 96 안이면 받도록 바꿨다. 4장 모두 통과했다."
+        }
+      ],
+      "weight": {
+        "aggregate": null,
+        "components": {
+          "facts": 0.0
+        },
+        "missing": [],
+        "override": null,
+        "rank": 2,
+        "tie": false,
+        "value": 0.0
+      }
+    },
+    "cut:part:zoom-reader:evidence": {
+      "budget": {
+        "body": 64,
+        "head": 20
+      },
+      "cards": [
+        {
+          "assets": [],
+          "excerpt": "/sources/zoom-commit/excerpt",
+          "facts": [
+            "source:zoom-commit"
+          ],
+          "id": "card:zoom-commit",
+          "locator": "1bb88adb1309eab133b2e530fce7473f02b7ca94ee8a86b4da7d10a728828dba",
+          "source": "zoom-commit",
+          "url": null
+        }
+      ],
+      "children": [],
+      "deferred": [],
+      "depth": 3,
+      "elements": [],
+      "event": "zoom-reader",
+      "evidenceCard": true,
+      "grade": "large",
+      "id": "cut:part:zoom-reader:evidence",
+      "kind": "part",
+      "open": false,
+      "parent": "cut:event:zoom-reader",
+      "part": "evidence",
+      "role": {
+        "basis": "last",
+        "legKinds": [],
+        "override": null,
+        "value": "ending"
+      },
+      "route": "read",
+      "texts": [],
+      "weight": {
+        "aggregate": null,
+        "components": {
+          "facts": 1.0
+        },
+        "missing": [],
+        "override": null,
+        "rank": 1,
+        "tie": false,
+        "value": 1.0
+      }
+    },
+    "cut:part:zoom-reader:story": {
+      "budget": {
+        "body": 40,
+        "head": 15
+      },
+      "cards": [],
+      "children": [],
+      "deferred": [],
+      "depth": 3,
+      "elements": [],
+      "event": "zoom-reader",
+      "evidenceCard": false,
+      "grade": "medium",
+      "id": "cut:part:zoom-reader:story",
+      "kind": "part",
+      "open": false,
+      "parent": "cut:event:zoom-reader",
+      "part": "story",
+      "role": {
+        "basis": "first",
+        "legKinds": [],
+        "override": null,
+        "value": "intro"
+      },
+      "route": "read",
+      "texts": [
+        {
+          "facts": [],
+          "medium": "caption",
+          "slot": "summary",
+          "source": {
+            "kind": "field",
+            "path": "/events/zoom-reader/summary"
+          },
+          "text": "칸을 열면 그 칸이 화면을 채우도록 확대되고, 주변 칸은 흐리게 남는다. 다섯 가지 화면 크기에서 실제 클릭으로 검사한다."
+        }
+      ],
+      "weight": {
+        "aggregate": null,
+        "components": {
+          "facts": 0.0
+        },
+        "missing": [],
+        "override": null,
+        "rank": 2,
+        "tie": false,
+        "value": 0.0
+      }
+    },
+    "cut:root": {
+      "budget": {
+        "body": 64,
+        "head": 20
+      },
+      "cards": [],
+      "children": [
+        "cut:route:fit",
+        "cut:route:trust",
+        "cut:route:read"
+      ],
+      "deferred": [],
+      "depth": 0,
+      "elements": [],
+      "evidenceCard": false,
+      "grade": "large",
+      "id": "cut:root",
+      "kind": "root",
+      "open": true,
+      "parent": null,
+      "role": {
+        "basis": "only",
+        "legKinds": [],
+        "override": null,
+        "value": "intro"
+      },
+      "texts": [
+        {
+          "facts": [],
+          "medium": "image",
+          "needsText": "root title",
+          "slot": "head"
+        },
+        {
+          "facts": [],
+          "medium": "caption",
+          "needsText": "root sentence",
+          "slot": "body"
+        }
+      ],
+      "weight": {
+        "aggregate": "mean",
+        "components": {
+          "cut:route:fit": 2.2925,
+          "cut:route:read": 1.2925,
+          "cut:route:trust": 2.2925
+        },
+        "missing": [],
+        "override": null,
+        "rank": 1,
+        "tie": false,
+        "value": 1.9592
+      }
+    },
+    "cut:route:fit": {
+      "budget": {
+        "body": 40,
+        "head": 15
+      },
+      "cards": [],
+      "children": [
+        "cut:event:imagegen",
+        "cut:event:exact-check",
+        "cut:event:tolerance",
+        "cut:event:partial-edge"
+      ],
+      "deferred": [],
+      "depth": 1,
+      "elements": [
+        {
+          "facts": [
+            "leg:imagegen>followup>exact-check"
+          ],
+          "id": "leg:imagegen>followup>exact-check",
+          "kind": "leg",
+          "legKind": "followup"
+        },
+        {
+          "facts": [
+            "leg:exact-check>fixes>tolerance"
+          ],
+          "id": "leg:exact-check>fixes>tolerance",
+          "kind": "leg",
+          "legKind": "fixes"
+        },
+        {
+          "facts": [
+            "leg:tolerance>followup>partial-edge"
+          ],
+          "id": "leg:tolerance>followup>partial-edge",
+          "kind": "leg",
+          "legKind": "followup"
+        }
+      ],
+      "evidenceCard": false,
+      "grade": "medium",
+      "id": "cut:route:fit",
+      "kind": "route",
+      "open": true,
+      "parent": "cut:root",
+      "role": {
+        "basis": "first",
+        "legKinds": [],
+        "override": null,
+        "value": "intro"
+      },
+      "route": "fit",
+      "span": {
+        "end": "2026-12-07T03:12:36+09:00",
+        "start": "2026-12-07T00:02:35+09:00"
+      },
+      "texts": [
+        {
+          "facts": [],
+          "medium": "image",
+          "slot": "head",
+          "source": {
+            "kind": "field",
+            "path": "/routes/0/title"
+          },
+          "text": "그림이 칸에 맞게"
+        },
+        {
+          "facts": [],
+          "medium": "caption",
+          "slot": "body",
+          "source": {
+            "kind": "field",
+            "path": "/routes/0/question"
+          },
+          "text": "AI가 그린 그림은 어떻게 만화 칸에 딱 맞게 들어가게 됐을까?"
+        }
+      ],
+      "weight": {
+        "aggregate": "mean",
+        "components": {
+          "cut:event:exact-check": 3.585,
+          "cut:event:imagegen": 1.0,
+          "cut:event:partial-edge": 1.0,
+          "cut:event:tolerance": 3.585
+        },
+        "missing": [],
+        "override": null,
+        "rank": 1,
+        "tie": true,
+        "value": 2.2925
+      }
+    },
+    "cut:route:read": {
+      "budget": {
+        "body": 40,
+        "head": 15
+      },
+      "cards": [],
+      "children": [
+        "cut:event:panel-expansion",
+        "cut:event:lettering",
+        "cut:event:cover-titles",
+        "cut:event:zoom-reader"
+      ],
+      "deferred": [],
+      "depth": 1,
+      "elements": [
+        {
+          "facts": [
+            "leg:panel-expansion>followup>lettering"
+          ],
+          "id": "leg:panel-expansion>followup>lettering",
+          "kind": "leg",
+          "legKind": "followup"
+        },
+        {
+          "facts": [
+            "leg:lettering>followup>cover-titles"
+          ],
+          "id": "leg:lettering>followup>cover-titles",
+          "kind": "leg",
+          "legKind": "followup"
+        },
+        {
+          "facts": [
+            "leg:cover-titles>followup>zoom-reader"
+          ],
+          "id": "leg:cover-titles>followup>zoom-reader",
+          "kind": "leg",
+          "legKind": "followup"
+        }
+      ],
+      "evidenceCard": false,
+      "grade": "medium",
+      "id": "cut:route:read",
+      "kind": "route",
+      "open": true,
+      "parent": "cut:root",
+      "role": {
+        "basis": "last",
+        "legKinds": [],
+        "override": null,
+        "value": "ending"
+      },
+      "route": "read",
+      "span": {
+        "end": "2026-12-08T23:24:07+09:00",
+        "start": "2026-12-07T00:46:58+09:00"
+      },
+      "texts": [
+        {
+          "facts": [],
+          "medium": "image",
+          "slot": "head",
+          "source": {
+            "kind": "field",
+            "path": "/routes/2/title"
+          },
+          "text": "누구나 읽을 수 있게"
+        },
+        {
+          "facts": [],
+          "medium": "caption",
+          "slot": "body",
+          "source": {
+            "kind": "field",
+            "path": "/routes/2/question"
+          },
+          "text": "작은 글자와 제목 없는 표지는 어떻게 사라졌을까?"
+        }
+      ],
+      "weight": {
+        "aggregate": "mean",
+        "components": {
+          "cut:event:cover-titles": 1.585,
+          "cut:event:lettering": 1.585,
+          "cut:event:panel-expansion": 1.0,
+          "cut:event:zoom-reader": 1.0
+        },
+        "missing": [],
+        "override": null,
+        "rank": 3,
+        "tie": false,
+        "value": 1.2925
+      }
+    },
+    "cut:route:trust": {
+      "budget": {
+        "body": 40,
+        "head": 15
+      },
+      "cards": [],
+      "children": [
+        "cut:event:first-skill",
+        "cut:event:source-check",
+        "cut:event:requests-edition",
+        "cut:event:line-fix"
+      ],
+      "deferred": [],
+      "depth": 1,
+      "elements": [
+        {
+          "facts": [
+            "leg:first-skill>followup>source-check"
+          ],
+          "id": "leg:first-skill>followup>source-check",
+          "kind": "leg",
+          "legKind": "followup"
+        },
+        {
+          "facts": [
+            "leg:source-check>followup>requests-edition"
+          ],
+          "id": "leg:source-check>followup>requests-edition",
+          "kind": "leg",
+          "legKind": "followup"
+        },
+        {
+          "facts": [
+            "leg:requests-edition>fixes>line-fix"
+          ],
+          "id": "leg:requests-edition>fixes>line-fix",
+          "kind": "leg",
+          "legKind": "fixes"
+        }
+      ],
+      "evidenceCard": false,
+      "grade": "medium",
+      "id": "cut:route:trust",
+      "kind": "route",
+      "open": true,
+      "parent": "cut:root",
+      "role": {
+        "basis": "contains-turn",
+        "legKinds": [
+          "fixes"
+        ],
+        "override": null,
+        "value": "turn"
+      },
+      "route": "trust",
+      "span": {
+        "end": "2026-12-07T21:44:46+09:00",
+        "start": "2026-12-06T23:59:34+09:00"
+      },
+      "texts": [
+        {
+          "facts": [],
+          "medium": "image",
+          "slot": "head",
+          "source": {
+            "kind": "field",
+            "path": "/routes/1/title"
+          },
+          "text": "근거를 믿을 수 있게"
+        },
+        {
+          "facts": [],
+          "medium": "caption",
+          "slot": "body",
+          "source": {
+            "kind": "field",
+            "path": "/routes/1/question"
+          },
+          "text": "만화 속 이야기가 지어낸 것이 아니라는 걸 어떻게 확인할까?"
+        }
+      ],
+      "weight": {
+        "aggregate": "mean",
+        "components": {
+          "cut:event:first-skill": 1.0,
+          "cut:event:line-fix": 3.0,
+          "cut:event:requests-edition": 3.585,
+          "cut:event:source-check": 1.585
+        },
+        "missing": [],
+        "override": null,
+        "rank": 2,
+        "tie": true,
+        "value": 2.2925
+      }
+    }
+  },
+  "positions": {
+    "event:cover-titles": {
+      "node": "cut:event:cover-titles",
+      "slot": "head"
+    },
+    "event:exact-check": {
+      "node": "cut:event:exact-check",
+      "slot": "head"
+    },
+    "event:first-skill": {
+      "node": "cut:event:first-skill",
+      "slot": "head"
+    },
+    "event:imagegen": {
+      "node": "cut:event:imagegen",
+      "slot": "head"
+    },
+    "event:lettering": {
+      "node": "cut:event:lettering",
+      "slot": "head"
+    },
+    "event:line-fix": {
+      "node": "cut:event:line-fix",
+      "slot": "head"
+    },
+    "event:panel-expansion": {
+      "node": "cut:event:panel-expansion",
+      "slot": "head"
+    },
+    "event:partial-edge": {
+      "node": "cut:event:partial-edge",
+      "slot": "head"
+    },
+    "event:requests-edition": {
+      "node": "cut:event:requests-edition",
+      "slot": "head"
+    },
+    "event:source-check": {
+      "node": "cut:event:source-check",
+      "slot": "head"
+    },
+    "event:tolerance": {
+      "node": "cut:event:tolerance",
+      "slot": "head"
+    },
+    "event:zoom-reader": {
+      "node": "cut:event:zoom-reader",
+      "slot": "head"
+    },
+    "leg:cover-titles>followup>zoom-reader": {
+      "node": "cut:route:read",
+      "slot": "leg:cover-titles>followup>zoom-reader"
+    },
+    "leg:exact-check>fixes>tolerance": {
+      "node": "cut:route:fit",
+      "slot": "leg:exact-check>fixes>tolerance"
+    },
+    "leg:first-skill>followup>source-check": {
+      "node": "cut:route:trust",
+      "slot": "leg:first-skill>followup>source-check"
+    },
+    "leg:imagegen>followup>exact-check": {
+      "node": "cut:route:fit",
+      "slot": "leg:imagegen>followup>exact-check"
+    },
+    "leg:lettering>followup>cover-titles": {
+      "node": "cut:route:read",
+      "slot": "leg:lettering>followup>cover-titles"
+    },
+    "leg:panel-expansion>followup>lettering": {
+      "node": "cut:route:read",
+      "slot": "leg:panel-expansion>followup>lettering"
+    },
+    "leg:requests-edition>fixes>line-fix": {
+      "node": "cut:route:trust",
+      "slot": "leg:requests-edition>fixes>line-fix"
+    },
+    "leg:source-check>followup>requests-edition": {
+      "node": "cut:route:trust",
+      "slot": "leg:source-check>followup>requests-edition"
+    },
+    "leg:tolerance>followup>partial-edge": {
+      "node": "cut:route:fit",
+      "slot": "leg:tolerance>followup>partial-edge"
+    },
+    "source:cover-commit": {
+      "node": "cut:event:cover-titles",
+      "slot": "card:cover-commit"
+    },
+    "source:exact-code": {
+      "node": "cut:event:exact-check",
+      "slot": "card:exact-code"
+    },
+    "source:exact-commit": {
+      "node": "cut:event:exact-check",
+      "slot": "card:exact-commit"
+    },
+    "source:expansion-commit": {
+      "node": "cut:event:panel-expansion",
+      "slot": "card:expansion-commit"
+    },
+    "source:imagegen-commit": {
+      "node": "cut:part:imagegen:evidence",
+      "slot": "card:imagegen-commit"
+    },
+    "source:lettering-commit": {
+      "node": "cut:part:lettering:evidence",
+      "slot": "card:lettering-commit"
+    },
+    "source:lettering-limit": {
+      "node": "cut:part:lettering:evidence",
+      "slot": "card:lettering-limit"
+    },
+    "source:line-commit": {
+      "node": "cut:part:line-fix:evidence",
+      "slot": "card:line-commit"
+    },
+    "source:line-locator": {
+      "node": "cut:part:line-fix:evidence",
+      "slot": "card:line-locator"
+    },
+    "source:partial-commit": {
+      "node": "cut:part:partial-edge:evidence",
+      "slot": "card:partial-commit"
+    },
+    "source:requests-commit": {
+      "node": "cut:part:requests-edition:evidence",
+      "slot": "card:requests-commit"
+    },
+    "source:skill-commit": {
+      "node": "cut:part:first-skill:evidence",
+      "slot": "card:skill-commit"
+    },
+    "source:skill-readme": {
+      "node": "cut:part:first-skill:evidence",
+      "slot": "card:skill-readme"
+    },
+    "source:source-commit": {
+      "node": "cut:part:source-check:evidence",
+      "slot": "card:source-commit"
+    },
+    "source:tolerance-code": {
+      "node": "cut:part:tolerance:evidence",
+      "slot": "card:tolerance-code"
+    },
+    "source:tolerance-commit": {
+      "node": "cut:part:tolerance:evidence",
+      "slot": "card:tolerance-commit"
+    },
+    "source:zoom-commit": {
+      "node": "cut:part:zoom-reader:evidence",
+      "slot": "card:zoom-commit"
+    }
+  },
+  "report": {
+    "brokenGroups": [],
+    "collapsedAtCap": [],
+    "counts": {
+      "byKind": {
+        "event": 12,
+        "part": 18,
+        "root": 1,
+        "route": 3
+      },
+      "cards": 17,
+      "facts": {
+        "claim": 0,
+        "event": 12,
+        "leg": 9,
+        "source": 17,
+        "transfer": 0,
+        "unknown": 0
+      },
+      "links": 0,
+      "nodes": 34
+    },
+    "depth": {
+      "eventsByDepth": {
+        "2": 12
+      },
+      "leavesByDepth": {
+        "2": 3,
+        "3": 18
+      },
+      "max": 3,
+      "nodesByDepth": {
+        "0": 1,
+        "1": 3,
+        "2": 12,
+        "3": 18
+      },
+      "overDepth": [],
+      "routes": {
+        "fit": {
+          "deepestLeaf": 3,
+          "depth": 1,
+          "groupLevels": 0,
+          "stops": 4
+        },
+        "read": {
+          "deepestLeaf": 3,
+          "depth": 1,
+          "groupLevels": 0,
+          "stops": 4
+        },
+        "trust": {
+          "deepestLeaf": 3,
+          "depth": 1,
+          "groupLevels": 0,
+          "stops": 4
+        }
+      }
+    },
+    "editorialRejected": [],
+    "missing": {
+      "asset": 17,
+      "claims": 12,
+      "manuscript.byEvent": 12
+    },
+    "needsJudgment": [
+      {
+        "node": "cut:root",
+        "what": "first split computed without editorial chapters"
+      }
+    ],
+    "needsRole": [],
+    "needsText": [
+      {
+        "node": "cut:event:lettering",
+        "slot": "body"
+      },
+      {
+        "node": "cut:event:line-fix",
+        "slot": "body"
+      },
+      {
+        "node": "cut:event:requests-edition",
+        "slot": "body"
+      },
+      {
+        "node": "cut:event:tolerance",
+        "slot": "body"
+      },
+      {
+        "node": "cut:event:zoom-reader",
+        "slot": "body"
+      },
+      {
+        "node": "cut:root",
+        "slot": "head"
+      },
+      {
+        "node": "cut:root",
+        "slot": "body"
+      }
+    ],
+    "overBudget": [
+      {
+        "node": "cut:part:lettering:story",
+        "slot": "summary"
+      },
+      {
+        "node": "cut:part:line-fix:story",
+        "slot": "summary"
+      },
+      {
+        "node": "cut:part:partial-edge:story",
+        "slot": "summary"
+      },
+      {
+        "node": "cut:part:requests-edition:story",
+        "slot": "summary"
+      },
+      {
+        "node": "cut:part:source-check:story",
+        "slot": "summary"
+      },
+      {
+        "node": "cut:part:tolerance:story",
+        "slot": "summary"
+      },
+      {
+        "node": "cut:part:zoom-reader:story",
+        "slot": "summary"
+      }
+    ],
+    "ties": [
+      "cut:root",
+      "cut:route:fit",
+      "cut:route:read"
+    ],
+    "unmappedKinds": {},
+    "unplaced": []
+  },
+  "root": "cut:root",
+  "schema": "manga/metro-placement-plan/v1",
+  "settings": {
+    "budgets": {
+      "large": {
+        "body": 64,
+        "head": 20
+      },
+      "medium": {
+        "body": 40,
+        "head": 15
+      },
+      "small": {
+        "body": 0,
+        "head": 10
+      }
+    },
+    "grade": {
+      "largeLead": 1.0,
+      "smallGap": 2.0
+    },
+    "legKinds": {
+      "addressed_by": {
+        "link": "surface",
+        "role": "turn"
+      },
+      "alternative": {
+        "link": "surface",
+        "role": "aside"
+      },
+      "audits": {
+        "link": "surface",
+        "role": "development"
+      },
+      "chronology": {
+        "link": "sequence",
+        "role": "development"
+      },
+      "cross_reference": {
+        "link": "sequence",
+        "role": "aside"
+      },
+      "fixes": {
+        "link": "surface",
+        "role": "turn"
+      },
+      "followup": {
+        "link": "sequence",
+        "role": "development"
+      },
+      "git_parent": {
+        "link": "sequence",
+        "role": "development"
+      },
+      "included_in_merged_pr": {
+        "link": "surface",
+        "role": "ending"
+      },
+      "merge_commit": {
+        "link": "surface",
+        "role": "ending"
+      },
+      "ported_to": {
+        "link": "surface",
+        "role": "development"
+      },
+      "pr_commit": {
+        "link": "surface",
+        "role": "development"
+      },
+      "proposes_to_fix": {
+        "link": "surface",
+        "role": "turn"
+      },
+      "published_in": {
+        "link": "sequence",
+        "role": "ending"
+      },
+      "reapplies": {
+        "link": "surface",
+        "role": "turn"
+      },
+      "ref_afterCommit": {
+        "link": "sequence",
+        "role": "development"
+      },
+      "ref_beforeCommit": {
+        "link": "sequence",
+        "role": "development"
+      },
+      "reverts": {
+        "link": "surface",
+        "role": "turn"
+      },
+      "review_dismissed": {
+        "link": "surface",
+        "role": "turn"
+      },
+      "reviewed_revision": {
+        "link": "surface",
+        "role": "development"
+      },
+      "same_surface": {
+        "link": "surface",
+        "role": "development"
+      },
+      "tested_by": {
+        "link": "surface",
+        "role": "development"
+      },
+      "tested_change_published": {
+        "link": "sequence",
+        "role": "ending"
+      },
+      "thread_event": {
+        "link": "sequence",
+        "role": "development"
+      }
+    },
+    "maxChildren": 4,
+    "maxDepth": 5,
+    "minChildren": 2,
+    "sceneMax": 4,
+    "weight": {
+      "aggregate": "mean",
+      "formula": "sum of the terms the input can supply: observed = log2(1 + observed claims the event reaches); primary = log2(1 + manuscript.byEvent fragments with role primary); turn = 2 when a touching leg has a turn kind; published = 1 when an outgoing leg has an ending kind; local = log2((1 + touching legs) / routes through the event)"
+    }
+  }
+}
