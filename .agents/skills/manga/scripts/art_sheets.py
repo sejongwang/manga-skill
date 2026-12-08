@@ -154,11 +154,12 @@ def area_for(rect, letters, talk=False):
     return [x, y + band, w, h * (1 - share)]
 
 
-def art_geometry(box, letters, talk=False, *, integrated=False):
-    """Measure the art region in the frame's own units, before rasterizing the sheet."""
+def art_geometry(box, letters, talk=False, *, integrated=False, band=None):
+    """Measure the art region in the frame's own units, before rasterizing the sheet, or around the lettering `band`
+    a drawn sheet already reserved."""
     if integrated:
         letters = ()
-    band = lettering_band(*box[2:], letters, talk)
+    band = band or lettering_band(*box[2:], letters, talk)
     aw, ah = box[2], box[3] * (1 - band[1])
     art_ar = aw / ah
     bucket = "tall" if art_ar < 0.7 else "wide" if art_ar > 1.4 else "square"

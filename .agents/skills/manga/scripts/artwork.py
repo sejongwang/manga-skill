@@ -172,16 +172,31 @@ def cover_room_problems(frames, lang):
             for node, room in rooms.items() if room < need]
 
 
-def write_geometry(frames, out, *, lang="en"):
+def drawn_bands(frames, folder):
+    """The lettering band each drawn cut's sheet in `folder` reserved (its art is drawn around that band), by node."""
+    bands = {}
+    for stem in sorted({picture["sheet"] for picture in (frames.get("pictures") or {}).values()}):
+        layout = folder / "sheets" / f"{stem}.json"
+        for cell in load_json(layout)["cells"] if layout.is_file() else ():
+            if cell.get("picture") and "band" in cell:
+                bands[cell["node"]] = tuple(cell["band"])
+    return bands
+
+
+def write_geometry(frames, out, *, lang="en", folder=None):
+    """Write each cut's art region: for a cut drawn on a sheet in `folder` (default `out`), the region that sheet
+    reserved; for the rest, the one the current words leave. The caption estimate always follows the current words."""
     from art_sheets import art_geometry, sheet_stage
 
     integrated = frames.get("lettering") == "integrated"
+    bands = drawn_bands(frames, folder or out)
     rows = []
     for node, panel in sorted(frames["panels"].items()):
         record = frames["nodes"][node]
         box = sheet_box(frames, node)
         (_, _, pw, ph), size = sheet_stage(frames, record.get("parent") or node)
-        area = art_geometry(box, panel.get("letters", []), panel.get("kind") == "talk", integrated=integrated)
+        area = art_geometry(box, panel.get("letters", []), panel.get("kind") == "talk", integrated=integrated,
+                            band=bands.get(node))
         rows.append({"node": node, "asset": panel.get("asset"), "box": record["box"],
                      **({"stageBox": box} if "stageBox" in record else {}), "parentStage": [pw, ph],
                      "sheetSize": size, **area, "estMaxChars": cut_capacity(frames, node, lang),
@@ -214,7 +229,7 @@ def geometry(args):
             frames.update(layoutFingerprint=fingerprint, lettering=lettering)
             args.out.mkdir(parents=True, exist_ok=True)
             write_json_atomically(args.out / "frames.json", frames)
-    write_geometry(frames, args.out, lang=lang)
+    write_geometry(frames, args.out, lang=lang, folder=path.parent)
     return 0
 
 
