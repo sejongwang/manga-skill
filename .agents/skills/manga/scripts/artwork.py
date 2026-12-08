@@ -460,6 +460,13 @@ def ingest_job(args):
     manifest_path = out / "art" / "manifest.json"
     manifest = (load_json(manifest_path) if manifest_path.exists() else
                 {"schema": MANIFEST_SCHEMA, "scriptSha256": index["scriptSha256"], "pictures": {}})
+    # The manifest records one lettering for all its pictures; the reader bakes or letters each crop by it.
+    lettering, held = sheet.get("lettering", "overlay"), manifest.get("lettering", "overlay")
+    kept = sorted(set(manifest["pictures"]) - set(result))
+    if kept and held != lettering:
+        raise ValueError(f"This folder's artwork manifest holds {len(kept)} pictures drawn for {held} lettering, and "
+                         f"this sheet is for {lettering} lettering. Prepare this folder with --lettering {held}, "
+                         f"or illustrate with --lettering {lettering} in a new folder. Raw sheet saved at {raw}")
     # A manifest from before visual fingerprints joins the run that started from the same script file.
     if (manifest.get("visualScriptSha256") != index.get("visualScriptSha256") if "visualScriptSha256" in manifest
             else manifest.get("scriptSha256") != index["scriptSha256"]):
@@ -498,7 +505,7 @@ def ingest_job(args):
         pictures[picture_id] = entry
         for warning in warnings:
             print(f"Warning: {picture_id}: {warning}")
-    manifest["lettering"] = sheet.get("lettering", "overlay")
+    manifest["lettering"] = lettering
     manifest["pictures"] = pictures
     write_json_atomically(manifest_path, manifest)
     print(f"Imported {len(result)} pictures: {manifest_path}")
