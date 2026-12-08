@@ -24,15 +24,19 @@ def reader_images(out):
 class LegacyArtworkTest(unittest.TestCase):
     """An illustration manifest from before visual fingerprints names only the script file's hash."""
 
-    def legacy_edition(self):
+    def legacy_edition(self, *flags, folder=None):
+        """An edition illustrated the way origin/main records a run: the script file's hash, no fingerprints."""
         ed = test_lettering.Edition(self)
         ed.script("en")
-        art = ed.illustrate()
-        for name in ("art/manifest.json", "image-jobs.json"):
+        art = ed.illustrate(*flags)
+        for name in ("art/manifest.json", "image-jobs.json", "frames.json"):
             doc = read(art / name)
             doc.pop("visualScriptSha256", None)
+            doc.pop("layoutFingerprint", None)
             write(art / name, doc)
-        return ed
+        if folder:
+            art = art.rename(ed.pipe.root / folder)
+        return ed, ("--art", art) if folder else ()
 
     def rebuild(self, ed, edit_parts=None):
         """Prepare again with a metro change no picture depends on, then finish."""
@@ -45,17 +49,30 @@ class LegacyArtworkTest(unittest.TestCase):
             write(path, doc)
         ed.run("manga.py", "finish", "--out", ed.out)
 
+    def build(self, ed, art, status=0):
+        return ed.run("build_reader.py", "--edition", ed.out, *art, "--require-art", status=status)
+
     def test_unchanged_pictures_keep_their_artwork(self):
-        ed = self.legacy_edition()
-        self.rebuild(ed)
-        ed.run("build_reader.py", "--edition", ed.out, "--require-art")
-        self.assertTrue(reader_images(ed.out))
+        for flags, folder in (((), None), (("--lettering", "integrated"), None), ((), "custom-illustration")):
+            with self.subTest(flags=flags, folder=folder):
+                ed, art = self.legacy_edition(*flags, folder=folder)
+                self.rebuild(ed)
+                self.build(ed, art)
+                self.assertTrue(reader_images(ed.out))
 
     def test_changed_picture_is_still_refused(self):
-        ed = self.legacy_edition()
-        self.rebuild(ed, lambda doc: doc["events"]["safe-write"]["face"].update(pic="An empty desk."))
-        err = ed.run("build_reader.py", "--edition", ed.out, "--require-art", status=2)
-        self.assertIn("different script", err)
+        for flags, folder in (((), None), (("--lettering", "integrated"), None), ((), "custom-illustration")):
+            with self.subTest(flags=flags, folder=folder):
+                ed, art = self.legacy_edition(*flags, folder=folder)
+                self.rebuild(ed, lambda doc: doc["events"]["safe-write"]["face"].update(pic="An empty desk."))
+                self.assertIn("different script", self.build(ed, art, status=2))
+
+    def test_changed_words_are_refused_only_where_they_are_drawn(self):
+        for flags, status in (((), 0), (("--lettering", "integrated"), 2)):
+            with self.subTest(flags=flags):
+                ed, art = self.legacy_edition(*flags)
+                self.rebuild(ed, lambda doc: doc["events"]["safe-write"]["face"].update(cap="The tray kept a page."))
+                self.build(ed, art, status=status)
 
 
 class GuideColourTest(unittest.TestCase):
