@@ -1,0 +1,171 @@
+"""Art fixes the layout it was drawn on. After `artwork.py prepare`, an edit that leaves the visual script unchanged
+(captions, dialogue words, cited facts) keeps every cut where its art was drawn, keeps the illustration run's
+pictures, and leaves the illustration folder usable; only the words in the reader change."""
+import json
+import subprocess
+import sys
+import tempfile
+import unittest
+from pathlib import Path
+
+from PIL import Image, ImageDraw
+
+ROOT = Path(__file__).resolve().parents[1]
+SCRIPTS = ROOT / ".agents" / "skills" / "manga" / "scripts"
+sys.path.insert(0, str(SCRIPTS))
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+
+from artwork import visual_script_sha  # noqa: E402
+import test_lettering  # noqa: E402
+
+
+def run(script, *args, status=0):
+    result = subprocess.run([sys.executable, str(SCRIPTS / script), *map(str, args)], capture_output=True, text=True)
+    if status is not None and result.returncode != status:
+        raise AssertionError(f"{script} exited {result.returncode}:\n{result.stdout}{result.stderr}")
+    return result
+
+
+def illustrate(edition, scratch):
+    """Prepare the sheets and ingest a plain drawing into every picture area."""
+    art = edition / "illustration"
+    run("artwork.py", "prepare", "--edition", edition, "--out", art)
+    for job in json.loads((art / "image-jobs.json").read_text(encoding="utf-8"))["jobs"]:
+        layout = json.loads((art / job["layout"]).read_text(encoding="utf-8"))
+        with Image.open(art / job["reference"]) as ref:
+            page = ref.convert("RGB")
+        draw = ImageDraw.Draw(page)
+        for idx, cell in enumerate(layout["cells"]):
+            if "area" in cell:
+                x, y, w, h = cell["area"]
+                draw.rectangle((x, y, x + w - 1, y + h - 1), fill="white")
+                draw.rectangle((x + w * .12, y + h * .15, x + w * .88, y + h * .85), outline="black", width=6)
+                if idx % 2:
+                    draw.line((x + w * .15, y + h * .15, x + w * .85, y + h * .85), fill="black", width=6)
+        raw = scratch / f"{job['id']}.png"
+        page.save(raw)
+        run("artwork.py", "ingest", "--out", art, "--job", job["id"], "--image", raw)
+    return art
+
+
+def geometry(frames):
+    return {key: {field: row.get(field) for field in ("box", "stageBox", "stage", "frame", "kids", "grade")}
+            for key, row in frames["nodes"].items()}
+
+
+class DrawnLayoutTest(unittest.TestCase):
+    def assert_layout_kept(self, edition, before, edit):
+        """Apply `edit`, finish and rebuild as the illustration guide says, and check the drawn layout held."""
+        art = edition / "illustration"
+        script_before = json.loads((edition / "script.json").read_text(encoding="utf-8"))
+        edit()
+        run("manga.py", "finish", "--out", edition)
+        script_after = json.loads((edition / "script.json").read_text(encoding="utf-8"))
+        self.assertNotEqual(script_after, script_before)
+        self.assertEqual(visual_script_sha(script_after), visual_script_sha(script_before))
+        for flags in ((), ("--rebuild-frames",)):
+            with self.subTest(build=flags):
+                run("build_reader.py", "--edition", edition, "--require-art", *flags)
+                after = json.loads((art / "frames.json").read_text(encoding="utf-8"))
+                self.assertEqual(geometry(after), geometry(before))
+                self.assertEqual(after.get("pictures"), before["pictures"])
+        prepared = run("artwork.py", "prepare", "--edition", edition, "--out", art, status=None)
+        self.assertEqual(prepared.returncode, 0, prepared.stdout + prepared.stderr)
+        self.assertEqual(geometry(json.loads((art / "frames.json").read_text(encoding="utf-8"))), geometry(before))
+        run("build_reader.py", "--edition", edition, "--require-art", "--rebuild-frames")
+        run("check_invariants.py", "--edition", edition)
+        return (edition / "reader" / "index.html").read_text(encoding="utf-8")
+
+    def test_a_longer_caption_on_a_wide_cut_keeps_the_route_frame(self):
+        # The longer caption lowers the wide cut's art aspect under its lettering, so a fresh layout would
+        # turn the route's three stacked rows into a grid and drop the illustration run's pictures.
+        with tempfile.TemporaryDirectory() as td:
+            td = Path(td)
+            edition = td / "ed"
+            draft = {
+                "repository": "demo/app", "mode": "history",
+                "sources": {f"s{i}": {"kind": "note", "label": f"S{i}", "locator": f"doc/{i}", "excerpt": f"Step {i}"}
+                            for i in (1, 2, 3)},
+                "events": {f"e{i}": {"title": f"Step {i}", "summary": f"Step {i} summary.", "evidence": [f"s{i}"],
+                                     "time": f"2026-01-0{i}T00:00:00Z"} for i in (1, 2, 3)},
+                "routes": [{"id": "main", "title": "Main Flow", "question": "How did the main flow evolve?",
+                            "stops": ["e1", "e2", "e3"],
+                            "legs": [{"from": "e1", "to": "e2", "kind": "followup", "evidence": ["s2"]},
+                                     {"from": "e2", "to": "e3", "kind": "fixes", "evidence": ["s3"]}]}],
+            }
+            (td / "draft.json").write_text(json.dumps(draft), encoding="utf-8")
+            run("manga.py", "prepare", "--draft", td / "draft.json", "--out", edition)
+            part = {
+                "stages": {"main": {
+                    "props": [{"id": "box", "name": "Box", "look": "Plain square box.",
+                               "states": {"a": "Closed.", "b": "Open."}}],
+                    "cast": [{"id": "A", "look": "Round bare head."}]}},
+                "covers": {"cut:route:main": {"route": "main", "pic": "Overview of box.",
+                                              "cap": "How did the main flow evolve over time?", "facts": ["event:e1"]}},
+                "events": {
+                    "e1": {"grade": "medium", "change": "Box starts closed.", "beats": [],
+                           "face": {"pic": "Wide closed box.", "cap": "Short.", "labels": [], "preferShape": "wide",
+                                    "facts": ["event:e1"]}},
+                    "e2": {"grade": "medium", "change": "Box rattles.", "beats": [],
+                           "face": {"pic": "Rattling box.", "cap": "Short.", "labels": [], "facts": ["event:e2"]}},
+                    "e3": {"grade": "large", "change": "Box opens.",
+                           "face": {"pic": "Open box.", "cap": "Short.", "labels": [], "facts": ["event:e3"]},
+                           "beats": [
+                               {"kind": "talk", "pic": "A asks about box.", "dramatized": True, "facts": ["event:e3"],
+                                "lines": [{"who": "A", "say": "Why did it open?", "facts": ["event:e3"]}]},
+                               {"kind": "pic", "pic": "Latch opens.", "cap": "The latch opened cleanly.",
+                                "facts": ["event:e3"]}]},
+                },
+                "texts": {},
+            }
+            plan = json.loads((edition / "placement-plan.json").read_text(encoding="utf-8"))
+            for nid, node in plan["nodes"].items():
+                for text in node.get("texts", []):
+                    if "needsText" in text and (text["slot"] != "body" or node["kind"] not in ("route", "chapter", "event")):
+                        part["texts"][f"{nid}#{text['slot']}"] = {"text": "Demo", "facts": ["event:e1"]}
+            part_path = edition / "script.parts" / "main.json"
+            part_path.write_text(json.dumps(part), encoding="utf-8")
+            run("manga.py", "finish", "--out", edition)
+            art = illustrate(edition, td)
+            run("build_reader.py", "--edition", edition, "--require-art")
+            before = json.loads((art / "frames.json").read_text(encoding="utf-8"))
+            self.assertTrue(before["pictures"])
+
+            caption = "A much longer three-line explanation caption that describes the exact setup clearly."
+
+            def edit():
+                part["events"]["e1"]["face"]["cap"] = caption
+                part_path.write_text(json.dumps(part), encoding="utf-8")
+
+            html = self.assert_layout_kept(edition, before, edit)
+            self.assertIn(caption, html)
+
+    def test_citing_another_fact_keeps_which_scene_is_large(self):
+        # The station's two scenes share one grade, so the build promotes the one citing more facts; a fresh
+        # layout after the new citation would swap which scene is large under the drawn art.
+        edition = test_lettering.Edition(self)
+        edition.pipe.prepare()
+        edition.pipe.write_parts()
+        out = edition.out
+
+        def edit_parts(fn):
+            for part in (out / "script.parts").glob("*.json"):
+                doc = json.loads(part.read_text(encoding="utf-8"))
+                if "partial-file" in doc["events"]:
+                    fn(doc["events"]["partial-file"])
+                    part.write_text(json.dumps(doc), encoding="utf-8")
+
+        edit_parts(lambda event: event.pop("featuredBeat", None))
+        run("manga.py", "finish", "--out", out)
+        art = edition.illustrate()
+        run("build_reader.py", "--edition", out, "--require-art", "--rebuild-frames")
+        before = json.loads((art / "frames.json").read_text(encoding="utf-8"))
+        self.assertTrue(before["pictures"])
+        self.assertEqual([before["nodes"][f"cut:event:partial-file/beat{i}"]["grade"] for i in (0, 1)],
+                         ["large", "medium"])
+        self.assert_layout_kept(out, before, lambda: edit_parts(
+            lambda event: event["beats"][1]["facts"].append("source:partial-report")))
+
+
+if __name__ == "__main__":
+    unittest.main()
